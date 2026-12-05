@@ -76,3 +76,21 @@ def test_packaging_reads_the_recorded_calibration(tmp_path: Path) -> None:
     assert read_json(dest / "evidence" / "G14.json")["data"] == ENTRY
     # The recorded calibration is the source of truth: re-packaging is byte-identical.
     assert reproduce_task(dest, tmp_path).ok
+
+
+def test_committed_calibration_records_are_complete() -> None:
+    """Every input the calibration replay reads is tracked by git (a fresh clone has it)."""
+    import subprocess
+
+    root = Path(__file__).resolve().parents[1]
+    tracked = set(
+        subprocess.run(
+            ["git", "ls-files", "runs"], cwd=root, capture_output=True, text=True, check=True
+        ).stdout.split()
+    )
+    for record in sorted(root.glob("runs/*/calibration/*/attempt*.json")):
+        rel = record.relative_to(root).as_posix()
+        assert rel in tracked, rel
+        assert rel.replace(".json", ".patch") in tracked, rel
+        if "triage" in read_json(record):
+            assert rel.replace(".json", ".log") in tracked, rel

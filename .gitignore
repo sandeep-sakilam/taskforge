@@ -32,3 +32,6 @@ tasks/**/environment/*.crt
 
 # Task folders are also written inside each run; the committed copies live in tasks/.
 runs/*/packages/
+# Difficulty calibration: the verifier log tail each failed attempt's triage saw is a recorded
+# input of the replay, so it is committed.
+!runs/*/calibration/*/attempt*.log
