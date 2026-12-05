@@ -1,0 +1,48 @@
+Propose {{ count }} candidate features for {{ repo_url }} at release {{ base_ref }}.
+
+## Spread (required)
+
+Feature families (use these ids; cover every family at least once, no family more than {{ max_per_family }} times):
+{% for f in families %}
+- `{{ f.id }}`: {{ f.name }}. {{ f.description }}
+{% endfor %}
+
+Change kinds (use these ids; use every kind at least twice):
+{% for c in change_kinds %}
+- `{{ c.id }}`: {{ c.name }}
+{% endfor %}
+
+## Constraints for every candidate
+
+- A new feature or an opt-in change to existing behaviour. No bug fixes. No new dependencies,
+  no network access, no credentials, nothing security-sensitive.
+- Between {{ min_lines }} and {{ max_lines }} changed source lines (excluding docs, changelog and tests).
+  Prefer 40-200 lines: big enough to need real design, small enough to review.
+- Behaviour must be observable through the public API with exact, deterministic results
+  (exact output text, exception types and messages, return values) so hidden tests can check it.
+- New public names must be distinctive (not generic words) and must not already exist in the
+  code base or upstream. List every new public name (functions, classes, parameters,
+  settings, attributes) in `new_public_names`, using the bare identifier.
+- `files_likely_touched` lists source files only (paths relative to the repository root),
+  as precisely as you can: candidates touching different files are preferred.
+- Different candidates must differ in what they do, not only in wording or naming.
+
+## What already exists or is already in flight upstream (do not propose these)
+
+Changelog at the base commit (top):
+```
+{{ base_changelog }}
+```
+
+Changelog on the upstream development branch (top):
+```
+{{ upstream_changelog }}
+```
+
+## Style notes
+
+{{ style_notes }}
+
+## Capability map
+
+{{ capability_map }}
