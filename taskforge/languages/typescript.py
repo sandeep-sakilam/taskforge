@@ -370,8 +370,8 @@ class TypeScriptLanguage(Language):
         return sorted(unknown)
 
     def collection_error(self, log: str) -> bool:
-        return ("FAIL" in log and ("Failed to load" in log or "Transform failed" in log)) or (
-            "Error: " in log and "Test Files" in log and "failed" in log and "no tests" in log
+        return bool(
+            re.search(r"Transform failed|Failed to load|Failed to import|Tests\s+no tests", log)
         )
 
     # --- source --------------------------------------------------------------------------
@@ -410,10 +410,12 @@ class TypeScriptLanguage(Language):
         for mod, entry in inventory["modules"].items():
             names.add(mod)
             names.update(entry["exports"])
-            for cname, cls in entry["classes"].items():
+            internal = entry.get("internal", {})
+            for cname, cls in [*entry["classes"].items(), *internal.get("classes", {}).items()]:
                 names.add(cname)
                 names.update(cls["methods"])
             names.update(entry["functions"])
+            names.update(internal.get("functions", []))
         return names
 
     def test_map(self, ctx: RunContext, tree_root: Path, cmap: dict[str, Any]) -> dict[str, Any]:
@@ -670,10 +672,23 @@ def module_inventory(src: str, rel: str) -> dict[str, Any]:
             elif kind in ("interface", "class"):
                 k = kind_i + 2
                 bases: list[str] = []
-                while k < len(toks) and toks[k].text != "{":
-                    if toks[k].text in ("extends", "implements"):
+                angle = 0
+                while k < len(toks) and not (toks[k].text == "{" and angle == 0):
+                    t = toks[k].text
+                    if t == "<":
+                        angle += 1
+                    elif t in (">", ">>", ">>>"):
+                        angle = max(0, angle - len(t))
+                    elif t in ("extends", "implements", ",") and angle == 0:
                         m = k + 1
-                        if m < len(toks) and toks[m].kind == "ident":
+                        while (
+                            m + 2 < len(toks)
+                            and toks[m].kind == "ident"
+                            and toks[m + 1].text == "."
+                        ):
+                            m += 2
+                        # a comma only continues an extends/implements list already started
+                        if m < len(toks) and toks[m].kind == "ident" and (t != "," or bases):
                             bases.append(toks[m].text)
                     k += 1
                 close = matching(toks, k) if k < len(toks) else k
@@ -685,13 +700,32 @@ def module_inventory(src: str, rel: str) -> dict[str, Any]:
                 cls["bases"] = sorted(set(cls["bases"]) | set(bases))
                 entry["exports"].append(name)
                 entry["functions"].pop(name, None)
-                i = close
+                i = close + 1
                 continue
             elif kind in ("type", "enum", "namespace"):
                 entry["exports"].append(name)
         i += 1
     entry["exports"] = sorted(set(entry["exports"]))
+    # Names starting with `$` or `_` are internal by convention: kept as known names (G10)
+    # but out of the prompt view of the capability map.
+    entry["internal"] = {
+        "classes": {k: v for k, v in entry["classes"].items() if k.startswith(("$", "_"))},
+        "functions": sorted(k for k in entry["functions"] if k.startswith(("$", "_"))),
+    }
+    entry["classes"] = {k: v for k, v in entry["classes"].items() if not k.startswith(("$", "_"))}
+    entry["functions"] = {
+        k: v for k, v in entry["functions"].items() if not k.startswith(("$", "_"))
+    }
     return entry
+
+
+OPENERS = {"(": 1, "{": 1, "[": 1, "<": 1}
+CLOSERS = {")": -1, "}": -1, "]": -1, ">": -1, ">>": -2, ">>>": -3}
+
+
+def _nesting(text: str) -> int:
+    """How a punctuation token changes bracket depth (angle brackets included)."""
+    return OPENERS.get(text, 0) + CLOSERS.get(text, 0)
 
 
 def class_members(body: list[Tok], src: str) -> dict[str, Any]:
@@ -702,10 +736,8 @@ def class_members(body: list[Tok], src: str) -> dict[str, Any]:
     for idx, tok in enumerate(body):
         if tok.kind == "comment":
             continue
-        if tok.kind == "punct" and tok.text in "({[<":
-            depth += 1
-        elif tok.kind == "punct" and tok.text in ")}]>":
-            depth = max(0, depth - 1)
+        if tok.kind == "punct":
+            depth = max(0, depth + _nesting(tok.text))
         if depth == 0 and tok.text in (";", ","):
             at_start = True
             continue
@@ -728,10 +760,8 @@ def class_members(body: list[Tok], src: str) -> dict[str, Any]:
                 d2 = 0
                 while end < len(body):
                     t = body[end].text
-                    if t in "({[<":
-                        d2 += 1
-                    elif t in ")}]>":
-                        d2 -= 1
+                    if body[end].kind == "punct" and _nesting(t):
+                        d2 += _nesting(t)
                     elif d2 <= 0 and t in (";", ","):
                         break
                     end += 1

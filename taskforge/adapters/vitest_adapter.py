@@ -19,7 +19,7 @@ class VitestAdapter(TestAdapter):
         workdir = self.profile.environment.workdir
         args = " ".join(shlex.quote(t) for t in targets)
         return (
-            f"CI=1 {workdir}/node_modules/.bin/vitest run --config {config_dir}/vitest.config.mjs "
+            f"CI=1 NO_COLOR=1 {workdir}/node_modules/.bin/vitest run --config {config_dir}/vitest.config.mjs "
             f"--root {workdir} --reporter=default --reporter=junit "
             f"--outputFile.junit={junit_path} {args}"
         )

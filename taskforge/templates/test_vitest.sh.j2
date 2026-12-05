@@ -27,7 +27,7 @@ cat > /tmp/taskforge-vitest/vitest.config.mjs <<'TASKFORGE_CONFIG'
 {{ vitest_config }}
 TASKFORGE_CONFIG
 
-CI=1 timeout {{ timeout_sec }} {{ workdir }}/node_modules/.bin/vitest run \
+CI=1 NO_COLOR=1 timeout {{ timeout_sec }} {{ workdir }}/node_modules/.bin/vitest run \
   --config /tmp/taskforge-vitest/vitest.config.mjs --root {{ workdir }} \
   --reporter=default --reporter=junit --outputFile.junit="$LOGS/junit.xml" \
   {{ targets }} > "$LOGS/vitest.log" 2>&1
