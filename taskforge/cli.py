@@ -83,6 +83,35 @@ def capability_map_cmd(
     )
 
 
+@cli.command()
+@PROFILE_OPT
+@RUN_ID_OPT
+@EXEC_OPT
+@click.option("--backend", type=click.Choice(BACKENDS), default=None, help="Model backend.")
+@click.option("--candidates", default=16, show_default=True, help="Candidates to generate.")
+@click.option("--count", default=5, show_default=True, help="Tasks to select.")
+def ideate(
+    profile_path: Path,
+    run_id: str,
+    exec_mode: str | None,
+    backend: str | None,
+    candidates: int,
+    count: int,
+) -> None:
+    """Generate candidates, filter them and select a diverse set."""
+    from taskforge.context import RunContext
+    from taskforge.ideation import run_ideation
+
+    ctx = RunContext.create(profile_path, run_id, load_settings(backend=backend), exec_mode)
+    record = run_ideation(ctx, count=candidates, k=count)
+    click.echo(
+        f"{record['generated']} generated, {record['after_filter']} after filters; "
+        f"selected: {', '.join(record['selected'])}"
+    )
+    for drop in record["dropped"]:
+        click.echo(f"  dropped {drop['id']}: {'; '.join(drop['reasons'])}")
+
+
 def main() -> None:
     """Console-script entry point."""
     cli()

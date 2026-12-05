@@ -1,6 +1,6 @@
 # Progress
 
-Current: F05 on `feat/f05-ideation` (next)
+Current: F06 on `feat/f06-feature-spec` (next)
 
 ## Functionality backlog
 
@@ -10,7 +10,7 @@ Submission build (F01–F17, merge by 6 Dec 2026, 6:00 PM IST):
 - [x] F02 Repository profile format and schema, click profile, intake (`feat/f02-intake`)
 - [x] F03 Capability map (`feat/f03-capability-map`)
 - [x] F04 Model layer: backends, record/replay cache, structured output, budget (`feat/f04-model-layer`)
-- [ ] F05 Ideation and variation planner (`feat/f05-ideation`)
+- [x] F05 Ideation and variation planner (`feat/f05-ideation`)
 - [ ] F06 Feature spec model and `instruction.md` renderer (`feat/f06-feature-spec`)
 - [ ] F07 Implementer agent loop and guard rails (`feat/f07-implementer`)
 - [ ] F08 Blind test writer and grader (`feat/f08-test-writer`)
