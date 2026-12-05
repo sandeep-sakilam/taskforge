@@ -1,0 +1,76 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..43dd35a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -280,6 +280,13 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param auto_envvar_arguments: If true and ``auto_envvar_prefix`` is set,
++        :class:`Argument` parameters read automatic environment variables
++        named ``{PREFIX}_{NAME}``. ``None`` inherits the parent's value, or
++        ``False`` without a parent.
++
++    .. versionadded:: 8.6
++        The ``auto_envvar_arguments`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +343,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    auto_envvar_arguments: bool
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +368,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        auto_envvar_arguments: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +516,14 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if auto_envvar_arguments is None:
++            auto_envvar_arguments = (
++                parent.auto_envvar_arguments if parent is not None else False
++            )
++
++        #: Whether arguments read automatic environment variables.
++        self.auto_envvar_arguments = bool(auto_envvar_arguments)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -3776,6 +3793,26 @@ class Argument(Parameter):
+             )
+         return name, [arg], []
+ 
++    def resolve_envvar_value(self, ctx: Context) -> str | None:
++        """Resolve explicit envvars, then fall back on the automatic
++        ``{PREFIX}_{NAME}`` variable if :attr:`Context.auto_envvar_arguments`
++        is enabled.
++
++        :meta private:
++        """
++        rv = super().resolve_envvar_value(ctx)
++
++        if rv is not None:
++            return rv
++
++        if ctx.auto_envvar_arguments and ctx.auto_envvar_prefix is not None and self.name:
++            rv = os.environ.get(f"{ctx.auto_envvar_prefix}_{self.name.upper()}")
++
++            if rv:
++                return rv
++
++        return None
++
+     def get_usage_pieces(self, ctx: Context) -> list[str]:
+         return [self.make_metavar(ctx)]
+ 

@@ -1,10 +1,10 @@
 {
   "budget_usd": 34.0,
   "by_role": {
-    "independent_solver": 0.39712
+    "independent_solver": 0.460181
   },
   "cached_calls": 8,
-  "calls": 44,
+  "calls": 49,
   "entries": [
     {
       "cache_creation_input_tokens": 5119,
@@ -577,10 +577,75 @@
       "tag_attempt": "3",
       "tag_stage": "calibrate",
       "tag_task": "auto-envvar-arguments"
+    },
+    {
+      "cache_creation_input_tokens": 2767,
+      "cache_read_input_tokens": 7265,
+      "cached": false,
+      "cost_usd": 0.010488,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 284,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "auto-envvar-arguments"
+    },
+    {
+      "cache_creation_input_tokens": 3312,
+      "cache_read_input_tokens": 10032,
+      "cached": false,
+      "cost_usd": 0.024487,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 1520,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "auto-envvar-arguments"
+    },
+    {
+      "cache_creation_input_tokens": 1763,
+      "cache_read_input_tokens": 13344,
+      "cached": false,
+      "cost_usd": 0.006756,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 101,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "auto-envvar-arguments"
+    },
+    {
+      "cache_creation_input_tokens": 5937,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.01587,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 102,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 757,
+      "cache_read_input_tokens": 5937,
+      "cached": false,
+      "cost_usd": 0.00546,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 297,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
     }
   ],
-  "input_tokens": 420720,
-  "live_usd": 0.336999,
-  "output_tokens": 15803,
-  "recorded_usd": 0.39712
+  "input_tokens": 471846,
+  "live_usd": 0.40006,
+  "output_tokens": 18107,
+  "recorded_usd": 0.460181
 }
