@@ -1,0 +1,17 @@
+# Run TaskForge in a container: `docker compose run --rm taskforge run --profile profiles/click.yaml ...`
+# The host Docker socket is mounted, and the repository is mounted at the SAME absolute path
+# inside the container, so paths Harbor hands to the host Docker daemon still resolve.
+services:
+  taskforge:
+    build: .
+    image: taskforge:local
+    working_dir: ${PWD}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${PWD}:${PWD}
+    environment:
+      - TASKFORGE_MODEL_BACKEND
+      - TASKFORGE_LLM_API_KEY
+      - TASKFORGE_LLM_BASE_URL
+      - TASKFORGE_BUDGET_USD
+      - TASKFORGE_EXTRA_CA_FILE
