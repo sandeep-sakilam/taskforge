@@ -57,7 +57,7 @@ RC_validate=skipped; SEC_validate=0
 if [ "${SKIP_VALIDATE:-0}" != 1 ]; then step validate make validate; fi
 
 result() { [ "$1" = 0 ] && echo PASS || { [ "$1" = skipped ] && echo SKIPPED || echo "FAIL (exit $1)"; }; }
-TASKS=$(find tasks -mindepth 2 -maxdepth 2 -name task.toml 2>/dev/null | wc -l)
+TASKS=$(find tasks -mindepth 3 -maxdepth 3 -name task.toml 2>/dev/null | wc -l)
 echo
 echo "== TaskForge fresh-clone check =="
 echo "source:    $REPO"
