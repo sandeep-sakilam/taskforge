@@ -1,6 +1,6 @@
 # Progress
 
-Current: F17 on `feat/f17-submission-pack` (next); F15 follows F17 (see DECISIONS.md)
+Current: F15 on `feat/f15-zod-profile` (next; moved after F17, see DECISIONS.md)
 
 ## Functionality backlog
 
@@ -22,7 +22,7 @@ Submission build (F01–F17, merge by 6 Dec 2026, 6:00 PM IST):
 - [x] F14 The real click run; `make reproduce` (`feat/f14-click-run`)
 - [ ] F15 Reusability proof: zod profile and 2 zod tasks (`feat/f15-zod-profile`)
 - [x] F16 Acceptance suite and fresh-clone judge check (`feat/f16-acceptance`)
-- [ ] F17 Submission pack (`feat/f17-submission-pack`)
+- [x] F17 Submission pack (`feat/f17-submission-pack`)
 
 Finale (F18–F22):
 
