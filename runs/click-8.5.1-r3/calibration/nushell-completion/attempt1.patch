@@ -1,0 +1,135 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..a586ac3 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,9 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add `NushellComplete`, shell completion for Nushell, registered as `nu`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/shell-completion.md b/docs/shell-completion.md
+index 2cc3c84..d534ba0 100644
+--- a/docs/shell-completion.md
++++ b/docs/shell-completion.md
+@@ -29,7 +29,7 @@ depending on the shell you are using. Click will output it when called with `_{F
+ `{shell}_source`. `{FOO_BAR}` is the executable name in uppercase with dashes replaced by underscores. It is
+ conventional but not strictly required for environment variable names to be in upper case. This convention helps
+ distinguish environment variables from regular shell variables and commands, making scripts and configuration files more
+-readable and easier to maintain. The built-in shells are `bash`, `zsh`, `fish`, and `powershell`.
++readable and easier to maintain. The built-in shells are `bash`, `zsh`, `fish`, `powershell`, and `nu`.
+ 
+ Provide your users with the following instructions customized to your program name. This uses `foo-bar` as an example.
+ 
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..fb4d3c5 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -205,6 +205,63 @@ complete --no-files --command %(prog_name)s --arguments \
+ "(%(complete_func)s)";
+ """
+ 
++_SOURCE_NUSHELL = """\
++let _click_prev_completer_%(complete_func)s = (
++    $env.config?.completions?.external?.completer? | default null
++)
++
++$env.config = ($env.config? | default {})
++$env.config.completions = ($env.config.completions? | default {})
++$env.config.completions.external = ($env.config.completions.external? | default {})
++$env.config.completions.external.enable = true
++$env.config.completions.external.completer = {|spans|
++    if ($spans | first) != "%(prog_name)s" {
++        if $_click_prev_completer_%(complete_func)s == null {
++            return null
++        }
++        return (do $_click_prev_completer_%(complete_func)s $spans)
++    }
++
++    let response = (
++        with-env {
++            %(complete_var)s: "nu_complete"
++            COMP_WORDS: ($spans | str join " ")
++            COMP_CWORD: (($spans | length) - 1 | into string)
++        } {
++            ^%(prog_name)s | complete | get stdout
++        }
++    )
++
++    let items = (
++        $response
++        | lines
++        | where {|line| ($line | str length) > 0 }
++        | each {|line|
++            let parts = ($line | split row "," --number 2)
++            let rest = ($parts | get 1? | default "")
++            let bits = ($rest | split row "\\t" --number 2)
++            {
++                type: ($parts | first)
++                value: ($bits | first)
++                description: ($bits | get 1? | default null)
++            }
++        }
++    )
++
++    if ($items | any {|i| $i.type in ["file" "dir"] }) {
++        return null
++    }
++
++    $items | each {|i|
++        if $i.description == null {
++            {value: $i.value}
++        } else {
++            {value: $i.value, description: $i.description}
++        }
++    }
++}
++"""
++
+ # Compatible with Windows PowerShell 5.1+ and PowerShell (pwsh) 7+.
+ # Uses Register-ArgumentCompleter -Native, which receives the command AST
+ # as parsed by PowerShell. The command text is forwarded verbatim through
+@@ -547,9 +604,39 @@ class PowerShellComplete(ShellComplete):
+         return f"{item.type}\n{item.value}\n{help_}"
+ 
+ 
++class NushellComplete(ShellComplete):
++    """Shell completion for Nushell.
++
++    .. versionadded:: 8.6
++    """
++
++    name: t.ClassVar[str] = "nu"
++    source_template: t.ClassVar[str] = _SOURCE_NUSHELL
++
++    def get_completion_args(self) -> tuple[list[str], str]:
++        cwords = split_arg_string(os.environ["COMP_WORDS"])
++        cword = int(os.environ["COMP_CWORD"])
++        args = cwords[1:cword]
++
++        try:
++            incomplete = cwords[cword]
++        except IndexError:
++            incomplete = ""
++
++        return args, incomplete
++
++    def format_completion(self, item: CompletionItem[str]) -> str:
++        if item.help:
++            help_ = item.help.replace("\r", " ").replace("\n", " ").replace("\t", " ")
++            return f"{item.type},{item.value}\t{help_}"
++
++        return f"{item.type},{item.value}"
++
++
+ _available_shells: t.Final[dict[str, type[ShellComplete]]] = {
+     "bash": BashComplete,
+     "fish": FishComplete,
++    "nu": NushellComplete,
+     "powershell": PowerShellComplete,
+     "zsh": ZshComplete,
+ }
