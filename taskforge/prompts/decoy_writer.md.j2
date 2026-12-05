@@ -1,0 +1,33 @@
+# Specification
+
+{{ instruction }}
+
+# Reference implementation (patch against the base commit)
+
+```diff
+{{ patch }}
+```
+
+# Files after the patch (the `old` snippets must come from these)
+
+{% for path, text in files.items() %}
+## {{ path }} (changed region)
+
+```python
+{{ text }}
+```
+{% endfor %}
+
+# Your decoy
+
+Get requirement **{{ requirement_id }}** wrong:
+
+> {{ requirement_text }}
+
+Every other requirement must still be met.
+{% if feedback %}
+
+# Your previous attempt could not be applied
+
+{{ feedback }}
+{% endif %}

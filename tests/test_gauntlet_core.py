@@ -52,3 +52,10 @@ def test_verdict_schema_is_strict() -> None:
     schema = strict_schema(Verdict)
     assert schema["additionalProperties"] is False
     assert set(schema["required"]) == {"side", "reason", "requirement_id", "clarified_requirement"}
+
+
+def test_upstream_presence_rejects_outright() -> None:
+    side, _ = gate_feedback([GateResult("G12", False, "3/4 pass upstream")])
+    assert side == "reject"
+    side, _ = gate_feedback([GateResult("G13", False, "lint")])
+    assert side == "implementation"
