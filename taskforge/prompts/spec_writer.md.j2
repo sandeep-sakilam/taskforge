@@ -1,0 +1,28 @@
+Write the feature specification for this candidate feature of {{ repo_url }} at {{ base_ref }}.
+
+## Candidate
+
+- id: {{ card.id }}
+- title: {{ card.title }}
+- family: {{ card.family }}; change kind: {{ card.change_kind }}
+- user story: {{ card.user_story }}
+- proposed public API:
+{% for a in card.public_api %}
+  - `{{ a.signature }}` ({{ a.kind }}, importable from `{{ a.importable_from }}`{{ ", new" if a.is_new else ", changed" }})
+{% endfor %}
+- files likely involved: {{ card.files_likely_touched | join(", ") }}
+- why maintainers would accept it: {{ card.why_maintainers_accept }}
+
+You may refine names and behaviour if reading the code shows a better fit with the project's
+conventions, but keep the feature recognisably the same and keep `id`, `family` and
+`change_kind` unchanged.
+
+## Style notes
+
+{{ style_notes }}
+
+## Capability map (relevant modules)
+
+{{ capability_map }}
+
+Read the code you need with the tools, then call `submit` with the specification.
