@@ -106,6 +106,17 @@ The full list, with dates and reasons, is in `DECISIONS.md`. The main ones:
     call.
 - **Budget stop.** The cost ledger is summed across every run. With the budget reached (or set
   to 0), a live run stops before its next model call.
+- **Languages behind one interface.** Everything language-specific lives in
+  `taskforge/languages/` (Python and TypeScript):
+  - parsing test files and their requirement tags;
+  - the public names tests use (G10);
+  - mutation operators (G8) and syntax checks;
+  - the repository's own lint (G13);
+  - the tamper attempt (G6);
+  - prompt wording.
+
+  The profile picks the language. The zod tasks were made with no change to pipeline code
+  after the click run, only `profiles/zod.yaml`.
 - **No hand edits.** Generated tasks are never edited by hand. `MANUAL_FIXES.md` exists to
   disclose any hand edit; for the submitted run it lists none.
 
@@ -232,7 +243,8 @@ designed.
 | Harbor 0.25 | Task format and the organisers' `harbor run` nop and oracle commands (G2–G4, `make validate`) |
 | Docker (Engine / Desktop, buildx) | Task images, every test run, mutants, decoys, network-off runs |
 | pallets/click 8.5.1 | Pilot repository (BSD-3-Clause), unmodified at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` |
-| colinhacks/zod | Second profile, the reusability proof (F15): TypeScript, pnpm, vitest |
+| colinhacks/zod v4.5.4 | Second profile, the reusability proof (F15): TypeScript, pnpm 10.12.1, vitest (MIT), unmodified at tag `v4.5.4` |
+| esbuild, Biome, tsx (zod's own dev dependencies) | TypeScript syntax checks of mutants and decoys, the repository's own lint in G13, the implementer's snippet runner |
 | pytest, coverage.py, pytest-cov | Test runner of the click tasks, and the per-test coverage contexts for the capability map |
 | ruff | The repository's own lint config in G13, and TaskForge's own lint and format |
 | Python `ast` | Capability map inventory and the G8 mutator |
@@ -364,4 +376,5 @@ used to build TaskForge.
 
 - pallets/click 8.5.1 and its test dependencies;
 - `python:3.12-slim` (pinned by digest) as the task base image;
-- for the zod profile (F15, after this pack): Node.js, pnpm, vitest and TypeScript, pinned in `profiles/zod.yaml`.
+- colinhacks/zod v4.5.4 with its locked dev dependencies (vitest, TypeScript, esbuild, Biome, tsx);
+- `node:24-slim` (pinned by digest) with pnpm 10.12.1 via corepack as the zod task base image, all pinned in `profiles/zod.yaml`.
