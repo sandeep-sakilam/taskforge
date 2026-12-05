@@ -21,7 +21,9 @@ run_id = "click-8.5.1-r3"
 task_id = "nushell-completion"
 family = "shell-completion"
 change_kind = "new-class"
-difficulty = "not yet calibrated"
+difficulty = "medium"
+solve_rate = "2/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
 feature_tests = 29
 regression_tests = 2434
 

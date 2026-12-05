@@ -1,0 +1,131 @@
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 893ff942..10f1121f 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -1904,9 +1904,10 @@ function handlePropertyResult(
+   key: PropertyKey,
+   input: any,
+   optin: "optional" | "defaulted" | undefined,
+-  optout: "optional" | undefined
++  optout: "optional" | undefined,
++  present?: boolean
+ ) {
+-  const isPresent = key in input;
++  const isPresent = present ?? key in input;
+   const isOptionalOut = optout === "optional";
+   // The middle rung means "absence permitted, nothing supplied in its place", so an absent key contributes nothing — whatever the schema made of `undefined` is invented, not substituted. Only `optional` reaches this with a value: `defaulted` substitutes, and a schema that isn't optional-out has to keep the key.
+   if (!isPresent && isOptionalOut && optin === "optional") {
+@@ -1967,6 +1968,7 @@ export interface $ZodObjectDef<Shape extends $ZodShape = $ZodShape> extends $Zod
+   type: "object";
+   shape: Shape;
+   catchall?: $ZodType | undefined;
++  caseInsensitiveKeys?: boolean | undefined;
+ }
+ 
+ export interface $ZodObjectInternals<
+@@ -2018,13 +2020,47 @@ function normalizeDef(def: $ZodObjectDef) {
+   };
+ }
+ 
++// Maps each declared string key to the input key it consumes (case-insensitive mode).
++function resolveCaseInsensitiveKeys(input: any, def: ReturnType<typeof normalizeDef>) {
++  const keySet = def.keySet;
++  const sources = new Map<string, string>();
++  const consumed = new Set<string>();
++  const buckets = new Map<string, string[]>();
++  for (const k in input) {
++    if (keySet.has(k) || k === "__proto__") continue;
++    const l = k.toLowerCase();
++    const b = buckets.get(l);
++    if (b) b.push(k);
++    else buckets.set(l, [k]);
++  }
++  for (const key of def.allKeys) {
++    if (typeof key !== "string" || key === "__proto__") continue;
++    if (key in input) {
++      sources.set(key, key);
++      consumed.add(key);
++    }
++  }
++  for (const key of def.allKeys) {
++    if (typeof key !== "string" || key === "__proto__" || sources.has(key)) continue;
++    const b = buckets.get(key.toLowerCase());
++    if (!b) continue;
++    const src = b.find((k) => !consumed.has(k));
++    if (src !== undefined) {
++      sources.set(key, src);
++      consumed.add(src);
++    }
++  }
++  return { sources, consumed };
++}
++
+ function handleCatchall(
+   proms: Promise<any>[],
+   input: any,
+   payload: ParsePayload,
+   ctx: ParseContext,
+   def: ReturnType<typeof normalizeDef>,
+-  inst: $ZodObject
++  inst: $ZodObject,
++  consumed?: Set<string>
+ ) {
+   const unrecognized: string[] = [];
+   const keySet = def.keySet;
+@@ -2035,6 +2071,7 @@ function handleCatchall(
+   for (const key in input) {
+     // Must precede the __proto__ branch: a declared key is not unrecognized, even though the shape loop deliberately strips __proto__ from the parsed output.
+     if (keySet.has(key)) continue;
++    if (consumed?.has(key)) continue;
+     // Don't copy an undeclared __proto__ into the result; assignment to a plain {} would replace the result prototype. But in strict mode it is still an unknown key, so report it before skipping.
+     if (key === "__proto__") {
+       if (t === "never") unrecognized.push(key);
+@@ -2137,6 +2174,7 @@ export const $ZodObject: core.$constructor<$ZodObject> = /*@__PURE__*/ core.$con
+ 
+     const proms: Promise<any>[] = [];
+     const shape = value.shape;
++    const ci = def.caseInsensitiveKeys === true ? resolveCaseInsensitiveKeys(input, value) : undefined;
+ 
+     for (const key of value.allKeys) {
+       if (key === "__proto__") continue;
+@@ -2144,11 +2182,19 @@ export const $ZodObject: core.$constructor<$ZodObject> = /*@__PURE__*/ core.$con
+       const optin = el._zod.optin;
+       const optout = el._zod.optout;
+ 
+-      const r = el._zod.run({ value: input[key], issues: [] }, ctx);
++      let srcKey: PropertyKey = key;
++      let present: boolean | undefined;
++      if (ci && typeof key === "string") {
++        const s = ci.sources.get(key);
++        present = s !== undefined;
++        if (s !== undefined) srcKey = s;
++      }
++
++      const r = el._zod.run({ value: input[srcKey], issues: [] }, ctx);
+       if (r instanceof Promise) {
+-        proms.push(r.then((r) => handlePropertyResult(r, payload, key, input, optin, optout)));
++        proms.push(r.then((r) => handlePropertyResult(r, payload, key, input, optin, optout, present)));
+       } else {
+-        handlePropertyResult(r, payload, key, input, optin, optout);
++        handlePropertyResult(r, payload, key, input, optin, optout, present);
+       }
+     }
+ 
+@@ -2156,7 +2202,7 @@ export const $ZodObject: core.$constructor<$ZodObject> = /*@__PURE__*/ core.$con
+       return proms.length ? Promise.all(proms).then(() => payload) : payload;
+     }
+ 
+-    return handleCatchall(proms, input, payload, ctx, _normalized.value, inst);
++    return handleCatchall(proms, input, payload, ctx, _normalized.value, inst, ci?.consumed);
+   };
+ });
+ 
+@@ -2290,7 +2336,7 @@ export const $ZodObjectJIT: core.$constructor<$ZodObject> = /*@__PURE__*/ core.$
+         return payload;
+       }
+ 
+-      if (jit && fastEnabled && ctx?.async === false && ctx.jitless !== true) {
++      if (jit && fastEnabled && ctx?.async === false && ctx.jitless !== true && def.caseInsensitiveKeys !== true) {
+         // always synchronous
+         if (!fastpass) fastpass = generateFastpass(def.shape);
+         payload = fastpass(payload, ctx);

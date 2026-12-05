@@ -15,6 +15,25 @@ Full report: [`{{ report_path }}`]({{ report_path }}). Model cost of the run: ${
 Every accepted task passed all required gates G1-G13:
 {% for g in gates %}{{ g }} {{ gate_names[g] }}{{ ", " if not loop.last else "." }}{% endfor %}
 
+{% if calibration is defined and calibration %}
+
+## Difficulty calibration (G14, diagnostic)
+
+Each task was attempted {{ calibration.k }} times by an independent solver that saw only `instruction.md`; each attempt was graded through Harbor with the task's own verifier. Model cost of the calibration: ${{ "%.2f" % calibration.cost_usd }}.
+
+| Task | Solver | Solved | Rewards | Difficulty |
+| --- | --- | --- | --- | --- |
+{% for tid, c in calibration.tasks.items() %}
+| {{ tid }} | {{ c.solver.model }} ({{ c.solver.effort }}) | {{ c.solved }}/{{ c.k }} | {{ c.rewards | join(", ") }} | {{ c.difficulty }} |
+{% endfor %}
+
+Failed attempts, triaged:
+{% for f in calibration.failures %}
+- `{{ f.task }}` attempt {{ f.attempt }}: {{ f.category }}. {{ f.reason }}
+{% else %}
+- None.
+{% endfor %}
+{% endif %}
 
 ## Funnel
 

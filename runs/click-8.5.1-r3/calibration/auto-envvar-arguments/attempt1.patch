@@ -1,0 +1,63 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..bfeede0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -289,6 +289,14 @@ class Context:
+         The ``show_default`` parameter is overridden by
+         ``Command.show_default``, instead of the other way around.
+ 
++    :param auto_envvar_arguments: if ``True`` and ``auto_envvar_prefix`` is
++        set, :class:`Argument` parameters also read automatic environment
++        variables named ``{PREFIX}_{NAME}``. ``None`` inherits the parent's
++        value, or ``False`` without a parent.
++
++    .. versionadded:: 8.6
++        The ``auto_envvar_arguments`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``show_default`` parameter defaults to the value from the
+         parent context.
+@@ -360,6 +368,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        auto_envvar_arguments: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +516,14 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if auto_envvar_arguments is None:
++            auto_envvar_arguments = (
++                parent.auto_envvar_arguments if parent is not None else False
++            )
++
++        #: Whether arguments read automatic environment variables.
++        self.auto_envvar_arguments: bool = bool(auto_envvar_arguments)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -3792,6 +3809,20 @@ class Argument(Parameter):
+         """
+         return self.make_metavar(ctx), self.help or ""
+ 
++    def resolve_envvar_value(self, ctx: Context) -> str | None:
++        rv = super().resolve_envvar_value(ctx)
++
++        if rv is not None:
++            return rv
++
++        if ctx.auto_envvar_arguments and ctx.auto_envvar_prefix is not None and self.name:
++            rv = os.environ.get(f"{ctx.auto_envvar_prefix}_{self.name.upper()}")
++
++            if rv:
++                return rv
++
++        return None
++
+     def get_error_hint(self, ctx: Context | None) -> str:
+         if ctx is not None:
+             return f"'{self.make_metavar(ctx)}'"

@@ -1,0 +1,26 @@
+{
+  "data": {
+    "difficulty": "medium",
+    "k": 3,
+    "rewards": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "solve_rate": 0.6667,
+    "solved": 2,
+    "solver": {
+      "agent": "taskforge-solver",
+      "effort": "medium",
+      "model": "claude-sonnet-5-5"
+    },
+    "task_id": "nushell-completion",
+    "triage": {
+      "agent_error": 1
+    }
+  },
+  "detail": "2/3 independent attempts solved it (claude-sonnet-5-5, medium effort): medium; failures: 1 agent_error",
+  "gate": "G14",
+  "passed": true,
+  "required": false
+}

@@ -79,6 +79,20 @@ you give it) and exits non-zero on any failure. `SKIP_VALIDATE=1` skips the Dock
    - Every model call is recorded in `cache/llm/`, so the run can be replayed later.
    - The run is resumable: running the same command again continues where it stopped.
 
+4. Calibrate difficulty (G14).
+   - Each task gets 3 independent solver attempts. The solver sees only `instruction.md`, and Harbor grades each attempt with the task's own verifier.
+   - Failed attempts are triaged.
+   - The tasks are re-packaged with `difficulty` and `solve_rate` in `task.toml`.
+
+   ```bash
+   .venv/bin/taskforge calibrate tasks -k 3
+   ```
+
+   - Calibration uses the model layer and its budget, plus Docker.
+   - Results go to `runs/<run>/calibration/` and `runs/<run>/calibration.json`.
+   - `make reproduce` replays every attempt from the cache.
+   - To try a third-party agent with your own keys, run it directly through Harbor: `harbor run -p tasks/<repo>-<tag>/<task> -a <agent> -m <model> -k 3`.
+
 The pipeline can also run in a container that uses the host's Docker:
 
 ```bash

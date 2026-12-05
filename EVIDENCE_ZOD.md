@@ -14,6 +14,18 @@ Full report: [`runs/zod-v4.5.4-r1/report/index.html`](runs/zod-v4.5.4-r1/report/
 Every accepted task passed all required gates G1-G13:
 G1 Build, G2 Baseline (nop), G3 Oracle, G4 Repeatability, G5 Fail for the right reason, G6 Tamper, G7 Network off, G8 Mutation, G9 Decoys, G10 Traceability, G11 Leak, G12 Upstream absence, G13 Scope.
 
+## Difficulty calibration (G14, diagnostic)
+
+Each task was attempted 3 times by an independent solver that saw only `instruction.md`; each attempt was graded through Harbor with the task's own verifier. Model cost of the calibration: $1.06.
+
+| Task | Solver | Solved | Rewards | Difficulty |
+| --- | --- | --- | --- | --- |
+| number-max-decimals | claude-sonnet-5-5 (medium) | 3/3 | 1.0, 1.0, 1.0 | easy |
+| object-case-insensitive-keys | claude-sonnet-5-5 (medium) | 3/3 | 1.0, 1.0, 1.0 | easy |
+
+Failed attempts, triaged:
+- None.
+
 ## Funnel
 
 | Stage | Count |

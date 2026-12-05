@@ -179,8 +179,11 @@ class TreeTools:
         if not path.is_file():
             raise ToolError(f"no such file: {args.get('path')}")
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-        start = max(int(args.get("start_line") or 1), 1)
-        end = min(int(args.get("end_line") or start + 399), len(lines), start + 599)
+        try:
+            start = max(int(args.get("start_line") or 1), 1)
+            end = min(int(args.get("end_line") or start + 399), len(lines), start + 599)
+        except (TypeError, ValueError) as exc:
+            raise ToolError("start_line and end_line must be whole numbers") from exc
         body = "\n".join(f"{i:5d}  {lines[i - 1]}" for i in range(start, end + 1))
         return f"{args.get('path')} lines {start}-{end} of {len(lines)}\n{body}"
 

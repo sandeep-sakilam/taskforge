@@ -72,3 +72,13 @@ def test_tree_tools_confined_and_guarded(tmp_path: Path) -> None:
     ro = TreeTools(root)
     with pytest.raises(ToolError, match="read-only"):
         ro.write_file({"path": "src/n.py", "content": ""})
+
+
+def test_read_file_rejects_bad_line_numbers_as_a_tool_error(tmp_path: Path) -> None:
+    from taskforge.agent import ToolError
+
+    (tmp_path / "a.txt").write_text("one\ntwo\n")
+    tools = TreeTools(tmp_path)
+    assert "two" in tools.read_file({"path": "a.txt", "start_line": 2})
+    with pytest.raises(ToolError):
+        tools.read_file({"path": "a.txt", "start_line": "1,1"})

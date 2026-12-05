@@ -21,7 +21,9 @@ run_id = "zod-v4.5.4-r1"
 task_id = "object-case-insensitive-keys"
 family = "object-shapes"
 change_kind = "opt-in-behaviour"
-difficulty = "not yet calibrated"
+difficulty = "easy"
+solve_rate = "3/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
 feature_tests = 46
 regression_tests = 2097
 

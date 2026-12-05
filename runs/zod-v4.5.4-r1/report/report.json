@@ -216,6 +216,49 @@
       "upstream_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48"
     }
   ],
+  "calibration": {
+    "cost_usd": 1.06,
+    "failures": [],
+    "k": 3,
+    "tasks": {
+      "number-max-decimals": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "number-max-decimals",
+        "triage": {}
+      },
+      "object-case-insensitive-keys": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "object-case-insensitive-keys",
+        "triage": {}
+      }
+    }
+  },
   "funnel": {
     "accepted": 2,
     "after_filter": 13,

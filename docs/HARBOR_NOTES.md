@@ -21,3 +21,10 @@ these facts; `DECISIONS.md` records the choices built on them.
 | `.harborignore` filters only the files uploaded from `tests/` and `solution/` | `models/task/file_filter.py` | Not used |
 | `--no-delete` (the organisers' flag) still runs `docker compose down` after the trial but keeps the built image (`--delete` adds `--rmi local --volumes`) | `DockerEnvironment.stop` in `environments/docker/docker.py`; `cli/jobs.py` | Repeated validation reuses the image; no containers are left running |
 | `harbor run -p <task> -a <agent> -k 1 -o <out> --no-delete -y` is a job with one trial; `-o` is the jobs folder | `cli/jobs.py`; trial run | `make validate` runs exactly this command, one output folder per task and agent under `jobs/validate/` |
+
+## Difficulty calibration (F18)
+
+| Fact | Where confirmed | TaskForge use |
+| --- | --- | --- |
+| The oracle agent uploads the task's `solution/` folder and runs `solution/solve.sh`, whatever the script does | `agents/oracle.py` (`_resolve_solution_paths`, the solve-script upload and run) | `taskforge calibrate` grades each independent solver attempt through Harbor: a temporary copy of the task with the attempt's diff as `solution/solution.patch`, run with the organisers' `harbor run -a oracle -k 1 ... --no-delete -y`, so the task's own verifier and `grade.py` give the reward |
+| Installed third-party agents (for example `claude-code`, `codex`, `aider`) take their model credentials from the caller's environment | `agents/installed/`, `agents/agent_auth_resolution.py` | Not run by TaskForge: its model calls go only through its own model layer and budget. Judges with their own keys can run `harbor run -p <task> -a <agent> -m <model> -k 3` on any task |

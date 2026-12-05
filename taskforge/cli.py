@@ -351,7 +351,7 @@ def reproduce_cmd(paths: tuple[Path, ...], package_only: bool, prune_cache: bool
     import tomllib
 
     from taskforge.reproduce import prune_cache as prune
-    from taskforge.reproduce import replay_run, reproduce_task
+    from taskforge.reproduce import replay_calibration, replay_run, reproduce_task
     from taskforge.validate import find_tasks
 
     settings = load_settings()
@@ -390,6 +390,18 @@ def reproduce_cmd(paths: tuple[Path, ...], package_only: bool, prune_cache: bool
             failed += not result.ok
             llm_keys |= result.llm_keys
             exec_keys |= result.exec_keys
+            if (settings.root / "runs" / run_id / "calibration.json").is_file():
+                click.echo(f"3. replaying the difficulty calibration of run {run_id}")
+                calib = replay_calibration(settings.root.resolve(), run_id, dirs)
+                for line in calib.differences:
+                    click.echo(f"   DIFF {line}")
+                click.echo(
+                    f"   {calib.attempts - len(calib.differences)}/{calib.attempts} "
+                    "attempts replayed identically"
+                )
+                failed += not calib.ok
+                llm_keys |= calib.llm_keys
+                exec_keys |= calib.exec_keys
     total = len(tasks)
     if prune_cache and not failed and not package_only:
         n_llm, n_exec = prune(settings.cache_dir, llm_keys, exec_keys)
@@ -398,6 +410,43 @@ def reproduce_cmd(paths: tuple[Path, ...], package_only: bool, prune_cache: bool
         click.echo(f"reproduce FAILED ({failed} problem(s))")
         raise SystemExit(1)
     click.echo(f"{total}/{total} tasks reproduced byte-identically")
+
+
+@cli.command("calibrate")
+@click.argument("paths", nargs=-1, type=click.Path(exists=True, file_okay=False, path_type=Path))
+@click.option("-k", "k", type=int, default=3, show_default=True, help="Attempts per task.")
+def calibrate_cmd(paths: tuple[Path, ...], k: int) -> None:
+    """Difficulty calibration (G14): independent solver attempts on each task under PATHS,
+    graded through Harbor, failures triaged; then re-package the tasks with their difficulty.
+    Uses the model layer (budget and cache) and Docker."""
+    import tomllib
+
+    from taskforge.calibration import calibrate_run
+    from taskforge.context import RunContext
+    from taskforge.package import assemble_inputs, write_task
+    from taskforge.pipeline import package_dir
+    from taskforge.validate import find_tasks
+
+    settings = load_settings()
+    tasks = sorted({t.resolve() for p in (paths or (Path("tasks"),)) for t in find_tasks(p)})
+    by_run: dict[tuple[str, str], list[Path]] = {}
+    for task in tasks:
+        meta = tomllib.loads((task / "task.toml").read_text(encoding="utf-8"))["metadata"]
+        by_run.setdefault((meta["profile"], meta["run_id"]), []).append(task)
+    for (profile_name, run_id), dirs in sorted(by_run.items()):
+        profile_path = settings.root / "profiles" / f"{profile_name}.yaml"
+        ctx = RunContext.create(profile_path, run_id, settings)
+        click.echo(f"calibrating {len(dirs)} task(s) of run {run_id} (k={k})")
+        data = calibrate_run(ctx, dirs, k, log=lambda m: click.echo(f"   {m}"))
+        for task in dirs:
+            meta = tomllib.loads((task / "task.toml").read_text(encoding="utf-8"))["metadata"]
+            inputs = assemble_inputs(ctx.run_dir, ctx.profile, meta["task_id"])
+            for dest in (task, package_dir(ctx, meta["task_id"])):
+                write_task(ctx.profile, inputs, dest)
+            entry = data["tasks"][meta["task_id"]]
+            click.echo(
+                f"   {task.name}: {entry['solved']}/{entry['k']} solved, {entry['difficulty']}"
+            )
 
 
 @cli.command("demo")

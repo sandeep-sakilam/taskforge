@@ -192,6 +192,28 @@ def funnel(ctx: RunContext, rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def calibration_summary(run_dir: Path) -> dict[str, Any]:
+    """The recorded difficulty calibration of a run ({} when not calibrated)."""
+    from taskforge.calibration import calibration_dir, load_calibration
+
+    data = load_calibration(run_dir)
+    if not data:
+        return {}
+    ledger = _read(calibration_dir(run_dir) / "cost.json") or {}
+    attempts = []
+    for task_id, entry in sorted(data["tasks"].items()):
+        for n in range(1, int(entry["k"]) + 1):
+            record = _read(calibration_dir(run_dir) / task_id / f"attempt{n}.json")
+            if record and "triage" in record:
+                attempts.append({"task": task_id, "attempt": n, **record["triage"]})
+    return {
+        "k": data["k"],
+        "tasks": data["tasks"],
+        "failures": attempts,
+        "cost_usd": round(float(ledger.get("recorded_usd", ledger.get("live_usd", 0.0))), 2),
+    }
+
+
 def build_report(
     ctx: RunContext,
     *,
@@ -236,6 +258,7 @@ def build_report(
         "gates": GATES,
         "gate_names": GATE_NAMES,
         "total_cost": round(sum(r["cost_usd"] for r in rows), 2),
+        "calibration": calibration_summary(ctx.run_dir),
     }
     out = ctx.run_dir / "report"
     out.mkdir(parents=True, exist_ok=True)

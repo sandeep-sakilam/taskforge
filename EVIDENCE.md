@@ -17,6 +17,21 @@ Full report: [`runs/click-8.5.1-r3/report/index.html`](runs/click-8.5.1-r3/repor
 Every accepted task passed all required gates G1-G13:
 G1 Build, G2 Baseline (nop), G3 Oracle, G4 Repeatability, G5 Fail for the right reason, G6 Tamper, G7 Network off, G8 Mutation, G9 Decoys, G10 Traceability, G11 Leak, G12 Upstream absence, G13 Scope.
 
+## Difficulty calibration (G14, diagnostic)
+
+Each task was attempted 3 times by an independent solver that saw only `instruction.md`; each attempt was graded through Harbor with the task's own verifier. Model cost of the calibration: $1.46.
+
+| Task | Solver | Solved | Rewards | Difficulty |
+| --- | --- | --- | --- | --- |
+| auto-envvar-arguments | claude-sonnet-5-5 (medium) | 3/3 | 1.0, 1.0, 1.0 | easy |
+| mutually-exclusive-decorator | claude-sonnet-5-5 (medium) | 3/3 | 1.0, 1.0, 1.0 | easy |
+| nushell-completion | claude-sonnet-5-5 (medium) | 2/3 | 1.0, 1.0, 0.0 | medium |
+| prompt-attempt-limit | claude-sonnet-5-5 (medium) | 3/3 | 1.0, 1.0, 1.0 | easy |
+| result-prompts-shown | claude-sonnet-5-5 (medium) | 3/3 | 1.0, 1.0, 1.0 | easy |
+
+Failed attempts, triaged:
+- `nushell-completion` attempt 3: agent_error. The agent only edited docs/shell-completion.md and never added NushellComplete to click/shell_completion.py, so every test fails with ImportError or exit code 1. The description clearly asks for the class, its registration under 'nu', and the source template.
+
 ## Funnel
 
 | Stage | Count |

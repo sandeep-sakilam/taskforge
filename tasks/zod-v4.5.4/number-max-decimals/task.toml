@@ -21,7 +21,9 @@ run_id = "zod-v4.5.4-r1"
 task_id = "number-max-decimals"
 family = "number-checks"
 change_kind = "new-helper"
-difficulty = "not yet calibrated"
+difficulty = "easy"
+solve_rate = "3/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
 feature_tests = 31
 regression_tests = 2097
 
