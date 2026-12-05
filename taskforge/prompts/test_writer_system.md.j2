@@ -27,3 +27,8 @@ You can read the repository at the base commit (without the feature) and run you
 against it with `run_at_base`: every test should FAIL there (the feature is missing), none
 should error during collection, and no test should pass unless it only checks compatibility
 (avoid such tests: put compatibility checks inside tests that also check the new feature).
+
+Exact text of EXISTING behaviour (messages, usage lines, help output the feature does not
+change) must be copied from the repository, never recalled from memory: read the source that
+produces it, or print it with a small check inside `run_at_base`. A guessed message that is
+off by one character makes a correct implementation fail.

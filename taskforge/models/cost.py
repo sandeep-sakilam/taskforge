@@ -35,25 +35,45 @@ class CostTracker:
     report can show the cost of producing each task even when nothing was spent this time.
     """
 
-    def __init__(self, budget_usd: float, ledger_path: Path | None = None) -> None:
+    def __init__(
+        self,
+        budget_usd: float,
+        ledger_path: Path | None = None,
+        other_ledgers: list[Path] | None = None,
+    ) -> None:
         self.budget_usd = budget_usd
         self.ledger_path = ledger_path
         self.entries: list[dict[str, Any]] = []
-        self.prior_live_usd = 0.0
+        # Live spend from before entries were kept across processes (older ledgers).
+        self.untracked_live_usd = 0.0
         if ledger_path is not None and ledger_path.is_file():
             data = read_json(ledger_path)
-            self.prior_live_usd = float(data.get("live_usd", 0.0))
+            self.entries = list(data.get("entries", []))
+            listed = sum(float(e["cost_usd"]) for e in self.entries if not e["cached"])
+            self.untracked_live_usd = max(0.0, float(data.get("live_usd", 0.0)) - listed)
+        # Spend recorded by other runs counts against the same budget.
+        self.other_live_usd = 0.0
+        for path in other_ledgers or []:
+            if path.is_file() and path != ledger_path:
+                self.other_live_usd += float(read_json(path).get("live_usd", 0.0))
 
     @property
     def live_usd(self) -> float:
+        """Live spend of this ledger (this run)."""
         spent = sum(float(e["cost_usd"]) for e in self.entries if not e["cached"])
-        return float(self.prior_live_usd + spent)
+        return float(self.untracked_live_usd + spent)
+
+    @property
+    def total_live_usd(self) -> float:
+        """Live spend of every run sharing the budget."""
+        return self.live_usd + self.other_live_usd
 
     def check(self) -> None:
-        if self.live_usd >= self.budget_usd:
+        if self.total_live_usd >= self.budget_usd:
             raise BudgetExceeded(
-                f"model budget reached: spent ${self.live_usd:.2f} of ${self.budget_usd:.2f} "
-                "(TASKFORGE_BUDGET_USD); stopping before the next model call"
+                f"model budget reached: spent ${self.total_live_usd:.2f} of "
+                f"${self.budget_usd:.2f} (TASKFORGE_BUDGET_USD, all runs); "
+                "stopping before the next model call"
             )
 
     def record(

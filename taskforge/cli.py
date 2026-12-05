@@ -189,6 +189,45 @@ def write_tests_cmd(
         click.echo(f"{task_id}: {len(requirement_tags(content))} tests")
 
 
+@cli.command("run")
+@PROFILE_OPT
+@RUN_ID_OPT
+@EXEC_OPT
+@click.option("--backend", type=click.Choice(BACKENDS), default=None, help="Model backend.")
+@click.option("--count", default=5, show_default=True, help="Tasks to accept.")
+@click.option("--candidates", default=16, show_default=True, help="Ideation candidates.")
+@click.option("--no-harbor", is_flag=True, help="Read G2-G4 from evidence instead of Harbor.")
+@click.option("--publish/--no-publish", default=True, help="Copy accepted tasks to tasks/.")
+def run_cmd(
+    profile_path: Path,
+    run_id: str,
+    exec_mode: str | None,
+    backend: str | None,
+    count: int,
+    candidates: int,
+    no_harbor: bool,
+    publish: bool,
+) -> None:
+    """Run the whole pipeline: intake to validated task packages."""
+    from taskforge.context import RunContext
+    from taskforge.pipeline import publish as publish_tasks
+    from taskforge.pipeline import run_pipeline
+
+    ctx = RunContext.create(profile_path, run_id, load_settings(backend=backend), exec_mode)
+    summary = run_pipeline(
+        ctx,
+        count,
+        harbor=not no_harbor,
+        candidates=candidates,
+        log=lambda m: click.echo(m, err=True),
+    )
+    click.echo(f"accepted: {summary['accepted']}")
+    click.echo(f"rejected: {summary['rejected']}")
+    if publish and summary["accepted"]:
+        for path in publish_tasks(ctx, summary["accepted"]):
+            click.echo(f"published {path}")
+
+
 @cli.command("package")
 @PROFILE_OPT
 @RUN_ID_OPT

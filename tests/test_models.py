@@ -147,3 +147,21 @@ def test_anthropic_params_have_no_sampling_or_forced_tools() -> None:
 def test_pipeline_never_touches_anthropic_api_key() -> None:
     for path in (ROOT / "taskforge").rglob("*.py"):
         assert "ANTHROPIC_API_KEY" not in path.read_text(), path
+
+
+def test_ledger_keeps_entries_and_budget_spans_runs(tmp_path: Path) -> None:
+    from taskforge.models.base import BudgetExceeded, Usage
+
+    a, b = tmp_path / "a" / "cost.json", tmp_path / "b" / "cost.json"
+    first = CostTracker(10.0, a)
+    first.record("ideation", "m", Usage(input_tokens=1), 4.0, False, {})
+    second = CostTracker(10.0, a)
+    second.record("spec_writer", "m", Usage(input_tokens=1), 1.0, False, {})
+    assert second.summary()["by_role"] == {"ideation": 4.0, "spec_writer": 1.0}
+    assert second.live_usd == 5.0
+    other = CostTracker(10.0, b, other_ledgers=[a, b])
+    other.record("reviewer", "m", Usage(input_tokens=1), 4.0, False, {})
+    other.check()  # 9.0 of 10.0
+    other.record("reviewer", "m", Usage(input_tokens=1), 1.0, False, {})
+    with pytest.raises(BudgetExceeded):
+        other.check()
