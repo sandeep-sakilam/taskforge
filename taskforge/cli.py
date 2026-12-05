@@ -164,6 +164,31 @@ def implement(
         click.echo(f"{task_id}: {source_line_count(ctx.profile, patch)} source lines changed")
 
 
+@cli.command("write-tests")
+@PROFILE_OPT
+@RUN_ID_OPT
+@EXEC_OPT
+@click.option("--backend", type=click.Choice(BACKENDS), default=None, help="Model backend.")
+@click.option("--task", "task_ids", multiple=True, help="Task id (default: all selected).")
+def write_tests_cmd(
+    profile_path: Path,
+    run_id: str,
+    exec_mode: str | None,
+    backend: str | None,
+    task_ids: tuple[str, ...],
+) -> None:
+    """Run the blind test writer for specified tasks."""
+    from taskforge.context import RunContext
+    from taskforge.ideation import load_selection
+    from taskforge.spec import load_spec
+    from taskforge.testwriter import requirement_tags, write_tests
+
+    ctx = RunContext.create(profile_path, run_id, load_settings(backend=backend), exec_mode)
+    for task_id in task_ids or load_selection(ctx.run_dir)["selected"]:
+        content = write_tests(ctx, load_spec(ctx.run_dir, task_id))
+        click.echo(f"{task_id}: {len(requirement_tags(content))} tests")
+
+
 def main() -> None:
     """Console-script entry point."""
     cli()

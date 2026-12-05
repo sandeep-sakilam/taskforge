@@ -1,0 +1,23 @@
+Write the hidden acceptance tests for this feature of {{ repo_url }} (base {{ base_ref }}).
+The test file will be placed at `{{ test_path }}`.
+
+# Specification
+
+{{ instruction }}
+
+# Style notes
+
+{{ style_notes }}
+
+# Capability map (relevant modules)
+
+{{ capability_map }}
+
+Use the tools to read existing tests for style and helpers, write your test file with
+`write_test_file`, check it with `run_at_base`, then call `submit`.
+{% if feedback %}
+
+# Feedback on your previous test file (your previous file is already in place)
+
+{{ feedback }}
+{% endif %}

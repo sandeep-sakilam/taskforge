@@ -20,8 +20,19 @@ _JINJA = Environment(
 )
 
 
-def render_template(name: str, **context: object) -> str:
-    return _JINJA.get_template(name).render(**context)
+_JINJA_TRIM = Environment(
+    loader=PackageLoader("taskforge", "templates"),
+    undefined=StrictUndefined,
+    keep_trailing_newline=True,
+    autoescape=False,
+    trim_blocks=True,
+    lstrip_blocks=True,
+)
+
+
+def render_template(template: str, trim: bool = False, **context: object) -> str:
+    env = _JINJA_TRIM if trim else _JINJA
+    return env.get_template(template).render(**context)
 
 
 def render_dockerfile(profile: Profile, commit: str | None = None, ref: str | None = None) -> str:

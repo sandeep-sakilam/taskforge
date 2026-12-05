@@ -66,6 +66,7 @@ def run_agent(
     max_turns: int = 30,
     tags: dict[str, str] | None = None,
     submit_description: str = "Submit the final result. Call this exactly once, when done.",
+    on_submit: Callable[[T], str | None] | None = None,
 ) -> AgentResult[T]:
     submit = Tool("submit", submit_description, strict_schema(result_schema), lambda _: "")
     all_tools = [*tools, submit]
@@ -93,8 +94,22 @@ def run_agent(
             calls.append({"turn": turn, "tool": name, "input": args})
             if name == "submit":
                 try:
-                    submitted = result_schema.model_validate(args)
-                    results.append({"type": "tool_result", "tool_use_id": use_id, "content": "ok"})
+                    candidate = result_schema.model_validate(args)
+                    problem = on_submit(candidate) if on_submit is not None else None
+                    if problem:
+                        results.append(
+                            {
+                                "type": "tool_result",
+                                "tool_use_id": use_id,
+                                "content": f"Submission rejected: {problem}",
+                                "is_error": True,
+                            }
+                        )
+                    else:
+                        submitted = candidate
+                        results.append(
+                            {"type": "tool_result", "tool_use_id": use_id, "content": "ok"}
+                        )
                 except ValidationError as exc:
                     results.append(
                         {
