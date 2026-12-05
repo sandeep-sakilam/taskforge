@@ -2,15 +2,15 @@
   "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
   "base_image": "node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
   "base_ref": "v4.5.4",
-  "calls": null,
-  "cost_usd": null,
-  "finished_at": "2026-12-05T12:20:11+00:00",
+  "calls": 172,
+  "cost_usd": 9.43689,
+  "finished_at": "2026-12-05T13:07:32+00:00",
   "harbor_version": "0.25.0",
   "images": {
     "taskforge-env/zod:e0163d228aef5002": "sha256:ba15776fef829c4582f9769f93d61a9873110b3ab9f82440714161b7f367282e"
   },
-  "input_tokens": null,
-  "live_cost_usd": null,
+  "input_tokens": 5799425,
+  "live_cost_usd": 9.43689,
   "models": {
     "decoy_writer": {
       "effort": "medium",
@@ -58,14 +58,17 @@
       "thinking": "adaptive"
     }
   },
-  "output_tokens": null,
+  "output_tokens": 241587,
   "profile": "zod",
   "profile_hash": "470f3279531d35a02b936831887f68166bcd3a556790b791eaafff024cf54586",
   "repo": "https://github.com/colinhacks/zod",
   "run_id": "zod-v4.5.4-r1",
   "seed": "none: candidate order and selection are deterministic; model outputs are recorded and replayed",
   "started_at": "2026-12-05T12:20:11+00:00",
-  "taskforge_commit": "c468ba1d4ec64eef9bb0b368c78b6abeebc35869",
+  "taskforge_commit": "d1d7cc5a1f77367711722781ac2aae72edf2cb1f",
   "taskforge_version": "0.1.0",
-  "upstream": {}
+  "upstream": {
+    "branch": "main",
+    "commit": "9758cb66f47e82328f80ca59974dad0707f9ed48"
+  }
 }

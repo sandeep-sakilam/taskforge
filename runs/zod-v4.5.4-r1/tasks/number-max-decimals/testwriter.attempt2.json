@@ -1,0 +1,37 @@
+{
+  "base_runs": [
+    {
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1, R2: existing number checks and messages are unchanged alongside maxDecimals": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1: accepts numbers with at most 2 decimal places and returns them unchanged": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1: example output for monetary amounts": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1: integers and -0 pass for any valid places, including 0": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1: introspection and JSON Schema output unchanged by maxDecimals": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2, R5: non-English locale keeps code, origin, maximum and inclusive": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: 0.1 + 0.2 and negative values give identical issues": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: issue input only present with reportInput": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: parse throws a ZodError with the default English message": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: too many places yields a single too_big decimals issue with exact shape": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: exact boundaries on counted places": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: exponent notation with maxDecimals(7)": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: large places values are valid": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: maxDecimals(0) accepts integers incl. 1e21 and rejects 0.5": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: example with standalone factory and exponent notation": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: factory def has check and places": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: standalone factory produces the same issues as the method": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: abort stops further checks, without abort both issues are reported": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: check-level message outranks parse-context error, which outranks locale": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: error map function receives the decimals issue": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: string, error and message params set a custom message": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R6: method throws plain Error for invalid places": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R6: non-number places throw with String(places) in the message": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R6: standalone factory throws plain Error for invalid places": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: chaining twice keeps both checks in declaration order": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: composes with other checks in order and reports nested path": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: custom message with nested path (example)": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: method returns a new schema of the same class and leaves the original unchanged": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: Infinity gives only the existing invalid_type issue": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: check on z.any() ignores non-finite and non-number values": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: wrong base type gives exactly one invalid_type issue": "failed"
+    }
+  ]
+}
