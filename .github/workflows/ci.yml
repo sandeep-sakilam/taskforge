@@ -24,3 +24,23 @@ jobs:
         run: docker build -t taskforge:ci .
       - name: Smoke-test the pipeline image
         run: docker run --rm taskforge:ci --version
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install
+        run: make install
+      - name: Docker end-to-end tests (fixture repository, real Harbor runs)
+        run: make e2e
+
+  judge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - name: Fresh clone with no .env and no keys - make reproduce and make validate
+        run: scripts/check_fresh_clone.sh "$GITHUB_WORKSPACE"
