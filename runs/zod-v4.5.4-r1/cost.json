@@ -1,16 +1,16 @@
 {
   "budget_usd": 38.0,
   "by_role": {
-    "decoy_writer": 0.124469,
+    "decoy_writer": 0.248938,
     "duplicate_judge": 0.033204,
     "ideation": 0.523021,
     "implementer": 1.679905,
     "reviewer": 0.444669,
-    "spec_writer": 1.632719,
+    "spec_writer": 1.789134,
     "test_writer": 5.212887
   },
-  "cached_calls": 0,
-  "calls": 180,
+  "cached_calls": 3,
+  "calls": 186,
   "entries": [
     {
       "cache_creation_input_tokens": 24945,
@@ -2302,10 +2302,88 @@
       "tag_attempt": "3",
       "tag_stage": "tests",
       "tag_task": "number-max-decimals"
+    },
+    {
+      "cache_creation_input_tokens": 15840,
+      "cache_read_input_tokens": 0,
+      "cached": true,
+      "cost_usd": 0.041508,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 190,
+      "role": "decoy_writer",
+      "tag_attempt": "1",
+      "tag_req": "R2",
+      "tag_stage": "decoy",
+      "tag_task": "number-max-decimals"
+    },
+    {
+      "cache_creation_input_tokens": 15745,
+      "cache_read_input_tokens": 0,
+      "cached": true,
+      "cost_usd": 0.04105,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 168,
+      "role": "decoy_writer",
+      "tag_attempt": "1",
+      "tag_req": "R4",
+      "tag_stage": "decoy",
+      "tag_task": "number-max-decimals"
+    },
+    {
+      "cache_creation_input_tokens": 15861,
+      "cache_read_input_tokens": 0,
+      "cached": true,
+      "cost_usd": 0.041911,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 225,
+      "role": "decoy_writer",
+      "tag_attempt": "1",
+      "tag_req": "R5",
+      "tag_stage": "decoy",
+      "tag_task": "number-max-decimals"
+    },
+    {
+      "cache_creation_input_tokens": 15402,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.080366,
+      "input_tokens": 4,
+      "model": "claude-opus-5-5",
+      "output_tokens": 167,
+      "role": "spec_writer",
+      "tag_stage": "spec",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 4538,
+      "cache_read_input_tokens": 15402,
+      "cached": false,
+      "cost_usd": 0.028038,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 113,
+      "role": "spec_writer",
+      "tag_stage": "spec",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 7803,
+      "cache_read_input_tokens": 19940,
+      "cached": false,
+      "cost_usd": 0.048011,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 250,
+      "role": "spec_writer",
+      "tag_stage": "spec",
+      "tag_task": "object-case-insensitive-keys"
     }
   ],
-  "input_tokens": 5895025,
-  "live_usd": 9.650874,
-  "output_tokens": 243169,
-  "recorded_usd": 9.650874
+  "input_tokens": 6005576,
+  "live_usd": 9.807289,
+  "output_tokens": 244282,
+  "recorded_usd": 9.931758
 }
