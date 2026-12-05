@@ -1,6 +1,6 @@
 # Progress
 
-Current: F19 (next)
+Current: F20 (next)
 
 ## Functionality backlog
 
@@ -27,7 +27,7 @@ Submission build (F01–F17, merge by 6 Dec 2026, 6:00 PM IST):
 Finale (F18–F22):
 
 - [x] F18 Difficulty calibration (`feat/f18-calibration`)
-- [ ] F19 Scale run (`feat/f19-scale-run`)
+- [x] F19 Scale run (`feat/f19-scale-run`): second click run (3 tasks, budget-capped; 20+ not met), `taskforge stats`, `STATS.md`
 - [ ] F20 jsoncpp profile (`feat/f20-jsoncpp-profile`)
 - [ ] F21 Issue-grounded ideation (`feat/f21-issue-grounding`)
 - [ ] F22 Finale polish (`feat/f22-finale`)

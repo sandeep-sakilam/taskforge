@@ -1,0 +1,10 @@
+{
+  "accepted": [
+    "key-value-pair-type",
+    "option-default-from-param",
+    "result-reraise-exception"
+  ],
+  "candidates": 16,
+  "count": 3,
+  "rejected": []
+}

@@ -13,7 +13,7 @@ You need Python 3.12, `make`, git and Docker (Linux, or Docker Desktop). No API 
 ```bash
 git clone https://github.com/sandeep-sakilam/taskforge.git
 cd taskforge
-make reproduce   # regenerate the 7 tasks in tasks/ from the recorded runs and compare byte for byte (no keys, no Docker)
+make reproduce   # regenerate the 10 tasks in tasks/ from the recorded runs and compare byte for byte (no keys, no Docker)
 make validate    # the organisers' harbor nop and oracle commands on every task (Docker)
 ```
 
@@ -35,7 +35,8 @@ and `pip` otherwise.
 | The 5 click task packages | [`tasks/click-8.5.1/`](tasks/click-8.5.1/) |
 | The 2 zod task packages (TypeScript, the reusability proof) | [`tasks/zod-v4.5.4/`](tasks/zod-v4.5.4/) |
 | Evidence per task (one JSON per gate, Harbor logs, decoys) | `tasks/<repo>-<tag>/<task>/evidence/` |
-| Evidence summary: rewards, repeats, mutation, decoys, upstream, funnel, variation | [`EVIDENCE.md`](EVIDENCE.md) (click), [`EVIDENCE_ZOD.md`](EVIDENCE_ZOD.md) (zod) |
+| Evidence summary: rewards, repeats, mutation, decoys, upstream, funnel, variation | [`EVIDENCE.md`](EVIDENCE.md) (click), [`EVIDENCE_CLICK_R4.md`](EVIDENCE_CLICK_R4.md) (second click run), [`EVIDENCE_ZOD.md`](EVIDENCE_ZOD.md) (zod) |
+| Yield and cost across runs | [`STATS.md`](STATS.md) |
 | HTML reports of the submitted runs (open in a browser) | [`runs/click-8.5.1-r3/report/index.html`](runs/click-8.5.1-r3/report/index.html), [`runs/zod-v4.5.4-r1/report/index.html`](runs/zod-v4.5.4-r1/report/index.html) |
 | Run manifest: commits, images, models, cost, tokens | [`runs/click-8.5.1-r3/manifest.json`](runs/click-8.5.1-r3/manifest.json) |
 | Technical explanation, including every declared tool and model | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) |
@@ -78,8 +79,13 @@ you give it) and exits non-zero on any failure. `SKIP_VALIDATE=1` skips the Dock
    - Accepted tasks are copied to `tasks/click-8.5.1/` (`--no-publish` to skip).
    - Every model call is recorded in `cache/llm/`, so the run can be replayed later.
    - The run is resumable: running the same command again continues where it stopped.
+   - `--avoid-prior` makes a further run on the same base explore new features: the
+     candidates of earlier runs are listed in its ideation prompt and filtered out (recorded
+     in `runs/my-run/prior.json`).
+   - `taskforge stats` (or `taskforge stats --out STATS.md`) compares yield and cost across
+     the committed runs.
 
-4. Calibrate difficulty (G14).
+3. Calibrate difficulty (G14).
    - Each task gets 3 independent solver attempts. The solver sees only `instruction.md`, and Harbor grades each attempt with the task's own verifier.
    - Failed attempts are triaged.
    - The tasks are re-packaged with `difficulty` and `solve_rate` in `task.toml`.

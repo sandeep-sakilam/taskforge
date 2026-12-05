@@ -1,0 +1,41 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..c462ffc 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,9 @@
++## Unreleased
++
++-   Add `Result.reraise_exception()` to re-raise the exception caught by
++    `CliRunner.invoke` with its original traceback. It does nothing for no
++    exception or `SystemExit`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..7a05913 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,22 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def reraise_exception(self) -> None:
++        """Re-raise the exception captured during invoke, if any and
++        if it is not a :exc:`SystemExit`. Otherwise do nothing.
++
++        .. versionadded:: 8.6
++        """
++        exc = self.exception
++
++        if exc is None or isinstance(exc, SystemExit):
++            return None
++
++        if self.exc_info is not None and self.exc_info[2] is not None:
++            raise exc.with_traceback(self.exc_info[2])
++
++        raise exc
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

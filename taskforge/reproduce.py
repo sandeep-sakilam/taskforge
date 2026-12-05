@@ -120,6 +120,9 @@ def replay_run(
         run_dir.mkdir(parents=True)
         # The upstream head is a recorded fact of the run, not something to look up again.
         shutil.copyfile(committed / "upstream.json", run_dir / "upstream.json")
+        # So is the list of earlier runs' candidates the ideation prompt was given.
+        if (committed / "prior.json").is_file():
+            shutil.copyfile(committed / "prior.json", run_dir / "prior.json")
         # So is its difficulty calibration (G14), which packaging reads.
         if (committed / "calibration.json").is_file():
             shutil.copyfile(committed / "calibration.json", run_dir / "calibration.json")

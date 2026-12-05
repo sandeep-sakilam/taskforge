@@ -107,11 +107,15 @@ def static_filter(
     base_files: set[str],
     base_sources: dict[str, str],
     upstream_sources: dict[str, str],
+    prior: list[dict[str, Any]] | None = None,
 ) -> tuple[list[Candidate], list[dict[str, Any]]]:
-    """Return (kept, dropped-with-reasons)."""
+    """Return (kept, dropped-with-reasons). `prior` lists candidates of earlier runs on the
+    same profile (see `prior_candidates`): reusing one of their ids or public names drops."""
     kept: list[Candidate] = []
     dropped: list[dict[str, Any]] = []
     seen: set[str] = set()
+    prior_ids = {_slug(str(p["id"])) for p in prior or []}
+    prior_names = {str(n) for p in prior or [] for n in p.get("new_public_names", [])}
     for c in cands:
         reasons: list[str] = []
         if c.is_bug_fix or BUG_WORDS.search(c.title):
@@ -145,6 +149,11 @@ def static_filter(
         cid = _slug(c.id)
         if cid in seen:
             reasons.append("duplicate id")
+        if cid in prior_ids:
+            reasons.append("same id as a candidate of an earlier run")
+        reused = sorted(set(c.new_public_names) & prior_names)
+        if reused:
+            reasons.append(f"public names already proposed in an earlier run: {reused}")
         if reasons:
             dropped.append({"id": c.id, "title": c.title, "stage": "filter", "reasons": reasons})
             continue
@@ -267,6 +276,48 @@ def upstream_head(ctx: RunContext) -> str:
     return commit
 
 
+PRIOR_FILE = "prior.json"
+
+
+def prior_candidates(root: Path, profile: Profile, run_id: str) -> list[dict[str, Any]]:
+    """Candidates ideated by earlier runs of the same profile and base commit, in run order:
+    a later run is told about them (and filters them out) so it explores new ground instead
+    of repeating, through the cache, what an earlier run already proposed."""
+    out: list[dict[str, Any]] = []
+    for run_dir in sorted((root / "runs").glob("*")):
+        cands = run_dir / "ideation" / "candidates.json"
+        manifest = run_dir / "manifest.json"
+        if run_dir.name == run_id or not (cands.is_file() and manifest.is_file()):
+            continue
+        meta = read_json(manifest)
+        if meta.get("profile") != profile.name or meta.get("base_commit") != profile.base_commit:
+            continue
+        for c in read_json(cands):
+            out.append(
+                {
+                    "run": run_dir.name,
+                    "id": c["id"],
+                    "title": c["title"],
+                    "new_public_names": list(c.get("new_public_names", [])),
+                }
+            )
+    return out
+
+
+def record_prior(ctx: RunContext) -> list[dict[str, Any]]:
+    """Write runs/<run>/prior.json once (a recorded input of the run, so replays render the
+    same prompt) and return it."""
+    path = ctx.run_dir / PRIOR_FILE
+    if not path.is_file():
+        write_json(path, prior_candidates(ctx.root, ctx.profile, ctx.run_id))
+    return list(read_json(path))
+
+
+def load_prior(run_dir: Path) -> list[dict[str, Any]]:
+    path = run_dir / PRIOR_FILE
+    return list(read_json(path)) if path.is_file() else []
+
+
 def run_ideation(ctx: RunContext, count: int = 16, k: int = 5) -> dict[str, Any]:
     profile = ctx.profile
     out_dir = ctx.stage_dir("ideation")
@@ -275,8 +326,10 @@ def run_ideation(ctx: RunContext, count: int = 16, k: int = 5) -> dict[str, Any]
     if git(repo, "cat-file", "-t", upstream, check=False).strip() != "commit":
         git(repo, "fetch", "-q", "origin", upstream)
     cmap = load_capability_map(ctx.run_dir)
+    prior = load_prior(ctx.run_dir)
     prompt = render_prompt(
         "ideation",
+        prior=prior,
         count=count,
         repo_url=profile.repo_url,
         base_ref=profile.base_ref,
@@ -308,6 +361,7 @@ def run_ideation(ctx: RunContext, count: int = 16, k: int = 5) -> dict[str, Any]
         base_files,
         _sources(repo, profile.base_commit, profile),
         _sources(repo, upstream, profile),
+        prior,
     )
     fps = {c.id: fingerprint(c, profile, cmap["tests"]["source_to_tests"]) for c in kept}
     by_id = {c.id: c for c in kept}

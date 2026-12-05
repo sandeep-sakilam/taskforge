@@ -1,0 +1,65 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+      "tests/test_taskforge_feature.py::test_key_is_never_converted",
+      "tests/test_taskforge_feature.py::test_nested_int_and_float",
+      "tests/test_taskforge_feature.py::test_non_string_input_converted_to_text",
+      "tests/test_taskforge_feature.py::test_pre_split_pairs_accepted",
+      "tests/test_taskforge_feature.py::test_value_type_resolution"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+      "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+      "tests/test_taskforge_feature.py::test_info_dict_int",
+      "tests/test_taskforge_feature.py::test_info_dict_via_command",
+      "tests/test_taskforge_feature.py::test_key_is_never_converted",
+      "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order",
+      "tests/test_taskforge_feature.py::test_multiple_from_envvar_and_default",
+      "tests/test_taskforge_feature.py::test_multiple_option_collects_pairs",
+      "tests/test_taskforge_feature.py::test_nested_int_and_float",
+      "tests/test_taskforge_feature.py::test_nested_type_error_cli",
+      "tests/test_taskforge_feature.py::test_nested_type_error_direct",
+      "tests/test_taskforge_feature.py::test_nested_type_error_later_item",
+      "tests/test_taskforge_feature.py::test_non_string_input_converted_to_text",
+      "tests/test_taskforge_feature.py::test_pre_split_pairs_accepted",
+      "tests/test_taskforge_feature.py::test_value_type_resolution"
+    ],
+    "patch": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1349,7 +1349,11 @@\n         if not separator:\n             raise ValueError(\"separator must not be empty.\")\n \n-        resolved: ParamType[t.Any] = convert_type(value_type)\n+        resolved: ParamType[t.Any] = (\n+            value_type\n+            if isinstance(value_type, ParamType)\n+            else convert_type(None if value_type is None else FuncParamType(lambda v: v))\n+        )\n \n         if resolved.is_composite:\n             raise ValueError(\"value_type must not be a composite type.\")\n",
+    "requirement": "R2",
+    "score": 0.5161,
+    "summary": "The decoy resolves value_type only for ParamType instances or None and otherwise stores the raw callable, so plain Python types such as int are not resolved and the value is not converted by the nested type."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping",
+      "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order",
+      "tests/test_taskforge_feature.py::test_split_at_first_separator_only"
+    ],
+    "patch": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1359,6 +1359,7 @@\n         #: The string that separates the key from the value.\n         self.separator: str = separator\n         self.name = f\"key{separator}value\"\n+        self._seen: dict[str, t.Any] = {}\n \n     def to_info_dict(self) -> KeyValuePairInfoDict:\n         return {\n@@ -1386,7 +1387,12 @@\n                 ctx,\n             )\n \n-        return key, self.value_type(raw, param, ctx)\n+        if key in self._seen:\n+            return key, self._seen[key]\n+\n+        converted = self.value_type(raw, param, ctx)\n+        self._seen[key] = converted\n+        return key, converted\n \n \n def _guess_type(\n",
+    "requirement": "R3",
+    "score": 0.9032,
+    "summary": "The type caches the converted value for each key on the instance, so a later `-D a=...` (in the same or another invocation) reuses the first value and `multiple=True` results become wrong."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_info_dict_custom_separator"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_info_dict_custom_separator"
+    ],
+    "patch": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1364,7 +1364,7 @@\n         return {\n             **super().to_info_dict(),\n             \"value_type\": self.value_type.to_info_dict(),\n-            \"separator\": self.separator,\n+            \"separator\": \"=\",\n         }\n \n     def convert(\n",
+    "requirement": "R6",
+    "score": 0.9677,
+    "summary": "to_info_dict always reports the default '=' separator instead of the configured separator, so custom separators are misreported in the info dict."
+  }
+]

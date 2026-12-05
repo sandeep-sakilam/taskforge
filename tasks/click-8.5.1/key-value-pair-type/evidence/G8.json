@@ -1,0 +1,496 @@
+{
+  "data": {
+    "generated": 27,
+    "killed": 27,
+    "mutants": [
+      {
+        "description": "'=' -> 'XX='",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_help_metavar_default",
+          "tests/test_taskforge_feature.py::test_info_dict_int",
+          "tests/test_taskforge_feature.py::test_info_dict_via_command",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted",
+          "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping"
+        ],
+        "id": "885beeda53",
+        "killed": true,
+        "line": 1347,
+        "operator": "constant-change",
+        "original": "\"=\"",
+        "path": "src/click/types.py",
+        "replacement": "'XX='"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_composite_value_type_rejected",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_separator_rejected",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_help_metavar_custom_separator",
+          "tests/test_taskforge_feature.py::test_help_metavar_default"
+        ],
+        "id": "abc92bae45",
+        "killed": true,
+        "line": 1349,
+        "operator": "negate-condition",
+        "original": "not separator",
+        "path": "src/click/types.py",
+        "replacement": "not (not separator)"
+      },
+      {
+        "description": "'separator must not be empty.' -> 'XXseparator '",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_composite_value_type_rejected",
+          "tests/test_taskforge_feature.py::test_empty_separator_rejected"
+        ],
+        "id": "4fb150ac2b",
+        "killed": true,
+        "line": 1350,
+        "operator": "constant-change",
+        "original": "\"separator must not be empty.\"",
+        "path": "src/click/types.py",
+        "replacement": "'XXseparator must not be empty.'"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_composite_value_type_rejected",
+          "tests/test_taskforge_feature.py::test_empty_separator_rejected"
+        ],
+        "id": "fe054dc3b0",
+        "killed": true,
+        "line": 1350,
+        "operator": "drop-raise",
+        "original": "raise ValueError(\"separator must not be empty.\")",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_composite_value_type_rejected",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_help_metavar_custom_separator",
+          "tests/test_taskforge_feature.py::test_help_metavar_default",
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator"
+        ],
+        "id": "c56b43175b",
+        "killed": true,
+        "line": 1352,
+        "operator": "delete-statement",
+        "original": "resolved: ParamType[t.Any] = convert_type(value_type)",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_composite_value_type_rejected",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_help_metavar_custom_separator",
+          "tests/test_taskforge_feature.py::test_help_metavar_default",
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator"
+        ],
+        "id": "7ef82d9957",
+        "killed": true,
+        "line": 1354,
+        "operator": "negate-condition",
+        "original": "resolved.is_composite",
+        "path": "src/click/types.py",
+        "replacement": "not (resolved.is_composite)"
+      },
+      {
+        "description": "'value_type must not be a compo' -> 'XXvalue_type'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_composite_value_type_rejected"
+        ],
+        "id": "8281d5d5b1",
+        "killed": true,
+        "line": 1355,
+        "operator": "constant-change",
+        "original": "\"value_type must not be a composite type.\"",
+        "path": "src/click/types.py",
+        "replacement": "'XXvalue_type must not be a composite type.'"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_composite_value_type_rejected"
+        ],
+        "id": "02d2f76aa2",
+        "killed": true,
+        "line": 1355,
+        "operator": "drop-raise",
+        "original": "raise ValueError(\"value_type must not be a composite type.\")",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator",
+          "tests/test_taskforge_feature.py::test_info_dict_int",
+          "tests/test_taskforge_feature.py::test_info_dict_via_command",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted",
+          "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping",
+          "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order"
+        ],
+        "id": "0904244902",
+        "killed": true,
+        "line": 1358,
+        "operator": "delete-statement",
+        "original": "self.value_type: ParamType[t.Any] = resolved",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator",
+          "tests/test_taskforge_feature.py::test_info_dict_int",
+          "tests/test_taskforge_feature.py::test_info_dict_via_command",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted"
+        ],
+        "id": "fd292e65cf",
+        "killed": true,
+        "line": 1360,
+        "operator": "delete-statement",
+        "original": "self.separator: str = separator",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_help_metavar_custom_separator",
+          "tests/test_taskforge_feature.py::test_help_metavar_default",
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator",
+          "tests/test_taskforge_feature.py::test_info_dict_int",
+          "tests/test_taskforge_feature.py::test_info_dict_via_command",
+          "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping",
+          "tests/test_taskforge_feature.py::test_type_basics"
+        ],
+        "id": "d986a13047",
+        "killed": true,
+        "line": 1361,
+        "operator": "delete-statement",
+        "original": "self.name = f\"key{separator}value\"",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator",
+          "tests/test_taskforge_feature.py::test_info_dict_int",
+          "tests/test_taskforge_feature.py::test_info_dict_via_command"
+        ],
+        "id": "d531ac74fa",
+        "killed": true,
+        "line": 1364,
+        "operator": "return-none",
+        "original": "return {\n            **super().to_info_dict(),\n            \"value_type\": self.value_type.to_info_dict(),\n            \"separator\": self.separator,\n        }",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "'value_type' -> 'XXvalue_type'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator",
+          "tests/test_taskforge_feature.py::test_info_dict_int",
+          "tests/test_taskforge_feature.py::test_info_dict_via_command"
+        ],
+        "id": "9320cd229c",
+        "killed": true,
+        "line": 1366,
+        "operator": "constant-change",
+        "original": "\"value_type\"",
+        "path": "src/click/types.py",
+        "replacement": "'XXvalue_type'"
+      },
+      {
+        "description": "'separator' -> 'XXseparator'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator",
+          "tests/test_taskforge_feature.py::test_info_dict_int",
+          "tests/test_taskforge_feature.py::test_info_dict_via_command"
+        ],
+        "id": "85120103aa",
+        "killed": true,
+        "line": 1367,
+        "operator": "constant-change",
+        "original": "\"separator\"",
+        "path": "src/click/types.py",
+        "replacement": "'XXseparator'"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_nested_type_error_direct",
+          "tests/test_taskforge_feature.py::test_non_string_input_converted_to_text"
+        ],
+        "id": "9a6725e468",
+        "killed": true,
+        "line": 1373,
+        "operator": "boolop-swap",
+        "original": "isinstance(value, tuple | list) and len(value) == 2",
+        "path": "src/click/types.py",
+        "replacement": "isinstance(value, tuple | list) or len(value) == 2"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_multiple_from_envvar_and_default",
+          "tests/test_taskforge_feature.py::test_pre_split_pairs_accepted"
+        ],
+        "id": "0c53a9cc1c",
+        "killed": true,
+        "line": 1373,
+        "operator": "compare-flip",
+        "original": "len(value) == 2",
+        "path": "src/click/types.py",
+        "replacement": "len(value) != 2"
+      },
+      {
+        "description": "2 -> 3",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_multiple_from_envvar_and_default",
+          "tests/test_taskforge_feature.py::test_pre_split_pairs_accepted"
+        ],
+        "id": "d079283ae3",
+        "killed": true,
+        "line": 1373,
+        "operator": "constant-change",
+        "original": "2",
+        "path": "src/click/types.py",
+        "replacement": "3"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted",
+          "tests/test_taskforge_feature.py::test_multi_char_separator_error",
+          "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping",
+          "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order"
+        ],
+        "id": "7e08036a73",
+        "killed": true,
+        "line": 1373,
+        "operator": "negate-condition",
+        "original": "isinstance(value, tuple | list) and len(value) == 2",
+        "path": "src/click/types.py",
+        "replacement": "not (isinstance(value, tuple | list) and len(value) == 2)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_multiple_from_envvar_and_default",
+          "tests/test_taskforge_feature.py::test_pre_split_pairs_accepted"
+        ],
+        "id": "bd7a52ec97",
+        "killed": true,
+        "line": 1374,
+        "operator": "delete-statement",
+        "original": "key, raw = value",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_multiple_from_envvar_and_default",
+          "tests/test_taskforge_feature.py::test_pre_split_pairs_accepted"
+        ],
+        "id": "6ab7b7ad5f",
+        "killed": true,
+        "line": 1375,
+        "operator": "return-none",
+        "original": "return str(key), self.value_type(raw, param, ctx)",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted",
+          "tests/test_taskforge_feature.py::test_multi_char_separator_error",
+          "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping",
+          "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order"
+        ],
+        "id": "2f87abe373",
+        "killed": true,
+        "line": 1377,
+        "operator": "delete-statement",
+        "original": "text = STRING.convert(value, param, ctx)",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted",
+          "tests/test_taskforge_feature.py::test_multi_char_separator_error",
+          "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping",
+          "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order"
+        ],
+        "id": "4ff49703d9",
+        "killed": true,
+        "line": 1378,
+        "operator": "delete-statement",
+        "original": "key, sep, raw = text.partition(self.separator)",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Or -> And",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_multi_char_separator_error",
+          "tests/test_taskforge_feature.py::test_no_separator_cli_error"
+        ],
+        "id": "2f2624116c",
+        "killed": true,
+        "line": 1380,
+        "operator": "boolop-swap",
+        "original": "not sep or not key",
+        "path": "src/click/types.py",
+        "replacement": "not sep and (not key)"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted",
+          "tests/test_taskforge_feature.py::test_multi_char_separator_error",
+          "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping",
+          "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order"
+        ],
+        "id": "56f967bef3",
+        "killed": true,
+        "line": 1380,
+        "operator": "negate-condition",
+        "original": "not sep or not key",
+        "path": "src/click/types.py",
+        "replacement": "not (not sep or not key)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_multi_char_separator_error",
+          "tests/test_taskforge_feature.py::test_no_separator_cli_error"
+        ],
+        "id": "f4a6f5c161",
+        "killed": true,
+        "line": 1381,
+        "operator": "delete-statement",
+        "original": "self.fail(\n                _(\"{value!r} is not a valid key{separator}value pair.\").format(\n                    value=text, separator=self.separator\n                ),\n                param,\n                ctx,\n            )",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'{value!r} is not a valid key{s' -> 'XX{value!r} '",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_key_cli_error",
+          "tests/test_taskforge_feature.py::test_error_messages_direct",
+          "tests/test_taskforge_feature.py::test_multi_char_separator_error",
+          "tests/test_taskforge_feature.py::test_no_separator_cli_error"
+        ],
+        "id": "0d89a96387",
+        "killed": true,
+        "line": 1382,
+        "operator": "constant-change",
+        "original": "\"{value!r} is not a valid key{separator}value pair.\"",
+        "path": "src/click/types.py",
+        "replacement": "'XX{value!r} is not a valid key{separator}value pair.'"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_custom_separator",
+          "tests/test_taskforge_feature.py::test_empty_value_allowed_with_string",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted",
+          "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping",
+          "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order",
+          "tests/test_taskforge_feature.py::test_multiple_from_envvar_and_default",
+          "tests/test_taskforge_feature.py::test_multiple_option_collects_pairs",
+          "tests/test_taskforge_feature.py::test_nested_int_and_float"
+        ],
+        "id": "021e263582",
+        "killed": true,
+        "line": 1389,
+        "operator": "return-none",
+        "original": "return key, self.value_type(raw, param, ctx)",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 27
+  },
+  "detail": "mutation score 1.00 (27/27 killed, 27 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

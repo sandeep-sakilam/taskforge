@@ -1,0 +1,186 @@
+"""Yield and cost statistics across runs, read only from the committed run records.
+
+`taskforge stats` turns runs/<run>/ (pipeline.json, ideation/selection.json,
+tasks/*/status.json, cost.json, manifest.json, calibration.json) into one table per run
+and a comparison of runs on the same profile, so a second run can be checked against the
+first: how many candidates survive the filter, how many attempted tasks are accepted,
+which gates fail, and what one accepted task costs.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from taskforge.hashing import read_json
+
+GATES = [f"G{n}" for n in range(1, 14)]
+
+
+def _read(path: Path) -> Any:
+    return read_json(path) if path.is_file() else None
+
+
+def _seconds(start: str | None, end: str | None) -> float | None:
+    if not start or not end:
+        return None
+    return (datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds()
+
+
+def _ratio(a: float, b: float) -> float | None:
+    return round(a / b, 3) if b else None
+
+
+def run_stats(run_dir: Path) -> dict[str, Any]:
+    """Statistics of one run folder (no model calls, no Docker)."""
+    manifest = _read(run_dir / "manifest.json") or {}
+    pipeline = _read(run_dir / "pipeline.json") or {}
+    selection = _read(run_dir / "ideation" / "selection.json") or {}
+    ledger = _read(run_dir / "cost.json") or {}
+    prior = _read(run_dir / "prior.json") or []
+    accepted = list(pipeline.get("accepted", []))
+    rejected = list(pipeline.get("rejected", []))
+    attempted = accepted + rejected
+
+    rounds: list[int] = []
+    seconds: list[float] = []
+    first_round = 0
+    gate_failures: Counter[str] = Counter()
+    reasons: dict[str, str] = {}
+    for task_id in attempted:
+        status = _read(run_dir / "tasks" / task_id / "status.json") or {}
+        history = status.get("history", [])
+        rounds.append(len(history))
+        if status.get("seconds") is not None:
+            seconds.append(float(status["seconds"]))
+        if history and all(history[0]["gates"].values()):
+            first_round += 1
+        for h in history:
+            gate_failures.update(g for g, ok in h["gates"].items() if not ok)
+        if status.get("state") != "accepted":
+            reasons[task_id] = str(status.get("reason") or "unknown")
+
+    drops: Counter[str] = Counter(
+        str(r).split(":")[0] for d in selection.get("dropped", []) for r in d.get("reasons", [])
+    )
+    recorded = float(ledger.get("recorded_usd", 0.0))
+    calibration = _read(run_dir / "calibration.json") or {}
+    cal_tasks = calibration.get("tasks", {})
+    solve_rates = [float(t["solve_rate"]) for t in cal_tasks.values() if "solve_rate" in t]
+    return {
+        "run": run_dir.name,
+        "profile": manifest.get("profile"),
+        "base_ref": manifest.get("base_ref"),
+        "prior_candidates": len(prior),
+        "generated": selection.get("generated"),
+        "after_filter": selection.get("after_filter"),
+        "filter_yield": _ratio(selection.get("after_filter") or 0, selection.get("generated") or 0),
+        "drop_reasons": dict(drops.most_common()),
+        "attempted": len(attempted),
+        "accepted": len(accepted),
+        "accepted_ids": accepted,
+        "rejected": reasons,
+        "acceptance_rate": _ratio(len(accepted), len(attempted)),
+        "first_round_accepts": first_round,
+        "mean_rounds": _ratio(sum(rounds), len(rounds)),
+        "gate_failures": {g: gate_failures[g] for g in GATES if gate_failures[g]},
+        "calls": ledger.get("calls"),
+        "cost_usd": round(recorded, 4),
+        "cost_per_accepted_usd": round(recorded / len(accepted), 2) if accepted else None,
+        "cost_by_role": {
+            k: round(float(v), 2) for k, v in sorted((ledger.get("by_role") or {}).items())
+        },
+        "wall_seconds": _seconds(manifest.get("started_at"), manifest.get("finished_at")),
+        "mean_task_seconds": round(sum(seconds) / len(seconds), 1) if seconds else None,
+        "calibrated": len(cal_tasks),
+        "mean_solve_rate": round(sum(solve_rates) / len(solve_rates), 3) if solve_rates else None,
+    }
+
+
+def all_stats(root: Path, run_ids: list[str] | None = None) -> list[dict[str, Any]]:
+    runs = sorted(p for p in (root / "runs").glob("*") if (p / "pipeline.json").is_file())
+    if run_ids:
+        runs = [p for p in runs if p.name in run_ids]
+    return [run_stats(p) for p in runs]
+
+
+def _fmt(value: Any) -> str:
+    if value is None:
+        return "-"
+    if isinstance(value, float):
+        return f"{value:g}"
+    return str(value)
+
+
+def _minutes(value: float | None) -> str:
+    return "-" if value is None else f"{value / 60:.0f} min"
+
+
+def render_markdown(stats: list[dict[str, Any]]) -> str:
+    """One table of runs, then gate failures and rejection reasons, then totals."""
+    lines = [
+        "# Run statistics",
+        "",
+        "Generated by `taskforge stats` from the committed run records. Cost is the",
+        "recorded price of every model call of the run at list price (`recorded_usd`),",
+        "whether or not it was served from the cache, so runs compare on equal terms.",
+        "",
+        "| Run | Prior cands | Generated | After filter | Attempted | Accepted | "
+        "Accept rate | First-round accepts | Mean rounds | Cost | Cost / accepted | "
+        "Wall time | Mean solve rate |",
+        "|" + "---|" * 13,
+    ]
+    for s in stats:
+        lines.append(
+            "| "
+            + " | ".join(
+                [
+                    s["run"],
+                    _fmt(s["prior_candidates"]),
+                    _fmt(s["generated"]),
+                    _fmt(s["after_filter"]),
+                    _fmt(s["attempted"]),
+                    _fmt(s["accepted"]),
+                    _fmt(s["acceptance_rate"]),
+                    _fmt(s["first_round_accepts"]),
+                    _fmt(s["mean_rounds"]),
+                    f"${s['cost_usd']:.2f}",
+                    "-"
+                    if s["cost_per_accepted_usd"] is None
+                    else f"${s['cost_per_accepted_usd']:.2f}",
+                    _minutes(s["wall_seconds"]),
+                    _fmt(s["mean_solve_rate"]),
+                ]
+            )
+            + " |"
+        )
+    lines += ["", "## Gate failures (any repair round)", ""]
+    lines += ["| Run | " + " | ".join(GATES) + " |", "|" + "---|" * (len(GATES) + 1)]
+    for s in stats:
+        cells = [_fmt(s["gate_failures"].get(g, 0)) for g in GATES]
+        lines.append(f"| {s['run']} | " + " | ".join(cells) + " |")
+    lines += ["", "## Filter drops and rejected tasks", ""]
+    for s in stats:
+        drops = ", ".join(f"{k} ({v})" for k, v in s["drop_reasons"].items()) or "none"
+        lines.append(f"- **{s['run']}**: filter dropped: {drops}.")
+        for task_id, reason in s["rejected"].items():
+            lines.append(f"  - rejected `{task_id}`: {reason}")
+    lines += ["", "## By profile", ""]
+    lines += [
+        "| Profile | Runs | Attempted | Accepted | Accept rate | Cost | Cost / accepted |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    by_profile: dict[str, list[dict[str, Any]]] = {}
+    for s in stats:
+        by_profile.setdefault(str(s["profile"]), []).append(s)
+    for profile, group in by_profile.items():
+        att = sum(s["attempted"] for s in group)
+        acc = sum(s["accepted"] for s in group)
+        cost = sum(s["cost_usd"] for s in group)
+        lines.append(
+            f"| {profile} | {len(group)} | {att} | {acc} | {_fmt(_ratio(acc, att))} | "
+            f"${cost:.2f} | " + (f"${cost / acc:.2f}" if acc else "-") + " |"
+        )
+    return "\n".join(lines) + "\n"

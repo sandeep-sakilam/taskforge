@@ -1,0 +1,233 @@
+{
+  "data": {
+    "generated": 12,
+    "killed": 12,
+    "mutants": [
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decision_based_on_exception_only",
+          "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exc_info",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exception",
+          "tests/test_taskforge_feature.py::test_method_takes_no_arguments",
+          "tests/test_taskforge_feature.py::test_noop_on_click_exception_standalone",
+          "tests/test_taskforge_feature.py::test_noop_on_ctx_exit_nonzero",
+          "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info",
+          "tests/test_taskforge_feature.py::test_noop_on_manual_system_exit_subclass"
+        ],
+        "id": "f006d4fa56",
+        "killed": true,
+        "line": 330,
+        "operator": "delete-statement",
+        "original": "exception = self.exception",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Or -> And",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decision_based_on_exception_only",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exception",
+          "tests/test_taskforge_feature.py::test_method_takes_no_arguments",
+          "tests/test_taskforge_feature.py::test_noop_on_click_exception_standalone",
+          "tests/test_taskforge_feature.py::test_noop_on_ctx_exit_nonzero",
+          "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info",
+          "tests/test_taskforge_feature.py::test_noop_on_manual_system_exit_subclass",
+          "tests/test_taskforge_feature.py::test_noop_on_string_exit_code",
+          "tests/test_taskforge_feature.py::test_noop_on_success",
+          "tests/test_taskforge_feature.py::test_noop_on_sys_exit_none"
+        ],
+        "id": "39906e5ae3",
+        "killed": true,
+        "line": 332,
+        "operator": "boolop-swap",
+        "original": "exception is None or isinstance(exception, SystemExit)",
+        "path": "src/click/testing.py",
+        "replacement": "exception is None and isinstance(exception, SystemExit)"
+      },
+      {
+        "description": "Is -> IsNot",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decision_based_on_exception_only",
+          "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exc_info",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exception",
+          "tests/test_taskforge_feature.py::test_method_takes_no_arguments",
+          "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info",
+          "tests/test_taskforge_feature.py::test_noop_on_success",
+          "tests/test_taskforge_feature.py::test_noop_on_sys_exit_none",
+          "tests/test_taskforge_feature.py::test_repeated_calls_noop_keep_state"
+        ],
+        "id": "fa098e87d7",
+        "killed": true,
+        "line": 332,
+        "operator": "compare-flip",
+        "original": "exception is None",
+        "path": "src/click/testing.py",
+        "replacement": "exception is not None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decision_based_on_exception_only",
+          "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exc_info",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exception",
+          "tests/test_taskforge_feature.py::test_method_takes_no_arguments",
+          "tests/test_taskforge_feature.py::test_noop_on_click_exception_standalone",
+          "tests/test_taskforge_feature.py::test_noop_on_ctx_exit_nonzero",
+          "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info",
+          "tests/test_taskforge_feature.py::test_noop_on_manual_system_exit_subclass"
+        ],
+        "id": "e7d4f8fc5b",
+        "killed": true,
+        "line": 332,
+        "operator": "negate-condition",
+        "original": "exception is None or isinstance(exception, SystemExit)",
+        "path": "src/click/testing.py",
+        "replacement": "not (exception is None or isinstance(exception, SystemExit))"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exc_info"
+        ],
+        "id": "28ebdfd999",
+        "killed": true,
+        "line": 335,
+        "operator": "boolop-swap",
+        "original": "self.exc_info is not None and self.exc_info[2] is not None",
+        "path": "src/click/testing.py",
+        "replacement": "self.exc_info is not None or self.exc_info[2] is not None"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback"
+        ],
+        "id": "03910e29f7",
+        "killed": true,
+        "line": 335,
+        "operator": "compare-flip",
+        "original": "self.exc_info[2] is not None",
+        "path": "src/click/testing.py",
+        "replacement": "self.exc_info[2] is None"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exc_info",
+          "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback"
+        ],
+        "id": "06ca43479f",
+        "killed": true,
+        "line": 335,
+        "operator": "compare-flip",
+        "original": "self.exc_info is not None",
+        "path": "src/click/testing.py",
+        "replacement": "self.exc_info is None"
+      },
+      {
+        "description": "2 -> 3",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_repeated_calls_raise_same_object_and_keep_state",
+          "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback",
+          "tests/test_taskforge_feature.py::test_reraise_custom_exception_type",
+          "tests/test_taskforge_feature.py::test_reraise_is_not_chained_or_wrapped",
+          "tests/test_taskforge_feature.py::test_reraise_traceback_contains_callback_frame",
+          "tests/test_taskforge_feature.py::test_reraise_traceback_last_frame_is_origin",
+          "tests/test_taskforge_feature.py::test_reraise_value_error_identity",
+          "tests/test_taskforge_feature.py::test_standalone_false_click_exception_reraised",
+          "tests/test_taskforge_feature.py::test_standalone_false_usage_error_reraised"
+        ],
+        "id": "be7eaa17df",
+        "killed": true,
+        "line": 335,
+        "operator": "constant-change",
+        "original": "2",
+        "path": "src/click/testing.py",
+        "replacement": "3"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exc_info",
+          "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback"
+        ],
+        "id": "c9df13b611",
+        "killed": true,
+        "line": 335,
+        "operator": "negate-condition",
+        "original": "self.exc_info is not None and self.exc_info[2] is not None",
+        "path": "src/click/testing.py",
+        "replacement": "not (self.exc_info is not None and self.exc_info[2] is not None)"
+      },
+      {
+        "description": "2 -> 3",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_repeated_calls_raise_same_object_and_keep_state",
+          "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback",
+          "tests/test_taskforge_feature.py::test_reraise_custom_exception_type",
+          "tests/test_taskforge_feature.py::test_reraise_is_not_chained_or_wrapped",
+          "tests/test_taskforge_feature.py::test_reraise_traceback_contains_callback_frame",
+          "tests/test_taskforge_feature.py::test_reraise_traceback_last_frame_is_origin",
+          "tests/test_taskforge_feature.py::test_reraise_value_error_identity",
+          "tests/test_taskforge_feature.py::test_standalone_false_click_exception_reraised",
+          "tests/test_taskforge_feature.py::test_standalone_false_usage_error_reraised"
+        ],
+        "id": "70c051ee9a",
+        "killed": true,
+        "line": 336,
+        "operator": "constant-change",
+        "original": "2",
+        "path": "src/click/testing.py",
+        "replacement": "3"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback"
+        ],
+        "id": "014b95eae2",
+        "killed": true,
+        "line": 336,
+        "operator": "drop-raise",
+        "original": "raise exception.with_traceback(self.exc_info[2])",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exc_info"
+        ],
+        "id": "47f4b09596",
+        "killed": true,
+        "line": 338,
+        "operator": "drop-raise",
+        "original": "raise exception",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 12
+  },
+  "detail": "mutation score 1.00 (12/12 killed, 12 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

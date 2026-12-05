@@ -1,0 +1,505 @@
+[
+  {
+    "assertion_kinds": [
+      "exception",
+      "output_text",
+      "return_value"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 45,
+    "family": "option-argument-semantics",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "option-max-occurrences",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "max_occurrences"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "max_occurrences",
+        "signature": "Option.__init__(..., max_occurrences: int | None = None, **attrs)"
+      }
+    ],
+    "title": "Limit how many times a multiple option may be given",
+    "user_story": "As a CLI author with `--tag` declared `multiple=True`, I want to cap the number of occurrences so users get a clear usage error instead of my callback silently truncating the list.",
+    "why_maintainers_accept": "Small, opt-in validation that replaces a common hand-written callback. It uses the existing BadOptionUsage path. A TypeError when it is used without multiple=True keeps the API consistent with other declaration checks."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "parameter_interaction"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 55,
+    "family": "option-argument-semantics",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "option-value-separator",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "value_separator"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "value_separator",
+        "signature": "Option.__init__(..., value_separator: str | None = None, **attrs)"
+      }
+    ],
+    "title": "Split each value of a multiple option on a separator",
+    "user_story": "As a user, I want to write `--tag a,b,c` as well as `--tag a --tag b`. As an author, I want Click to split the values for me before type conversion, including values that come from an environment variable.",
+    "why_maintainers_accept": "Comma-separated multi-values are a frequent request. Doing the split before type conversion means every element is validated by the declared type, which a callback cannot do. The behaviour is off unless the separator is set."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "output_text"
+    ],
+    "change_kind": "new-class",
+    "expected_source_lines": 70,
+    "family": "parameter-types",
+    "files_likely_touched": [
+      "src/click/types.py",
+      "src/click/__init__.py"
+    ],
+    "id": "duration-type",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "Duration"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "class",
+        "name": "Duration",
+        "signature": "class Duration(ParamType[datetime.timedelta]): def __init__(self) -> None"
+      }
+    ],
+    "title": "Duration parameter type returning timedelta",
+    "user_story": "As a CLI author, I want `--timeout 1h30m` or `--timeout 45s` converted to a `datetime.timedelta`, with a standard error message for bad input.",
+    "why_maintainers_accept": "Durations are a common need and are written by hand in many projects. The grammar is small: an optional plain number of seconds, or a sequence of number+unit with units d, h, m and s. Bad input fails with \"'{value}' is not a valid duration.\". The type fits the existing DateTime and UUID family and needs only the stdlib."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception"
+    ],
+    "change_kind": "new-class",
+    "expected_source_lines": 65,
+    "family": "parameter-types",
+    "files_likely_touched": [
+      "src/click/types.py",
+      "src/click/__init__.py"
+    ],
+    "id": "key-value-pair-type",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "KeyValuePair"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "class",
+        "name": "KeyValuePair",
+        "signature": "class KeyValuePair(ParamType[tuple[str, t.Any]]): def __init__(self, value_type: ParamType[t.Any] | t.Any | None = None, separator: str = '=') -> None"
+      }
+    ],
+    "title": "KEY=VALUE parameter type",
+    "user_story": "As a CLI author, I want `-D name=value` to be parsed into a `(key, value)` tuple, with the value converted by a nested type, so I can build a dict from a multiple option.",
+    "why_maintainers_accept": "Define-style options appear in many tools. The value is converted through convert_type and splitting happens on the first separator only. A value without a separator fails with \"'{value}' is not a valid key{sep}value pair.\". to_info_dict reports the nested type, as Tuple does."
+  },
+  {
+    "assertion_kinds": [
+      "output_text"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 30,
+    "family": "validation-errors",
+    "files_likely_touched": [
+      "src/click/core.py",
+      "src/click/exceptions.py"
+    ],
+    "id": "show-usage-on-error-setting",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "show_usage_on_error"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "setting",
+        "name": "show_usage_on_error",
+        "signature": "Context.__init__(..., show_usage_on_error: bool | None = None) -> None"
+      },
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "attribute",
+        "name": "show_usage_on_error",
+        "signature": "Context.show_usage_on_error: bool"
+      }
+    ],
+    "title": "Context setting to omit the usage line from usage errors",
+    "user_story": "As the author of a CLI with very long usage lines, I want usage errors to print only the `Try 'cli --help' for help.` hint and the error, without the full Usage line.",
+    "why_maintainers_accept": "The setting is inherited from the parent context like other settings and defaults to the current output. UsageError.show checks it in one place."
+  },
+  {
+    "assertion_kinds": [
+      "output_text",
+      "return_value"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 50,
+    "family": "help-usage",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "command-usage-examples",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "usage_examples",
+      "format_usage_examples"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "usage_examples",
+        "signature": "Command.__init__(..., usage_examples: cabc.Sequence[str] | None = None) -> None"
+      },
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "method",
+        "name": "format_usage_examples",
+        "signature": "Command.format_usage_examples(self, ctx: Context, formatter: HelpFormatter) -> None"
+      }
+    ],
+    "title": "Examples section in command help",
+    "user_story": "As a CLI author, I want to attach example invocations to a command and have them rendered in an `Examples:` section, instead of hand-formatting them in the epilog with `\\b` markers.",
+    "why_maintainers_accept": "Examples are the most requested help section. A dedicated hook follows the existing format_* method pattern so subclasses can customise it. The section is placed after options and before the epilog, each example on its own unwrapped line. to_info_dict includes the examples."
+  },
+  {
+    "assertion_kinds": [
+      "output_text"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 35,
+    "family": "help-usage",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "sort-help-options-setting",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "sort_help_options"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "setting",
+        "name": "sort_help_options",
+        "signature": "Context.__init__(..., sort_help_options: bool | None = None) -> None"
+      }
+    ],
+    "title": "Alphabetically sorted options in help",
+    "user_story": "As the author of a command with many options declared in decorator order, I want the Options section of help sorted alphabetically so users can scan it.",
+    "why_maintainers_accept": "The setting is opt-in and inherited like show_default. Options are sorted case-insensitively by their first name with leading dashes stripped. The help option stays last, and parsing order and the Positional arguments section are untouched."
+  },
+  {
+    "assertion_kinds": [
+      "side_effect",
+      "return_value"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 40,
+    "family": "context-lifecycle",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "context-call-on-success",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "call_on_success"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "method",
+        "name": "call_on_success",
+        "signature": "Context.call_on_success(self, f: t.Callable[[], t.Any]) -> t.Callable[[], t.Any]"
+      }
+    ],
+    "title": "Callbacks that run only when a context exits without error",
+    "user_story": "As a CLI author, I want to commit a transaction or write a state file only when the command finished successfully, while call_on_close still handles cleanup in every case.",
+    "why_maintainers_accept": "Context.__exit__ already sees the exception, so the hook is cheap to add. Success callbacks run in registration order before the close callbacks, and are skipped for any exception other than Exit with code 0. It complements call_on_close without changing it."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 40,
+    "family": "defaults-value-sources",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "parameter-envvar-name",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "get_parameter_envvar"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "method",
+        "name": "get_parameter_envvar",
+        "signature": "Context.get_parameter_envvar(self, name: str) -> str | None"
+      }
+    ],
+    "title": "Report which environment variable supplied a value",
+    "user_story": "As a CLI author whose option reads from several environment variables, or from auto_envvar_prefix, I want to know which variable name actually provided the value, so I can print it in diagnostics.",
+    "why_maintainers_accept": "It extends get_parameter_source, which only says ENVIRONMENT, with the exact variable that was used. The method returns None for any other source. It reuses the existing envvar resolution, which records the matching name."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "parameter_interaction",
+      "exception"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 60,
+    "family": "defaults-value-sources",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "option-default-from-param",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "default_from_param"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "default_from_param",
+        "signature": "Option.__init__(..., default_from_param: str | None = None, **attrs)"
+      }
+    ],
+    "title": "Default an option to another parameter's value",
+    "user_story": "As a CLI author, I want `--output-dir` to default to the value of `--input-dir` when it is not given, without writing a callback that inspects ctx.params.",
+    "why_maintainers_accept": "This connects value sources with processing order in a single place. When the option would fall back to its default, it takes the already processed value of the named parameter, which is moved ahead in processing order. The source is still reported as DEFAULT. A TypeError is raised if the name is unknown."
+  },
+  {
+    "assertion_kinds": [
+      "output_text",
+      "return_value",
+      "exception"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 45,
+    "family": "groups-dispatch",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "group-default-subcommand",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "default_subcommand"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "default_subcommand",
+        "signature": "Group.__init__(..., default_subcommand: str | None = None, **kwargs) -> None"
+      }
+    ],
+    "title": "Default subcommand for a group",
+    "user_story": "As a CLI author, I want `tool` with no subcommand to run `tool status`, while `tool --help` still lists all commands.",
+    "why_maintainers_accept": "This is a frequently requested pattern that today needs a custom Group subclass. When no arguments remain, the named command is resolved through get_command and invoked as if the user typed it. no_args_is_help defaults to False when a default subcommand is set. An unknown name raises the existing NoSuchCommand."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 30,
+    "family": "shell-completion",
+    "files_likely_touched": [
+      "src/click/types.py"
+    ],
+    "id": "intrange-completion",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [],
+    "public_api": [],
+    "title": "Shell completion of small closed IntRange values",
+    "user_story": "As a user pressing TAB after `--level` on an option typed `IntRange(1, 5)`, I want to see 1 through 5 suggested, just as a Choice would be.",
+    "why_maintainers_accept": "This connects range validation with the completion machinery and needs no new API. It only applies to bounded ranges with at most 100 values, respects open bounds, and returns the values that start with the incomplete text. Other ranges keep the current behaviour of no suggestions."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 60,
+    "family": "shell-completion",
+    "files_likely_touched": [
+      "src/click/shell_completion.py",
+      "src/click/types.py"
+    ],
+    "id": "tuple-positional-completion",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [],
+    "public_api": [],
+    "title": "Per-position completion for Tuple-typed options",
+    "user_story": "As a user completing `--copy SRC DST` declared with `type=(click.Choice(['a','b']), click.Path())`, I want completion to use the Choice for the first value and Path completion for the second.",
+    "why_maintainers_accept": "Completion currently treats Tuple as opaque. The resolver already knows how many values follow the option, so it can pass the type at that position to its shell_complete. The result is observable through ShellComplete.get_completions."
+  },
+  {
+    "assertion_kinds": [
+      "exception",
+      "return_value"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 20,
+    "family": "testing-utilities",
+    "files_likely_touched": [
+      "src/click/testing.py"
+    ],
+    "id": "result-reraise-exception",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "reraise_exception"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click.testing",
+        "is_new": true,
+        "kind": "method",
+        "name": "reraise_exception",
+        "signature": "Result.reraise_exception(self) -> None"
+      }
+    ],
+    "title": "Re-raise the exception captured by CliRunner",
+    "user_story": "As a test author using `catch_exceptions=True`, I want a single call that re-raises the command's real exception with its traceback, so pytest shows the actual failure instead of an exit-code mismatch.",
+    "why_maintainers_accept": "This is a small ergonomic helper built on the exc_info Result already stores. The method is a no-op when there is no exception or when the exception is SystemExit, so it is safe to call after every invoke."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "output_text"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 30,
+    "family": "testing-utilities",
+    "files_likely_touched": [
+      "src/click/testing.py"
+    ],
+    "id": "runner-stdin-isatty",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "stdin_isatty"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click.testing",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "stdin_isatty",
+        "signature": "CliRunner.invoke(self, cli, args=None, input=None, env=None, catch_exceptions=None, color=False, stdin_isatty: bool = False, **extra) -> Result"
+      },
+      {
+        "importable_from": "click.testing",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "stdin_isatty",
+        "signature": "CliRunner.isolation(self, input=None, env=None, color=False, stdin_isatty: bool = False)"
+      }
+    ],
+    "title": "Make CliRunner's stdin report as a terminal",
+    "user_story": "As a test author, I want to exercise the branch of my command that checks `sys.stdin.isatty()` to decide between reading piped input and prompting. Today the fake stdin always reports False.",
+    "why_maintainers_accept": "Interactive-versus-piped detection is common and currently untestable without monkeypatching. The isatty override is applied to the wrapped stdin inside isolation. It is off by default."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "output_text"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 30,
+    "family": "terminal-ui",
+    "files_likely_touched": [
+      "src/click/termui.py",
+      "src/click/_compat.py"
+    ],
+    "id": "style-terminal-hyperlink",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "link_url"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "link_url",
+        "signature": "style(text, fg=None, bg=None, ..., reset=True, link_url: str | None = None) -> str"
+      }
+    ],
+    "title": "Terminal hyperlinks in style() and secho()",
+    "user_story": "As a CLI author, I want to print clickable links in terminals that support OSC 8, such as `click.secho('docs', link_url='https://...')`, and have them stripped like colours when output is not a terminal.",
+    "why_maintainers_accept": "style() wraps the text in `\\x1b]8;;URL\\x1b\\\\` ... `\\x1b]8;;\\x1b\\\\`, which gives deterministic output. The ANSI-stripping regex is extended so unstyle and echo with color=False remove the sequences, keeping the existing colour policy. secho forwards the new argument automatically."
+  }
+]

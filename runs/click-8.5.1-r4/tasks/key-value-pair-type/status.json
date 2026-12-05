@@ -1,0 +1,44 @@
+{
+  "family": "parameter-types",
+  "history": [
+    {
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": false,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "round": 1
+    },
+    {
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "round": 2
+    }
+  ],
+  "seconds": 711.6,
+  "state": "accepted",
+  "task_id": "key-value-pair-type"
+}

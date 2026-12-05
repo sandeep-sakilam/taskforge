@@ -1,0 +1,124 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8c9d409 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,14 +1364,75 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    @staticmethod
++    def _check_default_from_param(params: cabc.Sequence[Parameter]) -> None:
++        names = {p.name for p in params if p.expose_value}
++        for p in params:
++            dep = getattr(p, "default_from_param", None)
++            if dep is not None and dep not in names:
++                raise TypeError(
++                    f"Option {p.name!r} sets default_from_param={dep!r}, but no"
++                    f" parameter named {dep!r} exists on the command."
++                )
++
++        def deps_of(p: Parameter) -> list[Parameter]:
++            dep = getattr(p, "default_from_param", None)
++            if dep is None:
++                return []
++            return [q for q in params if q.expose_value and q.name == dep]
++
++        for p in params:
++            seen: set[int] = set()
++            stack = deps_of(p)
++            while stack:
++                q = stack.pop()
++                if q is p:
++                    raise TypeError(
++                        f"Circular default_from_param reference involving"
++                        f" option {p.name!r}."
++                    )
++                if id(q) in seen:
++                    continue
++                seen.add(id(q))
++                stack.extend(deps_of(q))
++
++    @staticmethod
++    def _order_with_dependencies(
++        ordered: cabc.Sequence[Parameter],
++    ) -> list[Parameter]:
++        result: list[Parameter] = []
++        done: set[int] = set()
++
++        def visit(p: Parameter) -> None:
++            if id(p) in done:
++                return
++            done.add(id(p))
++            dep = getattr(p, "default_from_param", None)
++            if dep is not None:
++                for q in ordered:
++                    if q.expose_value and q.name == dep:
++                        visit(q)
++            result.append(p)
++
++        for p in ordered:
++            visit(p)
++        return result
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
++        all_params = self.get_params(ctx)
++        self._check_default_from_param(all_params)
++
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        ordered = iter_params_for_processing(param_order, all_params)
++        if any(getattr(p, "default_from_param", None) is not None for p in ordered):
++            ordered = self._order_with_dependencies(ordered)
++
++        for param in ordered:
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+@@ -2555,6 +2616,13 @@ class Parameter(ABC):
+                 if isinstance(value, str) and self.nargs != 1:
+                     value = self.type.split_envvar_value(value)
+ 
++        dfp = getattr(self, "default_from_param", None)
++        if value is UNSET and dfp is not None:
++            derived = ctx.params.get(dfp, UNSET)
++            if derived is not UNSET and derived is not None:
++                value = derived
++                source = ParameterSource.DEFAULT
++
+         if value is UNSET:
+             default_value = self.get_default(ctx)
+             if default_value is not UNSET:
+@@ -2932,8 +3000,13 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param default_from_param: name of another parameter of the command whose
++        processed value is used when no other value source provides one.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionadded:: 8.6
++        The ``default_from_param`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2999,8 +3072,14 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        default_from_param: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if default_from_param is not None and prompt:
++            raise TypeError("'default_from_param' is not valid with 'prompt'.")
++
++        self.default_from_param = default_from_param
++
+         super().__init__(
+             param_decls,
+             type=type,
