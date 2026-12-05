@@ -17,6 +17,16 @@ make validate    # Docker + Harbor: the organisers' nop and oracle commands on e
 `harbor run -p <task_dir> -a nop -k 1 -o <out_dir> --no-delete -y` (reward must be 0.0) and the
 same with `-a oracle` (reward must be 1.0), then prints a table. Job folders go to `jobs/validate/`.
 
+To check exactly what a judge gets, run both in a fresh clone with no `.env` and no keys:
+
+```bash
+scripts/check_fresh_clone.sh            # clones this checkout's committed HEAD into a temp folder
+```
+
+It prints a summary (install, reproduce, validate: PASS or FAIL) and exits non-zero on any
+failure. `SKIP_VALIDATE=1` skips the Docker part; `KEEP=1` keeps the clone. Behind a
+TLS-intercepting proxy, pass its CA as `TASKFORGE_EXTRA_CA_FILE` (the only setting it keeps).
+
 ## What Sandeep must provide
 
 - Model access for the real run: an Anthropic API key from the event's credits, set as `TASKFORGE_LLM_API_KEY` in the session environment, or a logged-in coding-agent CLI.

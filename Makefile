@@ -2,9 +2,8 @@
 SHELL := /bin/bash
 VENV ?= .venv
 PY := $(VENV)/bin/python
-RUN_ID ?= click-8.5.1-r1
 
-.PHONY: help install check lint format-check typecheck test fmt e2e validate reproduce demo
+.PHONY: help install check lint format-check typecheck test fmt e2e validate reproduce demo fresh-clone
 
 help:
 	@echo "make install       create .venv and install TaskForge with dev and harbor extras"
@@ -12,6 +11,7 @@ help:
 	@echo "make e2e           Docker-marked end-to-end tests (needs Docker running)"
 	@echo "make reproduce     regenerate tasks/ from the recorded runs and compare (no keys)"
 	@echo "make validate      organiser nop/oracle Harbor runs on every task in tasks/ (Docker)"
+	@echo "make fresh-clone   judge check: fresh clone, no .env, make reproduce + make validate"
 	@echo "make demo          replay one committed task end to end (no keys, no Docker)"
 	@echo "make fmt           apply ruff formatting and safe fixes"
 
@@ -58,3 +58,6 @@ validate: $(VENV)/.installed
 
 demo: $(VENV)/.installed
 	$(PY) -m taskforge demo
+
+fresh-clone:
+	scripts/check_fresh_clone.sh
