@@ -37,7 +37,13 @@ def mutation_stage(ctx: RunContext, task_dir: Path, task_id: str) -> list[GateRe
     return [save_gate(task_dir, run_mutation(ctx, task_dir, task_id))]
 
 
-EXTRA_GATES: list[GateStage] = [mutation_stage]
+def adversarial_gates(ctx: RunContext, task_dir: Path, task_id: str) -> list[GateResult]:
+    from taskforge.adversarial import adversarial_stage
+
+    return adversarial_stage(ctx, task_dir, task_id)
+
+
+EXTRA_GATES: list[GateStage] = [mutation_stage, adversarial_gates]
 
 Log = Callable[[str], None]
 
@@ -123,7 +129,11 @@ def gate_feedback(failed: list[GateResult]) -> tuple[str, str]:
     """Which side goes back (implementation or tests) and the reason, from failed gates."""
     names = {g.gate for g in failed}
     text = "\n".join(f"{g.gate}: {g.detail}" for g in failed)
-    if names & {"G2", "G4", "G5", "G6", "G8", "G9", "G10", "G12"}:
+    if "G12" in names:
+        return "reject", "the feature already exists upstream:\n" + text
+    if names & {"G13"} and not names & {"G2", "G4", "G5", "G6", "G8", "G9", "G10", "G11"}:
+        return "implementation", "The reference implementation failed validation checks:\n" + text
+    if names & {"G2", "G4", "G5", "G6", "G8", "G9", "G10", "G11"}:
         return "tests", "The hidden tests failed validation checks:\n" + text
     return "implementation", "The reference implementation failed validation checks:\n" + text
 
@@ -147,11 +157,11 @@ def process_task(ctx: RunContext, card: Candidate, log: Log, harbor: bool = True
             if not failed:
                 status["state"] = "accepted"
                 break
-            if round_no == 2:
+            side, reason = gate_feedback(failed)
+            if round_no == 2 or side == "reject":
                 status["state"] = "rejected"
                 status["reason"] = "; ".join(f"{g.gate}: {g.detail}" for g in failed)
                 break
-            side, reason = gate_feedback(failed)
             log(f"{card.id}: {', '.join(g.gate for g in failed)} failed; back to the {side}")
             folder = spec_dir(ctx.run_dir, card.id)
             spec = load_spec(ctx.run_dir, card.id)

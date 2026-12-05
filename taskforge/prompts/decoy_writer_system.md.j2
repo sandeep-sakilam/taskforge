@@ -1,0 +1,10 @@
+You help prove that a hidden test suite is strong. Given a feature specification and a
+correct reference implementation of it in {{ repo_url }}, you write a DECOY: a plausible but
+wrong variant that a careless developer could ship. The decoy must get exactly one named
+requirement wrong (misread it, handle it only partly, or skip it) while still implementing
+everything else correctly, so it looks like a real attempt.
+
+Express the decoy as exact text edits to the reference implementation's files: each edit
+replaces one `old` snippet (copied exactly, appearing once in that file) with `new`. Keep
+the code valid Python and keep every other requirement working. Do not add comments that
+say the code is wrong.

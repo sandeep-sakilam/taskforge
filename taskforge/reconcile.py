@@ -134,6 +134,9 @@ def reconcile(
         entry["verdict"] = verdict.model_dump()
         write_json(out / "reconcile.json", {"rounds": state.rounds})
         if verdict.side == "spec":
+            original = out / "spec.v1.json"
+            if not original.is_file():
+                write_json(original, state.spec.model_dump())
             reqs = [
                 r.model_copy(update={"text": verdict.clarified_requirement})
                 if r.id == verdict.requirement_id and verdict.clarified_requirement

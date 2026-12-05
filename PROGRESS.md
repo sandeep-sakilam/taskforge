@@ -1,6 +1,6 @@
 # Progress
 
-Current: F12 on `feat/f12-adversarial` (next)
+Current: F13 on `feat/f13-report` (next)
 
 ## Functionality backlog
 
@@ -17,7 +17,7 @@ Submission build (F01–F17, merge by 6 Dec 2026, 6:00 PM IST):
 - [x] F09 Harbor packager; `make validate` (`feat/f09-packager`)
 - [x] F10 Gauntlet part 1: nop/oracle, repeats, tamper, network-off, reconciliation (`feat/f10-gauntlet-core`)
 - [x] F11 Gauntlet part 2: mutation testing and strengthening (`feat/f11-mutation`)
-- [ ] F12 Gauntlet part 3: decoys, traceability, leak and upstream-absence checks (`feat/f12-adversarial`)
+- [x] F12 Gauntlet part 3: decoys, traceability, leak and upstream-absence checks (`feat/f12-adversarial`)
 - [ ] F13 Variation proof and report (`feat/f13-report`)
 - [ ] F14 The real click run; `make reproduce` (`feat/f14-click-run`)
 - [ ] F15 Reusability proof: zod profile and 2 zod tasks (`feat/f15-zod-profile`)
