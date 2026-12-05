@@ -112,6 +112,32 @@ def ideate(
         click.echo(f"  dropped {drop['id']}: {'; '.join(drop['reasons'])}")
 
 
+@cli.command()
+@PROFILE_OPT
+@RUN_ID_OPT
+@EXEC_OPT
+@click.option("--backend", type=click.Choice(BACKENDS), default=None, help="Model backend.")
+@click.option("--task", "task_ids", multiple=True, help="Candidate id (default: all selected).")
+def spec(
+    profile_path: Path,
+    run_id: str,
+    exec_mode: str | None,
+    backend: str | None,
+    task_ids: tuple[str, ...],
+) -> None:
+    """Write feature specs and render instruction.md for selected candidates."""
+    from taskforge.context import RunContext
+    from taskforge.ideation import Candidate, load_selection
+    from taskforge.spec import write_spec
+
+    ctx = RunContext.create(profile_path, run_id, load_settings(backend=backend), exec_mode)
+    selection = load_selection(ctx.run_dir)
+    for task_id in task_ids or selection["selected"]:
+        card = Candidate.model_validate(selection["cards"][task_id])
+        result = write_spec(ctx, card)
+        click.echo(f"{task_id}: {len(result.requirements)} requirements")
+
+
 def main() -> None:
     """Console-script entry point."""
     cli()

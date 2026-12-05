@@ -1,0 +1,56 @@
+# {{ spec.title }}
+
+{{ spec.summary }}
+
+## Motivation
+
+{{ spec.motivation }}
+
+## Required behaviour
+
+{% for r in spec.requirements %}
+{{ loop.index }}. **{{ r.id }}.** {{ r.text }}
+{% endfor %}
+
+## Public API
+
+{% for a in spec.public_api %}
+- `{{ a.signature }}`: {{ a.description }} Importable from `{{ a.importable_from }}`.
+{% endfor %}
+
+## Examples
+
+{% for e in spec.examples %}
+{{ e.description }}
+
+```{{ e.language }}
+{{ e.code | trim }}
+```
+{% if e.expected_output.strip() %}
+
+Expected output:
+
+```text
+{{ e.expected_output | trim('\n') }}
+```
+{% endif %}
+
+{% endfor %}
+## Edge cases
+
+{% for e in spec.edge_cases %}
+- {{ e }}
+{% endfor %}
+
+## Out of scope
+
+{% for o in spec.out_of_scope %}
+- {{ o }}
+{% endfor %}
+
+## Compatibility
+
+{% for c in spec.compatibility %}
+- {{ c }}
+{% endfor %}
+- All existing behaviour not mentioned above must stay the same, and the existing test suite must keep passing.
