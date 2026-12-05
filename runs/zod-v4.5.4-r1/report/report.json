@@ -1,0 +1,999 @@
+{
+  "accepted": [
+    {
+      "change_kind": "new-helper",
+      "cost_usd": 2.8,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R2",
+          "score": 0.3871
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.9677
+        },
+        {
+          "caught": true,
+          "requirement": "R5",
+          "score": 0.9677
+        }
+      ],
+      "family": "number-checks",
+      "gate_details": {
+        "G1": "HEAD in the task image is e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/31 feature tests pass on upstream main @ 9758cb66f47e (upstream sources over the base dependencies)",
+        "G13": "77 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 31, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2097}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 31, 'fail_to_pass_total': 31, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2097}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "31 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.85 (34/40 killed, 52 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- packages/zod/src/v4/core/api.ts:968 constant-change: `\"when\"` -> `\"XXwhen\"` still passes every test\n- packages/zod/src/v4/core/api.ts:968 constant-change: `\"places\"` -> `\"XXplaces\"` still passes every test\n- packages/zod/src/v4/core/checks.ts:214 constant-change: `\"max_decimals\"` -> `\"XXmax_decimals\"` still passes every test\n- packages/zod/src/v4/core/checks.ts:231 constant-change: `0` -> `1` still passes every test\n- packages/zod/src/v4/core/checks.ts:239 constant-change: `\"$ZodCheckMaxDecimals\"` -> `\"XX$ZodCheckMaxDecimals\"` still passes every test\n- packages/zod/src/v4/core/checks.ts:249 boolop-swap: `||` -> `&&` still passes every test",
+        "G9": "R2: score 0.3871, tagged failures 4; R4: score 0.9677, tagged failures 1; R5: score 0.9677, tagged failures 1"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        }
+      ],
+      "id": "number-max-decimals",
+      "link": "tasks/zod-v4.5.4/number-max-decimals",
+      "mutation": 0.85,
+      "mutation_counts": "34/40",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed nothing"
+      ],
+      "seconds": 245.0,
+      "state": "accepted",
+      "title": "z.number().maxDecimals(n) check for decimal-place precision",
+      "upstream": "0 pass",
+      "upstream_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48"
+    },
+    {
+      "change_kind": "opt-in-behaviour",
+      "cost_usd": 3.6,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R1",
+          "score": 0.9783
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.8478
+        },
+        {
+          "caught": true,
+          "requirement": "R8",
+          "score": 0.8913
+        }
+      ],
+      "family": "object-shapes",
+      "gate_details": {
+        "G1": "HEAD in the task image is e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/46 feature tests pass on upstream main @ 9758cb66f47e (upstream sources over the base dependencies)",
+        "G13": "75 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 46, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2097}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 46, 'fail_to_pass_total': 46, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2097}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "46 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.80 (32/40 killed, 47 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- packages/zod/src/v4/core/compile.ts:1108 delete-statement: `const def = schema._zod.def as unknown as {\n    shape: Record<string, SomeType>;` -> `;` still passes every test\n- packages/zod/src/v4/core/compile.ts:1115 compare-flip: `===` -> `!==` still passes every test\n- packages/zod/src/v4/core/compile.ts:1115 constant-change: `true` -> `false` still passes every test\n- packages/zod/src/v4/core/compile.ts:1115 negate-condition: `(def.caseInsensitiveKeys === true)` -> `(!(def.caseInsensitiveKeys === true))` still passes every test\n- packages/zod/src/v4/core/compile.ts:1116 constant-change: `\"object with caseInsensitiveKeys\"` -> `\"XXobject with caseInsensitiveKeys\"` still passes every test\n- packages/zod/src/v4/core/compile.ts:1116 drop-raise: `throw new ZodCompileUnsupportedError(\"object with caseInsensitiveKeys\");` -> `;` still passes every test\n- packages/zod/src/v4/core/schemas.ts:2094 constant-change: `\"__proto__\"` -> `\"XX__proto__\"` still passes every test\n- packages/zod/src/v4/core/schemas.ts:2098 constant-change: `\"__proto__\"` -> `\"XX__proto__\"` still passes every test",
+        "G9": "R1: score 0.9783, tagged failures 1; R4: score 0.8478, tagged failures 3; R8: score 0.8913, tagged failures 5"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": false,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "object-case-insensitive-keys",
+      "link": "tasks/zod-v4.5.4/object-case-insensitive-keys",
+      "mutation": 0.8,
+      "mutation_counts": "32/40",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G13",
+        "round 2 failed nothing"
+      ],
+      "seconds": 1443.1,
+      "state": "accepted",
+      "title": "caseInsensitiveKeys option for z.object()",
+      "upstream": "0 pass",
+      "upstream_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48"
+    }
+  ],
+  "funnel": {
+    "accepted": 2,
+    "after_filter": 13,
+    "attempted": 3,
+    "drop_reasons": {
+      "adds no new public name (nothing to observe)": 2,
+      "already exists upstream: ['abortEarly']": 1
+    },
+    "dropped": [
+      {
+        "id": "object-pick-omit-enum-mask",
+        "reasons": [
+          "adds no new public name (nothing to observe)"
+        ],
+        "stage": "filter",
+        "title": "Accept a ZodEnum as the key mask for .pick() and .omit()"
+      },
+      {
+        "id": "openapi-discriminator-emission",
+        "reasons": [
+          "adds no new public name (nothing to observe)"
+        ],
+        "stage": "filter",
+        "title": "Emit OpenAPI discriminator for discriminated unions under target openapi-3.0"
+      },
+      {
+        "id": "parse-abort-early",
+        "reasons": [
+          "already exists upstream: ['abortEarly']"
+        ],
+        "stage": "filter",
+        "title": "abortEarly parse option to stop at the first issue"
+      }
+    ],
+    "generated": 16,
+    "per_gate": {
+      "G1": 2,
+      "G10": 2,
+      "G11": 2,
+      "G12": 2,
+      "G13": 2,
+      "G2": 2,
+      "G3": 2,
+      "G4": 2,
+      "G5": 2,
+      "G6": 2,
+      "G7": 2,
+      "G8": 2,
+      "G9": 2
+    },
+    "reached_gauntlet": 2,
+    "rejected": [
+      {
+        "id": "json-schema-sort-object-keys",
+        "reason": "json-schema-sort-object-keys: implementation and tests still disagree after 3 rounds"
+      }
+    ]
+  },
+  "gate_names": {
+    "G1": "Build",
+    "G10": "Traceability",
+    "G11": "Leak",
+    "G12": "Upstream absence",
+    "G13": "Scope",
+    "G2": "Baseline (nop)",
+    "G3": "Oracle",
+    "G4": "Repeatability",
+    "G5": "Fail for the right reason",
+    "G6": "Tamper",
+    "G7": "Network off",
+    "G8": "Mutation",
+    "G9": "Decoys"
+  },
+  "gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "G12",
+    "G13"
+  ],
+  "manifest": {
+    "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+    "base_image": "node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+    "base_ref": "v4.5.4",
+    "calls": 254,
+    "cost_usd": 13.371998,
+    "finished_at": "2026-12-05T13:43:22+00:00",
+    "harbor_version": "0.25.0",
+    "images": {
+      "taskforge-env/zod:e0163d228aef5002": "sha256:ba15776fef829c4582f9769f93d61a9873110b3ab9f82440714161b7f367282e"
+    },
+    "input_tokens": 8599660,
+    "live_cost_usd": 13.247529,
+    "models": {
+      "decoy_writer": {
+        "effort": "medium",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "duplicate_judge": {
+        "effort": "low",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "filter": {
+        "effort": "low",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "ideation": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "implementer": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "independent_solver": {
+        "effort": "medium",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "reviewer": {
+        "effort": "medium",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "spec_writer": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "test_writer": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      }
+    },
+    "output_tokens": 326987,
+    "profile": "zod",
+    "profile_hash": "470f3279531d35a02b936831887f68166bcd3a556790b791eaafff024cf54586",
+    "repo": "https://github.com/colinhacks/zod",
+    "run_id": "zod-v4.5.4-r1",
+    "seed": "none: candidate order and selection are deterministic; model outputs are recorded and replayed",
+    "started_at": "2026-12-05T12:20:11+00:00",
+    "taskforge_commit": "cf31a5669c28f307afe75efe344faa9478049ba1",
+    "taskforge_version": "0.1.0",
+    "upstream": {
+      "branch": "main",
+      "build_error": "ERROR: failed to build: failed to solve: process \"/bin/sh -c set -e;     if [ -f /etc/taskforge/extra-ca.pem ]; then       export GIT_SSL_CAINFO=/etc/taskforge/extra-ca.pem PIP_CERT=/etc/taskforge/extra-ca.pem              SSL_CERT_FILE=/etc/taskforge/extra-ca.pem NODE_EXTRA_CA_CERTS=/etc/taskforge/",
+      "commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+      "mode": "source-overlay"
+    }
+  },
+  "rows": [
+    {
+      "change_kind": "new-helper",
+      "cost_usd": 2.8,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R2",
+          "score": 0.3871
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.9677
+        },
+        {
+          "caught": true,
+          "requirement": "R5",
+          "score": 0.9677
+        }
+      ],
+      "family": "number-checks",
+      "gate_details": {
+        "G1": "HEAD in the task image is e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/31 feature tests pass on upstream main @ 9758cb66f47e (upstream sources over the base dependencies)",
+        "G13": "77 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 31, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2097}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 31, 'fail_to_pass_total': 31, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2097}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "31 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.85 (34/40 killed, 52 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- packages/zod/src/v4/core/api.ts:968 constant-change: `\"when\"` -> `\"XXwhen\"` still passes every test\n- packages/zod/src/v4/core/api.ts:968 constant-change: `\"places\"` -> `\"XXplaces\"` still passes every test\n- packages/zod/src/v4/core/checks.ts:214 constant-change: `\"max_decimals\"` -> `\"XXmax_decimals\"` still passes every test\n- packages/zod/src/v4/core/checks.ts:231 constant-change: `0` -> `1` still passes every test\n- packages/zod/src/v4/core/checks.ts:239 constant-change: `\"$ZodCheckMaxDecimals\"` -> `\"XX$ZodCheckMaxDecimals\"` still passes every test\n- packages/zod/src/v4/core/checks.ts:249 boolop-swap: `||` -> `&&` still passes every test",
+        "G9": "R2: score 0.3871, tagged failures 4; R4: score 0.9677, tagged failures 1; R5: score 0.9677, tagged failures 1"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        }
+      ],
+      "id": "number-max-decimals",
+      "link": "tasks/zod-v4.5.4/number-max-decimals",
+      "mutation": 0.85,
+      "mutation_counts": "34/40",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed nothing"
+      ],
+      "seconds": 245.0,
+      "state": "accepted",
+      "title": "z.number().maxDecimals(n) check for decimal-place precision",
+      "upstream": "0 pass",
+      "upstream_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48"
+    },
+    {
+      "change_kind": "opt-in-behaviour",
+      "cost_usd": 3.6,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R1",
+          "score": 0.9783
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.8478
+        },
+        {
+          "caught": true,
+          "requirement": "R8",
+          "score": 0.8913
+        }
+      ],
+      "family": "object-shapes",
+      "gate_details": {
+        "G1": "HEAD in the task image is e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/46 feature tests pass on upstream main @ 9758cb66f47e (upstream sources over the base dependencies)",
+        "G13": "75 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 46, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2097}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 46, 'fail_to_pass_total': 46, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2097}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "46 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.80 (32/40 killed, 47 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- packages/zod/src/v4/core/compile.ts:1108 delete-statement: `const def = schema._zod.def as unknown as {\n    shape: Record<string, SomeType>;` -> `;` still passes every test\n- packages/zod/src/v4/core/compile.ts:1115 compare-flip: `===` -> `!==` still passes every test\n- packages/zod/src/v4/core/compile.ts:1115 constant-change: `true` -> `false` still passes every test\n- packages/zod/src/v4/core/compile.ts:1115 negate-condition: `(def.caseInsensitiveKeys === true)` -> `(!(def.caseInsensitiveKeys === true))` still passes every test\n- packages/zod/src/v4/core/compile.ts:1116 constant-change: `\"object with caseInsensitiveKeys\"` -> `\"XXobject with caseInsensitiveKeys\"` still passes every test\n- packages/zod/src/v4/core/compile.ts:1116 drop-raise: `throw new ZodCompileUnsupportedError(\"object with caseInsensitiveKeys\");` -> `;` still passes every test\n- packages/zod/src/v4/core/schemas.ts:2094 constant-change: `\"__proto__\"` -> `\"XX__proto__\"` still passes every test\n- packages/zod/src/v4/core/schemas.ts:2098 constant-change: `\"__proto__\"` -> `\"XX__proto__\"` still passes every test",
+        "G9": "R1: score 0.9783, tagged failures 1; R4: score 0.8478, tagged failures 3; R8: score 0.8913, tagged failures 5"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": false,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "object-case-insensitive-keys",
+      "link": "tasks/zod-v4.5.4/object-case-insensitive-keys",
+      "mutation": 0.8,
+      "mutation_counts": "32/40",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G13",
+        "round 2 failed nothing"
+      ],
+      "seconds": 1443.1,
+      "state": "accepted",
+      "title": "caseInsensitiveKeys option for z.object()",
+      "upstream": "0 pass",
+      "upstream_commit": "9758cb66f47e82328f80ca59974dad0707f9ed48"
+    },
+    {
+      "change_kind": "new-parameter",
+      "cost_usd": 6.42,
+      "decoys": [],
+      "family": "metadata-json-schema",
+      "gate_details": {
+        "G1": "not run",
+        "G10": "not run",
+        "G11": "not run",
+        "G12": "not run",
+        "G13": "not run",
+        "G2": "not run",
+        "G3": "not run",
+        "G4": "not run",
+        "G5": "not run",
+        "G6": "not run",
+        "G7": "not run",
+        "G8": "not run",
+        "G9": "not run"
+      },
+      "gates": {
+        "G1": null,
+        "G10": null,
+        "G11": null,
+        "G12": null,
+        "G13": null,
+        "G2": null,
+        "G3": null,
+        "G4": null,
+        "G5": null,
+        "G6": null,
+        "G7": null,
+        "G8": null,
+        "G9": null
+      },
+      "history": [],
+      "id": "json-schema-sort-object-keys",
+      "link": "runs/zod-v4.5.4-r1/packages/json-schema-sort-object-keys",
+      "mutation": null,
+      "mutation_counts": "?/?",
+      "nop": null,
+      "oracle": null,
+      "reason": "json-schema-sort-object-keys: implementation and tests still disagree after 3 rounds",
+      "repeats": {
+        "nop": [],
+        "oracle": []
+      },
+      "rounds": [],
+      "seconds": 1484.2,
+      "state": "rejected",
+      "title": "sortObjectKeys option for z.toJSONSchema()",
+      "upstream": null,
+      "upstream_commit": null
+    }
+  ],
+  "total_cost": 12.82,
+  "variation": {
+    "grid": {
+      "number-checks": {
+        "new-helper": [
+          "number-max-decimals"
+        ]
+      },
+      "object-shapes": {
+        "opt-in-behaviour": [
+          "object-case-insensitive-keys"
+        ]
+      }
+    },
+    "pairs": [
+      {
+        "a": "number-max-decimals",
+        "b": "object-case-insensitive-keys",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "number-checks vs object-shapes; new-helper vs opt-in-behaviour; new names $ZodCheckMaxDecimals, $ZodCheckMaxDecimalsParams, ZodNumber.maxDecimals, maxDecimals vs $ZodObjectDef.caseInsensitiveKeys, caseInsensitiveKeys; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.158,
+        "shared_names": [],
+        "test_modules": 0.0
+      }
+    ],
+    "rules": {
+      "change_kinds_at_least_4": true,
+      "distinct_families": true,
+      "duplicate_judge_all_no": true,
+      "file_jaccard_at_most_0.5": true,
+      "no_shared_public_names": true
+    },
+    "tasks": [
+      {
+        "change_kind": "new-helper",
+        "family": "number-checks",
+        "files": [
+          "packages/zod/src/v4/classic/checks.ts",
+          "packages/zod/src/v4/classic/schemas.ts",
+          "packages/zod/src/v4/core/api.ts",
+          "packages/zod/src/v4/core/checks.ts",
+          "packages/zod/src/v4/locales/en.ts"
+        ],
+        "id": "number-max-decimals",
+        "public_names": [
+          "$ZodCheckMaxDecimals",
+          "$ZodCheckMaxDecimalsParams",
+          "ZodNumber.maxDecimals",
+          "maxDecimals"
+        ],
+        "requirement_words": [
+          "_zod",
+          "abort",
+          "abs",
+          "absolute",
+          "accepts",
+          "after",
+          "array",
+          "behaves",
+          "big",
+          "both",
+          "but",
+          "cents",
+          "check",
+          "checks",
+          "code",
+          "composes",
+          "const",
+          "conventions",
+          "count",
+          "counted",
+          "custom",
+          "data",
+          "decimal",
+          "decimals",
+          "declaration",
+          "deep",
+          "def",
+          "digits",
+          "e21",
+          "equals",
+          "error",
+          "errors",
+          "exactly",
+          "example",
+          "existing",
+          "exp",
+          "expected",
+          "expects",
+          "exponent",
+          "factory",
+          "false",
+          "finite",
+          "follow",
+          "form",
+          "give",
+          "gives",
+          "has",
+          "identical",
+          "immediately",
+          "inclusive",
+          "infinity",
+          "input",
+          "integer",
+          "invalid",
+          "invalid_type",
+          "isinteger",
+          "issue",
+          "issues",
+          "keys",
+          "mantissa",
+          "many",
+          "math",
+          "max",
+          "max_decimals",
+          "maxdecimals",
+          "maximum",
+          "message",
+          "method",
+          "minus",
+          "most",
+          "nan",
+          "negative",
+          "nested",
+          "never",
+          "non",
+          "number",
+          "numbers",
+          "object",
+          "one",
+          "order",
+          "origin",
+          "other",
+          "parse",
+          "path",
+          "places",
+          "plain",
+          "price",
+          "produce",
+          "produces",
+          "r2",
+          "received",
+          "rejects",
+          "reports",
+          "returns",
+          "round",
+          "safeparse",
+          "shortest",
+          "single",
+          "standalone",
+          "string",
+          "success",
+          "then",
+          "throw",
+          "throws",
+          "today",
+          "too",
+          "too_big",
+          "trip",
+          "true",
+          "two",
+          "unchanged",
+          "use",
+          "value",
+          "values",
+          "whole",
+          "whose",
+          "without",
+          "zoderror"
+        ],
+        "test_modules": [
+          "packages/zod/src/v4/classic/tests/from-json-schema.test.ts",
+          "packages/zod/src/v4/classic/tests/issue-schema.test.ts",
+          "packages/zod/src/v4/classic/tests/string.test.ts",
+          "packages/zod/src/v4/classic/tests/to-json-schema.test.ts",
+          "packages/zod/src/v4/mini/tests/index.test.ts"
+        ],
+        "title": "z.number().maxDecimals(n) check for decimal-place precision"
+      },
+      {
+        "change_kind": "opt-in-behaviour",
+        "family": "object-shapes",
+        "files": [
+          "packages/zod/src/v4/core/compile.ts",
+          "packages/zod/src/v4/core/schemas.ts"
+        ],
+        "id": "object-case-insensitive-keys",
+        "public_names": [
+          "$ZodObjectDef.caseInsensitiveKeys",
+          "caseInsensitiveKeys"
+        ],
+        "requirement_words": [
+          "aa",
+          "already",
+          "always",
+          "another",
+          "assigned",
+          "await",
+          "base",
+          "bb",
+          "behaviour",
+          "boolean",
+          "but",
+          "called",
+          "case",
+          "caseinsensitivekeys",
+          "catchall",
+          "code",
+          "commit",
+          "config",
+          "const",
+          "consumed",
+          "consumes",
+          "content",
+          "contenttype",
+          "context",
+          "copied",
+          "declared",
+          "def",
+          "derived",
+          "does",
+          "enumeration",
+          "equality",
+          "equals",
+          "ever",
+          "every",
+          "exact",
+          "exactly",
+          "exactpartial",
+          "example",
+          "expected",
+          "extend",
+          "extra",
+          "fails",
+          "false",
+          "feature",
+          "first",
+          "flag",
+          "flagged",
+          "folded",
+          "folds",
+          "follows",
+          "foo",
+          "gives",
+          "includes",
+          "input",
+          "invalid",
+          "invalid_type",
+          "issue",
+          "issues",
+          "jitless",
+          "keep",
+          "key",
+          "keys",
+          "loose",
+          "looseobject",
+          "lost",
+          "match",
+          "matching",
+          "merge",
+          "message",
+          "mode",
+          "most",
+          "neither",
+          "nor",
+          "normal",
+          "normalisation",
+          "number",
+          "object",
+          "omit",
+          "one",
+          "option",
+          "optional",
+          "order",
+          "other",
+          "over",
+          "parse",
+          "parseasync",
+          "parsing",
+          "partial",
+          "passthrough",
+          "path",
+          "pick",
+          "plain",
+          "present",
+          "r2",
+          "raised",
+          "received",
+          "receiver",
+          "remaining",
+          "required",
+          "resolves",
+          "results",
+          "returns",
+          "safeextend",
+          "safeparse",
+          "safeparseasync",
+          "schema",
+          "schemas",
+          "set",
+          "several",
+          "shape",
+          "spelling",
+          "stays",
+          "strict",
+          "strictobject",
+          "string",
+          "strip",
+          "taken",
+          "takes",
+          "these",
+          "tolowercase",
+          "true",
+          "turns",
+          "type",
+          "undefined",
+          "under",
+          "unknown",
+          "unrecognized",
+          "unrecognized_keys",
+          "upper",
+          "use",
+          "used",
+          "validated",
+          "variants",
+          "whatever",
+          "whose",
+          "wins",
+          "without",
+          "yields"
+        ],
+        "test_modules": [
+          "packages/zod/src/v4/classic/tests/error.test.ts",
+          "packages/zod/src/v4/classic/tests/object.test.ts",
+          "packages/zod/src/v4/classic/tests/refine.test.ts",
+          "packages/zod/src/v4/core/tests/compile-differential.test.ts",
+          "packages/zod/src/v4/core/tests/compile.test.ts",
+          "packages/zod/src/v4/core/tests/locales/uz.test.ts"
+        ],
+        "title": "caseInsensitiveKeys option for z.object()"
+      }
+    ]
+  }
+}

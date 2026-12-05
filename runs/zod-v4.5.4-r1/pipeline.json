@@ -1,0 +1,11 @@
+{
+  "accepted": [
+    "number-max-decimals",
+    "object-case-insensitive-keys"
+  ],
+  "candidates": 16,
+  "count": 2,
+  "rejected": [
+    "json-schema-sort-object-keys"
+  ]
+}

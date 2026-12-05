@@ -13,7 +13,7 @@ You need Python 3.12, `make`, git and Docker (Linux, or Docker Desktop). No API 
 ```bash
 git clone https://github.com/sandeep-sakilam/taskforge.git
 cd taskforge
-make reproduce   # regenerate the 5 tasks in tasks/ from the recorded run and compare byte for byte (no keys, no Docker)
+make reproduce   # regenerate the 7 tasks in tasks/ from the recorded runs and compare byte for byte (no keys, no Docker)
 make validate    # the organisers' harbor nop and oracle commands on every task (Docker)
 ```
 
@@ -32,10 +32,11 @@ and `pip` otherwise.
 
 | What | Where |
 | --- | --- |
-| The 5 task packages | [`tasks/click-8.5.1/`](tasks/click-8.5.1/) |
-| Evidence per task (one JSON per gate, Harbor logs, decoys) | `tasks/click-8.5.1/<task>/evidence/` |
-| Evidence summary: rewards, repeats, mutation, decoys, upstream, funnel, variation | [`EVIDENCE.md`](EVIDENCE.md) |
-| HTML report of the submitted run (open in a browser) | [`runs/click-8.5.1-r3/report/index.html`](runs/click-8.5.1-r3/report/index.html) |
+| The 5 click task packages | [`tasks/click-8.5.1/`](tasks/click-8.5.1/) |
+| The 2 zod task packages (TypeScript, the reusability proof) | [`tasks/zod-v4.5.4/`](tasks/zod-v4.5.4/) |
+| Evidence per task (one JSON per gate, Harbor logs, decoys) | `tasks/<repo>-<tag>/<task>/evidence/` |
+| Evidence summary: rewards, repeats, mutation, decoys, upstream, funnel, variation | [`EVIDENCE.md`](EVIDENCE.md) (click), [`EVIDENCE_ZOD.md`](EVIDENCE_ZOD.md) (zod) |
+| HTML reports of the submitted runs (open in a browser) | [`runs/click-8.5.1-r3/report/index.html`](runs/click-8.5.1-r3/report/index.html), [`runs/zod-v4.5.4-r1/report/index.html`](runs/zod-v4.5.4-r1/report/index.html) |
 | Run manifest: commits, images, models, cost, tokens | [`runs/click-8.5.1-r3/manifest.json`](runs/click-8.5.1-r3/manifest.json) |
 | Technical explanation, including every declared tool and model | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) |
 | Design specification | [`SPEC.md`](SPEC.md) |

@@ -1,7 +1,7 @@
 {
   "budget_usd": 38.0,
   "by_role": {
-    "decoy_writer": 0.388949,
+    "decoy_writer": 0.528096,
     "duplicate_judge": 0.033204,
     "ideation": 0.523021,
     "implementer": 2.793562,
@@ -10,7 +10,7 @@
     "test_writer": 6.710439
   },
   "cached_calls": 3,
-  "calls": 251,
+  "calls": 254,
   "entries": [
     {
       "cache_creation_input_tokens": 24945,
@@ -3218,10 +3218,52 @@
       "tag_attempt": "2",
       "tag_stage": "implement",
       "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 17474,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.046093,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 240,
+      "role": "decoy_writer",
+      "tag_attempt": "1",
+      "tag_req": "R1",
+      "tag_stage": "decoy",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 17441,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.045551,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 194,
+      "role": "decoy_writer",
+      "tag_attempt": "1",
+      "tag_req": "R4",
+      "tag_stage": "decoy",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 17430,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.047503,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 392,
+      "role": "decoy_writer",
+      "tag_attempt": "1",
+      "tag_req": "R8",
+      "tag_stage": "decoy",
+      "tag_task": "object-case-insensitive-keys"
     }
   ],
-  "input_tokens": 8547303,
-  "live_usd": 13.108382,
-  "output_tokens": 326161,
-  "recorded_usd": 13.232851
+  "input_tokens": 8599660,
+  "live_usd": 13.247529,
+  "output_tokens": 326987,
+  "recorded_usd": 13.371998
 }

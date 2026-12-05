@@ -1,0 +1,60 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "R1, R2: existing number checks and messages are unchanged alongside maxDecimals",
+        "R1: accepts numbers with at most 2 decimal places and returns them unchanged",
+        "R1: example output for monetary amounts",
+        "R1: integers and -0 pass for any valid places, including 0",
+        "R1: introspection and JSON Schema output unchanged by maxDecimals"
+      ],
+      "R2": [
+        "R1, R2: existing number checks and messages are unchanged alongside maxDecimals",
+        "R2, R5: non-English locale keeps code, origin, maximum and inclusive",
+        "R2: 0.1 + 0.2 and negative values give identical issues",
+        "R2: issue input only present with reportInput",
+        "R2: parse throws a ZodError with the default English message",
+        "R2: too many places yields a single too_big decimals issue with exact shape"
+      ],
+      "R3": [
+        "R3: exact boundaries on counted places",
+        "R3: exponent notation with maxDecimals(7)",
+        "R3: large places values are valid",
+        "R3: maxDecimals(0) accepts integers incl. 1e21 and rejects 0.5"
+      ],
+      "R4": [
+        "R4: example with standalone factory and exponent notation",
+        "R4: factory def has check and places",
+        "R4: standalone factory produces the same issues as the method"
+      ],
+      "R5": [
+        "R2, R5: non-English locale keeps code, origin, maximum and inclusive",
+        "R5: abort stops further checks, without abort both issues are reported",
+        "R5: check-level message outranks parse-context error, which outranks locale",
+        "R5: error map function receives the decimals issue",
+        "R5: string, error and message params set a custom message"
+      ],
+      "R6": [
+        "R6: method throws plain Error for invalid places",
+        "R6: non-number places throw with String(places) in the message",
+        "R6: standalone factory throws plain Error for invalid places"
+      ],
+      "R7": [
+        "R7: chaining twice keeps both checks in declaration order",
+        "R7: composes with other checks in order and reports nested path",
+        "R7: custom message with nested path (example)",
+        "R7: method returns a new schema of the same class and leaves the original unchanged"
+      ],
+      "R8": [
+        "R8: Infinity gives only the existing invalid_type issue",
+        "R8: check on z.any() ignores non-finite and non-number values",
+        "R8: wrong base type gives exactly one invalid_type issue"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

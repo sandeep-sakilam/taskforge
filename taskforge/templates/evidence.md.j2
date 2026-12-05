@@ -37,7 +37,7 @@ Dropped candidates:
 ## Failure cases and what was done
 
 {% for r in rows if r.history | length > 1 or r.state == "rejected" %}
-- `{{ r.id }}`: {{ r.rounds | join("; ") }}{{ ". Rejected: " ~ r.reason if r.state == "rejected" else ". Sent back once, then accepted." }}
+- `{{ r.id }}`: {% if r.rounds %}{{ r.rounds | join("; ") }}. {% endif %}{{ "Rejected: " ~ r.reason if r.state == "rejected" else "Sent back once, then accepted." }}
 {% else %}
 - None: every accepted task passed the gauntlet on its first round (reconciliation fixes before packaging are in each task's `runs/` folder).
 {% endfor %}

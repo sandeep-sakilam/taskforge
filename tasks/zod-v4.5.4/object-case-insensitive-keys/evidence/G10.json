@@ -1,0 +1,76 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "R1, R4: empty input reports missing required keys, omits optional, applies defaults",
+        "R1: README example output and def flag",
+        "R1: case-insensitive matching enumerates input keys with for...in",
+        "R1: every case variant of a declared key maps to the shape spelling",
+        "R1: folding uses toLowerCase only (no multi-character folds, no trimming)",
+        "R1: no normalisation beyond toLowerCase (hyphen / underscore do not match)",
+        "R1: present-but-undefined folded key counts as present",
+        "R1: symbol keys match by identity only while string keys fold",
+        "R1: the flag is not inherited by nested object schemas",
+        "R1: values flow through field transforms under the shape spelling",
+        "R1: works with strictObject and looseObject factories"
+      ],
+      "R2": [
+        "R2, R4: exact-case key wins even when its value is invalid",
+        "R2: exact-case key wins over case-folded variants",
+        "R2: without exact key, first variant in for...in order wins"
+      ],
+      "R3": [
+        "R3: catchall validates unconsumed keys including losing variants",
+        "R3: looseObject copies unconsumed keys under their input spelling",
+        "R3: losing case variants and other unknown keys are stripped by z.object",
+        "R3: strictObject reports unconsumed keys in one unrecognized_keys issue",
+        "R3: strictObject with a single losing variant uses the singular message",
+        "R3: undeclared __proto__ input key is never assigned onto the output prototype",
+        "R3: unrecognized keys are listed in input spelling and input order",
+        "R5, R3: declared keys differing by case do not throw and leftovers follow strict mode"
+      ],
+      "R4": [
+        "R1, R4: empty input reports missing required keys, omits optional, applies defaults",
+        "R2, R4: exact-case key wins even when its value is invalid",
+        "R4: issue path uses shape spelling for a case-folded key",
+        "R4: missing key reports at shape-spelled path",
+        "R4: nested issue path starts with shape spelling of the folded key",
+        "R4: refinement issues on a folded key use the shape spelling"
+      ],
+      "R5": [
+        "R5, R3: declared keys differing by case do not throw and leftovers follow strict mode",
+        "R5: an exact match for another declared key is never folded onto a different key",
+        "R5: declared keys differing only by case, spec examples",
+        "R5: remaining declared keys take untaken variants in shape order"
+      ],
+      "R6": [
+        "R6: caseInsensitiveKeys false / undefined keeps exact-case behaviour",
+        "R6: default strict/loose objects keep exact-case unknown-key handling",
+        "R6: non-object input is rejected unchanged by a flagged schema",
+        "R6: only boolean true turns the feature on",
+        "R6: string params behave as today and leave the flag unset; object params with error still fold",
+        "R6: without the option keys stay case-sensitive while the flagged schema folds"
+      ],
+      "R7": [
+        "R7: chained derivations keep the flag",
+        "R7: extend + strict keep the flag (spec example)",
+        "R7: extend, safeExtend, pick, omit keep the flag",
+        "R7: merge on a flagged receiver keeps the flag",
+        "R7: partial, exactPartial, required keep the flag",
+        "R7: strict, strip, loose, passthrough, catchall keep the flag"
+      ],
+      "R8": [
+        "R8: async field schemas resolve under folded keys",
+        "R8: issues are identical across sync, async and jitless modes",
+        "R8: parseAsync and parse with jitless context (spec example)",
+        "R8: same results in parse, safeParse, parseAsync, safeParseAsync and jitless context",
+        "R8: z.config({ jitless: true }) gives the same results"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

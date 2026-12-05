@@ -8,8 +8,9 @@ cost and time, known limits, and every tool and model used.
 
 The design is specified in [`SPEC.md`](../SPEC.md); decisions taken while building are logged
 one per line in [`DECISIONS.md`](../DECISIONS.md); Harbor facts confirmed from the installed
-package are in [`HARBOR_NOTES.md`](HARBOR_NOTES.md); the evidence for the submitted run is in
-[`EVIDENCE.md`](../EVIDENCE.md).
+package are in [`HARBOR_NOTES.md`](HARBOR_NOTES.md); the evidence for the submitted click run
+is in [`EVIDENCE.md`](../EVIDENCE.md), and for the zod run in
+[`EVIDENCE_ZOD.md`](../EVIDENCE_ZOD.md).
 
 ## 1. Problem and approach
 
@@ -115,8 +116,10 @@ The full list, with dates and reasons, is in `DECISIONS.md`. The main ones:
   - the tamper attempt (G6);
   - prompt wording.
 
-  The profile picks the language. The zod tasks were made with no change to pipeline code
-  after the click run, only `profiles/zod.yaml`.
+  The profile picks the language. Adding zod needed this layer (TypeScript and vitest) and two
+  repository-agnostic gate fixes the zod run exposed (G10 base names, G12 upstream fallback).
+  One commit of `taskforge/` produces both repositories' tasks: `make reproduce` regenerates
+  the 5 click tasks and the 2 zod tasks byte for byte from it, and only the profile differs.
 - **No hand edits.** Generated tasks are never edited by hand. `MANUAL_FIXES.md` exists to
   disclose any hand edit; for the submitted run it lists none.
 
@@ -236,6 +239,18 @@ Three tasks failed G10 in their first round (a test used a name the instruction 
 state). They were sent back once and accepted in round 2. That is the feedback loop working as
 designed.
 
+Results of the zod run (details in `EVIDENCE_ZOD.md`):
+
+- 2 tasks, both nop 0.0 and oracle 1.0, repeats identical;
+- mutation scores 0.85 and 0.8;
+- all 6 decoys caught, scoring 0.39 to 0.98;
+- 0 feature tests passing upstream.
+
+One task was sent back once by G13 (a new Biome finding) and accepted in round 2. One
+candidate was rejected because its implementation and tests still disagreed after 3 rounds.
+Upstream zod `main` has moved to another package manager, so G12 ran the feature tests on
+upstream's source files over the base dependencies (recorded in `upstream.json`).
+
 ## 6. Reused components
 
 | Component | Use |
@@ -316,7 +331,7 @@ Submitted run `click-8.5.1-r3` (from `runs/click-8.5.1-r3/manifest.json`):
 | Wall time, whole run (5 accepted tasks) | 49 minutes |
 | Time per task (spec to accepted, including the gauntlet) | 2 to 14 minutes |
 | `make reproduce` on a fresh clone (no keys) | 12 seconds |
-| `make validate` on a fresh clone | about 5 minutes for all 5 tasks (image builds plus 10 Harbor trials) |
+| `make validate` on a fresh clone | about 10 minutes for all 7 tasks (image builds plus 14 Harbor trials) |
 
 The whole build, including development runs, stayed under the $50 budget. The budget stop
 means a run can't exceed `TASKFORGE_BUDGET_USD`.

@@ -1,0 +1,10 @@
+{
+  "data": {
+    "head": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+    "image": "taskforge-env/zod:e0163d228aef5002"
+  },
+  "detail": "HEAD in the task image is e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+  "gate": "G1",
+  "passed": true,
+  "required": true
+}
