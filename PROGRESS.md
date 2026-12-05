@@ -1,12 +1,12 @@
 # Progress
 
-Current: bootstrap (next: F01 on `feat/f01-foundation`)
+Current: F02 on `feat/f02-intake` (next)
 
 ## Functionality backlog
 
 Submission build (F01–F17, merge by 6 Dec 2026, 6:00 PM IST):
 
-- [ ] F01 Repo layout, package, CLI skeleton, Makefile gate, CI, pipeline Dockerfile and compose (`feat/f01-foundation`)
+- [x] F01 Repo layout, package, CLI skeleton, Makefile gate, CI, pipeline Dockerfile and compose (`feat/f01-foundation`)
 - [ ] F02 Repository profile format and schema, click profile, intake (`feat/f02-intake`)
 - [ ] F03 Capability map (`feat/f03-capability-map`)
 - [ ] F04 Model layer: backends, record/replay cache, structured output, budget (`feat/f04-model-layer`)

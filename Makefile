@@ -1,0 +1,43 @@
+# TaskForge make targets. `make check` is the local quality gate.
+SHELL := /bin/bash
+VENV ?= .venv
+PY := $(VENV)/bin/python
+RUN_ID ?= click-8.5.1-r1
+
+.PHONY: help install check lint format-check typecheck test fmt e2e
+
+help:
+	@echo "make install       create .venv and install TaskForge with dev and harbor extras"
+	@echo "make check         ruff lint, ruff format check, mypy strict, pytest (no Docker)"
+	@echo "make e2e           Docker-marked end-to-end tests (needs Docker running)"
+	@echo "make fmt           apply ruff formatting and safe fixes"
+
+$(PY):
+	@if command -v uv >/dev/null 2>&1; then uv venv --python 3.12 $(VENV); \
+	else python3 -m venv $(VENV); fi
+
+install: $(PY)
+	@if command -v uv >/dev/null 2>&1; then uv pip install --python $(PY) -q -e ".[dev,harbor]"; \
+	else $(PY) -m pip install -q -e ".[dev,harbor]"; fi
+
+check: lint format-check typecheck test
+
+lint:
+	$(PY) -m ruff check .
+
+format-check:
+	$(PY) -m ruff format --check .
+
+typecheck:
+	$(PY) -m mypy
+
+test:
+	$(PY) -m pytest -q
+
+fmt:
+	$(PY) -m ruff check --fix .
+	$(PY) -m ruff format .
+
+e2e:
+	@docker info >/dev/null 2>&1 || { echo "Docker is not running"; exit 1; }
+	$(PY) -m pytest -q -m docker tests

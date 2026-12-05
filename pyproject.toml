@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "taskforge"
+version = "0.1.0"
+description = "A verified coding task factory: real repository in, validated Harbor feature tasks out."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Sandeep Sakilam" }]
+dependencies = [
+    "click>=8.1",
+    "pydantic>=2.7",
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
+    "jsonschema>=4.21",
+    "anthropic>=0.40",
+    "unidiff>=0.7.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.8.6",
+    "mypy==1.14.1",
+    "pytest>=8.3",
+    "types-PyYAML",
+    "types-jsonschema",
+]
+harbor = ["harbor==0.25.*"]
+deck = ["python-pptx>=1.0"]
+
+[project.scripts]
+taskforge = "taskforge.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["taskforge"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["tests/fixtures", "tasks", "runs", "cache", "work", "taskforge/templates"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["taskforge"]
+exclude = ["taskforge/templates/"]
+
+[[tool.mypy.overrides]]
+module = ["unidiff.*", "harbor.*", "pptx.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "docker: needs a running Docker daemon (run with `make e2e`)",
+]
+addopts = "-m 'not docker'"
