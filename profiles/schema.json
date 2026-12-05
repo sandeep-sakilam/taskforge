@@ -1,0 +1,368 @@
+{
+  "$defs": {
+    "ChangeKind": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "ChangeKind",
+      "type": "object"
+    },
+    "EnvironmentSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "base_image": {
+          "description": "Docker base image name and tag.",
+          "title": "Base Image",
+          "type": "string"
+        },
+        "base_image_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Base Image Digest",
+          "type": "string"
+        },
+        "install_commands": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Install Commands",
+          "type": "array"
+        },
+        "system_packages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "System Packages",
+          "type": "array"
+        },
+        "workdir": {
+          "default": "/app",
+          "title": "Workdir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "base_image",
+        "base_image_digest",
+        "install_commands"
+      ],
+      "title": "EnvironmentSpec",
+      "type": "object"
+    },
+    "Family": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ],
+      "title": "Family",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_source_lines": {
+          "default": 400,
+          "title": "Max Source Lines",
+          "type": "integer"
+        },
+        "min_source_lines": {
+          "default": 5,
+          "title": "Min Source Lines",
+          "type": "integer"
+        }
+      },
+      "title": "Limits",
+      "type": "object"
+    },
+    "MutationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": [
+            "python-ast",
+            "token"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "max_mutants": {
+          "default": 40,
+          "minimum": 1,
+          "title": "Max Mutants",
+          "type": "integer"
+        },
+        "min_score": {
+          "default": 0.8,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Score",
+          "type": "number"
+        },
+        "operators": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Operators",
+          "type": "array"
+        }
+      },
+      "required": [
+        "adapter",
+        "operators"
+      ],
+      "title": "MutationSpec",
+      "type": "object"
+    },
+    "TestSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": [
+            "pytest",
+            "vitest"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "baseline_runs": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Baseline Runs",
+          "type": "integer"
+        },
+        "feature_test_file": {
+          "title": "Feature Test File",
+          "type": "string"
+        },
+        "pytest_ini": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pytest Ini"
+        },
+        "restore_paths": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Restore Paths",
+          "type": "array"
+        },
+        "suite_paths": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Suite Paths",
+          "type": "array"
+        },
+        "test_id_format": {
+          "title": "Test Id Format",
+          "type": "string"
+        },
+        "timeout_sec": {
+          "default": 900,
+          "minimum": 60,
+          "title": "Timeout Sec",
+          "type": "integer"
+        },
+        "vitest_config": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vitest Config"
+        }
+      },
+      "required": [
+        "adapter",
+        "test_id_format",
+        "suite_paths",
+        "feature_test_file",
+        "restore_paths"
+      ],
+      "title": "TestSpec",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "base_commit": {
+      "pattern": "^[0-9a-f]{40}$",
+      "title": "Base Commit",
+      "type": "string"
+    },
+    "base_ref": {
+      "title": "Base Ref",
+      "type": "string"
+    },
+    "change_kinds": {
+      "items": {
+        "$ref": "#/$defs/ChangeKind"
+      },
+      "minItems": 4,
+      "title": "Change Kinds",
+      "type": "array"
+    },
+    "changelog_file": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Changelog File"
+    },
+    "docs_globs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Docs Globs",
+      "type": "array"
+    },
+    "environment": {
+      "$ref": "#/$defs/EnvironmentSpec"
+    },
+    "feature_families": {
+      "items": {
+        "$ref": "#/$defs/Family"
+      },
+      "minItems": 5,
+      "title": "Feature Families",
+      "type": "array"
+    },
+    "forbidden_paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Forbidden Paths",
+      "type": "array"
+    },
+    "language": {
+      "enum": [
+        "python",
+        "typescript",
+        "cpp"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "license": {
+      "title": "License",
+      "type": "string"
+    },
+    "limits": {
+      "$ref": "#/$defs/Limits"
+    },
+    "mutation": {
+      "$ref": "#/$defs/MutationSpec"
+    },
+    "name": {
+      "pattern": "^[a-z0-9-]+$",
+      "title": "Name",
+      "type": "string"
+    },
+    "package_dirs": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Package Dirs",
+      "type": "array"
+    },
+    "public_package": {
+      "title": "Public Package",
+      "type": "string"
+    },
+    "repo_url": {
+      "title": "Repo Url",
+      "type": "string"
+    },
+    "source_globs": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Source Globs",
+      "type": "array"
+    },
+    "style_notes": {
+      "title": "Style Notes",
+      "type": "string"
+    },
+    "test": {
+      "$ref": "#/$defs/TestSpec"
+    },
+    "upstream_branch": {
+      "default": "main",
+      "title": "Upstream Branch",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "repo_url",
+    "base_ref",
+    "base_commit",
+    "license",
+    "language",
+    "environment",
+    "test",
+    "source_globs",
+    "package_dirs",
+    "public_package",
+    "style_notes",
+    "feature_families",
+    "change_kinds",
+    "mutation"
+  ],
+  "title": "TaskForge repository profile",
+  "type": "object"
+}

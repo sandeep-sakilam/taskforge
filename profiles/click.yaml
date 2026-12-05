@@ -1,0 +1,133 @@
+# Repository profile for pallets/click. Everything specific to the repository lives here;
+# the pipeline code stays generic. Validated against profiles/schema.json.
+name: click
+repo_url: https://github.com/pallets/click
+base_ref: "8.5.1"
+base_commit: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+upstream_branch: main
+license: BSD-3-Clause
+language: python
+
+environment:
+  base_image: python:3.12-slim
+  base_image_digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+  # `less` is needed by the pager tests (test_echo_via_pager).
+  system_packages: [git, less]
+  workdir: /app
+  install_commands:
+    - pip install --no-cache-dir -e .
+    # pytest pinned to the version in the repository's uv.lock at the base commit.
+    - pip install --no-cache-dir pytest==9.0.2
+
+test:
+  adapter: pytest
+  test_id_format: "pytest node id relative to the repository root: tests/<path>.py::[<Class>::]<name>[<params>]"
+  suite_paths: [tests]
+  feature_test_file: tests/test_taskforge_feature.py
+  restore_paths: [tests]
+  # Fixed pytest configuration used for every run (intake, gates and the task's test.sh), so
+  # changes an agent makes to pyproject.toml can't change what runs. Mirrors the repository's
+  # own [tool.pytest.ini_options] at the base commit.
+  pytest_ini: |
+    [pytest]
+    testpaths = tests
+    filterwarnings =
+        error
+    markers =
+        stress: high-iteration stress tests for race conditions
+    addopts = -m "not stress"
+  baseline_runs: 3
+  timeout_sec: 900
+
+source_globs: ["src/click/**/*.py"]
+docs_globs: ["docs/**/*.md", "docs/**/*.rst"]
+changelog_file: CHANGES.md
+forbidden_paths:
+  - "tests/**"
+  - "pyproject.toml"
+  - "uv.lock"
+  - ".github/**"
+  - ".pre-commit-config.yaml"
+  - "tox.ini"
+  - "setup.cfg"
+  - "conftest.py"
+package_dirs: [src/click]
+public_package: click
+
+style_notes: |
+  - Python 3.10+ syntax; the code base uses `from __future__ import annotations` and `typing as t`
+    (e.g. `t.Any`, `t.Callable`), with full type hints on public functions.
+  - Docstrings are reStructuredText: `:param name: ...` lines, and `.. versionadded:: 8.6`
+    / `.. versionchanged:: 8.6` directives for new or changed behaviour.
+  - User-facing messages go through gettext: `_("Invalid value.")` with `ngettext` for plurals,
+    and `.format()` placeholders rather than f-strings inside `_()`.
+  - Errors shown to the user are raised as `click.UsageError`, `click.BadParameter`,
+    `click.BadOptionUsage`, `click.BadArgumentUsage` or `click.ClickException` subclasses; `fail()`
+    on a ParamType raises BadParameter.
+  - New public names are exported from `click/__init__.py` in alphabetical blocks and documented
+    in `docs/api.md`.
+  - The changelog is `CHANGES.md`: a `## Version X.Y.Z` section with `Unreleased` for pending work
+    and one bullet per change, using `{class}` / `{meth}` / `{func}` roles for API names.
+  - Formatting is ruff (line length 88), imports sorted, no unused names.
+
+feature_families:
+  - id: option-argument-semantics
+    name: Option and argument semantics
+    description: Rules between parameters, new parameter behaviours.
+  - id: parameter-types
+    name: Parameter types and conversion
+    description: A new built-in type, or a new option on an existing type.
+  - id: validation-errors
+    name: Validation and error reporting
+    description: Richer error messages, suggestions, aggregated errors.
+  - id: help-usage
+    name: Help and usage output
+    description: New help layout features, grouping, extra metadata in help.
+  - id: context-lifecycle
+    name: Context, callbacks and lifecycle
+    description: New hooks, new context settings, resource handling.
+  - id: defaults-value-sources
+    name: Defaults and value sources
+    description: Environment variables, default maps, value-source reporting.
+  - id: groups-dispatch
+    name: Command groups and dispatch
+    description: Aliases, chaining behaviour, lookup rules.
+  - id: shell-completion
+    name: Shell completion
+    description: New completion behaviour for types or shells.
+  - id: testing-utilities
+    name: Testing utilities
+    description: New CliRunner capabilities and result inspection.
+  - id: terminal-ui
+    name: Terminal UI
+    description: Prompts, confirmation, progress and styling helpers.
+
+change_kinds:
+  - id: new-parameter
+    name: A new parameter on an existing public API
+  - id: new-class
+    name: A new public class or type
+  - id: new-helper
+    name: A new decorator or helper function
+  - id: opt-in-behaviour
+    name: An opt-in behaviour change behind a flag or setting
+  - id: component-interaction
+    name: A new interaction between two existing components
+
+mutation:
+  adapter: python-ast
+  operators:
+    - compare-flip
+    - boolop-swap
+    - constant-change
+    - boundary-shift
+    - negate-condition
+    - delete-statement
+    - drop-raise
+    - return-none
+  max_mutants: 40
+  min_score: 0.8
+
+limits:
+  max_source_lines: 400
+  min_source_lines: 5
