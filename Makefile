@@ -20,8 +20,8 @@ $(PY):
 	else python3 -m venv $(VENV); fi
 
 install: $(PY)
-	@if command -v uv >/dev/null 2>&1; then uv pip install --python $(PY) -q -e ".[dev,harbor]"; \
-	else $(PY) -m pip install -q -e ".[dev,harbor]"; fi
+	@if command -v uv >/dev/null 2>&1; then uv pip install --python $(PY) -q -e ".[dev,harbor,deck]"; \
+	else $(PY) -m pip install -q -e ".[dev,harbor,deck]"; fi
 	@touch $(VENV)/.installed
 
 $(VENV)/.installed: pyproject.toml | $(PY)
