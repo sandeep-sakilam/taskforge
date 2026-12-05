@@ -4,12 +4,14 @@ VENV ?= .venv
 PY := $(VENV)/bin/python
 RUN_ID ?= click-8.5.1-r1
 
-.PHONY: help install check lint format-check typecheck test fmt e2e
+.PHONY: help install check lint format-check typecheck test fmt e2e validate reproduce
 
 help:
 	@echo "make install       create .venv and install TaskForge with dev and harbor extras"
 	@echo "make check         ruff lint, ruff format check, mypy strict, pytest (no Docker)"
 	@echo "make e2e           Docker-marked end-to-end tests (needs Docker running)"
+	@echo "make reproduce     regenerate tasks/ from the recorded runs and compare (no keys)"
+	@echo "make validate      organiser nop/oracle Harbor runs on every task in tasks/ (Docker)"
 	@echo "make fmt           apply ruff formatting and safe fixes"
 
 $(PY):
@@ -19,6 +21,10 @@ $(PY):
 install: $(PY)
 	@if command -v uv >/dev/null 2>&1; then uv pip install --python $(PY) -q -e ".[dev,harbor]"; \
 	else $(PY) -m pip install -q -e ".[dev,harbor]"; fi
+	@touch $(VENV)/.installed
+
+$(VENV)/.installed: pyproject.toml | $(PY)
+	@$(MAKE) --no-print-directory install
 
 check: lint format-check typecheck test
 
@@ -41,3 +47,10 @@ fmt:
 e2e:
 	@docker info >/dev/null 2>&1 || { echo "Docker is not running"; exit 1; }
 	$(PY) -m pytest -q -m docker tests
+
+reproduce: $(VENV)/.installed
+	$(PY) -m taskforge reproduce
+
+validate: $(VENV)/.installed
+	@docker info >/dev/null 2>&1 || { echo "Docker is not running"; exit 1; }
+	$(PY) -m taskforge validate

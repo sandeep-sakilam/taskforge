@@ -1,6 +1,6 @@
 # Progress
 
-Current: F09 on `feat/f09-packager` (next)
+Current: F10 on `feat/f10-gauntlet-core` (next)
 
 ## Functionality backlog
 
@@ -14,7 +14,7 @@ Submission build (F01–F17, merge by 6 Dec 2026, 6:00 PM IST):
 - [x] F06 Feature spec model and `instruction.md` renderer (`feat/f06-feature-spec`)
 - [x] F07 Implementer agent loop and guard rails (`feat/f07-implementer`)
 - [x] F08 Blind test writer and grader (`feat/f08-test-writer`)
-- [ ] F09 Harbor packager; `make validate` (`feat/f09-packager`)
+- [x] F09 Harbor packager; `make validate` (`feat/f09-packager`)
 - [ ] F10 Gauntlet part 1: nop/oracle, repeats, tamper, network-off, reconciliation (`feat/f10-gauntlet-core`)
 - [ ] F11 Gauntlet part 2: mutation testing and strengthening (`feat/f11-mutation`)
 - [ ] F12 Gauntlet part 3: decoys, traceability, leak and upstream-absence checks (`feat/f12-adversarial`)
