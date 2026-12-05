@@ -1,0 +1,21 @@
+# Task description the agent saw
+
+{{ instruction }}
+
+# Hidden tests that failed ({{ failing | length }} of {{ total }} feature tests{% if regressions %}; {{ regressions }} regression tests also failed{% endif %})
+
+```{{ fence }}
+{{ failing_sources }}
+```
+
+# The agent's change
+
+```diff
+{{ patch }}
+```
+
+# Verifier log (tail)
+
+```
+{{ log }}
+```

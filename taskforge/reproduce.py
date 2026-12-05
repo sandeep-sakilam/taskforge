@@ -11,6 +11,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from taskforge.hashing import read_json
 from taskforge.package import assemble_inputs, write_task
 from taskforge.profile import load_profile
 from taskforge.repo import ensure_clone
@@ -60,7 +61,6 @@ def reproduce_task(task_dir: Path, root: Path) -> ReproResult:
     profile = load_profile(profile_path)
     run_dir = root / "runs" / meta["run_id"]
     inputs = assemble_inputs(run_dir, profile, meta["task_id"])
-    inputs.difficulty = meta.get("difficulty", inputs.difficulty)
     with tempfile.TemporaryDirectory(prefix="tfrepro-") as tmp:
         dest = Path(tmp) / task_dir.name
         repo_dir = None
@@ -120,6 +120,9 @@ def replay_run(
         run_dir.mkdir(parents=True)
         # The upstream head is a recorded fact of the run, not something to look up again.
         shutil.copyfile(committed / "upstream.json", run_dir / "upstream.json")
+        # So is its difficulty calibration (G14), which packaging reads.
+        if (committed / "calibration.json").is_file():
+            shutil.copyfile(committed / "calibration.json", run_dir / "calibration.json")
         settings = load_settings(root=scratch, backend="replay")
         ctx = RunContext.create(profile_path, run_id, settings, "replay")
         ctx.recorded_evidence = task_dirs[0].parent
@@ -172,3 +175,93 @@ def prune_cache(cache_dir: Path, llm_keys: set[str], exec_keys: set[str]) -> tup
                 path.unlink()
                 removed[i] += 1
     return removed[0], removed[1]
+
+
+@dataclass
+class CalibrationReplay:
+    run_id: str
+    attempts: int
+    differences: list[str]
+    llm_keys: frozenset[str] = frozenset()
+    exec_keys: frozenset[str] = frozenset()
+
+    @property
+    def ok(self) -> bool:
+        return not self.differences
+
+
+def replay_calibration(root: Path, run_id: str, task_dirs: list[Path]) -> CalibrationReplay:
+    """Re-run every recorded calibration attempt (solver and triage) from the recorded model
+    calls and containers, and compare the patches and verdicts with the recorded ones. The
+    Harbor grading of each patch is recorded and is not re-run (`make validate` covers
+    Harbor)."""
+    from taskforge.calibration import (
+        calibration_client,
+        calibration_dir,
+        load_calibration,
+        solve,
+        task_id_of,
+        triage,
+    )
+    from taskforge.config import load_settings
+    from taskforge.context import RunContext
+
+    committed = root / "runs" / run_id
+    recorded = load_calibration(committed).get("tasks", {})
+    by_id = {task_id_of(t): t for t in task_dirs}
+    meta = tomllib.loads((task_dirs[0] / "task.toml").read_text(encoding="utf-8"))["metadata"]
+    diffs: list[str] = []
+    count = 0
+    with tempfile.TemporaryDirectory(prefix="tfcalib-replay-") as tmp:
+        scratch = Path(tmp)
+        (scratch / "profiles").mkdir()
+        profile_src = root / "profiles" / f"{meta['profile']}.yaml"
+        profile_path = scratch / "profiles" / profile_src.name
+        shutil.copyfile(profile_src, profile_path)
+        (scratch / "cache").symlink_to((root / "cache").resolve(), target_is_directory=True)
+        (scratch / "runs" / run_id).mkdir(parents=True)
+        settings = load_settings(root=scratch, backend="replay")
+        ctx = RunContext.create(profile_path, run_id, settings, "replay")
+        client = calibration_client(ctx)
+        for task_id, entry in sorted(recorded.items()):
+            task_dir = by_id.get(task_id)
+            if task_dir is None:
+                continue
+            folder = calibration_dir(committed) / task_id
+            for attempt in range(1, int(entry["k"]) + 1):
+                count += 1
+                record = read_json(folder / f"attempt{attempt}.json")
+                want = (folder / f"attempt{attempt}.patch").read_text(encoding="utf-8")
+                try:
+                    patch, _ = solve(ctx, client, task_dir, attempt)
+                    if patch != want:
+                        diffs.append(f"{task_id} attempt {attempt}: patch differs")
+                        continue
+                    if "triage" in record:
+                        graded = {
+                            "grading": {
+                                "fail_to_pass": {
+                                    t: (
+                                        "failed"
+                                        if t in record["failing_feature_tests"]
+                                        else "passed"
+                                    )
+                                    for t in record["fail_to_pass_ids"]
+                                },
+                                "pass_to_pass_failed": record["pass_to_pass_failed"],
+                            },
+                            "pass_to_pass_failed_count": record["pass_to_pass_failed_count"],
+                        }
+                        log = (folder / f"attempt{attempt}.log").read_text(encoding="utf-8")
+                        verdict = triage(ctx, client, task_dir, attempt, patch, graded, log)
+                        if verdict.model_dump() != record["triage"]:
+                            diffs.append(f"{task_id} attempt {attempt}: triage differs")
+                except Exception as exc:  # report, never crash the comparison
+                    diffs.append(f"{task_id} attempt {attempt}: {type(exc).__name__}: {exc}")
+        return CalibrationReplay(
+            run_id,
+            count,
+            diffs,
+            frozenset(client.cache.used_keys),
+            frozenset(ctx.executor.used_keys),
+        )

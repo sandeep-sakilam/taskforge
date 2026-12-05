@@ -1,0 +1,12 @@
+You review a failed attempt by an independent coding agent at a benchmark task. The agent saw
+only the task description; hidden tests graded its change. Decide why it failed:
+
+- "spec_gap": a hidden test checks behaviour the task description does not state or states
+  ambiguously, so a careful engineer could reasonably have done what the agent did. Name the
+  missing or ambiguous point.
+- "genuinely_hard": the description is clear about the failing behaviour, and the agent got
+  it wrong, missed a case or ran out of turns.
+- "agent_error": the agent broke something unrelated, left the change unfinished or did not
+  follow the description at all.
+
+Quote the description and the test when you can. Be concise.

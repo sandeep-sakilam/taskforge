@@ -6,10 +6,11 @@ import json
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from taskforge import __version__
 from taskforge.environment import make_bundle, render_dockerfile, render_template, uses_bundle
-from taskforge.hashing import read_json
+from taskforge.hashing import read_json, write_json
 from taskforge.intake import load_baseline
 from taskforge.profile import Profile
 from taskforge.spec import FeatureSpec, load_spec, render_instruction, spec_dir
@@ -26,6 +27,8 @@ class TaskInputs:
     pass_to_pass: list[str]
     run_id: str
     difficulty: str = "not yet calibrated"
+    # The recorded calibration of this task (runs/<run>/calibration.json), if any.
+    calibration: dict[str, Any] | None = None
 
 
 def task_slug(task_id: str) -> str:
@@ -73,6 +76,9 @@ def assemble_inputs(run_dir: Path, profile: Profile, task_id: str) -> TaskInputs
     f2p = [t for t in feature if at_base[t] != "passed"]
     kept = [t for t in feature if at_base[t] == "passed"]
     baseline = load_baseline(run_dir)
+    from taskforge.calibration import load_calibration
+
+    calibration = load_calibration(run_dir).get("tasks", {}).get(task_id)
     return TaskInputs(
         spec=spec,
         patch=patch,
@@ -80,6 +86,8 @@ def assemble_inputs(run_dir: Path, profile: Profile, task_id: str) -> TaskInputs
         fail_to_pass=f2p,
         pass_to_pass=[*baseline["regression"], *kept],
         run_id=run_dir.name,
+        difficulty=calibration["difficulty"] if calibration else "not yet calibrated",
+        calibration=calibration,
     )
 
 
@@ -127,6 +135,7 @@ def write_task(
             family=spec.family,
             change_kind=spec.change_kind,
             difficulty=inputs.difficulty,
+            calibration=inputs.calibration,
             n_f2p=len(inputs.fail_to_pass),
             n_p2p=len(inputs.pass_to_pass),
             verifier_timeout=max(1800, profile.test.timeout_sec + 300),
@@ -156,4 +165,8 @@ def write_task(
     (tests / "pass_to_pass.json").write_text(_json_list(inputs.pass_to_pass), encoding="utf-8")
     if not keep_evidence:
         evidence.mkdir()
+    if inputs.calibration:
+        from taskforge.calibration import g14_record
+
+        write_json(evidence / "G14.json", g14_record(inputs.calibration))
     return dest

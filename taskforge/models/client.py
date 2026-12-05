@@ -41,6 +41,7 @@ DEFAULT_ROLES: dict[str, tuple[str, str]] = {
     "duplicate_judge": ("claude-sonnet-5-5", "low"),
     "filter": ("claude-sonnet-5-5", "low"),
     "independent_solver": ("claude-sonnet-5-5", "medium"),
+    "triage": ("claude-sonnet-5-5", "low"),
 }
 
 
@@ -200,6 +201,11 @@ def make_client(
         tracker=CostTracker(
             settings.budget_usd,
             ledger_path,
-            other_ledgers=sorted((settings.root / "runs").glob("*/cost.json")),
+            other_ledgers=sorted(
+                [
+                    *(settings.root / "runs").glob("*/cost.json"),
+                    *(settings.root / "runs").glob("*/calibration/cost.json"),
+                ]
+            ),
         ),
     )
