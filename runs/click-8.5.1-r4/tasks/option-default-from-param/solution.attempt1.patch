@@ -1,0 +1,315 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..93b0311 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,13 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the `default_from_param` argument to {class}`Option`. If the option gets
++  no value from the command line, an environment variable or the `default_map`,
++  it uses the processed value of the named parameter of the same command, which
++  is always processed first. The value goes through the option's own type and
++  callback, and its source is {attr}`ParameterSource.DEFAULT`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/click-concepts.md b/docs/click-concepts.md
+index 3e91ab4..329767f 100644
+--- a/docs/click-concepts.md
++++ b/docs/click-concepts.md
+@@ -32,7 +32,7 @@ provides the arguments to the script; if there is an option called `--foo`
+ and an option called `--bar` and the user calls it as `--bar --foo`, then
+ the callback for `bar` will fire before the one for `foo`.
+ 
+-There are three exceptions to this rule which are important to know:
++There are four exceptions to this rule which are important to know:
+ 
+ Eagerness:
+ >    An option can be set to be "eager".  All eager parameters are
+@@ -64,5 +64,11 @@ Missing parameters:
+ >    their callbacks at the very end which makes it possible for them to
+ >    default to values from a parameter that came before.
+ 
++Default from another parameter:
++>    If an option sets `default_from_param`, the parameter it names is
++>    always processed before it, whatever the order on the command line,
++>    the declaration order or eagerness. See
++>    [Default From Another Parameter](options.md#default-from-another-parameter).
++
+ Most of the time you do not need to be concerned about any of this,
+ but it is important to know how it works for some advanced cases.
+diff --git a/docs/options.md b/docs/options.md
+index df78abb..56c7b8e 100644
+--- a/docs/options.md
++++ b/docs/options.md
+@@ -142,6 +142,48 @@ the type.
+     invoke(dots, args=['--help'])
+ ```
+ 
++## Default From Another Parameter
++
++```{versionadded} 8.6
++```
++
++An option can default to the value of another parameter of the same command
++with `default_from_param`. Pass the parameter's name, as used in `ctx.params`
++and as the keyword argument of the function (for example `"input_dir"`, not
++`"--input-dir"`).
++
++```{eval-rst}
++.. click:example::
++
++    @click.command()
++    @click.option("--output-dir", default_from_param="input_dir")
++    @click.option("--input-dir", default=".")
++    def copy(output_dir, input_dir):
++        click.echo(f"{input_dir} -> {output_dir}")
++
++.. click:run::
++
++    invoke(copy, args=["--input-dir", "src"])
++    invoke(copy, args=["--input-dir", "src", "--output-dir", "build"])
++```
++
++The other parameter's value is used only if the option gets no value from the
++command line, an environment variable or the context's `default_map`. It is
++the other parameter's final value, after its own type conversion and callback.
++It is then treated like a default of the option: it goes through the option's
++own type conversion, required check and callback, and
++{meth}`Context.get_parameter_source` reports {attr}`ParameterSource.DEFAULT`.
++If the other parameter's value is `None`, the option's own `default` is used
++instead.
++
++The named parameter is always processed before the option that names it,
++whatever the declaration order, command-line order or `is_eager` setting.
++
++A {exc}`TypeError` is raised when the command parses its arguments if the name
++matches no exposed parameter of the command, or if the references form a cycle.
++`default_from_param` can't be combined with `prompt`. The help text doesn't
++mention the dependency; `[default: ...]` only shows the option's own `default`.
++
+ ## Multi Value Options
+ 
+ To make an option take multiple values, pass in `nargs`. Note you may pass in
+@@ -615,7 +657,10 @@ sources, in order of decreasing precedence:
+    ({attr}`ParameterSource.ENVIRONMENT`),
+ 3. **`default_map` entry** matching the parameter name on the active {class}`Context`
+    ({attr}`ParameterSource.DEFAULT_MAP`),
+-4. **parameter default** ({attr}`ParameterSource.DEFAULT`).
++4. **parameter default** ({attr}`ParameterSource.DEFAULT`). If the option sets
++   `default_from_param`, the named parameter's value is used first, and the
++   option's own `default` only if that value is `None`. See
++   [Default From Another Parameter](#default-from-another-parameter).
+ 
+ The first source that produces a value wins. Environment variables and
+ `default_map` entries set to `Sentinel.UNSET` are skipped, so they fall through
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..839a5d8 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -171,6 +171,88 @@ def iter_params_for_processing(
+     return sorted(declaration_order, key=sort_key)
+ 
+ 
++def _default_from_param_dependencies(
++    params: cabc.Sequence[Parameter],
++) -> dict[int, list[Parameter]]:
++    """Map the ``id`` of each option that sets ``default_from_param`` to the
++    parameters it depends on, in ``params`` order.
++
++    Raises :exc:`TypeError` if a name matches no exposed parameter, or if the
++    references form a cycle.
++    """
++    dependencies: dict[int, list[Parameter]] = {}
++
++    for param in params:
++        if not isinstance(param, Option) or param.default_from_param is None:
++            continue
++
++        name = param.default_from_param
++        targets = [p for p in params if p.expose_value and p.name == name]
++
++        if not targets:
++            raise TypeError(
++                f"Option '{param.name}' sets default_from_param='{name}', but no"
++                f" parameter named '{name}' exists on the command."
++            )
++
++        dependencies[id(param)] = targets
++
++    for param in params:
++        if id(param) not in dependencies:
++            continue
++
++        # Look for a path from this option's dependencies back to itself.
++        seen: set[int] = set()
++        stack = list(dependencies[id(param)])
++
++        while stack:
++            current = stack.pop()
++
++            if current is param:
++                raise TypeError(
++                    "Circular default_from_param reference involving option"
++                    f" '{param.name}'."
++                )
++
++            if id(current) in seen:
++                continue
++
++            seen.add(id(current))
++            stack.extend(dependencies.get(id(current), ()))
++
++    return dependencies
++
++
++def _order_by_dependencies(
++    order: cabc.Sequence[Parameter], dependencies: dict[int, list[Parameter]]
++) -> list[Parameter]:
++    """Reorder ``order`` so that every parameter named by an option's
++    ``default_from_param`` is processed before that option. Parameters not
++    involved keep their relative order. ``dependencies`` must be acyclic.
++    """
++    position = {id(param): index for index, param in enumerate(order)}
++    result: list[Parameter] = []
++    visited: set[int] = set()
++
++    def visit(param: Parameter) -> None:
++        if id(param) in visited:
++            return
++
++        visited.add(id(param))
++
++        for dependency in sorted(
++            dependencies.get(id(param), ()), key=lambda p: position[id(p)]
++        ):
++            visit(dependency)
++
++        result.append(param)
++
++    for param in order:
++        visit(param)
++
++    return result
++
++
+ class ParameterSource(enum.IntEnum):
+     """This is an :class:`~enum.IntEnum` that indicates the source of a
+     parameter's value.
+@@ -1368,10 +1450,16 @@ class Command:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
++        params = self.get_params(ctx)
++        dependencies = _default_from_param_dependencies(params)
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
++        processing_order = iter_params_for_processing(param_order, params)
++
++        if dependencies:
++            processing_order = _order_by_dependencies(processing_order, dependencies)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        for param in processing_order:
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+@@ -2512,6 +2600,14 @@ class Parameter(ABC):
+ 
+         return value
+ 
++    def _consume_default(self, ctx: Context) -> t.Any:
++        """Return the value used by :meth:`consume_value` when no other source
++        provided one. Defaults to :meth:`get_default`.
++
++        :meta private:
++        """
++        return self.get_default(ctx)
++
+     @abstractmethod
+     def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None: ...
+ 
+@@ -2556,7 +2652,7 @@ class Parameter(ABC):
+                     value = self.type.split_envvar_value(value)
+ 
+         if value is UNSET:
+-            default_value = self.get_default(ctx)
++            default_value = self._consume_default(ctx)
+             if default_value is not UNSET:
+                 value = default_value
+                 source = ParameterSource.DEFAULT
+@@ -2932,8 +3028,21 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param default_from_param: The name of another parameter of the same
++        command, as used in ``ctx.params`` (for example ``"input_dir"``, not
++        ``"--input-dir"``). If this option gets no value from the command
++        line, an environment variable or the context's ``default_map``, it
++        uses the processed value of that parameter instead of its own
++        ``default``. The value then goes through this option's type
++        conversion, required check and callback, and its source is
++        :attr:`ParameterSource.DEFAULT`. If the named parameter's value is
++        ``None``, this option's own ``default`` is used. The named parameter
++        is always processed before this option. Not valid with ``prompt``.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionadded:: 8.6
++        The ``default_from_param`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +3088,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    default_from_param: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3109,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        default_from_param: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3121,11 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        self.default_from_param = default_from_param
++
++        if default_from_param is not None and prompt:
++            raise TypeError("'default_from_param' is not valid with 'prompt'.")
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:
+@@ -3251,6 +3367,21 @@ class Option(Parameter):
+             value = value()
+         return value
+ 
++    def _consume_default(self, ctx: Context) -> t.Any:
++        """Use the processed value of the parameter named by
++        :attr:`default_from_param` if it is set, falling back to
++        :meth:`get_default` if that value is ``None``.
++
++        :meta private:
++        """
++        if self.default_from_param is not None:
++            value = ctx.params.get(self.default_from_param, UNSET)
++
++            if value is not UNSET and value is not None:
++                return value
++
++        return self.get_default(ctx)
++
+     def get_error_hint(self, ctx: Context | None) -> str:
+         result = super().get_error_hint(ctx)
+         if self.show_envvar and self.envvar:
