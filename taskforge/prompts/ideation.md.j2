@@ -39,6 +39,17 @@ Changelog on the upstream development branch (top):
 {{ upstream_changelog }}
 ```
 
+{% if prior %}
+## Already proposed by earlier runs (do not propose these again, or close variants of them)
+
+Each line is a candidate an earlier run on this same base already proposed. Explore other
+behaviour: different features, other parts of the API, not new names for the same idea.
+Reusing one of their public names or ids drops the candidate.
+{% for p in prior %}
+- {{ p.title }} (id `{{ p.id }}`; names: {{ p.new_public_names | join(", ") }})
+{% endfor %}
+
+{% endif %}
 ## Style notes
 
 {{ style_notes }}

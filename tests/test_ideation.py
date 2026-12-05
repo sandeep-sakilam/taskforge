@@ -122,3 +122,64 @@ def test_select_diverse_respects_rules_and_veto() -> None:
 def test_select_diverse_none_when_impossible() -> None:
     fps = {str(i): fp("same", f"k{i}", [f"{i}.py"], [f"n{i}"]) for i in range(6)}
     assert select_diverse(fps) is None
+
+
+def test_static_filter_drops_what_an_earlier_run_proposed() -> None:
+    prior = [{"run": "r1", "id": "Old Idea", "title": "Old", "new_public_names": ["zz_taken"]}]
+    cands = [
+        card(id="old-idea", new_public_names=["zz_fresh"]),
+        card(id="renamed", new_public_names=["zz_taken", "zz_other"]),
+        card(id="new"),
+    ]
+    kept, dropped = static_filter(cands, PROFILE, BASE_FILES, BASE_SRC, UP_SRC, prior)
+    assert [c.id for c in kept] == ["new"]
+    reasons = {d["id"]: " ".join(d["reasons"]) for d in dropped}
+    assert "earlier run" in reasons["old-idea"]
+    assert "zz_taken" in reasons["renamed"]
+
+
+def test_prior_candidates_come_from_other_runs_of_the_same_base(tmp_path: Path) -> None:
+    from taskforge.hashing import write_json
+    from taskforge.ideation import prior_candidates
+
+    def run(name: str, profile: str, commit: str) -> None:
+        d = tmp_path / "runs" / name
+        write_json(d / "manifest.json", {"profile": profile, "base_commit": commit})
+        write_json(
+            d / "ideation" / "candidates.json",
+            [{"id": f"{name}-a", "title": "A", "new_public_names": ["n"]}],
+        )
+
+    run("click-r1", "click", PROFILE.base_commit)
+    run("click-r2", "click", PROFILE.base_commit)
+    run("click-old", "click", "0" * 40)
+    run("zod-r1", "zod", PROFILE.base_commit)
+    out = prior_candidates(tmp_path, PROFILE, "click-r2")
+    assert [p["id"] for p in out] == ["click-r1-a"]
+    assert out[0]["run"] == "click-r1"
+
+
+def test_ideation_prompt_is_unchanged_without_prior_runs() -> None:
+    from taskforge.prompts import render_prompt
+
+    kw: dict[str, Any] = {
+        "count": 16,
+        "repo_url": "u",
+        "base_ref": "b",
+        "families": [],
+        "change_kinds": [],
+        "max_per_family": 2,
+        "min_lines": 10,
+        "max_lines": 200,
+        "base_changelog": "x",
+        "upstream_changelog": "y",
+        "style_notes": "s",
+        "capability_map": "c",
+    }
+    plain = render_prompt("ideation", prior=[], **kw)
+    assert "earlier runs" not in plain
+    told = render_prompt(
+        "ideation", prior=[{"id": "a", "title": "Old", "new_public_names": ["zz"]}], **kw
+    )
+    assert "- Old (id `a`; names: zz)" in told
+    assert told.replace(plain.split("## Style notes")[0], "").startswith("## Already")

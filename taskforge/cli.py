@@ -198,6 +198,11 @@ def write_tests_cmd(
 @click.option("--candidates", default=16, show_default=True, help="Ideation candidates.")
 @click.option("--no-harbor", is_flag=True, help="Read G2-G4 from evidence instead of Harbor.")
 @click.option("--publish/--no-publish", default=True, help="Copy accepted tasks to tasks/.")
+@click.option(
+    "--avoid-prior",
+    is_flag=True,
+    help="Tell ideation about earlier runs' candidates on this base and filter them out.",
+)
 def run_cmd(
     profile_path: Path,
     run_id: str,
@@ -207,13 +212,18 @@ def run_cmd(
     candidates: int,
     no_harbor: bool,
     publish: bool,
+    avoid_prior: bool,
 ) -> None:
     """Run the whole pipeline: intake to validated task packages."""
     from taskforge.context import RunContext
+    from taskforge.ideation import record_prior
     from taskforge.pipeline import publish as publish_tasks
     from taskforge.pipeline import run_pipeline
 
     ctx = RunContext.create(profile_path, run_id, load_settings(backend=backend), exec_mode)
+    if avoid_prior:
+        prior = record_prior(ctx)
+        click.echo(f"avoiding {len(prior)} candidates of earlier runs", err=True)
     summary = run_pipeline(
         ctx,
         count,
@@ -267,6 +277,26 @@ def report_cmd(profile_path: Path, run_id: str, published: bool, evidence: Path 
     click.echo(
         f"{len(data['accepted'])} accepted; report at {ctx.run_dir / 'report' / 'index.html'}"
     )
+
+
+@cli.command("stats")
+@click.argument("run_ids", nargs=-1)
+@click.option(
+    "--out",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="Write the Markdown table here (default: print it).",
+)
+def stats_cmd(run_ids: tuple[str, ...], out: Path | None) -> None:
+    """Yield and cost statistics of committed runs (all runs when none is named)."""
+    from taskforge.stats import all_stats, render_markdown
+
+    text = render_markdown(all_stats(load_settings().root, list(run_ids) or None))
+    if out is None:
+        click.echo(text, nl=False)
+    else:
+        out.write_text(text, encoding="utf-8")
+        click.echo(f"wrote {out}")
 
 
 @cli.command("package")
