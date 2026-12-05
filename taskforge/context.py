@@ -75,6 +75,10 @@ class RunContext:
         bundle_repo = self.repo_dir if uses_bundle(self.profile) else None
 
         def _build() -> None:
+            if bundle_repo is not None:
+                from taskforge.repo import ensure_clone
+
+                ensure_clone(self.profile.repo_url, bundle_repo, self.profile.base_commit)
             build_image(dockerfile, tag, extra_ca_file=extra_ca, bundle_repo=bundle_repo)
 
         self.executor.images.register(tag, _build)

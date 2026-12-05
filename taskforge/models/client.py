@@ -191,5 +191,9 @@ def make_client(
     return ModelClient(
         backend=backend or make_backend(settings),
         cache=LLMCache(settings.cache_dir),
-        tracker=CostTracker(settings.budget_usd, ledger_path),
+        tracker=CostTracker(
+            settings.budget_usd,
+            ledger_path,
+            other_ledgers=sorted((settings.root / "runs").glob("*/cost.json")),
+        ),
     )
