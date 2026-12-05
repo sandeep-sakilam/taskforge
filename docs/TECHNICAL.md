@@ -202,7 +202,8 @@ use files and names, which are the signal that two tasks are really the same cha
 ## 5. The validation gauntlet
 
 Every gate writes `evidence/G<n>.json` (pass or fail, a detail line and its data) and its logs
-into the task folder. G14 (independent solve) is diagnostic and lands in F18.
+into the task folder. G14 (independent solve) is diagnostic: it never blocks a task and runs
+after packaging with `taskforge calibrate` (F18).
 
 | Gate | Why it exists | How |
 | --- | --- | --- |
@@ -219,6 +220,7 @@ into the task folder. G14 (independent solve) is diagnostic and lands in F18.
 | G11 Leak | The instruction gives nothing away | No 20-word run and no line of 50 or more characters shared between the instruction and the patch or tests (text the spec stated before either side existed is exempt), and no test names in the instruction |
 | G12 Upstream absence | The feature is new | Build upstream `main` (hash recorded) and run the feature tests there: reject if half or more pass, flag if any pass |
 | G13 Scope | The patch looks like a real feature PR | Only source, docs and changelog; no dependency; within size limits; no new findings from the repository's own ruff config |
+| G14 Independent solve (diagnostic) | The instruction alone is enough to solve the task, and the difficulty is measured, not guessed | 3 attempts by an independent solver that sees only `instruction.md` and a clean checkout. Each attempt's diff is graded through Harbor: it becomes the solution of a temporary copy of the task, which Harbor's oracle agent applies before the task's own verifier runs. A model triages each failure as spec gap, genuinely hard or agent error. Solve rate and difficulty go into `task.toml`; details go into `evidence/G14.json` and `runs/<run>/calibration/` |
 
 Acceptance check 7 proves each defensive gate can fail
 (`tests/e2e/test_acceptance_fixture.py`, on a small fixture repository):
@@ -305,7 +307,8 @@ Roles and defaults are in `taskforge/models/client.py`; every call uses adaptive
 | Decoy writer | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | medium |
 | Duplicate judge | Claude Sonnet 5.5 | low |
 | Filter | Claude Sonnet 5.5 | low |
-| Independent solver (G14, F18) | Claude Sonnet 5.5 | medium |
+| Independent solver (G14 calibration) | Claude Sonnet 5.5 | medium |
+| Failure triage (G14 calibration) | Claude Sonnet 5.5 | low |
 
 The strongest model writes the spec, the code and the tests, because their quality decides
 whether a task survives the gauntlet. The cheaper model handles judgements and decoys.
@@ -333,7 +336,10 @@ Submitted run `click-8.5.1-r3` (from `runs/click-8.5.1-r3/manifest.json`):
 | `make reproduce` on a fresh clone (no keys) | 12 seconds |
 | `make validate` on a fresh clone | about 10 minutes for all 7 tasks (image builds plus 14 Harbor trials) |
 
-The whole build, including development runs, stayed under the $50 budget. The budget stop
+Difficulty calibration (F18), 21 attempts on the 7 tasks: $2.52 of model calls ($1.46 click,
+$1.06 zod), about $0.12 per attempt.
+
+The whole build, including development runs and calibration, stayed under the $50 budget. The budget stop
 means a run can't exceed `TASKFORGE_BUDGET_USD`.
 
 ## 10. Known limits
@@ -345,8 +351,12 @@ means a run can't exceed `TASKFORGE_BUDGET_USD`.
   threshold is 0.8, and survivors are listed in `G8.json`.
 - **Upstream absence is checked against one upstream commit** (recorded). A feature merged
   later, or sitting in an open pull request, is not covered.
-- **Difficulty is not yet calibrated.** `task.toml` says so. Calibration against real agents
-  is F18.
+- **The shipped tasks are mostly easy for a mid-tier solver.**
+  - The independent solver (Claude Sonnet 5.5, medium effort) solved 20 of 21 attempts.
+  - Six tasks are easy (3/3). `nushell-completion` is medium (2/3); its failed attempt was triaged as an agent error.
+  - No failure was triaged as a spec gap, so the instructions are complete enough to solve.
+  - Producing harder tasks (larger multi-file changes, families chosen for low solve rates) is future work that the calibration now makes measurable.
+- **Calibration uses TaskForge's own solver, not third-party agents.** Every model call must go through the model layer and its budget. Third-party Harbor agents can be run on any task with the reviewer's own keys (see the README).
 - **Judges' Docker set-up may differ.** Both host and `docker compose` ways of running are
   documented. The compose service mounts the repository at the same absolute path so Harbor's
   bind mounts resolve.

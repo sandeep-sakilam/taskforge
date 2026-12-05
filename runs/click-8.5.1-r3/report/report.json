@@ -548,6 +548,112 @@
       "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
     }
   ],
+  "calibration": {
+    "cost_usd": 1.46,
+    "failures": [
+      {
+        "attempt": 3,
+        "category": "agent_error",
+        "reason": "The agent only edited docs/shell-completion.md and never added NushellComplete to click/shell_completion.py, so every test fails with ImportError or exit code 1. The description clearly asks for the class, its registration under 'nu', and the source template.",
+        "task": "nushell-completion"
+      }
+    ],
+    "k": 3,
+    "tasks": {
+      "auto-envvar-arguments": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "auto-envvar-arguments",
+        "triage": {}
+      },
+      "mutually-exclusive-decorator": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "mutually-exclusive-decorator",
+        "triage": {}
+      },
+      "nushell-completion": {
+        "difficulty": "medium",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "solve_rate": 0.6667,
+        "solved": 2,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "nushell-completion",
+        "triage": {
+          "agent_error": 1
+        }
+      },
+      "prompt-attempt-limit": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "prompt-attempt-limit",
+        "triage": {}
+      },
+      "result-prompts-shown": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "result-prompts-shown",
+        "triage": {}
+      }
+    }
+  },
   "funnel": {
     "accepted": 5,
     "after_filter": 14,

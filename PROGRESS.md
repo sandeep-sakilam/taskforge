@@ -1,6 +1,6 @@
 # Progress
 
-Current: F18 (next)
+Current: F19 (next)
 
 ## Functionality backlog
 
@@ -26,7 +26,7 @@ Submission build (F01–F17, merge by 6 Dec 2026, 6:00 PM IST):
 
 Finale (F18–F22):
 
-- [ ] F18 Difficulty calibration (`feat/f18-calibration`)
+- [x] F18 Difficulty calibration (`feat/f18-calibration`)
 - [ ] F19 Scale run (`feat/f19-scale-run`)
 - [ ] F20 jsoncpp profile (`feat/f20-jsoncpp-profile`)
 - [ ] F21 Issue-grounded ideation (`feat/f21-issue-grounding`)
