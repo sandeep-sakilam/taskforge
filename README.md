@@ -78,8 +78,13 @@ you give it) and exits non-zero on any failure. `SKIP_VALIDATE=1` skips the Dock
    - Accepted tasks are copied to `tasks/click-8.5.1/` (`--no-publish` to skip).
    - Every model call is recorded in `cache/llm/`, so the run can be replayed later.
    - The run is resumable: running the same command again continues where it stopped.
+   - `--avoid-prior` makes a further run on the same base explore new features: the
+     candidates of earlier runs are listed in its ideation prompt and filtered out (recorded
+     in `runs/my-run/prior.json`).
+   - `taskforge stats` (or `taskforge stats --out STATS.md`) compares yield and cost across
+     the committed runs.
 
-4. Calibrate difficulty (G14).
+3. Calibrate difficulty (G14).
    - Each task gets 3 independent solver attempts. The solver sees only `instruction.md`, and Harbor grades each attempt with the task's own verifier.
    - Failed attempts are triaged.
    - The tasks are re-packaged with `difficulty` and `solve_rate` in `task.toml`.
