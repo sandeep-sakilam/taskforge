@@ -1,0 +1,118 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..7d453b2 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {class}`KeyValuePair`, a parameter type that converts `KEY=VALUE` text into a
++  `(key, value)` tuple.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..e6e6af4 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -260,6 +260,10 @@ classes and functions.
+ .. autoclass:: Tuple
+ ```
+ 
++```{eval-rst}
++.. autoclass:: KeyValuePair
++```
++
+ ```{eval-rst}
+ .. autoclass:: ParamType
+    :members:
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..3d9c0c8 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -64,6 +64,8 @@ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
++from .types import KeyValuePair as KeyValuePair
++from .types import KeyValuePairInfoDict as KeyValuePairInfoDict
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..36badda 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1308,6 +1308,70 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++class KeyValuePairInfoDict(ParamTypeInfoDict):
++    value_type: ParamTypeInfoDict
++    separator: str
++
++
++class KeyValuePair(ParamType[tuple[str, t.Any]]):
++    """Convert ``KEY<separator>VALUE`` text into a ``(key, value)`` tuple.
++
++    The text is split at the first occurrence of the separator. The key
++    stays a string, the value is converted by ``value_type``.
++
++    :param value_type: type of the value, resolved like the ``type``
++        argument of :func:`click.option`.
++    :param separator: non-empty string splitting key from value.
++
++    .. versionadded:: 8.6
++    """
++
++    def __init__(
++        self,
++        value_type: ParamType[t.Any] | t.Any | None = None,
++        separator: str = "=",
++    ) -> None:
++        if not separator:
++            raise ValueError("separator must not be empty.")
++
++        resolved = convert_type(value_type)
++
++        if resolved.is_composite:
++            raise ValueError("value_type must not be a composite type.")
++
++        self.value_type: ParamType[t.Any] = resolved
++        self.separator: str = separator
++        self.name: str = f"key{separator}value"
++
++    def to_info_dict(self) -> KeyValuePairInfoDict:
++        info = super().to_info_dict()
++        return {
++            **info,
++            "value_type": self.value_type.to_info_dict(),
++            "separator": self.separator,
++        }  # type: ignore[typeddict-item]
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[str, t.Any]:
++        if isinstance(value, (tuple, list)) and len(value) == 2:
++            return (str(value[0]), self.value_type(value[1], param, ctx))
++
++        if not isinstance(value, str):
++            value = STRING.convert(value, param, ctx)
++
++        key, sep, raw = value.partition(self.separator)
++
++        if not sep or not key:
++            self.fail(
++                f"{value!r} is not a valid key{self.separator}value pair.",
++                param,
++                ctx,
++            )
++
++        return (key, self.value_type(raw, param, ctx))
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,

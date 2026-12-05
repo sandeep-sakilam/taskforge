@@ -9,8 +9,10 @@ cost and time, known limits, and every tool and model used.
 The design is specified in [`SPEC.md`](../SPEC.md); decisions taken while building are logged
 one per line in [`DECISIONS.md`](../DECISIONS.md); Harbor facts confirmed from the installed
 package are in [`HARBOR_NOTES.md`](HARBOR_NOTES.md); the evidence for the submitted click run
-is in [`EVIDENCE.md`](../EVIDENCE.md), and for the zod run in
-[`EVIDENCE_ZOD.md`](../EVIDENCE_ZOD.md).
+is in [`EVIDENCE.md`](../EVIDENCE.md), for the second click run in
+[`EVIDENCE_CLICK_R4.md`](../EVIDENCE_CLICK_R4.md), and for the zod run in
+[`EVIDENCE_ZOD.md`](../EVIDENCE_ZOD.md). Yield and cost across runs are in
+[`STATS.md`](../STATS.md).
 
 ## 1. Problem and approach
 
@@ -199,6 +201,21 @@ Pairwise similarity (Jaccard; files / public names / test modules / requirement 
 Shared test modules are expected: `tests/test_testing.py` exercises much of click. The rules
 use files and names, which are the signal that two tasks are really the same change.
 
+Second click run `click-8.5.1-r4` (`--avoid-prior`: its ideation prompt listed r3's 16
+candidates, and none of its 16 new candidates reused an r3 id or public name):
+
+| Task | Family | Change kind |
+| --- | --- | --- |
+| KEY=VALUE parameter type | parameter-types | new-class |
+| Default an option to another parameter's value | defaults-value-sources | component-interaction |
+| Re-raise the exception captured by CliRunner | testing-utilities | new-helper |
+
+The rules above hold within each run. Across the two runs no public name is shared, but two
+pairs touch the same single file (`auto-envvar-arguments` and `option-default-from-param`
+both change `core.py`; `result-prompts-shown` and `result-reraise-exception` both change
+`testing.py`). They add different behaviour, but the cross-run pairs were not put to the
+duplicate judge (see Known limits).
+
 ## 5. The validation gauntlet
 
 Every gate writes `evidence/G<n>.json` (pass or fail, a detail line and its data) and its logs
@@ -337,7 +354,25 @@ Submitted run `click-8.5.1-r3` (from `runs/click-8.5.1-r3/manifest.json`):
 | `make validate` on a fresh clone | about 10 minutes for all 7 tasks (image builds plus 14 Harbor trials) |
 
 Difficulty calibration (F18), 21 attempts on the 7 tasks: $2.52 of model calls ($1.46 click,
-$1.06 zod), about $0.12 per attempt.
+$1.06 zod), about $0.12 per attempt. The 9 attempts on the second click run's 3 tasks cost
+$0.65.
+
+**Scale run (F19).** A second, independent click run on the same base (`click-8.5.1-r4`,
+started with `--avoid-prior`) compared with the first, from `taskforge stats`
+([`STATS.md`](../STATS.md); cost is the list price of every model call the run used):
+
+| Run | After filter | Attempted | Accepted | First-round accepts | Cost | Cost / accepted | Wall time | Mean solve rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| click-8.5.1-r3 | 14 of 16 | 5 | 5 | 2 | $11.03 | $2.21 | 49 min | 0.93 |
+| click-8.5.1-r4 | 14 of 16 | 3 | 3 | 1 | $5.84 | $1.95 | 67 min | 1.0 |
+| zod-v4.5.4-r1 | 13 of 16 | 3 | 2 | 1 | $13.37 | $6.69 | 83 min | 1.0 |
+
+The two click runs agree: the same filter yield (14 of 16, both dropping 2 candidates that add
+no public name), every attempted task accepted, and about $2 per accepted task. Repairs differ
+(r3: G10 in 3 rounds; r4: one G9 and one G13 round). The spec's 20+ click tasks were not
+produced: with about $10 of the $50 budget left for the jsoncpp profile and the remaining
+features, the second run was capped at 3 tasks. At the measured $2 to $2.20 per accepted
+click task, 20 tasks need about $45 of model calls.
 
 The whole build, including development runs and calibration, stayed under the $50 budget. The budget stop
 means a run can't exceed `TASKFORGE_BUDGET_USD`.
@@ -346,14 +381,15 @@ means a run can't exceed `TASKFORGE_BUDGET_USD`.
 
 - **Model non-determinism.**
   - Live runs can differ; byte-identical output is promised only in replay mode.
-  - Live yield across runs is measured in the scale run (F19).
+  - Live yield across runs is measured in the scale run (F19): two click runs, both 100%
+    accepted, $1.95 and $2.21 per accepted task. Two runs is a small sample.
 - **Mutation testing is a proxy.** Some surviving mutants are equivalent to the original. The
   threshold is 0.8, and survivors are listed in `G8.json`.
 - **Upstream absence is checked against one upstream commit** (recorded). A feature merged
   later, or sitting in an open pull request, is not covered.
 - **The shipped tasks are mostly easy for a mid-tier solver.**
-  - The independent solver (Claude Sonnet 5.5, medium effort) solved 20 of 21 attempts.
-  - Six tasks are easy (3/3). `nushell-completion` is medium (2/3); its failed attempt was triaged as an agent error.
+  - The independent solver (Claude Sonnet 5.5, medium effort) solved 29 of 30 attempts.
+  - Nine tasks are easy (3/3). `nushell-completion` is medium (2/3); its failed attempt was triaged as an agent error.
   - No failure was triaged as a spec gap, so the instructions are complete enough to solve.
   - Producing harder tasks (larger multi-file changes, families chosen for low solve rates) is future work that the calibration now makes measurable.
 - **Calibration uses TaskForge's own solver, not third-party agents.** Every model call must go through the model layer and its budget. Third-party Harbor agents can be run on any task with the reviewer's own keys (see the README).
@@ -363,6 +399,12 @@ means a run can't exceed `TASKFORGE_BUDGET_USD`.
 - **Proxy CA.** Behind a TLS-intercepting proxy, image builds need the proxy's CA
   (`TASKFORGE_EXTRA_CA_FILE`, copied into the build context only for the build and never
   committed).
+
+- **Scale.** 10 tasks ship (8 click, 2 zod), not the 20+ click tasks of the scale-run
+  goal; the budget decided it (see section 9 and `DECISIONS.md`).
+- **Variation is enforced within a run, not across runs.** A later run avoids earlier runs'
+  ids and public names, but not their files or families, and the duplicate judge compares
+  pairs within one run only.
 
 ## 11. Tools and models declared
 

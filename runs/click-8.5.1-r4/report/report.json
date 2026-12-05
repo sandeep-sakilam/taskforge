@@ -333,7 +333,67 @@
       "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
     }
   ],
-  "calibration": {},
+  "calibration": {
+    "cost_usd": 0.65,
+    "failures": [],
+    "k": 3,
+    "tasks": {
+      "key-value-pair-type": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "key-value-pair-type",
+        "triage": {}
+      },
+      "option-default-from-param": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "option-default-from-param",
+        "triage": {}
+      },
+      "result-reraise-exception": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "result-reraise-exception",
+        "triage": {}
+      }
+    }
+  },
   "funnel": {
     "accepted": 3,
     "after_filter": 14,

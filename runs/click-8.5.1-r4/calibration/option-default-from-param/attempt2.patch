@@ -1,0 +1,131 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ceacf37 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,14 +1364,78 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    @staticmethod
++    def _dfp_deps(
++        param: Parameter, params: cabc.Sequence[Parameter]
++    ) -> list[Parameter]:
++        dfp = getattr(param, "default_from_param", None)
++        if dfp is None:
++            return []
++        return [p for p in params if p.expose_value and p.name == dfp]
++
++    def _check_default_from_param(self, params: cabc.Sequence[Parameter]) -> None:
++        users = [
++            p for p in params if getattr(p, "default_from_param", None) is not None
++        ]
++        if not users:
++            return
++
++        for p in users:
++            if not self._dfp_deps(p, params):
++                raise TypeError(
++                    f"Option {p.name!r} sets default_from_param="
++                    f"{p.default_from_param!r}, but no parameter named "  # type: ignore[attr-defined]
++                    f"{p.default_from_param!r} exists on the command."  # type: ignore[attr-defined]
++                )
++
++        for p in params:
++            seen: set[int] = set()
++            stack = self._dfp_deps(p, params)
++            while stack:
++                cur = stack.pop()
++                if cur is p:
++                    raise TypeError(
++                        f"Circular default_from_param reference involving "
++                        f"option {p.name!r}."
++                    )
++                if id(cur) in seen:
++                    continue
++                seen.add(id(cur))
++                stack.extend(self._dfp_deps(cur, params))
++
++    def _order_default_from_param(
++        self, ordered: list[Parameter]
++    ) -> list[Parameter]:
++        if not any(getattr(p, "default_from_param", None) is not None for p in ordered):
++            return ordered
++
++        result: list[Parameter] = []
++        done: set[int] = set()
++
++        def visit(p: Parameter) -> None:
++            if id(p) in done:
++                return
++            done.add(id(p))
++            for dep in self._dfp_deps(p, ordered):
++                visit(dep)
++            result.append(p)
++
++        for p in ordered:
++            visit(p)
++        return result
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
++        all_params = self.get_params(ctx)
++        self._check_default_from_param(all_params)
++
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        ordered = iter_params_for_processing(param_order, all_params)
++        for param in self._order_default_from_param(ordered):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+@@ -2555,6 +2619,13 @@ class Parameter(ABC):
+                 if isinstance(value, str) and self.nargs != 1:
+                     value = self.type.split_envvar_value(value)
+ 
++        dfp = getattr(self, "default_from_param", None)
++        if value is UNSET and dfp is not None:
++            derived = ctx.params.get(dfp, UNSET)
++            if derived is not UNSET and derived is not None:
++                value = derived
++                source = ParameterSource.DEFAULT
++
+         if value is UNSET:
+             default_value = self.get_default(ctx)
+             if default_value is not UNSET:
+@@ -2904,6 +2975,11 @@ class Option(Parameter):
+     :param show_envvar: Controls if an environment variable should be
+         shown on the help page and error messages.
+         Normally, environment variables are not shown.
++    :param default_from_param: Name of another parameter of the same command.
++        If no value comes from the command line, environment or default map,
++        the processed value of that parameter is used as the default.
++
++        .. versionadded:: 8.6
+     :param prompt: If set to ``True`` or a non empty string then the
+         user will be prompted for input. If set to ``True`` the prompt
+         will be the option name capitalized. A deprecated option cannot be
+@@ -2999,8 +3075,12 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        default_from_param: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if default_from_param is not None and prompt:
++            raise TypeError("'default_from_param' is not valid with 'prompt'.")
++
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3022,6 +3102,7 @@ class Option(Parameter):
+         else:
+             prompt_text = prompt
+ 
++        self.default_from_param = default_from_param
+         self.prompt = prompt_text
+         self.confirmation_prompt = confirmation_prompt
+         self.prompt_required = prompt_required

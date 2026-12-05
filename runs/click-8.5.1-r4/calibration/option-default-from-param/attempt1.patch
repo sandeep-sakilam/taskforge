@@ -1,0 +1,158 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..90e336d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -171,6 +171,71 @@ def iter_params_for_processing(
+     return sorted(declaration_order, key=sort_key)
+ 
+ 
++def _resolve_param_dependencies(
++    params: cabc.Sequence[Parameter],
++) -> dict[int, list[Parameter]]:
++    """Validate ``default_from_param`` links and map ``id(param)`` to the
++    parameters it depends on. Empty when the feature is unused.
++    """
++    deps: dict[int, list[Parameter]] = {}
++
++    for param in params:
++        target = getattr(param, "default_from_param", None)
++        if target is None:
++            continue
++        found = [p for p in params if p.expose_value and p.name == target]
++        if not found:
++            raise TypeError(
++                f"Option {param.name!r} sets default_from_param={target!r},"
++                f" but no parameter named {target!r} exists on the command."
++            )
++        deps[id(param)] = found
++
++    if not deps:
++        return deps
++
++    def reaches_self(start: Parameter) -> bool:
++        seen: set[int] = set()
++        stack = list(deps.get(id(start), []))
++        while stack:
++            p = stack.pop()
++            if p is start:
++                return True
++            if id(p) in seen:
++                continue
++            seen.add(id(p))
++            stack.extend(deps.get(id(p), []))
++        return False
++
++    for param in params:
++        if id(param) in deps and reaches_self(param):
++            raise TypeError(
++                f"Circular default_from_param reference involving option"
++                f" {param.name!r}."
++            )
++
++    return deps
++
++
++def _order_with_dependencies(
++    ordered: cabc.Sequence[Parameter], deps: dict[int, list[Parameter]]
++) -> list[Parameter]:
++    result: list[Parameter] = []
++    done: set[int] = set()
++
++    def emit(param: Parameter) -> None:
++        if id(param) in done:
++            return
++        done.add(id(param))
++        for dep in deps.get(id(param), []):
++            emit(dep)
++        result.append(param)
++
++    for param in ordered:
++        emit(param)
++    return result
++
++
+ class ParameterSource(enum.IntEnum):
+     """This is an :class:`~enum.IntEnum` that indicates the source of a
+     parameter's value.
+@@ -1368,10 +1433,17 @@ class Command:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
++        all_params = self.get_params(ctx)
++        deps = _resolve_param_dependencies(all_params)
++
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        ordered = iter_params_for_processing(param_order, all_params)
++        if deps:
++            ordered = _order_with_dependencies(ordered, deps)
++
++        for param in ordered:
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+@@ -2555,6 +2627,12 @@ class Parameter(ABC):
+                 if isinstance(value, str) and self.nargs != 1:
+                     value = self.type.split_envvar_value(value)
+ 
++        if value is UNSET:
++            derived = self._derived_default(ctx)
++            if derived is not UNSET and derived is not None:
++                value = derived
++                source = ParameterSource.DEFAULT
++
+         if value is UNSET:
+             default_value = self.get_default(ctx)
+             if default_value is not UNSET:
+@@ -2563,6 +2641,10 @@ class Parameter(ABC):
+ 
+         return value, source
+ 
++    def _derived_default(self, ctx: Context) -> t.Any:
++        """Value derived from another parameter, or ``UNSET``."""
++        return UNSET
++
+     def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
+         """Convert and validate a value against the parameter's
+         :attr:`type`, :attr:`multiple`, and :attr:`nargs`.
+@@ -2904,6 +2986,11 @@ class Option(Parameter):
+     :param show_envvar: Controls if an environment variable should be
+         shown on the help page and error messages.
+         Normally, environment variables are not shown.
++    :param default_from_param: Name of another parameter of the command whose
++        processed value is used when no other value source provides one. Not
++        valid with ``prompt``.
++
++        .. versionadded:: 8.6
+     :param prompt: If set to ``True`` or a non empty string then the
+         user will be prompted for input. If set to ``True`` the prompt
+         will be the option name capitalized. A deprecated option cannot be
+@@ -2999,8 +3086,14 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        default_from_param: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if default_from_param is not None and prompt:
++            raise TypeError("'default_from_param' is not valid with 'prompt'.")
++
++        self.default_from_param = default_from_param
++
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3680,6 +3773,11 @@ class Option(Parameter):
+ 
+         return value, source
+ 
++    def _derived_default(self, ctx: Context) -> t.Any:
++        if self.default_from_param is None:
++            return UNSET
++        return ctx.params.get(self.default_from_param, UNSET)
++
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+         # process_value has to be overridden on Options in order to capture
+         # `value == UNSET` cases before `type_cast_value()` gets called.

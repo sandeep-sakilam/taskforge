@@ -91,3 +91,7 @@ def test_committed_runs_have_stats() -> None:
     for s in stats:
         assert s["accepted"] >= 1
         assert s["cost_usd"] > 0
+
+
+def test_committed_stats_file_is_current() -> None:
+    assert (ROOT / "STATS.md").read_text(encoding="utf-8") == render_markdown(all_stats(ROOT))

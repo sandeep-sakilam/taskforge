@@ -32,10 +32,17 @@ def _report() -> dict[str, Any]:
     return data
 
 
+def _run_of(slug: str) -> str:
+    meta = tomllib.loads((TASKS / slug / "task.toml").read_text(encoding="utf-8"))["metadata"]
+    return str(meta["run_id"])
+
+
 def test_five_click_tasks_shipped() -> None:
-    assert len(SLUGS) == 5
+    """The submitted run shipped 5 tasks; later runs (the F19 scale run) add more."""
     accepted = read_json(RUN / "pipeline.json")["accepted"]
     assert len(accepted) == 5
+    assert sorted(s for s in SLUGS if _run_of(s) == RUN.name) == sorted(accepted)
+    assert len(SLUGS) >= 5
 
 
 @pytest.mark.parametrize("slug", SLUGS)
