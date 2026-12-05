@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import ast
 import re
+import shlex
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -13,7 +14,7 @@ from pydantic import BaseModel, Field
 
 from taskforge.capability_map import load_capability_map, public_names
 from taskforge.context import RunContext
-from taskforge.environment import render_dockerfile
+from taskforge.environment import ImageBuildError, render_dockerfile, render_dockerfile_with
 from taskforge.gates import GateResult
 from taskforge.hashing import read_json, write_json
 from taskforge.implementer import check_patch, source_line_count
@@ -21,9 +22,10 @@ from taskforge.languages import Language
 from taskforge.languages.base import LintUnavailable
 from taskforge.mutation import changed_lines, mutant_patch, patched_sources
 from taskforge.package import task_test_file
+from taskforge.profile import Profile
 from taskforge.prompts import render_prompt
 from taskforge.spec import load_spec
-from taskforge.testrun import run_tests
+from taskforge.testrun import TestRun, run_tests
 
 # --- G9 decoys ---------------------------------------------------------------------------
 
@@ -367,28 +369,59 @@ def upstream_commit(run_dir: Path) -> dict[str, str]:
     return value
 
 
+SOURCE_OVERLAY = "source-overlay"
+
+
+def upstream_overlay_dockerfile(profile: Profile, commit: str) -> str:
+    """The base environment with the upstream commit's versions of the source files laid over
+    it: used when the upstream head itself can no longer be installed with the profile's
+    toolchain (for example after a package-manager change upstream)."""
+    pathspecs = " ".join(shlex.quote(f":(glob){g}") for g in profile.source_globs)
+    return render_dockerfile_with(
+        profile,
+        extra_install=[
+            f"git fetch -q --depth 1 origin {commit}",
+            f"git checkout -q {commit} -- {pathspecs}",
+        ],
+    )
+
+
 def gate_upstream(ctx: RunContext, task_dir: Path, task_id: str) -> GateResult:
     profile = ctx.profile
     up = upstream_commit(ctx.run_dir)
-    dockerfile = render_dockerfile(profile, commit=up["commit"], ref=up["branch"])
-    image = ctx.register_image(dockerfile)
     f2p: list[str] = read_json(task_dir / "tests" / "fail_to_pass.json")
     feature = profile.test.feature_test_file
-    run = run_tests(
-        ctx.executor,
-        profile,
-        image,
-        test_files={feature: task_test_file(task_dir, profile).read_text(encoding="utf-8")},
-        targets=[feature],
-        label=f"g12:{task_id}",
-    )
+    test_files = {feature: task_test_file(task_dir, profile).read_text(encoding="utf-8")}
+
+    def run_on(dockerfile: str) -> TestRun:
+        return run_tests(
+            ctx.executor,
+            profile,
+            ctx.register_image(dockerfile),
+            test_files=test_files,
+            targets=[feature],
+            label=f"g12:{task_id}",
+        )
+
+    # The run records the first time the upstream head fails to build, so later tasks and a
+    # replay take the same path without another build attempt.
+    if up.get("mode") != SOURCE_OVERLAY:
+        try:
+            run = run_on(render_dockerfile(profile, commit=up["commit"], ref=up["branch"]))
+        except ImageBuildError as exc:
+            up = {**up, "mode": SOURCE_OVERLAY, "build_error": _last_error_line(str(exc))}
+            write_json(ctx.run_dir / "upstream.json", up)
+    if up.get("mode") == SOURCE_OVERLAY:
+        run = run_on(upstream_overlay_dockerfile(profile, up["commit"]))
     passing = sorted(t for t in f2p if run.results.get(t) == "passed")
     share = len(passing) / len(f2p) if f2p else 1.0
     ran = any(t in run.results for t in f2p) or "error" in run.results.values()
     ok = share < 0.5
+    overlay = up.get("mode") == SOURCE_OVERLAY
     detail = (
         f"{len(passing)}/{len(f2p)} feature tests pass on upstream {up['branch']} "
         f"@ {up['commit'][:12]}"
+        + (" (upstream sources over the base dependencies)" if overlay else "")
         + ("; flagged: some pass" if passing else "")
         + ("" if ran else "; note: the feature tests did not run there")
     )
@@ -398,6 +431,15 @@ def gate_upstream(ctx: RunContext, task_dir: Path, task_id: str) -> GateResult:
         detail,
         {"upstream": up, "passing": passing, "share": round(share, 4), "flag": bool(passing)},
     )
+
+
+def _last_error_line(text: str) -> str:
+    """The most telling line of a docker build error (the tool's own error message)."""
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    for ln in reversed(lines):
+        if re.search(r"ERR_|Error|error:|Unsupported", ln) and not ln.startswith("ERROR: failed"):
+            return ln[:300]
+    return lines[-1][:300] if lines else "build failed"
 
 
 # --- G13 scope ---------------------------------------------------------------------------

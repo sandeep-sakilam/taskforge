@@ -150,3 +150,20 @@ def test_vitest_adapter_command_and_config() -> None:
     assert "--config /tmp/cfg/vitest.config.mjs" in cmd
     assert "--outputFile.junit=/logs/junit.xml" in cmd
     assert "'a b.test.ts'" in cmd
+
+
+def test_upstream_overlay_dockerfile_takes_only_source_files_from_upstream() -> None:
+    from taskforge.adversarial import _last_error_line, upstream_overlay_dockerfile
+    from taskforge.environment import render_dockerfile
+
+    profile = load_profile(ROOT / "profiles" / "zod.yaml")
+    base = render_dockerfile(profile)
+    overlay = upstream_overlay_dockerfile(profile, "f" * 40)
+    assert profile.base_commit in overlay
+    assert f"git checkout -q {'f' * 40} -- ':(glob)packages/zod/src/v4/**/*.ts'" in overlay
+    assert overlay != base
+    err = (
+        "#10 2.4 Unsupported package manager specification (nub@0.8.3)\n"
+        "ERROR: failed to build: failed to solve: exit code: 1"
+    )
+    assert _last_error_line(err) == "#10 2.4 Unsupported package manager specification (nub@0.8.3)"
