@@ -40,6 +40,13 @@ SOLVER_ROLE = "independent_solver"
 TRIAGE_ROLE = "triage"
 SOLVER_MAX_TURNS = 40
 TRIAGE_LOG_CHARS = 6_000
+# Rejects a submission that left the checkout unchanged. Only fires when the change is empty,
+# so attempts that submitted a change replay unchanged.
+EMPTY_CHANGE = (
+    "Your checkout has no changes. Code run with the snippet or test tools runs in a "
+    "throwaway copy and its edits are discarded; change files with `write_file` or "
+    "`replace_in_file`, then submit."
+)
 
 
 class TriageVerdict(BaseModel):
@@ -116,6 +123,7 @@ def solve(ctx: RunContext, client: ModelClient, task_dir: Path, attempt: int) ->
             tools,
             ImplementationSummary,
             max_turns=SOLVER_MAX_TURNS,
+            on_submit=lambda _: None if diff_worktree(tree).strip() else EMPTY_CHANGE,
             tags={"stage": "calibrate", "task": task_id, "attempt": str(attempt)},
             submit_description="Submit when your change is complete.",
         )
