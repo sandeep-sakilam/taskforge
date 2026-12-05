@@ -1,0 +1,53 @@
+{
+  "budget_usd": 30.5,
+  "by_role": {
+    "independent_solver": 0.036961
+  },
+  "cached_calls": 0,
+  "calls": 3,
+  "entries": [
+    {
+      "cache_creation_input_tokens": 6049,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.018461,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 333,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "key-value-pair-type"
+    },
+    {
+      "cache_creation_input_tokens": 1674,
+      "cache_read_input_tokens": 6049,
+      "cached": false,
+      "cost_usd": 0.008564,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 377,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "key-value-pair-type"
+    },
+    {
+      "cache_creation_input_tokens": 2884,
+      "cache_read_input_tokens": 7723,
+      "cached": false,
+      "cost_usd": 0.009936,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 195,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "key-value-pair-type"
+    }
+  ],
+  "input_tokens": 24387,
+  "live_usd": 0.036961,
+  "output_tokens": 905,
+  "recorded_usd": 0.036961
+}
