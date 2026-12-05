@@ -28,7 +28,16 @@ from taskforge.testwriter import write_tests
 
 # Extra gate stages (F11, F12) register here: fn(ctx, task_dir, spec_id) -> list[GateResult].
 GateStage = Callable[[RunContext, Path, str], list[GateResult]]
-EXTRA_GATES: list[GateStage] = []
+
+
+def mutation_stage(ctx: RunContext, task_dir: Path, task_id: str) -> list[GateResult]:
+    from taskforge.gates import save_gate
+    from taskforge.mutation import run_mutation
+
+    return [save_gate(task_dir, run_mutation(ctx, task_dir, task_id))]
+
+
+EXTRA_GATES: list[GateStage] = [mutation_stage]
 
 Log = Callable[[str], None]
 
