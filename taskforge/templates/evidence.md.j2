@@ -1,0 +1,55 @@
+# Evidence
+
+Run `{{ manifest.run_id }}` on {{ manifest.repo }} at `{{ manifest.base_ref }}` (`{{ manifest.base_commit }}`).
+Upstream head checked for absence: `{{ manifest.upstream.branch | default("?") }}` @ `{{ manifest.upstream.commit | default("?") }}`.
+Full report: [`{{ report_path }}`]({{ report_path }}). Model cost of the run: ${{ "%.2f" % (manifest.cost_usd or 0) }}.
+
+## Tasks
+
+| Task | Family | Change kind | nop | oracle | Repeats (nop / oracle) | Mutation | Decoys (score) | Upstream | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+{% for r in accepted %}
+| {{ r.title }} | {{ r.family }} | {{ r.change_kind }} | {{ r.nop }} | {{ r.oracle }} | {{ r.repeats.nop | join(", ") }} / {{ r.repeats.oracle | join(", ") }} | {{ r.mutation }} ({{ r.mutation_counts }}) | {% for d in r.decoys %}{{ d.requirement }} {{ d.score }}{{ "" if d.caught else " MISSED" }}{{ ", " if not loop.last }}{% endfor %} | {{ r.upstream }} | [{{ r.id }}]({{ r.link }}/evidence) |
+{% endfor %}
+
+Every accepted task passed all required gates G1-G13:
+{% for g in gates %}{{ g }} {{ gate_names[g] }}{{ ", " if not loop.last else "." }}{% endfor %}
+
+
+## Funnel
+
+| Stage | Count |
+| --- | --- |
+| Candidates generated | {{ funnel.generated }} |
+| After filters | {{ funnel.after_filter }} |
+| Built | {{ funnel.attempted }} |
+| Reached the gauntlet | {{ funnel.reached_gauntlet }} |
+| Accepted | {{ funnel.accepted }} |
+
+Dropped candidates:
+{% for d in funnel.dropped %}
+- `{{ d.id }}` ({{ d.stage }}): {{ d.reasons | join("; ") }}
+{% endfor %}
+{% for r in funnel.rejected %}
+- `{{ r.id }}` (gauntlet): {{ r.reason }}
+{% endfor %}
+
+## Failure cases and what was done
+
+{% for r in rows if r.history | length > 1 or r.state == "rejected" %}
+- `{{ r.id }}`: {{ r.rounds | join("; ") }}{{ ". Rejected: " ~ r.reason if r.state == "rejected" else ". Sent back once, then accepted." }}
+{% else %}
+- None: every accepted task passed the gauntlet on its first round (reconciliation fixes before packaging are in each task's `runs/` folder).
+{% endfor %}
+
+## Variation
+
+{% for rule, ok in variation.rules.items() %}
+- {{ rule }}: {{ "yes" if ok else "NO" }}
+{% endfor %}
+
+| Pair | Files | Public names | Test modules | Requirements | Duplicate judge |
+| --- | --- | --- | --- | --- | --- |
+{% for p in variation.pairs %}
+| {{ p.a }} / {{ p.b }} | {{ p.files }} | {{ p.public_names }} | {{ p.test_modules }} | {{ p.requirements }} | {{ "no" if p.duplicate_judge is false else ("YES" if p.duplicate_judge else "-") }} |
+{% endfor %}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TaskForge report: {{ manifest.run_id | e }}</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1200px; color: #1a1a1a; line-height: 1.45; padding: 0 1rem; }
+h1, h2, h3 { line-height: 1.2; }
+table { border-collapse: collapse; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+th, td { border: 1px solid #ccc; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #f3f3f3; }
+.ok { background: #e6f4ea; }
+.bad { background: #fce8e6; }
+.na { color: #888; }
+code { background: #f5f5f5; padding: 0 0.2rem; }
+details { margin: 0.3rem 0; }
+.small { font-size: 0.85rem; color: #555; }
+</style>
+</head>
+<body>
+<h1>TaskForge report: <code>{{ manifest.run_id | e }}</code></h1>
+<p>{{ manifest.repo | e }} at <code>{{ manifest.base_ref | e }}</code> (<code>{{ manifest.base_commit }}</code>).
+{{ accepted | length }} tasks accepted. Model cost of this run: ${{ "%.2f" % (manifest.cost_usd or 0) }}.
+Upstream checked: {{ manifest.upstream.branch | default("?") }} @ <code>{{ manifest.upstream.commit | default("?") }}</code>.</p>
+
+<h2>Accepted tasks</h2>
+<table>
+<tr><th>Task</th><th>Family</th><th>Change kind</th><th>nop</th><th>oracle</th><th>Repeats (nop / oracle)</th><th>Mutation</th><th>Decoys (score, caught)</th><th>Upstream</th><th>Cost</th><th>Time</th></tr>
+{% for r in accepted %}
+<tr>
+<td><a href="../../../{{ r.link }}">{{ r.title | e }}</a><br><span class="small">{{ r.id }}</span></td>
+<td>{{ r.family }}</td><td>{{ r.change_kind }}</td>
+<td>{{ r.nop }}</td><td>{{ r.oracle }}</td>
+<td>{{ r.repeats.nop | join(", ") }} / {{ r.repeats.oracle | join(", ") }}</td>
+<td>{{ r.mutation }} ({{ r.mutation_counts }})</td>
+<td>{% for d in r.decoys %}{{ d.requirement }}: {{ d.score }} {{ "caught" if d.caught else "MISSED" }}<br>{% endfor %}</td>
+<td>{{ r.upstream }}</td>
+<td>${{ "%.2f" % r.cost_usd }}</td><td>{{ r.seconds }} s</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Gates</h2>
+<table>
+<tr><th>Task</th>{% for g in gates %}<th title="{{ gate_names[g] }}">{{ g }}</th>{% endfor %}</tr>
+{% for r in rows %}
+<tr><td>{{ r.id }} <span class="small">({{ r.state }})</span></td>
+{% for g in gates %}
+{% set v = r.gates[g] %}
+<td class="{{ 'ok' if v else ('na' if v is none else 'bad') }}" title="{{ r.gate_details[g] | e }}">{{ "pass" if v else ("-" if v is none else "fail") }}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</table>
+<p class="small">{% for g in gates %}{{ g }} {{ gate_names[g] }}{{ "; " if not loop.last }}{% endfor %}. G14 (independent solve) is diagnostic and runs with the real-agent calibration.</p>
+
+<h2>Funnel</h2>
+<table>
+<tr><th>Stage</th><th>Count</th></tr>
+<tr><td>Candidates generated</td><td>{{ funnel.generated }}</td></tr>
+<tr><td>After static and model filters</td><td>{{ funnel.after_filter }}</td></tr>
+<tr><td>Built (spec, implementation, hidden tests)</td><td>{{ funnel.attempted }}</td></tr>
+<tr><td>Reached the gauntlet</td><td>{{ funnel.reached_gauntlet }}</td></tr>
+{% for g in gates %}<tr><td>&nbsp;&nbsp;passed {{ g }} {{ gate_names[g] }}</td><td>{{ funnel.per_gate[g] }}</td></tr>
+{% endfor %}
+<tr><td><b>Accepted</b></td><td><b>{{ funnel.accepted }}</b></td></tr>
+</table>
+<h3>Why candidates were dropped</h3>
+<ul>
+{% for d in funnel.dropped %}<li><b>{{ d.id | e }}</b> ({{ d.stage }}): {{ d.reasons | join("; ") | e }}</li>
+{% endfor %}
+{% for r in funnel.rejected %}<li><b>{{ r.id | e }}</b> (gauntlet): {{ r.reason | e }}</li>
+{% endfor %}
+</ul>
+
+<h2>Variation</h2>
+<h3>Family and change-kind grid</h3>
+<table>
+<tr><th>Family</th><th>Change kind: tasks</th></tr>
+{% for fam, kinds in variation.grid.items() %}
+<tr><td>{{ fam }}</td><td>{% for k, ids in kinds.items() %}{{ k }}: {{ ids | join(", ") }}<br>{% endfor %}</td></tr>
+{% endfor %}
+</table>
+<h3>Rules</h3>
+<ul>
+{% for rule, ok in variation.rules.items() %}<li class="{{ 'ok' if ok else 'bad' }}">{{ rule }}: {{ "yes" if ok else "NO" }}</li>
+{% endfor %}
+</ul>
+<h3>Pairwise similarity (Jaccard)</h3>
+<table>
+<tr><th>Pair</th><th>Files</th><th>Public names</th><th>Test modules</th><th>Requirement wording</th><th>Duplicate judge</th><th>How they differ</th></tr>
+{% for p in variation.pairs %}
+<tr><td>{{ p.a }} / {{ p.b }}</td><td>{{ p.files }}</td><td>{{ p.public_names }}</td><td>{{ p.test_modules }}</td><td>{{ p.requirements }}</td>
+<td>{{ "no" if p.duplicate_judge is false else ("YES" if p.duplicate_judge else "-") }}</td><td class="small">{{ p.note | e }}</td></tr>
+{% endfor %}
+</table>
+
+<h2>Gate details</h2>
+{% for r in rows %}
+<details><summary>{{ r.id }} ({{ r.state }})</summary>
+<table>{% for g in gates %}<tr><td>{{ g }} {{ gate_names[g] }}</td><td><pre style="white-space: pre-wrap; margin: 0">{{ r.gate_details[g] | e }}</pre></td></tr>{% endfor %}</table>
+</details>
+{% endfor %}
+
+<h2>Manifest</h2>
+<table>
+{% for k, v in manifest.items() %}<tr><td>{{ k }}</td><td><code>{{ v | e }}</code></td></tr>
+{% endfor %}
+</table>
+</body>
+</html>

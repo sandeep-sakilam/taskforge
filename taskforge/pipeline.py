@@ -206,6 +206,9 @@ def run_pipeline(
     candidates: int = 16,
     log: Log = print,
 ) -> dict[str, Any]:
+    from taskforge.report import write_manifest
+
+    write_manifest(ctx)
     selection = ensure_foundation(ctx, log, candidates)
     queue = [*selection["selected"], *selection["reserves"]]
     accepted: list[str] = []
@@ -221,6 +224,7 @@ def run_pipeline(
         (accepted if status["state"] == "accepted" else rejected).append(task_id)
     summary = {"accepted": accepted, "rejected": rejected, "count": count}
     write_json(ctx.run_dir / "pipeline.json", summary)
+    write_manifest(ctx)
     return summary
 
 
