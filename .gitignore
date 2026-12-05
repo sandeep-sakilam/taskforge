@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+*.pem
+
+# Local working state
+work/
+jobs/
+.harbor/
+*.log
+
+# Optional extra CA certificates dropped into task environments for local builds behind a TLS proxy
+tasks/**/environment/*.crt
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
