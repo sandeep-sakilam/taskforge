@@ -1,0 +1,70 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_r1_attribute_stored_and_info_dict_keys_unchanged",
+        "test_r1_derived_from_given_and_default_value",
+        "test_r1_derived_value_preferred_over_own_default",
+        "test_r1_named_param_declared_first"
+      ],
+      "R2": [
+        "test_r1_derived_value_preferred_over_own_default",
+        "test_r2_auto_envvar_prefix_wins",
+        "test_r2_command_line_wins",
+        "test_r2_default_map_none_value_wins",
+        "test_r2_default_map_wins",
+        "test_r2_environment_wins"
+      ],
+      "R3": [
+        "test_r3_fallback_to_own_default",
+        "test_r3_fallback_when_named_callback_returns_none",
+        "test_r3_fallback_when_named_default_is_explicit_none",
+        "test_r3_falsy_non_none_values_used_as_is",
+        "test_r3_no_own_default_gives_none",
+        "test_r3_required_missing_error"
+      ],
+      "R4": [
+        "test_r4_argument_as_named_param",
+        "test_r4_chain_callback_order",
+        "test_r4_chain_processed_in_dependency_order",
+        "test_r4_commands_without_feature_keep_order",
+        "test_r4_eager_option_waits_for_named_param",
+        "test_r4_named_processed_first_even_if_option_given",
+        "test_r5_example_callbacks_see_converted_values"
+      ],
+      "R5": [
+        "test_r3_fallback_when_named_callback_returns_none",
+        "test_r4_argument_as_named_param",
+        "test_r5_conversion_error_reported_against_option",
+        "test_r5_converted_with_own_type",
+        "test_r5_example_callbacks_see_converted_values",
+        "test_r5_own_callback_transforms_derived_value",
+        "test_r5_uses_value_after_named_callback",
+        "test_r5_uses_value_after_named_type_conversion"
+      ],
+      "R6": [
+        "test_r6_empty_string_and_flag_spelling",
+        "test_r6_parent_group_param_is_unknown",
+        "test_r6_unexposed_params_are_unknown",
+        "test_r6_unknown_name_raises_type_error",
+        "test_r6_unknown_name_with_help_only"
+      ],
+      "R7": [
+        "test_r7_cycle_name_follows_param_order",
+        "test_r7_cycle_with_help_only",
+        "test_r7_self_reference",
+        "test_r7_two_option_cycle"
+      ],
+      "R8": [
+        "test_r8_falsy_prompt_or_none_param_allowed",
+        "test_r8_prompt_rejected_at_construction",
+        "test_r8_prompt_rejected_via_decorator"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

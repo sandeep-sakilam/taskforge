@@ -1,0 +1,37 @@
+{
+  "data": {
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_decision_based_on_exception_only": "passed",
+        "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised": "passed",
+        "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback": "passed",
+        "tests/test_taskforge_feature.py::test_manual_result_without_exc_info": "passed",
+        "tests/test_taskforge_feature.py::test_manual_result_without_exception": "passed",
+        "tests/test_taskforge_feature.py::test_method_takes_no_arguments": "passed",
+        "tests/test_taskforge_feature.py::test_noop_on_click_exception_standalone": "passed",
+        "tests/test_taskforge_feature.py::test_noop_on_ctx_exit_nonzero": "passed",
+        "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info": "passed",
+        "tests/test_taskforge_feature.py::test_noop_on_manual_system_exit_subclass": "passed",
+        "tests/test_taskforge_feature.py::test_noop_on_string_exit_code": "passed",
+        "tests/test_taskforge_feature.py::test_noop_on_success": "passed",
+        "tests/test_taskforge_feature.py::test_noop_on_sys_exit_none": "passed",
+        "tests/test_taskforge_feature.py::test_noop_on_usage_error_and_abort": "passed",
+        "tests/test_taskforge_feature.py::test_repeated_calls_noop_keep_state": "passed",
+        "tests/test_taskforge_feature.py::test_repeated_calls_raise_same_object_and_keep_state": "passed",
+        "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback": "passed",
+        "tests/test_taskforge_feature.py::test_reraise_custom_exception_type": "passed",
+        "tests/test_taskforge_feature.py::test_reraise_is_not_chained_or_wrapped": "passed",
+        "tests/test_taskforge_feature.py::test_reraise_traceback_contains_callback_frame": "passed",
+        "tests/test_taskforge_feature.py::test_reraise_traceback_last_frame_is_origin": "passed",
+        "tests/test_taskforge_feature.py::test_reraise_value_error_identity": "passed",
+        "tests/test_taskforge_feature.py::test_standalone_false_click_exception_reraised": "passed",
+        "tests/test_taskforge_feature.py::test_standalone_false_usage_error_reraised": "passed"
+      },
+      "pass_to_pass_failed": []
+    }
+  },
+  "detail": "oracle reward with --network none: 1.0",
+  "gate": "G7",
+  "passed": true,
+  "required": true
+}

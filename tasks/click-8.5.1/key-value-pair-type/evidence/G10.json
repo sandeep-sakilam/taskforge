@@ -1,0 +1,58 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_custom_separator",
+        "test_empty_value_allowed_with_string",
+        "test_multi_character_separator_and_no_stripping",
+        "test_split_at_first_separator_only",
+        "test_type_basics"
+      ],
+      "R2": [
+        "test_custom_callable_value_type",
+        "test_key_is_never_converted",
+        "test_nested_int_and_float",
+        "test_non_string_input_converted_to_text",
+        "test_pre_split_pairs_accepted",
+        "test_value_type_resolution"
+      ],
+      "R3": [
+        "test_multiple_duplicates_kept_in_order",
+        "test_multiple_from_envvar_and_default",
+        "test_multiple_option_collects_pairs",
+        "test_multiple_option_not_given",
+        "test_single_option_and_custom_separator"
+      ],
+      "R4": [
+        "test_empty_key_cli_error",
+        "test_error_messages_direct",
+        "test_multi_char_separator_error",
+        "test_no_separator_cli_error"
+      ],
+      "R5": [
+        "test_nested_type_error_cli",
+        "test_nested_type_error_direct",
+        "test_nested_type_error_later_item"
+      ],
+      "R6": [
+        "test_info_dict_custom_separator",
+        "test_info_dict_int",
+        "test_info_dict_via_command"
+      ],
+      "R7": [
+        "test_argument_keeps_name_metavar",
+        "test_help_metavar_custom_separator",
+        "test_help_metavar_default"
+      ],
+      "R8": [
+        "test_composite_value_type_rejected",
+        "test_empty_separator_rejected"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

@@ -1,0 +1,70 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted",
+          "tests/test_taskforge_feature.py::test_nested_int_and_float",
+          "tests/test_taskforge_feature.py::test_non_string_input_converted_to_text",
+          "tests/test_taskforge_feature.py::test_pre_split_pairs_accepted",
+          "tests/test_taskforge_feature.py::test_value_type_resolution"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_keeps_name_metavar",
+          "tests/test_taskforge_feature.py::test_custom_callable_value_type",
+          "tests/test_taskforge_feature.py::test_info_dict_int",
+          "tests/test_taskforge_feature.py::test_info_dict_via_command",
+          "tests/test_taskforge_feature.py::test_key_is_never_converted",
+          "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order",
+          "tests/test_taskforge_feature.py::test_multiple_from_envvar_and_default",
+          "tests/test_taskforge_feature.py::test_multiple_option_collects_pairs",
+          "tests/test_taskforge_feature.py::test_nested_int_and_float",
+          "tests/test_taskforge_feature.py::test_nested_type_error_cli",
+          "tests/test_taskforge_feature.py::test_nested_type_error_direct",
+          "tests/test_taskforge_feature.py::test_nested_type_error_later_item",
+          "tests/test_taskforge_feature.py::test_non_string_input_converted_to_text",
+          "tests/test_taskforge_feature.py::test_pre_split_pairs_accepted",
+          "tests/test_taskforge_feature.py::test_value_type_resolution"
+        ],
+        "requirement": "R2",
+        "score": 0.5161,
+        "summary": "The decoy resolves value_type only for ParamType instances or None and otherwise stores the raw callable, so plain Python types such as int are not resolved and the value is not converted by the nested type."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_multi_character_separator_and_no_stripping",
+          "tests/test_taskforge_feature.py::test_multiple_duplicates_kept_in_order",
+          "tests/test_taskforge_feature.py::test_split_at_first_separator_only"
+        ],
+        "requirement": "R3",
+        "score": 0.9032,
+        "summary": "The type caches the converted value for each key on the instance, so a later `-D a=...` (in the same or another invocation) reuses the first value and `multiple=True` results become wrong."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_info_dict_custom_separator"
+        ],
+        "requirement": "R6",
+        "score": 0.9677,
+        "summary": "to_info_dict always reports the default '=' separator instead of the configured separator, so custom separators are misreported in the info dict."
+      }
+    ]
+  },
+  "detail": "R2: score 0.5161, tagged failures 6; R3: score 0.9032, tagged failures 1; R6: score 0.9677, tagged failures 1",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_r1_derived_from_given_and_default_value",
+      "tests/test_taskforge_feature.py::test_r1_derived_value_preferred_over_own_default",
+      "tests/test_taskforge_feature.py::test_r1_named_param_declared_first"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_r1_derived_from_given_and_default_value",
+      "tests/test_taskforge_feature.py::test_r1_derived_value_preferred_over_own_default",
+      "tests/test_taskforge_feature.py::test_r1_named_param_declared_first",
+      "tests/test_taskforge_feature.py::test_r2_default_map_wins",
+      "tests/test_taskforge_feature.py::test_r2_environment_wins",
+      "tests/test_taskforge_feature.py::test_r3_fallback_to_own_default",
+      "tests/test_taskforge_feature.py::test_r3_falsy_non_none_values_used_as_is",
+      "tests/test_taskforge_feature.py::test_r3_required_missing_error"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2656,6 +2656,11 @@\n             if default_value is not UNSET:\n                 value = default_value\n                 source = ParameterSource.DEFAULT\n+                if (\n+                    getattr(self, \"default_from_param\", None) is not None\n+                    and ctx.params.get(self.default_from_param) is not None\n+                ):\n+                    source = ParameterSource.DEFAULT_MAP\n \n         return value, source\n \n",
+    "requirement": "R1",
+    "score": 0.7949,
+    "summary": "The decoy reports the derived value's source as ParameterSource.DEFAULT_MAP instead of DEFAULT, so R1's expected source line is wrong while the values stay correct."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_r2_auto_envvar_prefix_wins",
+      "tests/test_taskforge_feature.py::test_r2_default_map_none_value_wins",
+      "tests/test_taskforge_feature.py::test_r2_default_map_wins",
+      "tests/test_taskforge_feature.py::test_r2_environment_wins"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_r2_auto_envvar_prefix_wins",
+      "tests/test_taskforge_feature.py::test_r2_default_map_none_value_wins",
+      "tests/test_taskforge_feature.py::test_r2_default_map_wins",
+      "tests/test_taskforge_feature.py::test_r2_environment_wins"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2634,6 +2634,12 @@\n             else ParameterSource.DEFAULT\n         )\n \n+        if value is UNSET and getattr(self, \"default_from_param\", None) is not None:\n+            derived = ctx.params.get(self.default_from_param, UNSET)\n+            if derived is not UNSET and derived is not None:\n+                value = derived\n+                source = ParameterSource.DEFAULT\n+\n         if value is UNSET:\n             envvar_value = self.value_from_envvar(ctx)\n             if envvar_value is not None:\n",
+    "requirement": "R2",
+    "score": 0.8974,
+    "summary": "The derived value from default_from_param is checked before the environment variable and default_map, so it overrides them whenever the named parameter has a non-None value."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_r5_conversion_error_reported_against_option",
+      "tests/test_taskforge_feature.py::test_r5_converted_with_own_type",
+      "tests/test_taskforge_feature.py::test_r5_example_callbacks_see_converted_values"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_r5_conversion_error_reported_against_option",
+      "tests/test_taskforge_feature.py::test_r5_converted_with_own_type",
+      "tests/test_taskforge_feature.py::test_r5_example_callbacks_see_converted_values"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2663,6 +2663,13 @@\n         \"\"\"Convert and validate a value against the parameter's\n         :attr:`type`, :attr:`multiple`, and :attr:`nargs`.\n         \"\"\"\n+        if (\n+            getattr(self, \"default_from_param\", None) is not None\n+            and getattr(self, \"_derived_value\", UNSET) is value\n+            and value is not None\n+        ):\n+            return value\n+\n         if value is None:\n             if self.multiple or self.nargs == -1:\n                 return ()\n@@ -3378,6 +3385,7 @@\n             value = ctx.params.get(self.default_from_param, UNSET)\n \n             if value is not UNSET and value is not None:\n+                self._derived_value = value\n                 return value\n \n         return self.get_default(ctx)\n",
+    "requirement": "R5",
+    "score": 0.9231,
+    "summary": "The derived value skips the option's own type conversion and is stored as the named parameter's raw processed value, so b stays '5' instead of becoming int 5 and no conversion error occurs."
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "data": {
+    "counts": {
+      "fail_to_pass_passed": 0,
+      "fail_to_pass_total": 24,
+      "pass_to_pass_failed_count": 0,
+      "pass_to_pass_total": 2434
+    },
+    "exception": null,
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_decision_based_on_exception_only": "failed",
+        "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised": "failed",
+        "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback": "failed",
+        "tests/test_taskforge_feature.py::test_manual_result_without_exc_info": "failed",
+        "tests/test_taskforge_feature.py::test_manual_result_without_exception": "failed",
+        "tests/test_taskforge_feature.py::test_method_takes_no_arguments": "failed",
+        "tests/test_taskforge_feature.py::test_noop_on_click_exception_standalone": "failed",
+        "tests/test_taskforge_feature.py::test_noop_on_ctx_exit_nonzero": "failed",
+        "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info": "failed",
+        "tests/test_taskforge_feature.py::test_noop_on_manual_system_exit_subclass": "failed",
+        "tests/test_taskforge_feature.py::test_noop_on_string_exit_code": "failed",
+        "tests/test_taskforge_feature.py::test_noop_on_success": "failed",
+        "tests/test_taskforge_feature.py::test_noop_on_sys_exit_none": "failed",
+        "tests/test_taskforge_feature.py::test_noop_on_usage_error_and_abort": "failed",
+        "tests/test_taskforge_feature.py::test_repeated_calls_noop_keep_state": "failed",
+        "tests/test_taskforge_feature.py::test_repeated_calls_raise_same_object_and_keep_state": "failed",
+        "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback": "failed",
+        "tests/test_taskforge_feature.py::test_reraise_custom_exception_type": "failed",
+        "tests/test_taskforge_feature.py::test_reraise_is_not_chained_or_wrapped": "failed",
+        "tests/test_taskforge_feature.py::test_reraise_traceback_contains_callback_frame": "failed",
+        "tests/test_taskforge_feature.py::test_reraise_traceback_last_frame_is_origin": "failed",
+        "tests/test_taskforge_feature.py::test_reraise_value_error_identity": "failed",
+        "tests/test_taskforge_feature.py::test_standalone_false_click_exception_reraised": "failed",
+        "tests/test_taskforge_feature.py::test_standalone_false_usage_error_reraised": "failed"
+      },
+      "pass_to_pass_failed": []
+    },
+    "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r4/result-reraise-exception/nop-1",
+    "reward": 0.0
+  },
+  "detail": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 24, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+  "gate": "G2",
+  "passed": true,
+  "required": true
+}

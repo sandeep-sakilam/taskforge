@@ -1,0 +1,51 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_reraise_custom_exception_type",
+        "test_reraise_is_not_chained_or_wrapped",
+        "test_reraise_value_error_identity"
+      ],
+      "R2": [
+        "test_reraise_attaches_exc_info_traceback",
+        "test_reraise_traceback_contains_callback_frame",
+        "test_reraise_traceback_last_frame_is_origin"
+      ],
+      "R3": [
+        "test_decision_based_on_exception_only",
+        "test_noop_on_exit_zero_with_exc_info",
+        "test_noop_on_success",
+        "test_noop_on_sys_exit_none"
+      ],
+      "R4": [
+        "test_noop_on_click_exception_standalone",
+        "test_noop_on_ctx_exit_nonzero",
+        "test_noop_on_manual_system_exit_subclass",
+        "test_noop_on_string_exit_code",
+        "test_noop_on_usage_error_and_abort"
+      ],
+      "R5": [
+        "test_standalone_false_click_exception_reraised",
+        "test_standalone_false_usage_error_reraised"
+      ],
+      "R6": [
+        "test_repeated_calls_noop_keep_state",
+        "test_repeated_calls_raise_same_object_and_keep_state"
+      ],
+      "R7": [
+        "test_decision_based_on_exception_only",
+        "test_manual_result_base_exception_reraised",
+        "test_manual_result_keeps_existing_traceback",
+        "test_manual_result_without_exc_info",
+        "test_manual_result_without_exception",
+        "test_method_takes_no_arguments",
+        "test_reraise_attaches_exc_info_traceback"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

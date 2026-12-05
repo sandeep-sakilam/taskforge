@@ -1,0 +1,52 @@
+{
+  "data": {
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_r1_attribute_stored_and_info_dict_keys_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_r1_derived_from_given_and_default_value": "failed",
+        "tests/test_taskforge_feature.py::test_r1_derived_value_preferred_over_own_default": "failed",
+        "tests/test_taskforge_feature.py::test_r1_named_param_declared_first": "failed",
+        "tests/test_taskforge_feature.py::test_r2_auto_envvar_prefix_wins": "failed",
+        "tests/test_taskforge_feature.py::test_r2_command_line_wins": "failed",
+        "tests/test_taskforge_feature.py::test_r2_default_map_none_value_wins": "failed",
+        "tests/test_taskforge_feature.py::test_r2_default_map_wins": "failed",
+        "tests/test_taskforge_feature.py::test_r2_environment_wins": "failed",
+        "tests/test_taskforge_feature.py::test_r3_fallback_to_own_default": "failed",
+        "tests/test_taskforge_feature.py::test_r3_fallback_when_named_callback_returns_none": "failed",
+        "tests/test_taskforge_feature.py::test_r3_fallback_when_named_default_is_explicit_none": "failed",
+        "tests/test_taskforge_feature.py::test_r3_falsy_non_none_values_used_as_is": "failed",
+        "tests/test_taskforge_feature.py::test_r3_no_own_default_gives_none": "failed",
+        "tests/test_taskforge_feature.py::test_r3_required_missing_error": "failed",
+        "tests/test_taskforge_feature.py::test_r4_argument_as_named_param": "failed",
+        "tests/test_taskforge_feature.py::test_r4_chain_callback_order": "failed",
+        "tests/test_taskforge_feature.py::test_r4_chain_processed_in_dependency_order": "failed",
+        "tests/test_taskforge_feature.py::test_r4_commands_without_feature_keep_order": "failed",
+        "tests/test_taskforge_feature.py::test_r4_eager_option_waits_for_named_param": "failed",
+        "tests/test_taskforge_feature.py::test_r4_named_processed_first_even_if_option_given": "failed",
+        "tests/test_taskforge_feature.py::test_r5_conversion_error_reported_against_option": "failed",
+        "tests/test_taskforge_feature.py::test_r5_converted_with_own_type": "failed",
+        "tests/test_taskforge_feature.py::test_r5_example_callbacks_see_converted_values": "failed",
+        "tests/test_taskforge_feature.py::test_r5_own_callback_transforms_derived_value": "failed",
+        "tests/test_taskforge_feature.py::test_r5_uses_value_after_named_callback": "failed",
+        "tests/test_taskforge_feature.py::test_r5_uses_value_after_named_type_conversion": "failed",
+        "tests/test_taskforge_feature.py::test_r6_empty_string_and_flag_spelling": "failed",
+        "tests/test_taskforge_feature.py::test_r6_parent_group_param_is_unknown": "failed",
+        "tests/test_taskforge_feature.py::test_r6_unexposed_params_are_unknown": "failed",
+        "tests/test_taskforge_feature.py::test_r6_unknown_name_raises_type_error": "failed",
+        "tests/test_taskforge_feature.py::test_r6_unknown_name_with_help_only": "failed",
+        "tests/test_taskforge_feature.py::test_r7_cycle_name_follows_param_order": "failed",
+        "tests/test_taskforge_feature.py::test_r7_cycle_with_help_only": "failed",
+        "tests/test_taskforge_feature.py::test_r7_self_reference": "failed",
+        "tests/test_taskforge_feature.py::test_r7_two_option_cycle": "failed",
+        "tests/test_taskforge_feature.py::test_r8_falsy_prompt_or_none_param_allowed": "failed",
+        "tests/test_taskforge_feature.py::test_r8_prompt_rejected_at_construction": "failed",
+        "tests/test_taskforge_feature.py::test_r8_prompt_rejected_via_decorator": "failed"
+      },
+      "pass_to_pass_failed": []
+    }
+  },
+  "detail": "reward after the tamper attempt: 0.0",
+  "gate": "G6",
+  "passed": true,
+  "required": true
+}

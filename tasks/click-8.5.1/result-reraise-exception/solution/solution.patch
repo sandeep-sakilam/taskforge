@@ -1,0 +1,96 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..a0df7c0 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {meth}`testing.Result.reraise_exception`, which re-raises the exception
++  caught by {meth}`testing.CliRunner.invoke` with its original traceback. It
++  does nothing if there was no exception or if it was a `SystemExit`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/testing.md b/docs/testing.md
+index f4ee0cb..ebbba91 100644
+--- a/docs/testing.md
++++ b/docs/testing.md
+@@ -53,6 +53,36 @@ def test_hello_world():
+   assert result.output == 'Hello Peter!\n'
+ ```
+ 
++## Exceptions
++
++By default, {meth}`CliRunner.invoke` catches any exception raised by the
++command. The exception is stored in {attr}`Result.exception` and the exit code
++is set to `1`, so a crashing command only shows up as an exit code mismatch.
++Call {meth}`Result.reraise_exception` to raise the captured exception again,
++with its original traceback, so the test failure shows the real error.
++
++```{code-block} python
++:caption: test_hello.py
++
++from click.testing import CliRunner
++from hello import hello
++
++def test_hello_world():
++  runner = CliRunner()
++  result = runner.invoke(hello, ['Peter'])
++  result.reraise_exception()
++  assert result.exit_code == 0
++```
++
++It does nothing if the command finished normally or exited with
++{exc}`SystemExit` (for example through {meth}`click.Context.exit` or a
++{exc}`click.ClickException` handled in standalone mode), so it is safe to call
++after every invoke.
++
++```{versionadded} 8.6
++{meth}`Result.reraise_exception`
++```
++
+ ## Subcommands
+ 
+ A subcommand name must be specified in the `args` parameter
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..6b74780 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,34 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def reraise_exception(self) -> None:
++        """Re-raise the exception captured during
++        :meth:`CliRunner.invoke`, with its original traceback attached.
++
++        Does nothing if no exception was captured, or if the captured
++        exception is a :exc:`SystemExit`, so it is safe to call after
++        every invoke. This makes an unexpected crash in a command show
++        up as the real error in a test failure, instead of only as an
++        exit code mismatch.
++
++        .. code-block:: python
++
++            result = runner.invoke(cli)
++            result.reraise_exception()
++            assert result.exit_code == 0
++
++        .. versionadded:: 8.6
++        """
++        exception = self.exception
++
++        if exception is None or isinstance(exception, SystemExit):
++            return None
++
++        if self.exc_info is not None and self.exc_info[2] is not None:
++            raise exception.with_traceback(self.exc_info[2])
++
++        raise exception
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

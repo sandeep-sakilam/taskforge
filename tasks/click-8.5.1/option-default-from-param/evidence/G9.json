@@ -1,0 +1,68 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_r1_derived_from_given_and_default_value",
+          "tests/test_taskforge_feature.py::test_r1_derived_value_preferred_over_own_default",
+          "tests/test_taskforge_feature.py::test_r1_named_param_declared_first"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_r1_derived_from_given_and_default_value",
+          "tests/test_taskforge_feature.py::test_r1_derived_value_preferred_over_own_default",
+          "tests/test_taskforge_feature.py::test_r1_named_param_declared_first",
+          "tests/test_taskforge_feature.py::test_r2_default_map_wins",
+          "tests/test_taskforge_feature.py::test_r2_environment_wins",
+          "tests/test_taskforge_feature.py::test_r3_fallback_to_own_default",
+          "tests/test_taskforge_feature.py::test_r3_falsy_non_none_values_used_as_is",
+          "tests/test_taskforge_feature.py::test_r3_required_missing_error"
+        ],
+        "requirement": "R1",
+        "score": 0.7949,
+        "summary": "The decoy reports the derived value's source as ParameterSource.DEFAULT_MAP instead of DEFAULT, so R1's expected source line is wrong while the values stay correct."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_r2_auto_envvar_prefix_wins",
+          "tests/test_taskforge_feature.py::test_r2_default_map_none_value_wins",
+          "tests/test_taskforge_feature.py::test_r2_default_map_wins",
+          "tests/test_taskforge_feature.py::test_r2_environment_wins"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_r2_auto_envvar_prefix_wins",
+          "tests/test_taskforge_feature.py::test_r2_default_map_none_value_wins",
+          "tests/test_taskforge_feature.py::test_r2_default_map_wins",
+          "tests/test_taskforge_feature.py::test_r2_environment_wins"
+        ],
+        "requirement": "R2",
+        "score": 0.8974,
+        "summary": "The derived value from default_from_param is checked before the environment variable and default_map, so it overrides them whenever the named parameter has a non-None value."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_r5_conversion_error_reported_against_option",
+          "tests/test_taskforge_feature.py::test_r5_converted_with_own_type",
+          "tests/test_taskforge_feature.py::test_r5_example_callbacks_see_converted_values"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_r5_conversion_error_reported_against_option",
+          "tests/test_taskforge_feature.py::test_r5_converted_with_own_type",
+          "tests/test_taskforge_feature.py::test_r5_example_callbacks_see_converted_values"
+        ],
+        "requirement": "R5",
+        "score": 0.9231,
+        "summary": "The derived value skips the option's own type conversion and is stored as the named parameter's raw processed value, so b stays '5' instead of becoming int 5 and no conversion error occurs."
+      }
+    ]
+  },
+  "detail": "R1: score 0.7949, tagged failures 3; R2: score 0.8974, tagged failures 4; R5: score 0.9231, tagged failures 3",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

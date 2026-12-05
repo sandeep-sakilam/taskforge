@@ -1,0 +1,64 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback",
+          "tests/test_taskforge_feature.py::test_reraise_traceback_contains_callback_frame",
+          "tests/test_taskforge_feature.py::test_reraise_traceback_last_frame_is_origin"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback",
+          "tests/test_taskforge_feature.py::test_reraise_traceback_contains_callback_frame",
+          "tests/test_taskforge_feature.py::test_reraise_traceback_last_frame_is_origin"
+        ],
+        "requirement": "R2",
+        "score": 0.8333,
+        "summary": "The decoy re-raises the same exception object but never attaches exc_info's traceback, so the stored __traceback__ is used (or is reset) rather than being set from exc_info; it clears the traceback so the original frames are lost."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_decision_based_on_exception_only",
+          "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info",
+          "tests/test_taskforge_feature.py::test_noop_on_success",
+          "tests/test_taskforge_feature.py::test_noop_on_sys_exit_none"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decision_based_on_exception_only",
+          "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info",
+          "tests/test_taskforge_feature.py::test_noop_on_success",
+          "tests/test_taskforge_feature.py::test_noop_on_sys_exit_none"
+        ],
+        "requirement": "R3",
+        "score": 0.8333,
+        "summary": "When exception is None but exc_info is set (e.g. ctx.exit(0)), the decoy re-raises the SystemExit from exc_info instead of doing nothing."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exc_info"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+          "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+          "tests/test_taskforge_feature.py::test_manual_result_without_exc_info"
+        ],
+        "requirement": "R7",
+        "score": 0.875,
+        "summary": "Decoy derives the exception to raise only from exc_info, so a manually built Result with an exception but no exc_info silently does nothing instead of raising."
+      }
+    ]
+  },
+  "detail": "R2: score 0.8333, tagged failures 3; R3: score 0.8333, tagged failures 4; R7: score 0.875, tagged failures 3",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

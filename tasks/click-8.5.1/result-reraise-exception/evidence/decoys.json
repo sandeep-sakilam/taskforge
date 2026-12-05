@@ -1,0 +1,59 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback",
+      "tests/test_taskforge_feature.py::test_reraise_traceback_contains_callback_frame",
+      "tests/test_taskforge_feature.py::test_reraise_traceback_last_frame_is_origin"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+      "tests/test_taskforge_feature.py::test_reraise_attaches_exc_info_traceback",
+      "tests/test_taskforge_feature.py::test_reraise_traceback_contains_callback_frame",
+      "tests/test_taskforge_feature.py::test_reraise_traceback_last_frame_is_origin"
+    ],
+    "patch": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -332,10 +332,7 @@\n         if exception is None or isinstance(exception, SystemExit):\n             return None\n \n-        if self.exc_info is not None and self.exc_info[2] is not None:\n-            raise exception.with_traceback(self.exc_info[2])\n-\n-        raise exception\n+        raise exception.with_traceback(None)\n \n     def __repr__(self) -> str:\n         exc_str = repr(self.exception) if self.exception else \"okay\"\n",
+    "requirement": "R2",
+    "score": 0.8333,
+    "summary": "The decoy re-raises the same exception object but never attaches exc_info's traceback, so the stored __traceback__ is used (or is reset) rather than being set from exc_info; it clears the traceback so the original frames are lost."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_decision_based_on_exception_only",
+      "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info",
+      "tests/test_taskforge_feature.py::test_noop_on_success",
+      "tests/test_taskforge_feature.py::test_noop_on_sys_exit_none"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_decision_based_on_exception_only",
+      "tests/test_taskforge_feature.py::test_noop_on_exit_zero_with_exc_info",
+      "tests/test_taskforge_feature.py::test_noop_on_success",
+      "tests/test_taskforge_feature.py::test_noop_on_sys_exit_none"
+    ],
+    "patch": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -329,8 +329,13 @@\n         \"\"\"\n         exception = self.exception\n \n-        if exception is None or isinstance(exception, SystemExit):\n+        if isinstance(exception, SystemExit):\n             return None\n+\n+        if exception is None:\n+            if self.exc_info is None:\n+                return None\n+            exception = self.exc_info[1]\n \n         if self.exc_info is not None and self.exc_info[2] is not None:\n             raise exception.with_traceback(self.exc_info[2])\n",
+    "requirement": "R3",
+    "score": 0.8333,
+    "summary": "When exception is None but exc_info is set (e.g. ctx.exit(0)), the decoy re-raises the SystemExit from exc_info instead of doing nothing."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+      "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+      "tests/test_taskforge_feature.py::test_manual_result_without_exc_info"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_manual_result_base_exception_reraised",
+      "tests/test_taskforge_feature.py::test_manual_result_keeps_existing_traceback",
+      "tests/test_taskforge_feature.py::test_manual_result_without_exc_info"
+    ],
+    "patch": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -335,7 +335,7 @@\n         if self.exc_info is not None and self.exc_info[2] is not None:\n             raise exception.with_traceback(self.exc_info[2])\n \n-        raise exception\n+        return None\n \n     def __repr__(self) -> str:\n         exc_str = repr(self.exception) if self.exception else \"okay\"\n",
+    "requirement": "R7",
+    "score": 0.875,
+    "summary": "Decoy derives the exception to raise only from exc_info, so a manually built Result with an exception but no exc_info silently does nothing instead of raising."
+  }
+]
