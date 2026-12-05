@@ -1,0 +1,126 @@
+[
+  {
+    "id": "option-requires-options",
+    "new_public_names": [
+      "requires_options"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Option dependencies via requires_options"
+  },
+  {
+    "id": "mutually-exclusive-decorator",
+    "new_public_names": [
+      "mutually_exclusive"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "mutually_exclusive decorator for options"
+  },
+  {
+    "id": "bytesize-type",
+    "new_public_names": [
+      "ByteSize"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "ByteSize parameter type"
+  },
+  {
+    "id": "path-allowed-suffixes",
+    "new_public_names": [
+      "allowed_suffixes"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Restrict Path values to allowed file suffixes"
+  },
+  {
+    "id": "report-all-missing",
+    "new_public_names": [
+      "report_all_missing"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Report all missing required parameters at once"
+  },
+  {
+    "id": "choice-did-you-mean",
+    "new_public_names": [],
+    "run": "click-8.5.1-r3",
+    "title": "Choice suggests the closest valid value"
+  },
+  {
+    "id": "option-help-section",
+    "new_public_names": [
+      "help_section"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Group options under custom help headings"
+  },
+  {
+    "id": "close-callback-receives-exception",
+    "new_public_names": [
+      "receive_exception"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "call_on_close callbacks can receive the exception"
+  },
+  {
+    "id": "auto-envvar-arguments",
+    "new_public_names": [
+      "auto_envvar_arguments"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "auto_envvar_prefix also covers arguments"
+  },
+  {
+    "id": "command-alias-names",
+    "new_public_names": [
+      "alias_names"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Built-in command aliases"
+  },
+  {
+    "id": "group-prefix-matching",
+    "new_public_names": [
+      "allow_command_prefix"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Unique-prefix subcommand matching"
+  },
+  {
+    "id": "bool-value-completion",
+    "new_public_names": [],
+    "run": "click-8.5.1-r3",
+    "title": "Shell completion for boolean option values"
+  },
+  {
+    "id": "nushell-completion",
+    "new_public_names": [
+      "NushellComplete"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Nushell completion support"
+  },
+  {
+    "id": "result-prompts-shown",
+    "new_public_names": [
+      "prompts_shown"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "CliRunner records the prompts shown to the user"
+  },
+  {
+    "id": "prompt-menu-helper",
+    "new_public_names": [
+      "prompt_menu"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Numbered menu selection prompt"
+  },
+  {
+    "id": "prompt-attempt-limit",
+    "new_public_names": [
+      "attempt_limit"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Limit retries in prompt()"
+  }
+]
