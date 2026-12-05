@@ -1,0 +1,158 @@
+click.shell_completion import NushellComplete
+E       ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+
+tests/test_taskforge_feature.py:24: ImportError
+___________________________ test_full_complete_group ___________________________
+
+    def test_full_complete_group():
+        """Requirements: R6. nu_complete lists subcommands with help."""
+        result = CliRunner().invoke(
+            _group(),
+            env={"_CLI_COMPLETE": "nu_complete", "COMP_WORDS": "", "COMP_CWORD": "0"},
+        )
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+tests/test_taskforge_feature.py:294: AssertionError
+_______________________ test_full_complete_group_prefix ________________________
+
+    def test_full_complete_group_prefix():
+        """Requirements: R6. Only matching subcommands are listed."""
+        result = CliRunner().invoke(
+            _group(),
+            env={"_CLI_COMPLETE": "nu_complete", "COMP_WORDS": "a b", "COMP_CWORD": "1"},
+        )
+>       assert result.output == "plain,b\tbee\n"
+E       AssertionError: assert '' == 'plain,b\tbee\n'
+E         
+E         - plain,b	bee
+
+tests/test_taskforge_feature.py:304: AssertionError
+__________________ test_full_complete_example_trailing_space ___________________
+
+    def test_full_complete_example_trailing_space():
+        """Requirements: R6. The documented example with a trailing space."""
+    
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def a():
+            pass
+    
+        @cli.command(help="bee")
+        def b():
+            pass
+    
+        result = CliRunner().invoke(
+            cli,
+            env={"_CLI_COMPLETE": "nu_complete", "COMP_WORDS": "cli ", "COMP_CWORD": "1"},
+        )
+>       assert result.output == "plain,a\nplain,b\tbee\n"
+E       AssertionError: assert '' == 'plain,a\nplain,b\tbee\n'
+E         
+E         - plain,a
+E         - plain,b	bee
+
+tests/test_taskforge_feature.py:326: AssertionError
+______________ test_full_complete_option_help_and_no_completions _______________
+
+    def test_full_complete_option_help_and_no_completions():
+        """Requirements: R6, R5. Option help is flattened; no completions print "\\n"."""
+        cli = Command("cli", params=[Option(["--name"], help="Your\nname")])
+        runner = CliRunner()
+        result = runner.invoke(
+            cli,
+            env={"_CLI_COMPLETE": "nu_complete", "COMP_WORDS": "cli --n", "COMP_CWORD": "1"},
+        )
+>       assert result.output == "plain,--name\tYour name\n"
+E       AssertionError: assert '' == 'plain,--name\tYour name\n'
+E         
+E         - plain,--name	Your name
+
+tests/test_taskforge_feature.py:337: AssertionError
+________________ test_unknown_instruction_and_shell_still_fail _________________
+
+    def test_unknown_instruction_and_shell_still_fail():
+        """Requirements: R6. nu_complete works; nu_foo and nushell_source exit 1."""
+        runner = CliRunner()
+        ok = runner.invoke(
+            _group(),
+            env={"_CLI_COMPLETE": "nu_complete", "COMP_WORDS": "", "COMP_CWORD": "0"},
+        )
+>       assert ok.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+tests/test_taskforge_feature.py:354: AssertionError
+_________________ test_other_shells_complete_output_unchanged __________________
+
+    def test_other_shells_complete_output_unchanged():
+        """Requirements: R6. Other shells' complete output stays the same."""
+        runner = CliRunner()
+        nu = runner.invoke(
+            _group(),
+            env={"_CLI_COMPLETE": "nu_complete", "COMP_WORDS": "a b", "COMP_CWORD": "1"},
+        )
+>       assert nu.output == "plain,b\tbee\n"
+E       AssertionError: assert '' == 'plain,b\tbee\n'
+E         
+E         - plain,b	bee
+
+tests/test_taskforge_feature.py:373: AssertionError
+________________________ test_full_complete_path_empty _________________________
+
+    def test_full_complete_path_empty():
+        """Requirements: R7. A path option yields a file item with empty value."""
+        cli = Command("cli", params=[Option(["--f"], type=Path())])
+        result = CliRunner().invoke(
+            cli,
+            env={"_CLI_COMPLETE": "nu_complete", "COMP_WORDS": "cli --f ", "COMP_CWORD": "2"},
+        )
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+tests/test_taskforge_feature.py:401: AssertionError
+_______________________ test_full_complete_path_partial ________________________
+
+    def test_full_complete_path_partial():
+        """Requirements: R7. The file item value is the incomplete text."""
+        cli = Command("cli", params=[Option(["--f"], type=Path())])
+        result = CliRunner().invoke(
+            cli,
+            env={
+                "_CLI_COMPLETE": "nu_complete",
+                "COMP_WORDS": "cli --f src/m",
+                "COMP_CWORD": "2",
+            },
+        )
+>       assert result.output == "file,src/m\n"
+E       AssertionError: assert '' == 'file,src/m\n'
+E         
+E         - file,src/m
+
+tests/test_taskforge_feature.py:416: AssertionError
+_________________________ test_full_complete_dir_type __________________________
+
+    def test_full_complete_dir_type():
+        """Requirements: R7. A directory-only path option yields a dir item."""
+        cli = Command("cli", params=[Option(["--d"], type=Path(file_okay=False))])
+        result = CliRunner().invoke(
+            cli,
+            env={
+                "_CLI_COMPLETE": "nu_complete",
+                "COMP_WORDS": "cli --d src",
+                "COMP_CWORD": "2",
+            },
+        )
+>       assert result.output == "dir,src\n"
+E       AssertionError: assert '' == 'dir,src\n'
+E         
+E         - dir,src
+
+tests/test_taskforge_feature.py:430: AssertionError
+29 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.62s
+pytest exit code: 1
