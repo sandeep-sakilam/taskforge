@@ -189,6 +189,95 @@ def write_tests_cmd(
         click.echo(f"{task_id}: {len(requirement_tags(content))} tests")
 
 
+@cli.command("package")
+@PROFILE_OPT
+@RUN_ID_OPT
+@click.option("--task", "task_ids", multiple=True, required=True, help="Task id.")
+@click.option(
+    "--dest",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=None,
+    help="Parent folder for the task folders (default: runs/<run-id>/packages).",
+)
+def package_cmd(
+    profile_path: Path, run_id: str, task_ids: tuple[str, ...], dest: Path | None
+) -> None:
+    """Write Harbor task folders from a run's latest spec, patch and tests."""
+    from taskforge.package import assemble_inputs, task_slug, write_task
+    from taskforge.profile import load_profile
+    from taskforge.repo import ensure_clone
+
+    settings = load_settings()
+    profile = load_profile(profile_path)
+    run_dir = settings.root / "runs" / run_id
+    parent = dest or run_dir / "packages"
+    repo_dir = None
+    if profile.repo_url.startswith("file://"):
+        repo_dir = ensure_clone(
+            profile.repo_url, settings.work_dir / "repos" / profile.name, profile.base_commit
+        )
+    for task_id in task_ids:
+        inputs = assemble_inputs(run_dir, profile, task_id)
+        out = write_task(profile, inputs, parent / task_slug(task_id), repo_dir)
+        click.echo(
+            f"{out}: {len(inputs.fail_to_pass)} fail-to-pass, "
+            f"{len(inputs.pass_to_pass)} pass-to-pass"
+        )
+
+
+@cli.command("validate")
+@click.argument("paths", nargs=-1, type=click.Path(exists=True, file_okay=False, path_type=Path))
+@click.option(
+    "--jobs",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=Path("jobs/validate"),
+    show_default=True,
+    help="Where Harbor writes its job folders.",
+)
+def validate_cmd(paths: tuple[Path, ...], jobs: Path) -> None:
+    """Run the organisers' nop and oracle Harbor commands on every task under PATHS."""
+    from taskforge.validate import find_tasks, format_table, validate_task
+
+    settings = load_settings()
+    tasks = sorted({t for p in (paths or (Path("tasks"),)) for t in find_tasks(p)})
+    if not tasks:
+        click.echo("no task folders found; nothing to validate")
+        return
+    results = []
+    for task in tasks:
+        click.echo(f"validating {task} ...", err=True)
+        results.append(validate_task(task.resolve(), jobs.resolve(), settings.extra_ca_file))
+    click.echo(format_table(results))
+    failed = [r for r in results if not r.ok]
+    click.echo(f"{len(results) - len(failed)}/{len(results)} tasks passed")
+    if failed:
+        raise SystemExit(1)
+
+
+@cli.command("reproduce")
+@click.argument("paths", nargs=-1, type=click.Path(exists=True, file_okay=False, path_type=Path))
+def reproduce_cmd(paths: tuple[Path, ...]) -> None:
+    """Regenerate committed tasks from their recorded runs and compare byte for byte."""
+    from taskforge.reproduce import reproduce_task
+    from taskforge.validate import find_tasks
+
+    settings = load_settings()
+    tasks = sorted({t for p in (paths or (Path("tasks"),)) for t in find_tasks(p)})
+    if not tasks:
+        click.echo("no task folders found; nothing to reproduce")
+        return
+    failed = 0
+    for task in tasks:
+        res = reproduce_task(task, settings.root)
+        click.echo(f"{'OK  ' if res.ok else 'DIFF'} {task}")
+        for line in res.differences:
+            click.echo(f"       {line}")
+        failed += not res.ok
+    click.echo(f"{len(tasks) - failed}/{len(tasks)} tasks reproduced byte-identically")
+    if failed:
+        raise SystemExit(1)
+
+
 def main() -> None:
     """Console-script entry point."""
     cli()

@@ -6,6 +6,17 @@ Every task ships only if automatic checks prove it is valid (fails before, passe
 Built for Track 1 (Coding Task Factory) of the Innodata AI Hackathon 2026. Pilot repository: `pallets/click` at `8.5.1`.
 See `SPEC.md` for the full design. Build status is in `PROGRESS.md`.
 
+## Checking the tasks (no keys needed)
+
+```bash
+make reproduce   # regenerate every task in tasks/ from its recorded run and compare byte for byte
+make validate    # Docker + Harbor: the organisers' nop and oracle commands on every task
+```
+
+`make validate` runs, for each task folder, exactly
+`harbor run -p <task_dir> -a nop -k 1 -o <out_dir> --no-delete -y` (reward must be 0.0) and the
+same with `-a oracle` (reward must be 1.0), then prints a table. Job folders go to `jobs/validate/`.
+
 ## What Sandeep must provide
 
 - Model access for the real run: an Anthropic API key from the event's credits, set as `TASKFORGE_LLM_API_KEY` in the session environment, or a logged-in coding-agent CLI.

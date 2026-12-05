@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "taskforge/{{ name }}"
+version = "1.0.0"
+description = "{{ description }}"
+keywords = [{% for k in keywords %}"{{ k }}"{{ ", " if not loop.last }}{% endfor %}]
+
+[[task.authors]]
+name = "TaskForge"
+
+[metadata]
+profile = "{{ profile }}"
+repo = "{{ repo_url }}"
+base_commit = "{{ base_commit }}"
+base_tag = "{{ base_ref }}"
+license = "{{ license }}"
+generator = "taskforge {{ version }}"
+run_id = "{{ run_id }}"
+task_id = "{{ task_id }}"
+family = "{{ family }}"
+change_kind = "{{ change_kind }}"
+difficulty = "{{ difficulty }}"
+feature_tests = {{ n_f2p }}
+regression_tests = {{ n_p2p }}
+
+[verifier]
+timeout_sec = {{ verifier_timeout }}.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = {{ agent_timeout }}.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
