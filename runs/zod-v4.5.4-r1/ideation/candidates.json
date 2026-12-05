@@ -1,0 +1,601 @@
+[
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "output_text"
+    ],
+    "change_kind": "new-class",
+    "expected_source_lines": 80,
+    "family": "string-formats",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/regexes.ts",
+      "packages/zod/src/v4/core/schemas.ts",
+      "packages/zod/src/v4/core/api.ts",
+      "packages/zod/src/v4/classic/schemas.ts",
+      "packages/zod/src/v4/mini/schemas.ts",
+      "packages/zod/src/v4/locales/en.ts"
+    ],
+    "id": "semver-string-format",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "semver",
+      "ZodSemVer",
+      "$ZodSemVer",
+      "$ZodSemVerParams",
+      "$ZodCheckSemVerParams"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "function",
+        "name": "semver",
+        "signature": "function semver(params?: string | core.$ZodSemVerParams): ZodSemVer"
+      },
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "class",
+        "name": "ZodSemVer",
+        "signature": "interface ZodSemVer extends ZodStringFormat<\"semver\"> {}; const ZodSemVer: core.$constructor<ZodSemVer>"
+      },
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "method",
+        "name": "semver",
+        "signature": "ZodString.semver(params?: string | core.$ZodCheckSemVerParams): this"
+      }
+    ],
+    "title": "Add z.semver() string format for Semantic Versioning 2.0.0 strings",
+    "user_story": "As a developer validating package manifests or API version headers, I want `z.semver()` and `z.string().semver()` so I can accept strings like `1.2.3-beta.1+build.5` and reject `1.2` or `01.2.3` without writing my own regex.",
+    "why_maintainers_accept": "Semver is a very common, well-specified string format with an official regex from semver.org; it fits exactly into the existing $ZodStringFormat pattern (regex + format name + locale noun) and adds no runtime cost to other schemas."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "parameter_interaction"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 35,
+    "family": "string-formats",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/schemas.ts",
+      "packages/zod/src/v4/classic/schemas.ts"
+    ],
+    "id": "email-allowed-domains",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "allowedDomains"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "allowedDomains",
+        "signature": "z.email(params?: { allowedDomains?: string[] | undefined; ... }): ZodEmail  // also z.string().email({ allowedDomains })"
+      }
+    ],
+    "title": "allowedDomains option for z.email()",
+    "user_story": "As a developer building an internal sign-up form, I want `z.email({ allowedDomains: [\"acme.com\", \"acme.io\"] })` to accept only addresses whose domain part matches one of the listed domains (case-insensitively), so I don't need a separate refine after every email check.",
+    "why_maintainers_accept": "Restricting email domains is a frequent request; it composes with the existing `pattern` option (both must pass), reuses the existing invalid_format/email issue so no locale changes are needed, and is fully opt-in."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "output_text"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 70,
+    "family": "number-checks",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/checks.ts",
+      "packages/zod/src/v4/core/api.ts",
+      "packages/zod/src/v4/classic/schemas.ts",
+      "packages/zod/src/v4/classic/checks.ts",
+      "packages/zod/src/v4/locales/en.ts"
+    ],
+    "id": "number-max-decimals",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "maxDecimals",
+      "$ZodCheckMaxDecimals",
+      "$ZodCheckMaxDecimalsParams"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "method",
+        "name": "maxDecimals",
+        "signature": "ZodNumber.maxDecimals(places: number, params?: string | core.$ZodCheckMaxDecimalsParams): this"
+      },
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "function",
+        "name": "maxDecimals",
+        "signature": "function maxDecimals(places: number, params?: string | core.$ZodCheckMaxDecimalsParams): core.$ZodCheckMaxDecimals"
+      }
+    ],
+    "title": "z.number().maxDecimals(n) check for decimal-place precision",
+    "user_story": "As a developer validating monetary amounts, I want `z.number().maxDecimals(2)` so that `12.5` and `12.34` pass but `12.345` and `0.1 + 0.2` fail with an issue saying at most 2 decimal places are allowed, which `multipleOf(0.01)` cannot express reliably with floating point.",
+    "why_maintainers_accept": "Decimal precision is a long-standing request for currency/measurement validation; implemented as a standalone $ZodCheck it follows the same structure as multipleOf, handles exponent notation (1e-7) deterministically, and emits a too_big issue with origin \"decimals\" and message \"Too many decimal places: expected at most 2\"."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "output_text"
+    ],
+    "change_kind": "new-class",
+    "expected_source_lines": 60,
+    "family": "number-checks",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/util.ts",
+      "packages/zod/src/v4/core/checks.ts",
+      "packages/zod/src/v4/core/api.ts",
+      "packages/zod/src/v4/classic/schemas.ts",
+      "packages/zod/src/v4/mini/schemas.ts",
+      "packages/zod/src/v4/core/json-schema-processors.ts"
+    ],
+    "id": "int8-uint8-formats",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "int8",
+      "uint8",
+      "ZodInt8",
+      "ZodUInt8"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "function",
+        "name": "int8",
+        "signature": "function int8(params?: string | core.$ZodCheckNumberFormatParams): ZodInt8"
+      },
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "function",
+        "name": "uint8",
+        "signature": "function uint8(params?: string | core.$ZodCheckNumberFormatParams): ZodUInt8"
+      },
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "class",
+        "name": "ZodInt8",
+        "signature": "interface ZodInt8 extends ZodNumberFormat {}"
+      },
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "class",
+        "name": "ZodUInt8",
+        "signature": "interface ZodUInt8 extends ZodNumberFormat {}"
+      }
+    ],
+    "title": "z.int8() and z.uint8() number formats",
+    "user_story": "As a developer validating byte values, colour channels or binary protocol fields, I want `z.uint8()` (0..255) and `z.int8()` (-128..127) alongside the existing `z.int32()`/`z.uint32()`, so ranges are enforced and emitted as integer minimum/maximum in JSON Schema.",
+    "why_maintainers_accept": "It extends the existing NUMBER_FORMAT_RANGES / ZodNumberFormat machinery with two small entries; out-of-range values produce the standard too_small/too_big issues (minimum -128 / maximum 255 etc.) and non-integers the existing int invalid_type issue, so behaviour is predictable and consistent."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 45,
+    "family": "object-shapes",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/util.ts",
+      "packages/zod/src/v4/classic/schemas.ts",
+      "packages/zod/src/v4/mini/schemas.ts"
+    ],
+    "id": "object-pick-omit-enum-mask",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": false,
+        "kind": "method",
+        "name": "pick",
+        "signature": "ZodObject.pick<E extends ZodEnum<util.EnumLike>>(keys: E): ZodObject<util.Flatten<Pick<Shape, Extract<keyof Shape, core.output<E>>>>, Config>"
+      },
+      {
+        "importable_from": "zod/v4",
+        "is_new": false,
+        "kind": "method",
+        "name": "omit",
+        "signature": "ZodObject.omit<E extends ZodEnum<util.EnumLike>>(keys: E): ZodObject<util.Flatten<Omit<Shape, Extract<keyof Shape, core.output<E>>>>, Config>"
+      }
+    ],
+    "title": "Accept a ZodEnum as the key mask for .pick() and .omit()",
+    "user_story": "As a developer who already has `const PublicKeys = User.keyof().exclude([\"password\"])`, I want `User.pick(PublicKeys)` and `User.omit(z.enum([\"password\"]))` to work directly, so the set of keys is defined once as a schema and reused for both validation and shaping.",
+    "why_maintainers_accept": "It connects two existing components (ZodEnum and object masks) by converting the enum's values into the existing mask object; unknown enum values throw the same `Unrecognized key: \"x\"` Error as an invalid mask, so semantics stay identical to the object-mask form."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "parameter_interaction"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 70,
+    "family": "object-shapes",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/schemas.ts",
+      "packages/zod/src/v4/classic/schemas.ts"
+    ],
+    "id": "object-case-insensitive-keys",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "caseInsensitiveKeys"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "caseInsensitiveKeys",
+        "signature": "z.object(shape, params?: { caseInsensitiveKeys?: boolean | undefined; ... }) // also strictObject / looseObject"
+      }
+    ],
+    "title": "caseInsensitiveKeys option for z.object()",
+    "user_story": "As a developer parsing HTTP headers, environment variables or legacy config files, I want `z.object({ contentType: z.string() }, { caseInsensitiveKeys: true })` to accept `{ CONTENTTYPE: \"x\" }` and output `{ contentType: \"x\" }`, so I don't have to normalise keys with a preprocess step.",
+    "why_maintainers_accept": "Fully opt-in and off the hot path (the JIT fast path is skipped when the flag is set); output keys always use the shape's spelling, an exact-case match wins over a case-folded one, and unmatched keys still follow strip/strict/loose so it composes with existing unknown-key handling."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "output_text"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 75,
+    "family": "collections",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/checks.ts",
+      "packages/zod/src/v4/core/api.ts",
+      "packages/zod/src/v4/classic/schemas.ts",
+      "packages/zod/src/v4/core/json-schema-processors.ts",
+      "packages/zod/src/v4/locales/en.ts"
+    ],
+    "id": "array-distinct-items",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "distinctItems",
+      "$ZodCheckDistinctItems"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "method",
+        "name": "distinctItems",
+        "signature": "ZodArray.distinctItems(params?: string | { by?: (item: core.output<T>) => unknown; message?: string; error?: ... }): this"
+      },
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "by",
+        "signature": "distinctItems({ by?: (item: core.output<T>) => unknown })"
+      }
+    ],
+    "title": "z.array().distinctItems() uniqueness check with optional key selector",
+    "user_story": "As a developer validating a list of tags or a list of users, I want `z.array(z.string()).distinctItems()` and `z.array(User).distinctItems({ by: (u) => u.id })` to reject duplicates with an issue pointing at the index of the first repeated element, and to emit `uniqueItems: true` in JSON Schema.",
+    "why_maintainers_accept": "Array uniqueness is one of the most requested missing checks; comparing with SameValueZero (or the `by` selector result) via a Set is simple and deterministic, the issue (code \"custom\", message \"Array items must be unique\", path [duplicateIndex]) is easy to test, and JSON Schema already has uniqueItems."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "parameter_interaction"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 40,
+    "family": "collections",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/schemas.ts",
+      "packages/zod/src/v4/classic/schemas.ts"
+    ],
+    "id": "set-accept-arrays",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "acceptArrays"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "acceptArrays",
+        "signature": "z.set(valueType, params?: { acceptArrays?: boolean | undefined; ... }): ZodSet<Value>"
+      }
+    ],
+    "title": "acceptArrays option for z.set() to parse arrays into Sets",
+    "user_story": "As a developer receiving JSON payloads, I want `z.set(z.string(), { acceptArrays: true })` to accept `[\"a\", \"b\"]` and return `new Set([\"a\", \"b\"])`, so I can keep Set-typed outputs without a preprocess, with element issues reported at the array index.",
+    "why_maintainers_accept": "JSON has no Set type so users constantly write preprocess wrappers; the flag is opt-in, size checks (.min/.max) apply to the deduplicated Set, element issues use the array index path, and non-array non-Set input still yields invalid_type with expected \"set\"."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "parameter_interaction"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 55,
+    "family": "unions-discrimination",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/schemas.ts",
+      "packages/zod/src/v4/classic/schemas.ts",
+      "packages/zod/src/v4/core/json-schema-processors.ts"
+    ],
+    "id": "discriminated-union-fallback-option",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "fallbackOption"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "fallbackOption",
+        "signature": "z.discriminatedUnion(discriminator, options, params?: { fallbackOption?: core.SomeType; ... }): ZodDiscriminatedUnion<Options | [Fallback], Disc>"
+      }
+    ],
+    "title": "fallbackOption parameter for z.discriminatedUnion()",
+    "user_story": "As a developer consuming an event stream where new event types appear over time, I want `z.discriminatedUnion(\"type\", [Click, View], { fallbackOption: UnknownEvent })` to parse any input whose discriminator matches no option with `UnknownEvent` instead of failing.",
+    "why_maintainers_accept": "Forward-compatible handling of unknown variants is a frequent request for discriminated unions; the fallback only runs when the discriminator lookup misses, so matched-option behaviour and performance are unchanged, and fallback failures surface the fallback's own issues."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "parameter_interaction"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 60,
+    "family": "unions-discrimination",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/schemas.ts",
+      "packages/zod/src/v4/classic/schemas.ts",
+      "packages/zod/src/v4/mini/schemas.ts"
+    ],
+    "id": "intersection-merge-conflict",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "mergeConflict"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "mergeConflict",
+        "signature": "z.intersection(left, right, params?: { mergeConflict?: \"error\" | \"left\" | \"right\" }): ZodIntersection<T, U>; ZodType.and(incoming, params?: { mergeConflict?: \"error\" | \"left\" | \"right\" })"
+      }
+    ],
+    "title": "mergeConflict option for z.intersection() / .and()",
+    "user_story": "As a developer intersecting a schema that transforms a field with one that defaults it, I want `z.intersection(A, B, { mergeConflict: \"right\" })` so that when both sides produce different values for the same key the right-hand value is used instead of throwing an unmergeable-intersection error.",
+    "why_maintainers_accept": "The default \"error\" keeps today's behaviour exactly; \"left\"/\"right\" resolve conflicts recursively inside mergeValues for nested objects and arrays, giving users a deterministic escape hatch for a well-known intersection pain point."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "parameter_interaction"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 35,
+    "family": "transforms-pipes",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/schemas.ts",
+      "packages/zod/src/v4/classic/schemas.ts",
+      "packages/zod/src/v4/mini/schemas.ts"
+    ],
+    "id": "default-apply-to-null",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "applyToNull"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "applyToNull",
+        "signature": "ZodType.default(def: util.NoUndefined<core.output<this>> | (() => ...), params?: { applyToNull?: boolean }): ZodDefault<this>; z._default(innerType, def, params?)"
+      }
+    ],
+    "title": "applyToNull option for .default()",
+    "user_story": "As a developer handling APIs that send `null` for absent fields, I want `z.string().default(\"anon\", { applyToNull: true })` so that both `undefined` and `null` inputs produce `\"anon\"`, without wrapping in nullable + transform.",
+    "why_maintainers_accept": "A small, opt-in extension of $ZodDefault's undefined short-circuit that removes a common nullable().transform() boilerplate; the input type widens to include null only when the flag is set, and existing defaults are untouched."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 25,
+    "family": "errors-formatting",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/errors.ts",
+      "packages/zod/src/v4/classic/errors.ts"
+    ],
+    "id": "group-errors-by-path",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "groupErrorsByPath"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "function",
+        "name": "groupErrorsByPath",
+        "signature": "function groupErrorsByPath(error: $ZodError): Record<string, string[]>"
+      }
+    ],
+    "title": "z.groupErrorsByPath() helper keyed by dot paths",
+    "user_story": "As a developer wiring validation into a form library, I want `z.groupErrorsByPath(error)` to return `{ \"user.email\": [\"Invalid email address\"], \"tags[0]\": [\"...\"] }` so that nested field errors can be looked up by the same path strings my form uses, which flattenError cannot do for nested fields.",
+    "why_maintainers_accept": "It reuses the existing toDotPath formatting so path strings match prettifyError output; root-level issues are grouped under the empty-string key, insertion order follows issue order, and it is a tiny pure function with no effect on parsing."
+  },
+  {
+    "assertion_kinds": [
+      "output_text",
+      "parameter_interaction"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 20,
+    "family": "errors-formatting",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/errors.ts"
+    ],
+    "id": "prettify-error-max-issues",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "maxIssues"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "maxIssues",
+        "signature": "function prettifyError(error: StandardSchemaV1.FailureResult, params?: { maxIssues?: number }): string"
+      }
+    ],
+    "title": "maxIssues option for z.prettifyError()",
+    "user_story": "As a developer logging validation failures of large payloads, I want `z.prettifyError(error, { maxIssues: 2 })` to print only the first two issues followed by a line `... and 3 more issues`, so logs stay readable.",
+    "why_maintainers_accept": "Truncation is applied after prettifyError's existing path-length sort, uses singular/plural wording (`... and 1 more issue`), and omits the trailer when nothing is truncated, so output without the option is byte-for-byte unchanged."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "parameter_interaction"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 45,
+    "family": "metadata-json-schema",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/json-schema-processors.ts",
+      "packages/zod/src/v4/core/to-json-schema.ts",
+      "packages/zod/src/v4/core/json-schema-generator.ts"
+    ],
+    "id": "json-schema-sort-object-keys",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "sortObjectKeys"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "sortObjectKeys",
+        "signature": "z.toJSONSchema(schema, params?: { sortObjectKeys?: boolean; ... }); schema.toJSONSchema({ sortObjectKeys?: boolean })"
+      }
+    ],
+    "title": "sortObjectKeys option for z.toJSONSchema()",
+    "user_story": "As a developer committing generated JSON Schema files to git, I want `z.toJSONSchema(schema, { sortObjectKeys: true })` to emit `properties` and `required` (and `$defs`) in lexicographic order so diffs don't churn when I reorder fields in my Zod shapes.",
+    "why_maintainers_accept": "Deterministic, reproducible schema output is valuable for codegen and snapshot workflows; sorting is done by code-unit comparison in the object processor and the finalisation step, and is off by default so existing output order is preserved."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 30,
+    "family": "metadata-json-schema",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/json-schema-processors.ts"
+    ],
+    "id": "openapi-discriminator-emission",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": false,
+        "kind": "function",
+        "name": "toJSONSchema",
+        "signature": "function toJSONSchema(schema, params?: ToJSONSchemaParams): JSONSchema  // discriminated unions emit oneOf + discriminator.propertyName when target is \"openapi-3.0\""
+      }
+    ],
+    "title": "Emit OpenAPI discriminator for discriminated unions under target openapi-3.0",
+    "user_story": "As a developer generating OpenAPI 3.0 documents, I want `z.toJSONSchema(z.discriminatedUnion(\"type\", [A, B]), { target: \"openapi-3.0\" })` to produce `{ oneOf: [...], discriminator: { propertyName: \"type\" } }` so code generators produce proper tagged unions instead of untyped anyOf.",
+    "why_maintainers_accept": "Discriminated unions are by construction mutually exclusive, so oneOf + discriminator is exact for OpenAPI; the change is limited to the openapi-3.0 target in the union processor, leaving draft-7/2020-12 output unchanged."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "parameter_interaction"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 90,
+    "family": "coercion-parsing",
+    "files_likely_touched": [
+      "packages/zod/src/v4/core/schemas.ts",
+      "packages/zod/src/v4/core/parse.ts"
+    ],
+    "id": "parse-abort-early",
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "abortEarly"
+    ],
+    "public_api": [
+      {
+        "importable_from": "zod/v4",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "abortEarly",
+        "signature": "interface ParseContext<T> { abortEarly?: boolean } // schema.parse(data, { abortEarly: true }), z.safeParse(schema, data, { abortEarly: true })"
+      }
+    ],
+    "title": "abortEarly parse option to stop at the first issue",
+    "user_story": "As a developer validating very large arrays or untrusted payloads on a hot path, I want `schema.safeParse(data, { abortEarly: true })` to stop validation as soon as the first issue is recorded, returning an error with exactly one issue, so failures are cheap.",
+    "why_maintainers_accept": "Opt-in and deterministic: containers (object, array, tuple, record, map, set) stop iterating once ctx.abortEarly is set and an issue exists, so the single reported issue is the first in shape/index order; default parsing still collects all issues and the JIT fast path is bypassed only when the flag is used."
+  }
+]
