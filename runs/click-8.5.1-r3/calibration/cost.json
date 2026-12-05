@@ -1,11 +1,11 @@
 {
   "budget_usd": 34.0,
   "by_role": {
-    "independent_solver": 1.340893,
+    "independent_solver": 1.39566,
     "triage": 0.067519
   },
   "cached_calls": 18,
-  "calls": 124,
+  "calls": 128,
   "entries": [
     {
       "cache_creation_input_tokens": 5119,
@@ -1618,10 +1618,62 @@
       "tag_attempt": "3",
       "tag_stage": "calibrate",
       "tag_task": "result-prompts-shown"
+    },
+    {
+      "cache_creation_input_tokens": 5794,
+      "cache_read_input_tokens": 6324,
+      "cached": false,
+      "cost_usd": 0.018351,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 323,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "result-prompts-shown"
+    },
+    {
+      "cache_creation_input_tokens": 1564,
+      "cache_read_input_tokens": 12118,
+      "cached": false,
+      "cost_usd": 0.006126,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 100,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "result-prompts-shown"
+    },
+    {
+      "cache_creation_input_tokens": 579,
+      "cache_read_input_tokens": 13682,
+      "cached": false,
+      "cost_usd": 0.02185,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 1903,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "result-prompts-shown"
+    },
+    {
+      "cache_creation_input_tokens": 2344,
+      "cache_read_input_tokens": 14261,
+      "cached": false,
+      "cost_usd": 0.00844,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 115,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "result-prompts-shown"
     }
   ],
-  "input_tokens": 1365349,
-  "live_usd": 1.20547,
-  "output_tokens": 57404,
-  "recorded_usd": 1.408412
+  "input_tokens": 1422023,
+  "live_usd": 1.260237,
+  "output_tokens": 59845,
+  "recorded_usd": 1.463179
 }

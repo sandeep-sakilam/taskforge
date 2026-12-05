@@ -1,0 +1,96 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..3f2742d 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- {class}`CliRunner` records the prompts shown by `click.prompt` and
++  `click.confirm` in the new {attr}`Result.prompts_shown` list.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..b72ee48 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -242,6 +242,11 @@ class Result:
+     :param exc_info: Exception information (exception type, exception instance,
+         traceback type).
+ 
++    :param prompts_shown: The prompts shown during the invocation.
++
++    .. versionchanged:: 8.6
++        Added the ``prompts_shown`` parameter.
++
+     .. versionchanged:: 8.2
+         ``stderr_bytes`` no longer optional, ``output_bytes`` introduced and
+         ``mix_stderr`` has been removed.
+@@ -258,6 +263,12 @@ class Result:
+     exit_code: int
+     exception: BaseException | None
+     exc_info: ExceptionInfo | None
++    prompts_shown: list[str]
++    """The prompt strings shown during the invocation, in order, with ANSI
++    escape sequences removed.
++
++    .. versionadded:: 8.6
++    """
+ 
+     def __init__(
+         self,
+@@ -269,7 +280,10 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        *,
++        prompts_shown: list[str] | None = None,
+     ) -> None:
++        self.prompts_shown = list(prompts_shown) if prompts_shown is not None else []
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+         self.stderr_bytes = stderr_bytes
+@@ -430,6 +444,8 @@ class CliRunner:
+         """
+         bytes_input = make_input_stream(input, self.charset)
+         echo_input = None
++        prompts_shown: list[str] = []
++        self._prompts_shown = prompts_shown
+ 
+         old_stdin = sys.stdin
+         old_stdout = sys.stdout
+@@ -472,6 +488,7 @@ class CliRunner:
+ 
+         @_pause_echo(echo_input)  # type: ignore
+         def visible_input(prompt: str | None = None) -> str:
++            prompts_shown.append(_compat.strip_ansi(prompt or ""))
+             sys.stdout.write(prompt or "")
+             try:
+                 val = next(text_input).rstrip("\r\n")
+@@ -483,6 +500,7 @@ class CliRunner:
+ 
+         @_pause_echo(echo_input)  # type: ignore
+         def hidden_input(prompt: str | None = None) -> str:
++            prompts_shown.append(_compat.strip_ansi(prompt or ""))
+             sys.stdout.write(f"{prompt or ''}\n")
+             sys.stdout.flush()
+             try:
+@@ -670,6 +688,7 @@ class CliRunner:
+                 sys.stdout._original_fd = cap_out.saved_fd  # type: ignore[union-attr]
+                 sys.stderr._original_fd = cap_err.saved_fd  # type: ignore[union-attr]
+ 
++            prompts_shown = self._prompts_shown
+             return_value = None
+             exception: BaseException | None = None
+             exit_code = 0
+@@ -735,6 +754,7 @@ class CliRunner:
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            prompts_shown=prompts_shown,
+         )
+ 
+     @contextlib.contextmanager

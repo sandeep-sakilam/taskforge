@@ -1,0 +1,40 @@
+{
+  "budget_usd": 34.0,
+  "by_role": {
+    "independent_solver": 0.026383
+  },
+  "cached_calls": 0,
+  "calls": 2,
+  "entries": [
+    {
+      "cache_creation_input_tokens": 6365,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.01682,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 90,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "number-max-decimals"
+    },
+    {
+      "cache_creation_input_tokens": 1973,
+      "cache_read_input_tokens": 6365,
+      "cached": false,
+      "cost_usd": 0.009563,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 399,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "number-max-decimals"
+    }
+  ],
+  "input_tokens": 14709,
+  "live_usd": 0.026383,
+  "output_tokens": 489,
+  "recorded_usd": 0.026383
+}
