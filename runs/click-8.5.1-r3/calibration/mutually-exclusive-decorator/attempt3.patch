@@ -1,0 +1,152 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..a86ddac 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,9 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add `click.mutually_exclusive` decorator to mark options as mutually exclusive.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..284cb2d 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -31,6 +31,8 @@ classes and functions.
+ 
+ ```{eval-rst}
+ .. autofunction:: password_option
++
++.. autofunction:: mutually_exclusive
+ ```
+ 
+ ```{eval-rst}
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..65ac889 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -22,6 +22,7 @@ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
++from .decorators import mutually_exclusive as mutually_exclusive
+ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8e49e72 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,6 +1364,43 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    _mutually_exclusive: t.Any = ()
++
++    def _check_mutually_exclusive(self, ctx: Context) -> None:
++        given_sources = (
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++            ParameterSource.PROMPT,
++        )
++        options: dict[str, Option] = {}
++        for p in self.get_params(ctx):
++            if isinstance(p, Option) and p.name is not None:
++                options.setdefault(p.name, p)
++
++        def fmt(opt: Option) -> str:
++            return " / ".join(f"'{o}'" for o in opt.opts)
++
++        for names, required in self._mutually_exclusive:
++            for name in names:
++                if name not in options:
++                    raise TypeError(
++                        f"mutually_exclusive(): no option named {name!r}"
++                        f" on command {self.name!r}."
++                    )
++            given = [
++                n for n in names if ctx.get_parameter_source(n) in given_sources
++            ]
++            if len(given) > 1:
++                shown = [fmt(options[n]) for n in given]
++                if len(shown) == 2:
++                    text = " and ".join(shown)
++                else:
++                    text = ", ".join(shown[:-1]) + " and " + shown[-1]
++                raise UsageError(f"Options {text} are mutually exclusive.", ctx)
++            if required and not given:
++                text = ", ".join(fmt(options[n]) for n in names)
++                raise UsageError(f"One of the options {text} is required.", ctx)
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1384,6 +1421,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if self._mutually_exclusive and not ctx.resilient_parsing:
++            self._check_mutually_exclusive(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..11108ba 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -246,6 +246,9 @@ def command(
+                 cmd_name = cmd_left
+ 
+         cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
++        if hasattr(f, "__click_mutex__"):
++            cmd._mutually_exclusive = tuple(f.__click_mutex__)
++            del f.__click_mutex__  # type: ignore
+         cmd.__doc__ = f.__doc__
+         return cmd
+ 
+@@ -321,6 +324,40 @@ def _param_memo(f: t.Callable[..., t.Any], param: Parameter) -> None:
+         f.__click_params__.append(param)  # type: ignore
+ 
+ 
++def mutually_exclusive(
++    *param_names: str, required: bool = False
++) -> t.Callable[[FC], FC]:
++    """Mark two or more options as mutually exclusive. Only values given
++    from the command line, environment or a prompt count.
++
++    :param param_names: Parameter names of the options.
++    :param required: Require at least one option to be given.
++
++    .. versionadded:: 8.6
++    """
++    if len(param_names) < 2:
++        raise TypeError("mutually_exclusive() requires at least two parameter names.")
++
++    seen: set[str] = set()
++    for n in param_names:
++        if n in seen:
++            raise TypeError(f"mutually_exclusive() got duplicate parameter name {n!r}.")
++        seen.add(n)
++
++    entry = (tuple(param_names), bool(required))
++
++    def decorator(f: FC) -> FC:
++        if isinstance(f, Command):
++            f._mutually_exclusive = (entry, *f._mutually_exclusive)
++        else:
++            if not hasattr(f, "__click_mutex__"):
++                f.__click_mutex__ = []  # type: ignore
++            f.__click_mutex__.insert(0, entry)  # type: ignore
++        return f
++
++    return decorator
++
++
+ def argument(
+     *param_decls: str, cls: type[Argument] | None = None, **attrs: t.Any
+ ) -> t.Callable[[FC], FC]:
