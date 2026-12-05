@@ -1,0 +1,360 @@
+# Capability map: https://github.com/pallets/click @ cf19179e8e2f
+
+## Extension points
+- base class click.exceptions.UsageError (subclassed by BadArgumentUsage, BadOptionUsage, BadParameter, NoArgsIsHelpError, NoSuchCommand, NoSuchOption)
+- base class click.types.ParamType (subclassed by BoolParamType, Choice, CompositeParamType, DateTime, FuncParamType, StringParamType)
+- base class click.shell_completion.ShellComplete (subclassed by BashComplete, FishComplete, PowerShellComplete, ZshComplete)
+- base class click.types.ParamTypeInfoDict (subclassed by DateTimeInfoDict, FileInfoDict, PathInfoDict, TupleInfoDict)
+- base class click.core.Parameter (subclassed by Argument, Option)
+- base class click.exceptions.ClickException (subclassed by FileError, UsageError)
+- base class click.core.Command (subclassed by Group)
+- base class click.core.Group (subclassed by CommandCollection)
+- base class click.exceptions.BadParameter (subclassed by MissingParameter)
+- base class click.types.FloatParamType (subclassed by FloatRange)
+- base class click.types.IntParamType (subclassed by IntRange)
+- overridable methods: click.shell_completion.ShellComplete.format_completion, click.shell_completion.ShellComplete.get_completion_args
+- decorator factories: click.decorators.argument, click.decorators.command, click.decorators.make_pass_decorator, click.decorators.option, click.decorators.pass_meta_key
+
+## Public API by module
+### click (src/click/__init__.py) tests: tests/test_deprecations.py, tests/test_imports.py, tests/test_types/test_Path.py
+exports: Abort, Argument, BOOL, BadArgumentUsage, BadOptionUsage, BadParameter, Choice, ClickException, Command, CommandCollection, Context, DateTime, FLOAT, File, FileError, FloatRange, Group, HelpFormatter, INT, IntRange, MissingParameter, NoSuchCommand, NoSuchOption, Option, ParamType, Parameter, ParameterSource, Path, STRING, Tuple, UNPROCESSED, UUID, UsageError, argument, clear, command, confirm, confirmation_option, custom_version_option, echo, echo_via_pager, edit, format_filename, get_app_dir, get_current_context, get_pager_file, getchar, group, help_option, launch, make_pass_decorator, open_file, option, pass_context, pass_obj, password_option, pause, progressbar, prompt, secho, style, unstyle, version_option, wrap_text
+
+### click.core (src/click/core.py) tests: tests/test_options.py, tests/test_termui.py, tests/test_basic.py, tests/test_arguments.py
+- class ParameterSource(enum.IntEnum): This is an :class:`~enum.IntEnum` that indicates the source of a
+- class Context: The context is a special internal object that holds state relevant
+    - __init__(self, command: Command, parent: Context | None=None, info_name: str | None=None, obj: t.Any | None=None, auto_envvar_prefix: str | None=None, default_map: cabc.MutableMapping[str, t.Any] | None=None, terminal_width: int | None=None, max_content_width: int | None=None, resilient_parsing: bool=False, allow_extra_args: bool | None=None, allow_interspersed_args: bool | None=None, ignore_unknown_options: bool | None=None, help_option_names: list[str] | None=None, token_normalize_func: t.Callable[[str], str] | None=None, color: bool | None=None, show_default: bool | None=None) -> None
+    - protected_args(self) -> list[str]
+    - to_info_dict(self) -> dict[str, t.Any]
+    - scope(self, cleanup: bool=True) -> cabc.Generator[Context]
+    - meta(self) -> dict[str, t.Any]
+    - make_formatter(self) -> HelpFormatter
+    - with_resource(self, context_manager: AbstractContextManager[V]) -> V
+    - call_on_close(self, f: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]
+    - close(self) -> None
+    - command_path(self) -> str
+    - find_root(self) -> Context
+    - find_object(self, object_type: type[V]) -> V | None
+    - ensure_object(self, object_type: type[V]) -> V
+    - lookup_default(self, name: str, call: bool=True) -> t.Any | None
+    - fail(self, message: str) -> t.NoReturn
+    - abort(self) -> t.NoReturn
+    - exit(self, code: int=0) -> t.NoReturn
+    - get_usage(self) -> str
+    - get_help(self) -> str
+    - invoke(self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any) -> t.Any | V
+    - forward(self, cmd: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any
+    - set_parameter_source(self, name: str, source: ParameterSource) -> None
+    - get_parameter_source(self, name: str) -> ParameterSource | None
+- class Command: Commands are the basic building block of command line interfaces in
+    - __init__(self, name: str | None, context_settings: cabc.MutableMapping[str, t.Any] | None=None, callback: t.Callable[..., t.Any] | None=None, params: list[Parameter] | None=None, help: str | None=None, epilog: str | None=None, short_help: str | None=None, options_metavar: str | None='[OPTIONS]', add_help_option: bool=True, no_args_is_help: bool=False, hidden: bool=False, deprecated: bool | str=False) -> None
+    - to_info_dict(self, ctx: Context) -> dict[str, t.Any]
+    - get_usage(self, ctx: Context) -> str
+    - get_params(self, ctx: Context) -> list[Parameter]
+    - format_usage(self, ctx: Context, formatter: HelpFormatter) -> None
+    - collect_usage_pieces(self, ctx: Context) -> list[str]
+    - get_help_option_names(self, ctx: Context) -> list[str]
+    - get_help_option(self, ctx: Context) -> Option | None
+    - make_parser(self, ctx: Context) -> _OptionParser
+    - get_help(self, ctx: Context) -> str
+    - get_short_help_str(self, limit: int=45) -> str
+    - format_help(self, ctx: Context, formatter: HelpFormatter) -> None
+    - format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None
+    - format_options(self, ctx: Context, formatter: HelpFormatter) -> None
+    - format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None
+    - format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None
+    - make_context(self, info_name: str | None, args: list[str], parent: Context | None=None, **extra: t.Any) -> Context
+    - parse_args(self, ctx: Context, args: list[str]) -> list[str]
+    - invoke(self, ctx: Context) -> t.Any
+    - shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]
+    - main(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: bool=True, windows_expand_args: bool=True, **extra: t.Any) -> t.Any
+- class Group(Command): A group is a command that nests other commands (or more groups).
+    - __init__(self, name: str | None=None, commands: cabc.MutableMapping[str, Command] | cabc.Sequence[Command] | None=None, invoke_without_command: bool=False, no_args_is_help: bool | None=None, subcommand_metavar: str | None=None, chain: bool=False, result_callback: t.Callable[..., t.Any] | None=None, **kwargs: t.Any) -> None
+    - to_info_dict(self, ctx: Context) -> dict[str, t.Any]
+    - add_command(self, cmd: Command, name: str | None=None) -> None
+    - command(self, *args: t.Any, **kwargs: t.Any) -> t.Callable[[t.Callable[..., t.Any]], Command] | Command
+    - group(self, *args: t.Any, **kwargs: t.Any) -> t.Callable[[t.Callable[..., t.Any]], Group] | Group
+    - result_callback(self, replace: bool=False) -> t.Callable[[F], F]
+    - get_command(self, ctx: Context, cmd_name: str) -> Command | None
+    - list_commands(self, ctx: Context) -> list[str]
+    - collect_usage_pieces(self, ctx: Context) -> list[str]
+    - format_options(self, ctx: Context, formatter: HelpFormatter) -> None
+    - format_commands(self, ctx: Context, formatter: HelpFormatter) -> None
+    - parse_args(self, ctx: Context, args: list[str]) -> list[str]
+    - invoke(self, ctx: Context) -> t.Any
+    - resolve_command(self, ctx: Context, args: list[str]) -> tuple[str | None, Command | None, list[str]]
+    - shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]
+- class CommandCollection(Group): A :class:`Group` that looks up subcommands on other groups. If a command
+    - __init__(self, name: str | None=None, sources: list[Group] | None=None, **kwargs: t.Any) -> None
+    - add_source(self, group: Group) -> None
+    - get_command(self, ctx: Context, cmd_name: str) -> Command | None
+    - list_commands(self, ctx: Context) -> list[str]
+- class Parameter(ABC): A parameter to a command comes in two versions: they are either
+    - __init__(self, param_decls: cabc.Sequence[str] | None=None, type: types.ParamType[t.Any] | t.Any | None=None, required: bool=False, default: t.Any | t.Callable[[], t.Any] | None=UNSET, callback: t.Callable[[Context, Parameter, t.Any], t.Any] | None=None, nargs: int | None=None, multiple: bool=False, metavar: str | None=None, expose_value: bool=True, is_eager: bool=False, envvar: str | cabc.Sequence[str] | None=None, shell_complete: t.Callable[[Context, Parameter, str], list[CompletionItem] | list[str]] | None=None, deprecated: bool | str=False, help: str | None=None) -> None
+    - to_info_dict(self) -> dict[str, t.Any]
+    - human_readable_name(self) -> str
+    - make_metavar(self, ctx: Context) -> str
+    - get_default(self, ctx: Context, call: bool=True) -> t.Any | t.Callable[[], t.Any] | None
+    - add_to_parser(self, parser: _OptionParser, ctx: Context) -> None
+    - consume_value(self, ctx: Context, opts: cabc.Mapping[str, t.Any]) -> tuple[t.Any, ParameterSource]
+    - type_cast_value(self, ctx: Context, value: t.Any) -> t.Any
+    - value_is_missing(self, value: t.Any) -> bool
+    - process_value(self, ctx: Context, value: t.Any) -> t.Any
+    - resolve_envvar_value(self, ctx: Context) -> str | None
+    - value_from_envvar(self, ctx: Context) -> str | cabc.Sequence[str] | None
+    - handle_parse_result(self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]) -> tuple[t.Any, list[str]]
+    - get_help_record(self, ctx: Context) -> tuple[str, str] | None
+    - get_usage_pieces(self, ctx: Context) -> list[str]
+    - get_error_hint(self, ctx: Context | None) -> str
+    - shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]
+- class Option(Parameter): Options are usually optional values on the command line and
+    - __init__(self, param_decls: cabc.Sequence[str] | None=None, show_default: bool | str | None=None, prompt: bool | str=False, confirmation_prompt: bool | str=False, prompt_required: bool=True, hide_input: bool=False, is_flag: bool | None=None, flag_value: t.Any=UNSET, multiple: bool=False, count: bool=False, allow_from_autoenv: bool=True, type: types.ParamType[t.Any] | t.Any | None=None, help: str | None=None, hidden: bool=False, show_choices: bool=True, show_envvar: bool=False, deprecated: bool | str=False, **attrs: t.Any) -> None
+    - is_bool_flag(self) -> bool
+    - flag_activation_value(self) -> t.Any
+    - to_info_dict(self) -> dict[str, t.Any]
+    - get_default(self, ctx: Context, call: bool=True) -> t.Any | t.Callable[[], t.Any] | None
+    - get_error_hint(self, ctx: Context | None) -> str
+    - add_to_parser(self, parser: _OptionParser, ctx: Context) -> None
+    - get_help_spec(self, ctx: Context) -> str
+    - get_help_record(self, ctx: Context) -> tuple[str, str] | None
+    - get_help_extra(self, ctx: Context) -> types.OptionHelpExtra
+    - prompt_for_value(self, ctx: Context) -> t.Any
+    - resolve_envvar_value(self, ctx: Context) -> str | None
+    - value_from_envvar(self, ctx: Context) -> t.Any
+    - consume_value(self, ctx: Context, opts: cabc.Mapping[str, Parameter]) -> tuple[t.Any, ParameterSource]
+    - process_value(self, ctx: Context, value: t.Any) -> t.Any
+- class Argument(Parameter): Arguments are positional parameters to a command.  They generally
+    - __init__(self, param_decls: cabc.Sequence[str], required: bool | None=None, help: str | None=None, **attrs: t.Any) -> None
+    - human_readable_name(self) -> str
+    - make_metavar(self, ctx: Context) -> str
+    - get_usage_pieces(self, ctx: Context) -> list[str]
+    - get_help_record(self, ctx: Context) -> tuple[str, str]
+    - get_error_hint(self, ctx: Context | None) -> str
+    - add_to_parser(self, parser: _OptionParser, ctx: Context) -> None
+- def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]: 
+- def augment_usage_errors(ctx: Context, param: Parameter | None=None) -> cabc.Generator[None]: Context manager that attaches extra information to exceptions.
+- def iter_params_for_processing(invocation_order: cabc.Sequence[Parameter], declaration_order: cabc.Sequence[Parameter]) -> list[Parameter]: Returns all declared parameters in the order they should be processed.
+
+### click.decorators (src/click/decorators.py) tests: tests/test_options.py, tests/test_termui.py, tests/test_arguments.py, tests/test_basic.py
+- def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]: Marks a callback as wanting to receive the current context
+- def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]: Similar to :func:`pass_context`, but only pass the object on the
+- def make_pass_decorator(object_type: type[T], ensure: bool=False) -> t.Callable[[t.Callable[te.Concatenate[T, P], R]], t.Callable[P, R]]: Given an object type this creates a decorator that will work
+- def pass_meta_key(key: str, *, doc_description: str | None=None) -> t.Callable[[t.Callable[te.Concatenate[T, P], R]], t.Callable[P, R]]: Create a decorator that passes a key from
+- def command(name: str | _AnyCallable | None=None, cls: type[CmdType] | None=None, **attrs: t.Any) -> Command | t.Callable[[_AnyCallable], Command | CmdType]: Creates a new :class:`Command` and uses the decorated function as
+- def group(name: str | _AnyCallable | None=None, cls: type[GrpType] | None=None, **attrs: t.Any) -> Group | t.Callable[[_AnyCallable], Group | GrpType]: Creates a new :class:`Group` with a function as callback.  This
+- def argument(*param_decls: str, cls: type[Argument] | None=None, **attrs: t.Any) -> t.Callable[[FC], FC]: Attaches an argument to the command.  All positional arguments are
+- def option(*param_decls: str, cls: type[Option] | None=None, **attrs: t.Any) -> t.Callable[[FC], FC]: Attaches an option to the command.  All positional arguments are
+- def confirmation_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]: Add a ``--yes`` option which shows a prompt before continuing if
+- def password_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]: Add a ``--password`` option which prompts for a password, hiding
+- def version_option(version: str | None=None, *param_decls: str, package_name: str | None=None, prog_name: str | None=None, message: str | None=None, **kwargs: t.Any) -> t.Callable[[FC], FC]: Add a ``--version`` option which immediately prints the version
+- def custom_version_option(callback: t.Callable[[Context], str], *param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]: Add a ``--version`` option whose output is produced by ``callback``.
+- def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]: Pre-configured ``--help`` option which immediately prints the help page
+
+### click.exceptions (src/click/exceptions.py) tests: tests/test_options.py, tests/test_arguments.py, tests/test_basic.py, tests/test_formatting.py
+- class ClickException(Exception): An exception that Click can handle and show to the user.
+    - __init__(self, message: str) -> None
+    - format_message(self) -> str
+    - show(self, file: t.IO[t.Any] | None=None) -> None
+- class UsageError(ClickException): An internal exception that signals a usage error.  This typically
+    - __init__(self, message: str, ctx: Context | None=None) -> None
+    - show(self, file: t.IO[t.Any] | None=None) -> None
+- class BadParameter(UsageError): An exception that formats out a standardized error message for a
+    - __init__(self, message: str, ctx: Context | None=None, param: Parameter | None=None, param_hint: cabc.Sequence[str] | str | None=None) -> None
+    - format_message(self) -> str
+- class MissingParameter(BadParameter): Raised if click required an option or argument but it was not
+    - __init__(self, message: str | None=None, ctx: Context | None=None, param: Parameter | None=None, param_hint: cabc.Sequence[str] | str | None=None, param_type: str | None=None) -> None
+    - format_message(self) -> str
+- class NoSuchOption(UsageError): Raised if Click attempted to handle an option that does not exist.
+    - __init__(self, option_name: str, message: str | None=None, possibilities: cabc.Iterable[str] | None=None, ctx: Context | None=None) -> None
+    - format_message(self) -> str
+- class NoSuchCommand(UsageError): Raised if Click attempted to handle a command that does not exist.
+    - __init__(self, command_name: str, message: str | None=None, possibilities: cabc.Iterable[str] | None=None, ctx: Context | None=None) -> None
+    - format_message(self) -> str
+- class BadOptionUsage(UsageError): Raised if an option is generally supplied but the use of the option
+    - __init__(self, option_name: str, message: str, ctx: Context | None=None) -> None
+- class BadArgumentUsage(UsageError): Raised if an argument is generally supplied but the use of the argument
+- class NoArgsIsHelpError(UsageError): 
+    - __init__(self, ctx: Context) -> None
+    - show(self, file: t.IO[t.Any] | None=None) -> None
+- class FileError(ClickException): Raised if a file cannot be opened.
+    - __init__(self, filename: str, hint: str | None=None) -> None
+    - format_message(self) -> str
+- class Abort(RuntimeError): An internal signalling exception that signals Click to abort.
+- class Exit(RuntimeError): An exception that indicates that the application should exit with some
+    - __init__(self, code: int=0) -> None
+
+### click.formatting (src/click/formatting.py) tests: tests/test_options.py, tests/test_arguments.py, tests/test_basic.py, tests/test_commands.py
+- class HelpFormatter: This class helps with formatting text-based help pages.  It's
+    - __init__(self, indent_increment: int=2, width: int | None=None, max_width: int | None=None) -> None
+    - write(self, string: str) -> None
+    - indent(self) -> None
+    - dedent(self) -> None
+    - write_usage(self, prog: str, args: str='', prefix: str | None=None) -> None
+    - write_heading(self, heading: str) -> None
+    - write_paragraph(self) -> None
+    - write_text(self, text: str) -> None
+    - write_dl(self, rows: cabc.Iterable[tuple[str, str]], col_max: int=30, col_spacing: int=2) -> None
+    - section(self, name: str) -> cabc.Generator[None]
+    - indentation(self) -> cabc.Generator[None]
+    - getvalue(self) -> str
+- def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]: 
+- def iter_rows(rows: cabc.Iterable[tuple[str, str]], col_count: int) -> cabc.Iterator[tuple[str, ...]]: 
+- def wrap_text(text: str, width: int=78, initial_indent: str='', subsequent_indent: str='', preserve_paragraphs: bool=False) -> str: A helper function that intelligently wraps text.  By default, it
+- def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]: Given a list of option strings this joins them in the most appropriate
+
+### click.globals (src/click/globals.py) tests: tests/test_options.py, tests/test_termui.py, tests/test_arguments.py, tests/test_basic.py
+- def get_current_context(silent: bool=False) -> Context | None: Returns the current click context.  This can be used as a way to
+- def push_context(ctx: Context) -> None: Pushes a new context to the current stack.
+- def pop_context() -> None: Removes the top level from the stack.
+- def resolve_color_default(color: bool | None=None) -> bool | None: Internal helper to get the default value of the color flag.  If a
+
+### click.parser (src/click/parser.py) tests: tests/test_options.py, tests/test_termui.py, tests/test_basic.py, tests/test_arguments.py
+
+### click.shell_completion (src/click/shell_completion.py) tests: tests/test_shell_completion.py, tests/test_parser.py
+- class CompletionItem(t.Generic[_ValueT_co]): Represents a completion value and metadata about the value. The
+    - __init__(self, value: _ValueT_co, type: str='plain', help: str | None=None, **kwargs: t.Any) -> None
+- class ShellComplete: Base class for providing shell completion support. A subclass for
+    - __init__(self, cli: Command, ctx_args: cabc.MutableMapping[str, t.Any], prog_name: str, complete_var: str) -> None
+    - func_name(self) -> str
+    - source_vars(self) -> _SourceVarsDict
+    - source(self) -> str
+    - get_completion_args(self) -> tuple[list[str], str]
+    - get_completions(self, args: list[str], incomplete: str) -> list[CompletionItem[str]]
+    - format_completion(self, item: CompletionItem[str]) -> str
+    - complete(self) -> str
+- class BashComplete(ShellComplete): Shell completion for Bash.
+    - source(self) -> str
+    - get_completion_args(self) -> tuple[list[str], str]
+    - format_completion(self, item: CompletionItem[t.Any]) -> str
+- class ZshComplete(ShellComplete): Shell completion for Zsh.
+    - get_completion_args(self) -> tuple[list[str], str]
+    - format_completion(self, item: CompletionItem[str]) -> str
+- class FishComplete(ShellComplete): Shell completion for Fish.
+    - get_completion_args(self) -> tuple[list[str], str]
+    - format_completion(self, item: CompletionItem[str]) -> str
+- class PowerShellComplete(ShellComplete): Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).
+    - get_completion_args(self) -> tuple[list[str], str]
+    - format_completion(self, item: CompletionItem[str]) -> str
+- def shell_complete(cli: Command, ctx_args: cabc.MutableMapping[str, t.Any], prog_name: str, complete_var: str, instruction: str) -> t.Literal[0, 1]: Perform shell completion for the given CLI program.
+- def add_completion_class(cls: type[_ShellCompleteT], name: str | None=None) -> type[_ShellCompleteT]: Register a :class:`ShellComplete` subclass under the given name.
+- def get_completion_class(shell: str) -> type[ShellComplete] | None: Look up a registered :class:`ShellComplete` subclass by the name
+- def split_arg_string(string: str) -> list[str]: Split an argument string as with :func:`shlex.split`, but don't
+
+### click.termui (src/click/termui.py) tests: tests/test_utils/test_style.py, tests/test_termui.py, tests/test_utils/test_echo_via_pager.py, tests/test_options.py
+- def hidden_prompt_func(prompt: str) -> str: 
+- def prompt(text: str, default: V | str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: ParamType[V, str] | type[V] | None=None, value_proc: t.Callable[[str], V] | None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True) -> V: Prompts a user for input.  This is a convenience function that can
+- def confirm(text: str, default: bool | None=False, abort: bool=False, prompt_suffix: str=': ', show_default: bool=True, err: bool=False) -> bool: Prompts for confirmation (yes/no question).
+- def get_pager_file(color: bool | None=None) -> t.ContextManager[t.TextIO]: Context manager.
+- def echo_via_pager(text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str, color: bool | None=None) -> None: This function takes a text and shows it via an environment specific
+- def progressbar(iterable: cabc.Iterable[V] | None=None, length: int | None=None, label: str | None=None, hidden: bool=False, show_eta: bool=True, show_percent: bool | None=None, show_pos: bool=False, item_show_func: t.Callable[[V | None], str | None] | None=None, fill_char: str='#', empty_char: str='-', bar_template: str='%(label)s  [%(bar)s]  %(info)s', info_sep: str='  ', width: int=36, file: t.TextIO | None=None, color: bool | None=None, update_min_steps: int=1) -> ProgressBar[V]: This function creates an iterable context manager that can be used
+- def clear() -> None: Clears the terminal screen.  This will have the effect of clearing
+- def style(text: t.Any, fg: int | tuple[int, int, int] | str | None=None, bg: int | tuple[int, int, int] | str | None=None, bold: bool | None=None, dim: bool | None=None, underline: bool | None=None, overline: bool | None=None, italic: bool | None=None, blink: bool | None=None, reverse: bool | None=None, strikethrough: bool | None=None, reset: bool=True) -> str: Styles a text with ANSI styles and returns the new string.  By
+- def unstyle(text: str) -> str: Removes ANSI styling information from a string.  Usually it's not
+- def secho(message: t.Any | None=None, file: t.IO[t.AnyStr] | None=None, nl: bool=True, err: bool=False, color: bool | None=None, **styles: t.Any) -> None: This function combines :func:`echo` and :func:`style` into one
+- def edit(text: str | bytes | bytearray | None=None, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt', filename: str | os.PathLike[str] | cabc.Iterable[str | os.PathLike[str]] | None=None) -> str | bytes | bytearray | None: Edits the given text in the defined editor.  If an editor is given
+- def launch(url: str, wait: bool=False, locate: bool=False) -> int: This function launches the given URL (or filename) in the default
+- def getchar(echo: bool=False) -> str: Fetches a single character from the terminal and returns it.  This
+- def raw_terminal() -> AbstractContextManager[int]: 
+- def pause(info: str | None=None, err: bool=False) -> None: This command stops execution and waits for the user to press any
+
+### click.testing (src/click/testing.py) tests: tests/test_options.py, tests/test_termui.py, tests/test_basic.py, tests/test_arguments.py
+- class EchoingStdin: 
+    - __init__(self, input: t.BinaryIO, output: t.BinaryIO) -> None
+    - read(self, n: int=-1) -> bytes
+    - read1(self, n: int=-1) -> bytes
+    - readline(self, n: int=-1) -> bytes
+    - readlines(self) -> list[bytes]
+- class BytesIOCopy(io.BytesIO): Patch ``io.BytesIO`` to let the written stream be copied to another.
+    - __init__(self, copy_to: io.BytesIO) -> None
+    - flush(self) -> None
+    - write(self, b: ReadableBuffer) -> int
+- class StreamMixer: Mixes `<stdout>` and `<stderr>` streams.
+    - __init__(self) -> None
+- class Result: Holds the captured result of an invoked CLI script.
+    - __init__(self, runner: CliRunner, stdout_bytes: bytes, stderr_bytes: bytes, output_bytes: bytes, return_value: t.Any, exit_code: int, exception: BaseException | None, exc_info: ExceptionInfo | None=None) -> None
+    - output(self) -> str
+    - stdout(self) -> str
+    - stderr(self) -> str
+- class CliRunner: The CLI runner provides functionality to invoke a Click command line
+    - __init__(self, charset: str='utf-8', env: cabc.Mapping[str, str | None] | None=None, echo_stdin: bool=False, catch_exceptions: bool=True, capture: CaptureMode='sys') -> None
+    - get_default_prog_name(self, cli: Command) -> str
+    - make_env(self, overrides: cabc.Mapping[str, str | None] | None=None) -> cabc.Mapping[str, str | None]
+    - isolation(self, input: str | bytes | t.IO[t.Any] | None=None, env: cabc.Mapping[str, str | None] | None=None, color: bool=False) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]
+    - invoke(self, cli: Command, args: str | cabc.Sequence[str] | None=None, input: str | bytes | t.IO[t.Any] | None=None, env: cabc.Mapping[str, str | None] | None=None, catch_exceptions: bool | None=None, color: bool=False, **extra: t.Any) -> Result
+    - isolated_filesystem(self, temp_dir: str | os.PathLike[str] | None=None) -> cabc.Generator[str]
+- def make_input_stream(input: str | bytes | t.IO[t.Any] | None, charset: str) -> t.BinaryIO: 
+
+### click.types (src/click/types.py) tests: tests/test_options.py, tests/test_termui.py, tests/test_basic.py, tests/test_arguments.py
+- class ParamTypeInfoDict(t.TypedDict): 
+- class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC): Represents the type of a parameter. Validates and converts values
+    - to_info_dict(self) -> ParamTypeInfoDict
+    - get_metavar(self, param: Parameter, ctx: Context) -> str | None
+    - get_missing_message(self, param: Parameter, ctx: Context | None) -> str | None
+    - convert(self, value: _InputT_contra, param: Parameter | None, ctx: Context | None) -> _ValueT_co
+    - split_envvar_value(self, rv: str) -> cabc.Sequence[str]
+    - fail(self, message: str, param: Parameter | None=None, ctx: Context | None=None) -> t.NoReturn
+    - shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]
+- class CompositeParamType(ParamType[_ValueT_co]): 
+    - arity(self) -> int
+- class FuncParamType(ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]): 
+    - __init__(self, func: t.Callable[[_ValueT_contra], _ValueT_co]) -> None
+    - to_info_dict(self) -> FuncParamTypeInfoDict[_ValueT_contra, _ValueT_co]
+    - convert(self, value: _ValueT_contra, param: Parameter | None, ctx: Context | None) -> _ValueT_co
+- class UnprocessedParamType(ParamType[t.Any]): 
+    - convert(self, value: _ValueT, param: Parameter | None, ctx: Context | None) -> _ValueT
+- class StringParamType(ParamType[str]): 
+    - convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> str
+- class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]): The choice type allows a value to be checked against a fixed set
+    - __init__(self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool=True) -> None
+    - to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]
+    - normalize_choice(self, choice: object, ctx: Context | None) -> str
+    - get_metavar(self, param: Parameter, ctx: Context) -> str | None
+    - get_missing_message(self, param: Parameter, ctx: Context | None) -> str
+    - convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> _ValueT_co
+    - get_invalid_choice_message(self, value: t.Any, ctx: Context | None) -> str
+    - shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]
+- class DateTimeInfoDict(ParamTypeInfoDict): 
+- class DateTime(ParamType[datetime]): The DateTime type converts date strings into `datetime` objects.
+    - __init__(self, formats: cabc.Sequence[str] | None=None)
+    - to_info_dict(self) -> DateTimeInfoDict
+    - get_metavar(self, param: Parameter, ctx: Context) -> str
+    - convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> datetime
+- class IntParamType(_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]): 
+- class IntRange(_NumberRangeBase[int, int], IntParamType): Restrict an :data:`click.INT` value to a range of accepted
+- class FloatParamType(_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]): 
+- class FloatRange(_NumberRangeBase[float, float], FloatParamType): Restrict a :data:`click.FLOAT` value to a range of accepted
+    - __init__(self, min: float | None=None, max: float | None=None, min_open: bool=False, max_open: bool=False, clamp: bool=False) -> None
+- class BoolParamType(ParamType[bool]): 
+    - str_to_bool(value: str | bool) -> bool | None
+    - convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> bool
+- class UUIDParameterType(ParamType[uuid.UUID]): 
+    - convert(self, value: uuid.UUID | str, param: Parameter | None, ctx: Context | None) -> uuid.UUID
+- class FileInfoDict(ParamTypeInfoDict): 
+- class File(ParamType[t.IO[t.Any]]): Declares a parameter to be a file for reading or writing.  The file
+    - __init__(self, mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool | None=None, atomic: bool=False) -> None
+    - to_info_dict(self) -> FileInfoDict
+    - resolve_lazy_flag(self, value: str | os.PathLike[str]) -> bool
+    - convert(self, value: str | os.PathLike[str] | t.IO[t.Any], param: Parameter | None, ctx: Context | None) -> t.IO[t.Any]
+    - shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]
+- class PathInfoDict(ParamTypeInfoDict): 
+- class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]): The ``Path`` type is similar to the :class:`File` type, but
+    - __init__(self, exists: bool=False, file_okay: bool=True, dir_okay: bool=True, writable: bool=False, readable: bool=True, resolve_path: bool=False, allow_dash: bool=False, path_type: type[_PathT_co] | None=None, executable: bool=False) -> None
+    - to_info_dict(self) -> PathInfoDict
+    - coerce_path_result(self, value: str | os.PathLike[str]) -> _PathT_co
+    - convert(self, value: str | os.PathLike[str], param: Parameter | None, ctx: Context | None) -> _PathT_co
+    - shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]
+- class TupleInfoDict(ParamTypeInfoDict): 
+- class Tuple(CompositeParamType[tuple[t.Any, ...]]): The default behavior of Click is to apply a type on a value directly.
+    - __init__(self, types: cabc.Sequence[type[t.Any] | ParamType[t.Any]]) -> None
+    - to_info_dict(self) -> TupleInfoDict
+    - name(self) -> str
+    - arity(self) -> int
+    - convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> tuple[t.Any, ...]
+- class OptionHelpExtra(t.TypedDict): 
+- def convert_type(ty: t.Any | None=None, default: t.Any | None=None) -> ParamType[t.Any]: Find the most appropriate :class:`ParamType` for the given Python
+
+### click.utils (src/click/utils.py) tests: tests/test_options.py, tests/test_termui.py, tests/test_basic.py, tests/test_arguments.py
+- def make_str(value: t.Any) -> str: Converts a value into a valid string.
+- def echo(message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None) -> None: Print a message and newline to stdout or a file. This should be
+- def open_file(filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool=False, atomic: bool=False) -> t.IO[t.Any]: Open a file, with extra behavior to handle ``'-'`` to indicate
+- def format_filename(filename: str | bytes | os.PathLike[str] | os.PathLike[bytes], shorten: bool=False) -> str: Format a filename as a string for display. Ensures the filename can be
+- def get_app_dir(app_name: str, roaming: bool=True, force_posix: bool=False) -> str: Returns the config folder for the application.  The default behavior

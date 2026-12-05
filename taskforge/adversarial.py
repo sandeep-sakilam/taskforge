@@ -271,14 +271,16 @@ def leak_findings(
     instruction: str, patch: str, tests: str, allowed: list[str] | None = None
 ) -> list[str]:
     """Long lines, long word runs and test names the instruction shares with the patch's
-    code or the tests. Lines of `allowed` text (the original spec, written before the tests
-    existed) are removed from the instruction before it is compared with the tests."""
+    code or the tests. Lines of `allowed` text (the original spec, written before the patch
+    and the tests existed, so it cannot contain either) are removed from the instruction
+    first: what is left is text added later (spec clarifications during reconciliation,
+    where the reviewer has seen both sides), which is the only way either could leak in."""
     findings: list[str] = []
     example_lines = {ln.strip() for block in allowed or [] for ln in block.splitlines()}
     own = "\n".join(
         ln for ln in instruction.splitlines() if not ln.strip() or ln.strip() not in example_lines
     )
-    for name, text, mine in (("patch", patch, instruction), ("tests", tests, own)):
+    for name, text, mine in (("patch", patch, own), ("tests", tests, own)):
         their_lines = {ln.strip() for ln in text.splitlines() if len(ln.strip()) >= MIN_LINE}
         for ln in mine.splitlines():
             if ln.strip() in their_lines:

@@ -1,0 +1,76 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_argument_reads_auto_envvar",
+          "tests/test_taskforge_feature.py::test_example_single_and_variadic",
+          "tests/test_taskforge_feature.py::test_help_unchanged_with_setting",
+          "tests/test_taskforge_feature.py::test_make_context_extra",
+          "tests/test_taskforge_feature.py::test_parameter_source_environment_for_variadic"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_reads_auto_envvar",
+          "tests/test_taskforge_feature.py::test_auto_envvar_beats_default_map_and_default",
+          "tests/test_taskforge_feature.py::test_command_line_wins",
+          "tests/test_taskforge_feature.py::test_command_line_wins_variadic",
+          "tests/test_taskforge_feature.py::test_empty_auto_envvar_is_missing",
+          "tests/test_taskforge_feature.py::test_empty_auto_envvar_uses_default",
+          "tests/test_taskforge_feature.py::test_example_single_and_variadic",
+          "tests/test_taskforge_feature.py::test_explicit_envvar_list_order_then_auto",
+          "tests/test_taskforge_feature.py::test_explicit_envvar_wins_and_falls_back",
+          "tests/test_taskforge_feature.py::test_help_unchanged_with_setting",
+          "tests/test_taskforge_feature.py::test_make_context_extra",
+          "tests/test_taskforge_feature.py::test_parameter_source_environment_for_variadic",
+          "tests/test_taskforge_feature.py::test_prefix_normalised_by_context",
+          "tests/test_taskforge_feature.py::test_subcommand_does_not_read_parent_prefix_name"
+        ],
+        "requirement": "R1",
+        "score": 0.5758,
+        "summary": "Values filled from the automatic argument variable are reported with source DEFAULT_MAP instead of ENVIRONMENT, so R1's `a.txt ENVIRONMENT` output is wrong while the value itself is still correct."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_nargs_fixed_int_conversion",
+          "tests/test_taskforge_feature.py::test_nargs_two_split",
+          "tests/test_taskforge_feature.py::test_nargs_wrong_count_from_auto_envvar"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_nargs_fixed_int_conversion",
+          "tests/test_taskforge_feature.py::test_nargs_two_split",
+          "tests/test_taskforge_feature.py::test_nargs_wrong_count_from_auto_envvar"
+        ],
+        "requirement": "R3",
+        "score": 0.9091,
+        "summary": "The automatic variable is only read for arguments with nargs of 1 or -1, so fixed multi-value arguments such as nargs=2 never get their value from the environment."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_child_override_false_ignores_auto_envvar",
+          "tests/test_taskforge_feature.py::test_explicit_false_ignores_auto_envvar",
+          "tests/test_taskforge_feature.py::test_off_by_default_ignores_auto_envvar",
+          "tests/test_taskforge_feature.py::test_options_unaffected_by_setting"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_child_override_false_ignores_auto_envvar",
+          "tests/test_taskforge_feature.py::test_explicit_false_ignores_auto_envvar",
+          "tests/test_taskforge_feature.py::test_off_by_default_ignores_auto_envvar",
+          "tests/test_taskforge_feature.py::test_options_unaffected_by_setting"
+        ],
+        "requirement": "R5",
+        "score": 0.8788,
+        "summary": "Arguments read automatic env vars whenever auto_envvar_prefix is set, ignoring the auto_envvar_arguments opt-in flag, so the default-off behavior (R5) is broken."
+      }
+    ]
+  },
+  "detail": "R1: score 0.5758, tagged failures 5; R3: score 0.9091, tagged failures 3; R5: score 0.8788, tagged failures 4",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

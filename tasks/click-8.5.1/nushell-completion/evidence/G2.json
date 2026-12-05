@@ -1,0 +1,51 @@
+{
+  "data": {
+    "counts": {
+      "fail_to_pass_passed": 0,
+      "fail_to_pass_total": 29,
+      "pass_to_pass_failed_count": 0,
+      "pass_to_pass_total": 2434
+    },
+    "exception": null,
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_add_completion_class_overrides_nu": "failed",
+        "tests/test_taskforge_feature.py::test_format_completion_empty_help_and_comma_value": "failed",
+        "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped": "failed",
+        "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced": "failed",
+        "tests/test_taskforge_feature.py::test_format_completion_plain_and_help": "failed",
+        "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab": "failed",
+        "tests/test_taskforge_feature.py::test_format_completion_types": "failed",
+        "tests/test_taskforge_feature.py::test_full_complete_dir_type": "failed",
+        "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space": "failed",
+        "tests/test_taskforge_feature.py::test_full_complete_group": "failed",
+        "tests/test_taskforge_feature.py::test_full_complete_group_prefix": "failed",
+        "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions": "failed",
+        "tests/test_taskforge_feature.py::test_full_complete_path_empty": "failed",
+        "tests/test_taskforge_feature.py::test_full_complete_path_partial": "failed",
+        "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end": "failed",
+        "tests/test_taskforge_feature.py::test_get_completion_args_errors_like_bash": "failed",
+        "tests/test_taskforge_feature.py::test_get_completion_args_middle_word": "failed",
+        "tests/test_taskforge_feature.py::test_get_completion_args_trailing_space": "failed",
+        "tests/test_taskforge_feature.py::test_get_completion_args_unclosed_quote": "failed",
+        "tests/test_taskforge_feature.py::test_nu_source_method_matches_cli_output": "failed",
+        "tests/test_taskforge_feature.py::test_nu_source_output": "failed",
+        "tests/test_taskforge_feature.py::test_nu_source_uses_lf_line_endings": "failed",
+        "tests/test_taskforge_feature.py::test_nu_source_uses_prog_name_and_complete_var": "failed",
+        "tests/test_taskforge_feature.py::test_nushell_class_importable_and_subclass": "failed",
+        "tests/test_taskforge_feature.py::test_nushell_not_exported_from_click": "failed",
+        "tests/test_taskforge_feature.py::test_nushell_registered_under_nu_only": "failed",
+        "tests/test_taskforge_feature.py::test_nushell_registration_keeps_other_shells": "failed",
+        "tests/test_taskforge_feature.py::test_other_shells_complete_output_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_unknown_instruction_and_shell_still_fail": "failed"
+      },
+      "pass_to_pass_failed": []
+    },
+    "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r3/nushell-completion/nop-1",
+    "reward": 0.0
+  },
+  "detail": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 29, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+  "gate": "G2",
+  "passed": true,
+  "required": true
+}

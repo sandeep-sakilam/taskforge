@@ -1,0 +1,59 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_option_prompt_invalid_reprompt_and_none",
+          "tests/test_taskforge_feature.py::test_reprompt_after_empty_and_invalid_input"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_option_prompt_invalid_reprompt_and_none",
+          "tests/test_taskforge_feature.py::test_reprompt_after_empty_and_invalid_input"
+        ],
+        "requirement": "R3",
+        "score": 0.8788,
+        "summary": "Visible prompts are de-duplicated against the previous recorded entry, so re-prompts after empty or invalid input are recorded only once, while hidden and confirmation prompts still work."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_option_prompt_invalid_reprompt_and_none",
+          "tests/test_taskforge_feature.py::test_option_prompts_recorded",
+          "tests/test_taskforge_feature.py::test_option_values_on_command_line_no_prompts"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_option_prompt_invalid_reprompt_and_none",
+          "tests/test_taskforge_feature.py::test_option_prompts_recorded",
+          "tests/test_taskforge_feature.py::test_option_values_on_command_line_no_prompts"
+        ],
+        "requirement": "R4",
+        "score": 0.9091,
+        "summary": "Prompts triggered by option prompting (Option.prompt_for_value) are skipped, so option prompts never appear in prompts_shown."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_result_default_lists_not_shared"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_result_default_lists_not_shared"
+        ],
+        "requirement": "R7",
+        "score": 0.9697,
+        "summary": "Result keeps the caller's prompts_shown list object, and when omitted shares a class-level list, so state leaks between Results and instances instead of each getting a fresh list."
+      }
+    ]
+  },
+  "detail": "R3: score 0.8788, tagged failures 4; R4: score 0.9091, tagged failures 3; R7: score 0.9697, tagged failures 1",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

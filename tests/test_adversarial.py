@@ -89,7 +89,10 @@ def test_example_blocks_may_appear_in_tests_but_not_patch_code() -> None:
     instruction = f"# T\n\n```python\n{example}\n```\n"
     assert leak_findings(instruction, "", tests, [example]) == []
     assert leak_findings(instruction, "", tests, []) != []
-    assert leak_findings(instruction, example, tests, [example]) != []
+    # The patch reusing the spec's example (e.g. in a docstring) is not a leak either...
+    assert leak_findings(instruction, example, tests, [example]) == []
+    # ...but text that entered the instruction later (a clarification) is checked.
+    assert leak_findings(instruction, example, tests, []) != []
 
 
 def test_added_text_filters_paths() -> None:

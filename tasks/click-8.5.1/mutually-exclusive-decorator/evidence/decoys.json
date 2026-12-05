@@ -1,0 +1,58 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_option_with_explicit_name_uses_option_strings",
+      "tests/test_taskforge_feature.py::test_required_message_formatting",
+      "tests/test_taskforge_feature.py::test_short_and_long_option_strings",
+      "tests/test_taskforge_feature.py::test_three_options_with_short_name_example"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_option_with_explicit_name_uses_option_strings",
+      "tests/test_taskforge_feature.py::test_required_message_formatting",
+      "tests/test_taskforge_feature.py::test_short_and_long_option_strings",
+      "tests/test_taskforge_feature.py::test_three_options_with_short_name_example"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1440,7 +1440,7 @@\n         }\n \n         def display(name: str) -> str:\n-            return \" / \".join(f\"'{opt}'\" for opt in options[name].opts)\n+            return \" / \".join(f\"'{opt}'\" for opt in options[name].opts[:1])\n \n         for names, required in ordered:\n             given = [\n",
+    "requirement": "R4",
+    "score": 0.92,
+    "summary": "The display helper shows only the first option string of each option instead of all primary option strings joined by ' / ', so '-j' / '--json' becomes just '-j'."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_required_defaults_do_not_satisfy",
+      "tests/test_taskforge_feature.py::test_required_message_formatting",
+      "tests/test_taskforge_feature.py::test_required_none_given"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_eager_help_and_version_take_precedence",
+      "tests/test_taskforge_feature.py::test_multiple_groups_mixed_placement_order",
+      "tests/test_taskforge_feature.py::test_required_defaults_do_not_satisfy",
+      "tests/test_taskforge_feature.py::test_required_message_formatting",
+      "tests/test_taskforge_feature.py::test_required_none_given"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1457,7 +1457,9 @@\n                     )\n                 )\n \n-            if required and not given:\n+            if required and not any(\n+                ctx.get_parameter_source(name) is not None for name in names\n+            ) and not given:\n                 ctx.fail(\n                     _(\"One of the options {options} is required.\").format(\n                         options=\", \".join(display(name) for name in names)\n",
+    "requirement": "R5",
+    "score": 0.9,
+    "summary": "The required=True check treats any non-UNSET parameter source (including DEFAULT_MAP) as satisfying the requirement, so default_map values wrongly count as given."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_multiple_groups_first_in_source_reported",
+      "tests/test_taskforge_feature.py::test_multiple_groups_mixed_placement_order"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_multiple_groups_first_in_source_reported",
+      "tests/test_taskforge_feature.py::test_multiple_groups_mixed_placement_order"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1423,7 +1423,7 @@\n                 options.setdefault(param.name, param)\n \n         # Decorators are applied bottom to top, so reverse to get source order.\n-        ordered = list(reversed(groups))\n+        ordered = list(groups)\n \n         for names, _required in ordered:\n             for name in names:\n",
+    "requirement": "R6",
+    "score": 0.96,
+    "summary": "Groups are checked in decorator application order (bottom to top in source) instead of source order top to bottom, so with several violated groups the wrong one is reported."
+  }
+]

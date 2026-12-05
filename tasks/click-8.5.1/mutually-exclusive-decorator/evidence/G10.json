@@ -1,0 +1,83 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_conflict_exact_output_and_exit_code",
+        "test_conflict_in_non_standalone_mode",
+        "test_conflict_order_of_command_line_does_not_matter",
+        "test_conflict_raises_plain_usage_error_with_context",
+        "test_deepcopy_and_pickle_keep_constraint",
+        "test_importable_from_decorators"
+      ],
+      "R2": [
+        "test_auto_envvar_prefix_counts",
+        "test_default_map_does_not_count",
+        "test_environment_variable_counts",
+        "test_feature_switch_shared_name",
+        "test_hidden_and_unexposed_options_take_part",
+        "test_option_default_does_not_count",
+        "test_prompt_value_counts",
+        "test_repeated_option_counts_once",
+        "test_single_option_or_none_succeeds"
+      ],
+      "R3": [
+        "test_conflict_order_of_command_line_does_not_matter",
+        "test_four_options_join",
+        "test_three_options_all_given",
+        "test_three_options_only_given_listed",
+        "test_three_options_with_short_name_example"
+      ],
+      "R4": [
+        "test_envvar_suffix_not_shown",
+        "test_feature_switch_shared_name",
+        "test_option_with_explicit_name_uses_option_strings",
+        "test_required_message_formatting",
+        "test_secondary_opts_not_shown_and_explicit_false_counts",
+        "test_short_and_long_option_strings",
+        "test_three_options_with_short_name_example"
+      ],
+      "R5": [
+        "test_required_defaults_do_not_satisfy",
+        "test_required_false_explicit_allows_none",
+        "test_required_message_formatting",
+        "test_required_none_given",
+        "test_required_one_given_and_conflict",
+        "test_required_satisfied_by_envvar_and_prompt"
+      ],
+      "R6": [
+        "test_decorator_above_command",
+        "test_decorator_above_group_and_on_subcommand",
+        "test_decorator_below_options",
+        "test_decorator_between_options_and_options_above_command",
+        "test_deepcopy_and_pickle_keep_constraint",
+        "test_group_checks_before_subcommand",
+        "test_help_and_info_dict_unchanged",
+        "test_multiple_groups_first_in_source_reported",
+        "test_multiple_groups_mixed_placement_order",
+        "test_returns_same_kind"
+      ],
+      "R7": [
+        "test_constraint_before_extra_arguments_check",
+        "test_conversion_error_takes_precedence",
+        "test_ctx_invoke_and_forward_do_not_check",
+        "test_eager_help_and_version_take_precedence",
+        "test_missing_required_option_takes_precedence",
+        "test_resilient_parsing_skips_check",
+        "test_shell_completion_unaffected"
+      ],
+      "R8": [
+        "test_argument_name_is_not_an_option",
+        "test_command_without_params_raises_at_parse_time",
+        "test_duplicate_names",
+        "test_importable_from_decorators",
+        "test_too_few_names",
+        "test_unknown_name_raises_at_parse_time"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

@@ -17,7 +17,13 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, ValidationError
 
 from taskforge.config import Settings
-from taskforge.models.base import Backend, ModelError, ModelRequest, ModelResponse
+from taskforge.models.base import (
+    Backend,
+    ModelError,
+    ModelRequest,
+    ModelResponse,
+    describe_validation_error,
+)
 from taskforge.models.cache import LLMCache
 from taskforge.models.cost import CostTracker
 
@@ -154,7 +160,7 @@ class ModelClient:
             try:
                 return schema.model_validate(json.loads(text))
             except (json.JSONDecodeError, ValidationError) as exc:
-                last_error = str(exc)[:2000]
+                last_error = describe_validation_error(exc)[:2000]
                 messages = [
                     *messages,
                     {"role": "assistant", "content": [{"type": "text", "text": text or "{}"}]},

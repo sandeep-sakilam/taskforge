@@ -232,6 +232,21 @@ def run_cmd(
     click.echo(f"report: {ctx.run_dir / 'report' / 'index.html'}")
 
 
+@cli.command("publish")
+@PROFILE_OPT
+@RUN_ID_OPT
+def publish_cmd(profile_path: Path, run_id: str) -> None:
+    """Copy a run's accepted task folders to tasks/<repo>-<tag>/."""
+    from taskforge.context import RunContext
+    from taskforge.hashing import read_json
+    from taskforge.pipeline import publish
+
+    ctx = RunContext.create(profile_path, run_id, load_settings(), "replay")
+    accepted = read_json(ctx.run_dir / "pipeline.json")["accepted"]
+    for path in publish(ctx, accepted):
+        click.echo(f"published {path}")
+
+
 @cli.command("report")
 @PROFILE_OPT
 @RUN_ID_OPT
@@ -321,9 +336,22 @@ def validate_cmd(paths: tuple[Path, ...], jobs: Path) -> None:
 
 @cli.command("reproduce")
 @click.argument("paths", nargs=-1, type=click.Path(exists=True, file_okay=False, path_type=Path))
-def reproduce_cmd(paths: tuple[Path, ...]) -> None:
-    """Regenerate committed tasks from their recorded runs and compare byte for byte."""
-    from taskforge.reproduce import reproduce_task
+@click.option(
+    "--package-only",
+    is_flag=True,
+    help="Only re-package from the recorded run folders (skip the full replay).",
+)
+@click.option(
+    "--prune-cache",
+    is_flag=True,
+    help="After a successful replay, delete cache entries the replay did not use.",
+)
+def reproduce_cmd(paths: tuple[Path, ...], package_only: bool, prune_cache: bool) -> None:
+    """Replay committed runs and compare the regenerated tasks byte for byte."""
+    import tomllib
+
+    from taskforge.reproduce import prune_cache as prune
+    from taskforge.reproduce import replay_run, reproduce_task
     from taskforge.validate import find_tasks
 
     settings = load_settings()
@@ -332,15 +360,81 @@ def reproduce_cmd(paths: tuple[Path, ...]) -> None:
         click.echo("no task folders found; nothing to reproduce")
         return
     failed = 0
+    llm_keys: set[str] = set()
+    exec_keys: set[str] = set()
+    click.echo("1. re-packaging from the recorded run folders")
     for task in tasks:
         res = reproduce_task(task, settings.root)
-        click.echo(f"{'OK  ' if res.ok else 'DIFF'} {task}")
+        click.echo(f"   {'OK  ' if res.ok else 'DIFF'} {task}")
         for line in res.differences:
-            click.echo(f"       {line}")
+            click.echo(f"         {line}")
         failed += not res.ok
-    click.echo(f"{len(tasks) - failed}/{len(tasks)} tasks reproduced byte-identically")
+    if not package_only:
+        by_run: dict[str, list[Path]] = {}
+        for task in tasks:
+            meta = tomllib.loads((task / "task.toml").read_text(encoding="utf-8"))["metadata"]
+            by_run.setdefault(meta["run_id"], []).append(task.resolve())
+        for run_id, dirs in sorted(by_run.items()):
+            click.echo(f"2. replaying run {run_id} from the recorded model calls and containers")
+            result = replay_run(
+                settings.root.resolve(), run_id, dirs, log=lambda m: click.echo(f"   {m}")
+            )
+            if result.error:
+                click.echo(f"   FAILED: {result.error}")
+            if result.accepted != result.expected:
+                click.echo(f"   accepted {result.accepted}, expected {result.expected}")
+            for res in result.tasks:
+                click.echo(f"   {'OK  ' if res.ok else 'DIFF'} {res.task_dir.name}")
+                for line in res.differences:
+                    click.echo(f"         {line}")
+            failed += not result.ok
+            llm_keys |= result.llm_keys
+            exec_keys |= result.exec_keys
+    total = len(tasks)
+    if prune_cache and not failed and not package_only:
+        n_llm, n_exec = prune(settings.cache_dir, llm_keys, exec_keys)
+        click.echo(f"pruned {n_llm} model and {n_exec} container cache entries")
     if failed:
+        click.echo(f"reproduce FAILED ({failed} problem(s))")
         raise SystemExit(1)
+    click.echo(f"{total}/{total} tasks reproduced byte-identically")
+
+
+@cli.command("demo")
+@click.option("--run-id", default=None, help="Committed run (default: that of the first task).")
+def demo_cmd(run_id: str | None) -> None:
+    """Replay the first task of a committed run end to end (no keys, no Docker)."""
+    import tomllib
+
+    from taskforge.reproduce import replay_run
+    from taskforge.validate import find_tasks
+
+    settings = load_settings()
+
+    def run_of(task: Path) -> str:
+        meta = tomllib.loads((task / "task.toml").read_text(encoding="utf-8"))["metadata"]
+        return str(meta["run_id"])
+
+    every = find_tasks(Path("tasks"))
+    if run_id is None and every:
+        run_id = run_of(every[0])
+    tasks = [t for t in every if run_of(t) == run_id]
+    if not tasks or run_id is None:
+        raise click.ClickException(f"no committed tasks from run {run_id}")
+    result = replay_run(
+        settings.root.resolve(),
+        run_id,
+        [t.resolve() for t in tasks],
+        log=lambda m: click.echo(f"  {m}"),
+        count=1,
+    )
+    for res in result.tasks:
+        if res.task_dir.name in {t.replace("_", "-") for t in result.accepted}:
+            click.echo(
+                f"{'OK  ' if res.ok else 'DIFF'} {res.task_dir} regenerated byte-identically"
+            )
+    if result.error:
+        raise click.ClickException(result.error)
 
 
 def main() -> None:

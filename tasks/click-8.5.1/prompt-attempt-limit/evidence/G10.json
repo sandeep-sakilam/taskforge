@@ -1,0 +1,66 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_abort_with_more_input_available_no_extra_prompt",
+        "test_eof_before_limit_aborts_immediately",
+        "test_err_true_goes_to_stderr",
+        "test_hidden_input_masks_last_error",
+        "test_limit_one_aborts_after_first_failure",
+        "test_three_failures_abort_standalone",
+        "test_value_proc_usage_error_counts"
+      ],
+      "R2": [
+        "test_confirmation_match_on_last_attempt",
+        "test_shared_count_success_on_last_attempt",
+        "test_valid_first_answer_returned",
+        "test_valid_on_last_attempt",
+        "test_valid_within_large_limit",
+        "test_value_proc_usage_error_counts"
+      ],
+      "R3": [
+        "test_confirmation_match_on_last_attempt",
+        "test_confirmation_mismatch_limit_one",
+        "test_confirmation_mismatches_count",
+        "test_empty_confirmation_not_counted"
+      ],
+      "R4": [
+        "test_conversion_and_mismatch_share_count",
+        "test_invalid_default_and_bad_input_share_count",
+        "test_mismatch_then_conversion_share_count",
+        "test_shared_count_success_on_last_attempt"
+      ],
+      "R5": [
+        "test_direct_call_raises_abort",
+        "test_hidden_input_masks_last_error",
+        "test_limit_one_aborts_after_first_failure",
+        "test_non_standalone_invoke_raises_abort",
+        "test_value_proc_other_exception_propagates"
+      ],
+      "R6": [
+        "test_non_positive_limit_in_command_before_prompt",
+        "test_non_positive_limit_value_error",
+        "test_zero_limit_message_exact"
+      ],
+      "R7": [
+        "test_empty_answers_not_counted",
+        "test_empty_answers_not_counted_then_failure_aborts",
+        "test_empty_confirmation_not_counted",
+        "test_empty_with_invalid_default_counts",
+        "test_empty_with_valid_default_returns_default",
+        "test_invalid_default_and_bad_input_share_count"
+      ],
+      "R8": [
+        "test_eof_before_limit_aborts_immediately",
+        "test_none_limit_eof_still_aborts",
+        "test_none_limit_unlimited_retries",
+        "test_omitted_limit_unchanged_alongside_limited_prompt"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

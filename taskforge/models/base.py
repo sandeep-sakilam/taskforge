@@ -72,3 +72,20 @@ class Backend(Protocol):
     live: bool
 
     def complete(self, request: ModelRequest) -> ModelResponse: ...
+
+
+def describe_validation_error(exc: Exception) -> str:
+    """A validation error as text that does not depend on the order of keys in the input.
+
+    Cached responses are stored with sorted keys, so anything derived from the raw input
+    (such as pydantic's echo of it) would differ between a live run and its replay."""
+    from pydantic import ValidationError
+
+    if not isinstance(exc, ValidationError):
+        return str(exc)
+    errors = exc.errors(include_url=False, include_input=False, include_context=False)
+    lines = [f"{len(errors)} validation error(s) for {exc.title}"]
+    for err in errors:
+        loc = ".".join(str(part) for part in err["loc"]) or "(root)"
+        lines.append(f"- {loc}: {err['msg']}")
+    return "\n".join(lines)

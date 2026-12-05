@@ -1,0 +1,12 @@
+{
+  "accepted": [
+    "auto-envvar-arguments",
+    "mutually-exclusive-decorator",
+    "nushell-completion",
+    "prompt-attempt-limit",
+    "result-prompts-shown"
+  ],
+  "candidates": 16,
+  "count": 5,
+  "rejected": []
+}

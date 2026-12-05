@@ -87,7 +87,7 @@ def test_record_then_replay(tmp_path: Path) -> None:
     live = _client(tmp_path, LiveFake())
     req = live.request("filter", "s", [{"role": "user", "content": "x"}])
     first = live.complete(req)
-    assert (tmp_path / "llm" / f"{req.key}.json").is_file()
+    assert (tmp_path / "llm" / f"{req.key}.json.gz").is_file()
     replay = _client(tmp_path, ReplayBackend(), ledger="replay-cost.json")
     again = replay.complete(req)
     assert again.cached and again.content == first.content
@@ -165,3 +165,46 @@ def test_ledger_keeps_entries_and_budget_spans_runs(tmp_path: Path) -> None:
     other.record("reviewer", "m", Usage(input_tokens=1), 1.0, False, {})
     with pytest.raises(BudgetExceeded):
         other.check()
+
+
+def test_cache_reads_plain_entries_and_compacts(tmp_path: Path) -> None:
+    from taskforge.hashing import write_json
+    from taskforge.models.cache import compact
+
+    cache = LLMCache(tmp_path)
+    req = ModelRequest(role="r", model="m", system="s", messages=[{"role": "user", "content": "x"}])
+    resp = ModelResponse(
+        content=[{"type": "text", "text": "hi"}], model="m", stop_reason="end_turn"
+    )
+    write_json(
+        tmp_path / "llm" / f"{req.key}.json",
+        {"key": req.key, "request": {}, "response": resp.model_dump()},
+    )
+    assert cache.get(req) is not None and cache.get(req).text == "hi"
+    assert compact(tmp_path) == 1
+    gz = tmp_path / "llm" / f"{req.key}.json.gz"
+    first = gz.read_bytes()
+    assert cache.get(req).text == "hi"
+    cache.put(req, resp)
+    assert gz.read_bytes() != b"" and not (tmp_path / "llm" / f"{req.key}.json").exists()
+    assert first[:4] == gz.read_bytes()[:4]
+
+
+def test_validation_message_ignores_key_order() -> None:
+    from pydantic import ValidationError
+
+    from taskforge.models.base import describe_validation_error
+
+    class M(BaseModel):
+        a: int
+        b: str
+        c: list[str]
+
+    msgs = []
+    for data in ({"a": "x", "b": "y"}, {"b": "y", "a": "x"}):
+        try:
+            M.model_validate(data)
+        except ValidationError as exc:
+            msgs.append(describe_validation_error(exc))
+    assert msgs[0] == msgs[1]
+    assert "- a: " in msgs[0] and "- c: Field required" in msgs[0] and "input" not in msgs[0]

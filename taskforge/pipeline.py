@@ -222,7 +222,12 @@ def run_pipeline(
         card = Candidate.model_validate(selection["cards"][task_id])
         status = process_task(ctx, card, log, harbor)
         (accepted if status["state"] == "accepted" else rejected).append(task_id)
-    summary = {"accepted": accepted, "rejected": rejected, "count": count}
+    summary = {
+        "accepted": accepted,
+        "rejected": rejected,
+        "count": count,
+        "candidates": candidates,
+    }
     write_json(ctx.run_dir / "pipeline.json", summary)
     write_manifest(ctx)
     return summary

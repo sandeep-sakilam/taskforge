@@ -1,0 +1,70 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr",
+          "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error",
+          "tests/test_taskforge_feature.py::test_limit_one_aborts_after_first_failure",
+          "tests/test_taskforge_feature.py::test_three_failures_abort_standalone",
+          "tests/test_taskforge_feature.py::test_value_proc_usage_error_counts"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr",
+          "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error",
+          "tests/test_taskforge_feature.py::test_invalid_default_and_bad_input_share_count",
+          "tests/test_taskforge_feature.py::test_limit_one_aborts_after_first_failure",
+          "tests/test_taskforge_feature.py::test_mismatch_then_conversion_share_count",
+          "tests/test_taskforge_feature.py::test_non_standalone_invoke_raises_abort",
+          "tests/test_taskforge_feature.py::test_omitted_limit_unchanged_alongside_limited_prompt",
+          "tests/test_taskforge_feature.py::test_three_failures_abort_standalone",
+          "tests/test_taskforge_feature.py::test_value_proc_usage_error_counts"
+        ],
+        "requirement": "R1",
+        "score": 0.6061,
+        "summary": "The decoy aborts before echoing the error for the last failed conversion, so the final error line is missing from the output (confirmation mismatches still echo it)."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_mismatch_then_conversion_share_count"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_mismatch_then_conversion_share_count"
+        ],
+        "requirement": "R4",
+        "score": 0.9394,
+        "summary": "Conversion failures and confirmation mismatches are counted separately instead of in one shared count, so mixed failures never reach the limit together."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts"
+        ],
+        "requirement": "R7",
+        "score": 0.9394,
+        "summary": "Empty answers with no default are counted as failed attempts (silently), so attempt_limit=1 with input '\\n\\n5\\n' aborts instead of returning 5."
+      }
+    ]
+  },
+  "detail": "R1: score 0.6061, tagged failures 6; R4: score 0.9394, tagged failures 2; R7: score 0.9394, tagged failures 2",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}
