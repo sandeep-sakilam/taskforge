@@ -1,6 +1,6 @@
 # Progress
 
-Current: F07 on `feat/f07-implementer` (next)
+Current: F08 on `feat/f08-test-writer` (next)
 
 ## Functionality backlog
 
@@ -12,7 +12,7 @@ Submission build (F01–F17, merge by 6 Dec 2026, 6:00 PM IST):
 - [x] F04 Model layer: backends, record/replay cache, structured output, budget (`feat/f04-model-layer`)
 - [x] F05 Ideation and variation planner (`feat/f05-ideation`)
 - [x] F06 Feature spec model and `instruction.md` renderer (`feat/f06-feature-spec`)
-- [ ] F07 Implementer agent loop and guard rails (`feat/f07-implementer`)
+- [x] F07 Implementer agent loop and guard rails (`feat/f07-implementer`)
 - [ ] F08 Blind test writer and grader (`feat/f08-test-writer`)
 - [ ] F09 Harbor packager; `make validate` (`feat/f09-packager`)
 - [ ] F10 Gauntlet part 1: nop/oracle, repeats, tamper, network-off, reconciliation (`feat/f10-gauntlet-core`)
