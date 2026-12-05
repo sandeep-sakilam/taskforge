@@ -1,0 +1,55 @@
+# Profile for the fixture repository. `repo_url` and `base_commit` are filled in by the
+# test helpers (tests/fixture_repo.py), which build a git repo from tests/fixtures/minirepo.
+name: minirepo
+repo_url: file:///placeholder
+base_ref: "1.0.0"
+base_commit: "0000000000000000000000000000000000000000"
+license: MIT
+language: python
+environment:
+  base_image: python:3.12-slim
+  base_image_digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+  system_packages: [git]
+  workdir: /app
+  install_commands:
+    - pip install --no-cache-dir -e .
+    - pip install --no-cache-dir pytest==9.0.2
+test:
+  adapter: pytest
+  test_id_format: "pytest node id"
+  suite_paths: [tests]
+  feature_test_file: tests/test_taskforge_feature.py
+  restore_paths: [tests]
+  pytest_ini: |
+    [pytest]
+    testpaths = tests
+  baseline_runs: 2
+  timeout_sec: 300
+source_globs: ["src/minirepo/**/*.py"]
+docs_globs: ["docs/**/*.md"]
+changelog_file: CHANGES.md
+forbidden_paths: ["tests/**", "pyproject.toml"]
+package_dirs: [src/minirepo]
+public_package: minirepo
+style_notes: |
+  - Type hints everywhere; reST docstrings with :param: lines.
+  - Errors are ValueError with a lowercase message.
+feature_families:
+  - {id: text, name: Text helpers, description: New text transformations.}
+  - {id: units, name: Units, description: Unit parsing and formatting.}
+  - {id: errors, name: Errors, description: Error reporting.}
+  - {id: options, name: Options, description: New keyword options on helpers.}
+  - {id: misc, name: Misc, description: Other helpers.}
+change_kinds:
+  - {id: new-parameter, name: New parameter}
+  - {id: new-helper, name: New helper}
+  - {id: new-class, name: New class}
+  - {id: opt-in-behaviour, name: Opt-in behaviour}
+mutation:
+  adapter: python-ast
+  operators: [compare-flip, boolop-swap, constant-change, boundary-shift, negate-condition, delete-statement, drop-raise, return-none]
+  max_mutants: 20
+  min_score: 0.8
+limits:
+  max_source_lines: 200
+  min_source_lines: 2
