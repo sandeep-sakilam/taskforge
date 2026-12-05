@@ -1,0 +1,76 @@
+{
+  "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+  "base_image": "node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+  "base_ref": "v4.5.4",
+  "calls": 254,
+  "cost_usd": 13.371998,
+  "finished_at": "2026-12-05T13:43:22+00:00",
+  "harbor_version": "0.25.0",
+  "images": {
+    "taskforge-env/zod:e0163d228aef5002": "sha256:ba15776fef829c4582f9769f93d61a9873110b3ab9f82440714161b7f367282e"
+  },
+  "input_tokens": 8599660,
+  "live_cost_usd": 13.247529,
+  "models": {
+    "decoy_writer": {
+      "effort": "medium",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "duplicate_judge": {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "filter": {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "ideation": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "implementer": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "independent_solver": {
+      "effort": "medium",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "reviewer": {
+      "effort": "medium",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "spec_writer": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "test_writer": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    }
+  },
+  "output_tokens": 326987,
+  "profile": "zod",
+  "profile_hash": "470f3279531d35a02b936831887f68166bcd3a556790b791eaafff024cf54586",
+  "repo": "https://github.com/colinhacks/zod",
+  "run_id": "zod-v4.5.4-r1",
+  "seed": "none: candidate order and selection are deterministic; model outputs are recorded and replayed",
+  "started_at": "2026-12-05T12:20:11+00:00",
+  "taskforge_commit": "cf31a5669c28f307afe75efe344faa9478049ba1",
+  "taskforge_version": "0.1.0",
+  "upstream": {
+    "branch": "main",
+    "build_error": "ERROR: failed to build: failed to solve: process \"/bin/sh -c set -e;     if [ -f /etc/taskforge/extra-ca.pem ]; then       export GIT_SSL_CAINFO=/etc/taskforge/extra-ca.pem PIP_CERT=/etc/taskforge/extra-ca.pem              SSL_CERT_FILE=/etc/taskforge/extra-ca.pem NODE_EXTRA_CA_CERTS=/etc/taskforge/",
+    "commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+    "mode": "source-overlay"
+  }
+}

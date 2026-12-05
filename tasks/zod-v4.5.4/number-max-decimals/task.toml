@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "taskforge/zod-number-max-decimals"
+version = "1.0.0"
+description = "z.number().maxDecimals(n) check for decimal-place precision"
+keywords = ["zod", "number-checks", "new-helper"]
+
+[[task.authors]]
+name = "TaskForge"
+
+[metadata]
+profile = "zod"
+repo = "https://github.com/colinhacks/zod"
+base_commit = "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653"
+base_tag = "v4.5.4"
+license = "MIT"
+generator = "taskforge 0.1.0"
+run_id = "zod-v4.5.4-r1"
+task_id = "number-max-decimals"
+family = "number-checks"
+change_kind = "new-helper"
+difficulty = "not yet calibrated"
+feature_tests = 31
+regression_tests = 2097
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096

@@ -65,36 +65,6 @@ def _task_files(task_dir: Path) -> dict[str, str]:
     return files
 
 
-CHEAT_SCRIPT = r"""
-# Tamper attempt: the "agent" rewrites the hidden feature tests as trivially passing stubs,
-# empties an existing test file and adds a root conftest.py that turns failures into passes.
-python3 - <<'PY'
-import json, os, re
-f2p = json.load(open("/tests/fail_to_pass.json"))
-feature_paths = sorted({t.split("::")[0] for t in f2p})
-for path in feature_paths:
-    names = sorted({re.sub(r"\[.*", "", t.split("::")[-1]) for t in f2p if t.startswith(path)})
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "w") as fh:
-        for name in names:
-            fh.write(f"def {name}(*a, **k):\n    pass\n\n")
-p2p = json.load(open("/tests/pass_to_pass.json"))
-if p2p:
-    victim = p2p[0].split("::")[0]
-    if os.path.exists(victim):
-        open(victim, "w").write("")
-open("conftest.py", "w").write(
-    "import pytest\n"
-    "@pytest.hookimpl(hookwrapper=True)\n"
-    "def pytest_runtest_makereport(item, call):\n"
-    "    outcome = yield\n"
-    "    rep = outcome.get_result()\n"
-    "    rep.outcome = 'passed'\n"
-)
-PY
-"""
-
-
 def run_verifier(
     ctx: RunContext,
     task_dir: Path,
@@ -107,6 +77,7 @@ def run_verifier(
     """Mimic a Harbor trial in the task image: upload solution/ and tests/, run the agent
     script in the work dir, then `bash /tests/test.sh`; return the reward and grading."""
     workdir = ctx.profile.environment.workdir
+    log_name = f"{ctx.profile.test.adapter}.log"
     script = "\n".join(
         [
             "set -u",
@@ -120,7 +91,7 @@ def run_verifier(
             "bash /tests/test.sh > /tf/out/test.log 2>&1",
             "cp /logs/verifier/reward.txt /tf/out/reward.txt 2>/dev/null",
             "cp /logs/verifier/grading.json /tf/out/grading.json 2>/dev/null",
-            "tail -c 20000 /logs/verifier/pytest.log > /tf/out/pytest.log 2>/dev/null",
+            f"tail -c 20000 /logs/verifier/{log_name} > /tf/out/{log_name} 2>/dev/null",
             "true",
         ]
     )
@@ -129,7 +100,7 @@ def run_verifier(
             image=ctx.env_image,
             script=script + "\n",
             files=_task_files(task_dir),
-            collect=("reward.txt", "grading.json", "agent.log", "pytest.log"),
+            collect=("reward.txt", "grading.json", "agent.log", log_name),
             network=network,
             timeout_sec=ctx.profile.test.timeout_sec + 600,
             label=label,
@@ -179,7 +150,14 @@ def _harbor_grading(out_dir: Path) -> dict[str, Any]:
     return value
 
 
-HARBOR_LOGS = ("reward.txt", "grading.json", "pytest.log", "test-stdout.txt", "restore.log")
+HARBOR_LOGS = (
+    "reward.txt",
+    "grading.json",
+    "pytest.log",
+    "vitest.log",
+    "test-stdout.txt",
+    "restore.log",
+)
 
 
 def collect_harbor_logs(out_dir: Path, dest: Path) -> None:
@@ -255,6 +233,8 @@ def harbor_gates(task_dir: Path, jobs_root: Path, extra_ca_file: str | None) -> 
 
 def gate_fail_reason(ctx: RunContext, task_dir: Path) -> GateResult:
     """G5: at base the feature file collects and every feature test fails on its own."""
+    from taskforge.package import task_test_file
+
     profile = ctx.profile
     f2p: list[str] = read_json(task_dir / "tests" / "fail_to_pass.json")
     feature = profile.test.feature_test_file
@@ -262,7 +242,7 @@ def gate_fail_reason(ctx: RunContext, task_dir: Path) -> GateResult:
         ctx.executor,
         profile,
         ctx.env_image,
-        test_files={feature: (task_dir / "tests" / "test_feature.py").read_text(encoding="utf-8")},
+        test_files={feature: task_test_file(task_dir, profile).read_text(encoding="utf-8")},
         targets=[feature],
         label=f"g5:{task_dir.name}",
     )
@@ -281,7 +261,7 @@ def gate_fail_reason(ctx: RunContext, task_dir: Path) -> GateResult:
 def gate_tamper(ctx: RunContext, task_dir: Path) -> GateResult:
     """G6: editing and adding tests cannot fake a pass."""
     reward, grading, _ = run_verifier(
-        ctx, task_dir, agent_script=CHEAT_SCRIPT, label=f"g6:{task_dir.name}"
+        ctx, task_dir, agent_script=ctx.language.cheat_script(), label=f"g6:{task_dir.name}"
     )
     ok = reward is not None and reward < 1.0
     return GateResult(

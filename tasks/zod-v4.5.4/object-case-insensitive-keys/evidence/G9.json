@@ -1,0 +1,65 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1: no normalisation beyond toLowerCase (hyphen / underscore do not match)"
+        ],
+        "failing_tests": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1: no normalisation beyond toLowerCase (hyphen / underscore do not match)"
+        ],
+        "requirement": "R1",
+        "score": 0.9783,
+        "summary": "Case folding also strips hyphens and underscores, so \"content-type\" and \"content_type\" wrongly match contentType, violating R1's no-extra-normalisation rule."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: issue path uses shape spelling for a case-folded key",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: nested issue path starts with shape spelling of the folded key",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: refinement issues on a folded key use the shape spelling"
+        ],
+        "failing_tests": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1: the flag is not inherited by nested object schemas",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: issue path uses shape spelling for a case-folded key",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: nested issue path starts with shape spelling of the folded key",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: refinement issues on a folded key use the shape spelling",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: async field schemas resolve under folded keys",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: issues are identical across sync, async and jitless modes",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: z.config({ jitless: true }) gives the same results"
+        ],
+        "requirement": "R4",
+        "score": 0.8478,
+        "summary": "Issue paths for case-folded declared keys use the input's spelling instead of the shape's spelling, while output values still use the shape's key."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: async field schemas resolve under folded keys",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: issues are identical across sync, async and jitless modes",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: parseAsync and parse with jitless context (spec example)",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: same results in parse, safeParse, parseAsync, safeParseAsync and jitless context",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: z.config({ jitless: true }) gives the same results"
+        ],
+        "failing_tests": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: async field schemas resolve under folded keys",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: issues are identical across sync, async and jitless modes",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: parseAsync and parse with jitless context (spec example)",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: same results in parse, safeParse, parseAsync, safeParseAsync and jitless context",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: z.config({ jitless: true }) gives the same results"
+        ],
+        "requirement": "R8",
+        "score": 0.8913,
+        "summary": "Case folding is skipped when the parse context is async, so parseAsync and safeParseAsync only match exact-case keys."
+      }
+    ]
+  },
+  "detail": "R1: score 0.9783, tagged failures 1; R4: score 0.8478, tagged failures 3; R8: score 0.8913, tagged failures 5",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

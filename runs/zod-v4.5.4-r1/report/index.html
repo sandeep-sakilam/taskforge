@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TaskForge report: zod-v4.5.4-r1</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1200px; color: #1a1a1a; line-height: 1.45; padding: 0 1rem; }
+h1, h2, h3 { line-height: 1.2; }
+table { border-collapse: collapse; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+th, td { border: 1px solid #ccc; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #f3f3f3; }
+.ok { background: #e6f4ea; }
+.bad { background: #fce8e6; }
+.na { color: #888; }
+code { background: #f5f5f5; padding: 0 0.2rem; }
+details { margin: 0.3rem 0; }
+.small { font-size: 0.85rem; color: #555; }
+</style>
+</head>
+<body>
+<h1>TaskForge report: <code>zod-v4.5.4-r1</code></h1>
+<p>https://github.com/colinhacks/zod at <code>v4.5.4</code> (<code>e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653</code>).
+2 tasks accepted. Model cost of this run: $13.37.
+Upstream checked: main @ <code>9758cb66f47e82328f80ca59974dad0707f9ed48</code>.</p>
+
+<h2>Accepted tasks</h2>
+<table>
+<tr><th>Task</th><th>Family</th><th>Change kind</th><th>nop</th><th>oracle</th><th>Repeats (nop / oracle)</th><th>Mutation</th><th>Decoys (score, caught)</th><th>Upstream</th><th>Cost</th><th>Time</th></tr>
+<tr>
+<td><a href="../../../tasks/zod-v4.5.4/number-max-decimals">z.number().maxDecimals(n) check for decimal-place precision</a><br><span class="small">number-max-decimals</span></td>
+<td>number-checks</td><td>new-helper</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>0.85 (34/40)</td>
+<td>R2: 0.3871 caught<br>R4: 0.9677 caught<br>R5: 0.9677 caught<br></td>
+<td>0 pass</td>
+<td>$2.80</td><td>245.0 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/zod-v4.5.4/object-case-insensitive-keys">caseInsensitiveKeys option for z.object()</a><br><span class="small">object-case-insensitive-keys</span></td>
+<td>object-shapes</td><td>opt-in-behaviour</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>0.8 (32/40)</td>
+<td>R1: 0.9783 caught<br>R4: 0.8478 caught<br>R8: 0.8913 caught<br></td>
+<td>0 pass</td>
+<td>$3.60</td><td>1443.1 s</td>
+</tr>
+</table>
+
+<h2>Gates</h2>
+<table>
+<tr><th>Task</th><th title="Build">G1</th><th title="Baseline (nop)">G2</th><th title="Oracle">G3</th><th title="Repeatability">G4</th><th title="Fail for the right reason">G5</th><th title="Tamper">G6</th><th title="Network off">G7</th><th title="Mutation">G8</th><th title="Decoys">G9</th><th title="Traceability">G10</th><th title="Leak">G11</th><th title="Upstream absence">G12</th><th title="Scope">G13</th></tr>
+<tr><td>number-max-decimals <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 31, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2097}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 31, &#39;fail_to_pass_total&#39;: 31, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2097}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="31 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 0.85 (34/40 killed, 52 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- packages/zod/src/v4/core/api.ts:968 constant-change: `&#34;when&#34;` -&gt; `&#34;XXwhen&#34;` still passes every test
+- packages/zod/src/v4/core/api.ts:968 constant-change: `&#34;places&#34;` -&gt; `&#34;XXplaces&#34;` still passes every test
+- packages/zod/src/v4/core/checks.ts:214 constant-change: `&#34;max_decimals&#34;` -&gt; `&#34;XXmax_decimals&#34;` still passes every test
+- packages/zod/src/v4/core/checks.ts:231 constant-change: `0` -&gt; `1` still passes every test
+- packages/zod/src/v4/core/checks.ts:239 constant-change: `&#34;$ZodCheckMaxDecimals&#34;` -&gt; `&#34;XX$ZodCheckMaxDecimals&#34;` still passes every test
+- packages/zod/src/v4/core/checks.ts:249 boolop-swap: `||` -&gt; `&amp;&amp;` still passes every test">pass</td>
+<td class="ok" title="R2: score 0.3871, tagged failures 4; R4: score 0.9677, tagged failures 1; R5: score 0.9677, tagged failures 1">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/31 feature tests pass on upstream main @ 9758cb66f47e (upstream sources over the base dependencies)">pass</td>
+<td class="ok" title="77 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>object-case-insensitive-keys <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 46, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2097}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 46, &#39;fail_to_pass_total&#39;: 46, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2097}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="46 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 0.80 (32/40 killed, 47 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- packages/zod/src/v4/core/compile.ts:1108 delete-statement: `const def = schema._zod.def as unknown as {
+    shape: Record&lt;string, SomeType&gt;;` -&gt; `;` still passes every test
+- packages/zod/src/v4/core/compile.ts:1115 compare-flip: `===` -&gt; `!==` still passes every test
+- packages/zod/src/v4/core/compile.ts:1115 constant-change: `true` -&gt; `false` still passes every test
+- packages/zod/src/v4/core/compile.ts:1115 negate-condition: `(def.caseInsensitiveKeys === true)` -&gt; `(!(def.caseInsensitiveKeys === true))` still passes every test
+- packages/zod/src/v4/core/compile.ts:1116 constant-change: `&#34;object with caseInsensitiveKeys&#34;` -&gt; `&#34;XXobject with caseInsensitiveKeys&#34;` still passes every test
+- packages/zod/src/v4/core/compile.ts:1116 drop-raise: `throw new ZodCompileUnsupportedError(&#34;object with caseInsensitiveKeys&#34;);` -&gt; `;` still passes every test
+- packages/zod/src/v4/core/schemas.ts:2094 constant-change: `&#34;__proto__&#34;` -&gt; `&#34;XX__proto__&#34;` still passes every test
+- packages/zod/src/v4/core/schemas.ts:2098 constant-change: `&#34;__proto__&#34;` -&gt; `&#34;XX__proto__&#34;` still passes every test">pass</td>
+<td class="ok" title="R1: score 0.9783, tagged failures 1; R4: score 0.8478, tagged failures 3; R8: score 0.8913, tagged failures 5">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/46 feature tests pass on upstream main @ 9758cb66f47e (upstream sources over the base dependencies)">pass</td>
+<td class="ok" title="75 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>json-schema-sort-object-keys <span class="small">(rejected)</span></td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+<td class="na" title="not run">-</td>
+</tr>
+</table>
+<p class="small">G1 Build; G2 Baseline (nop); G3 Oracle; G4 Repeatability; G5 Fail for the right reason; G6 Tamper; G7 Network off; G8 Mutation; G9 Decoys; G10 Traceability; G11 Leak; G12 Upstream absence; G13 Scope. G14 (independent solve) is diagnostic and runs with the real-agent calibration.</p>
+
+<h2>Funnel</h2>
+<table>
+<tr><th>Stage</th><th>Count</th></tr>
+<tr><td>Candidates generated</td><td>16</td></tr>
+<tr><td>After static and model filters</td><td>13</td></tr>
+<tr><td>Built (spec, implementation, hidden tests)</td><td>3</td></tr>
+<tr><td>Reached the gauntlet</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G1 Build</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G2 Baseline (nop)</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G3 Oracle</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G4 Repeatability</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G5 Fail for the right reason</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G6 Tamper</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G7 Network off</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G8 Mutation</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G9 Decoys</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G10 Traceability</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G11 Leak</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G12 Upstream absence</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G13 Scope</td><td>2</td></tr>
+<tr><td><b>Accepted</b></td><td><b>2</b></td></tr>
+</table>
+<h3>Why candidates were dropped</h3>
+<ul>
+<li><b>object-pick-omit-enum-mask</b> (filter): adds no new public name (nothing to observe)</li>
+<li><b>openapi-discriminator-emission</b> (filter): adds no new public name (nothing to observe)</li>
+<li><b>parse-abort-early</b> (filter): already exists upstream: [&#39;abortEarly&#39;]</li>
+<li><b>json-schema-sort-object-keys</b> (gauntlet): json-schema-sort-object-keys: implementation and tests still disagree after 3 rounds</li>
+</ul>
+
+<h2>Variation</h2>
+<h3>Family and change-kind grid</h3>
+<table>
+<tr><th>Family</th><th>Change kind: tasks</th></tr>
+<tr><td>number-checks</td><td>new-helper: number-max-decimals<br></td></tr>
+<tr><td>object-shapes</td><td>opt-in-behaviour: object-case-insensitive-keys<br></td></tr>
+</table>
+<h3>Rules</h3>
+<ul>
+<li class="ok">distinct_families: yes</li>
+<li class="ok">change_kinds_at_least_4: yes</li>
+<li class="ok">file_jaccard_at_most_0.5: yes</li>
+<li class="ok">no_shared_public_names: yes</li>
+<li class="ok">duplicate_judge_all_no: yes</li>
+</ul>
+<h3>Pairwise similarity (Jaccard)</h3>
+<table>
+<tr><th>Pair</th><th>Files</th><th>Public names</th><th>Test modules</th><th>Requirement wording</th><th>Duplicate judge</th><th>How they differ</th></tr>
+<tr><td>number-max-decimals / object-case-insensitive-keys</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.158</td>
+<td>no</td><td class="small">number-checks vs object-shapes; new-helper vs opt-in-behaviour; new names $ZodCheckMaxDecimals, $ZodCheckMaxDecimalsParams, ZodNumber.maxDecimals, maxDecimals vs $ZodObjectDef.caseInsensitiveKeys, caseInsensitiveKeys; shared files: none</td></tr>
+</table>
+
+<h2>Gate details</h2>
+<details><summary>number-max-decimals (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 31, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2097}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 31, &#39;fail_to_pass_total&#39;: 31, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2097}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">31 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 0.85 (34/40 killed, 52 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- packages/zod/src/v4/core/api.ts:968 constant-change: `&#34;when&#34;` -&gt; `&#34;XXwhen&#34;` still passes every test
+- packages/zod/src/v4/core/api.ts:968 constant-change: `&#34;places&#34;` -&gt; `&#34;XXplaces&#34;` still passes every test
+- packages/zod/src/v4/core/checks.ts:214 constant-change: `&#34;max_decimals&#34;` -&gt; `&#34;XXmax_decimals&#34;` still passes every test
+- packages/zod/src/v4/core/checks.ts:231 constant-change: `0` -&gt; `1` still passes every test
+- packages/zod/src/v4/core/checks.ts:239 constant-change: `&#34;$ZodCheckMaxDecimals&#34;` -&gt; `&#34;XX$ZodCheckMaxDecimals&#34;` still passes every test
+- packages/zod/src/v4/core/checks.ts:249 boolop-swap: `||` -&gt; `&amp;&amp;` still passes every test</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R2: score 0.3871, tagged failures 4; R4: score 0.9677, tagged failures 1; R5: score 0.9677, tagged failures 1</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/31 feature tests pass on upstream main @ 9758cb66f47e (upstream sources over the base dependencies)</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">77 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>object-case-insensitive-keys (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 46, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2097}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 46, &#39;fail_to_pass_total&#39;: 46, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2097}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">46 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 0.80 (32/40 killed, 47 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- packages/zod/src/v4/core/compile.ts:1108 delete-statement: `const def = schema._zod.def as unknown as {
+    shape: Record&lt;string, SomeType&gt;;` -&gt; `;` still passes every test
+- packages/zod/src/v4/core/compile.ts:1115 compare-flip: `===` -&gt; `!==` still passes every test
+- packages/zod/src/v4/core/compile.ts:1115 constant-change: `true` -&gt; `false` still passes every test
+- packages/zod/src/v4/core/compile.ts:1115 negate-condition: `(def.caseInsensitiveKeys === true)` -&gt; `(!(def.caseInsensitiveKeys === true))` still passes every test
+- packages/zod/src/v4/core/compile.ts:1116 constant-change: `&#34;object with caseInsensitiveKeys&#34;` -&gt; `&#34;XXobject with caseInsensitiveKeys&#34;` still passes every test
+- packages/zod/src/v4/core/compile.ts:1116 drop-raise: `throw new ZodCompileUnsupportedError(&#34;object with caseInsensitiveKeys&#34;);` -&gt; `;` still passes every test
+- packages/zod/src/v4/core/schemas.ts:2094 constant-change: `&#34;__proto__&#34;` -&gt; `&#34;XX__proto__&#34;` still passes every test
+- packages/zod/src/v4/core/schemas.ts:2098 constant-change: `&#34;__proto__&#34;` -&gt; `&#34;XX__proto__&#34;` still passes every test</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R1: score 0.9783, tagged failures 1; R4: score 0.8478, tagged failures 3; R8: score 0.8913, tagged failures 5</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/46 feature tests pass on upstream main @ 9758cb66f47e (upstream sources over the base dependencies)</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">75 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>json-schema-sort-object-keys (rejected)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">not run</pre></td></tr></table>
+</details>
+
+<h2>Manifest</h2>
+<table>
+<tr><td>base_commit</td><td><code>e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653</code></td></tr>
+<tr><td>base_image</td><td><code>node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f</code></td></tr>
+<tr><td>base_ref</td><td><code>v4.5.4</code></td></tr>
+<tr><td>calls</td><td><code>254</code></td></tr>
+<tr><td>cost_usd</td><td><code>13.371998</code></td></tr>
+<tr><td>finished_at</td><td><code>2026-12-05T13:43:22+00:00</code></td></tr>
+<tr><td>harbor_version</td><td><code>0.25.0</code></td></tr>
+<tr><td>images</td><td><code>{&#39;taskforge-env/zod:e0163d228aef5002&#39;: &#39;sha256:ba15776fef829c4582f9769f93d61a9873110b3ab9f82440714161b7f367282e&#39;}</code></td></tr>
+<tr><td>input_tokens</td><td><code>8599660</code></td></tr>
+<tr><td>live_cost_usd</td><td><code>13.247529</code></td></tr>
+<tr><td>models</td><td><code>{&#39;decoy_writer&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;duplicate_judge&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;filter&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;ideation&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;implementer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;independent_solver&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;reviewer&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;spec_writer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;test_writer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}}</code></td></tr>
+<tr><td>output_tokens</td><td><code>326987</code></td></tr>
+<tr><td>profile</td><td><code>zod</code></td></tr>
+<tr><td>profile_hash</td><td><code>470f3279531d35a02b936831887f68166bcd3a556790b791eaafff024cf54586</code></td></tr>
+<tr><td>repo</td><td><code>https://github.com/colinhacks/zod</code></td></tr>
+<tr><td>run_id</td><td><code>zod-v4.5.4-r1</code></td></tr>
+<tr><td>seed</td><td><code>none: candidate order and selection are deterministic; model outputs are recorded and replayed</code></td></tr>
+<tr><td>started_at</td><td><code>2026-12-05T12:20:11+00:00</code></td></tr>
+<tr><td>taskforge_commit</td><td><code>cf31a5669c28f307afe75efe344faa9478049ba1</code></td></tr>
+<tr><td>taskforge_version</td><td><code>0.1.0</code></td></tr>
+<tr><td>upstream</td><td><code>{&#39;branch&#39;: &#39;main&#39;, &#39;build_error&#39;: &#39;ERROR: failed to build: failed to solve: process &#34;/bin/sh -c set -e;     if [ -f /etc/taskforge/extra-ca.pem ]; then       export GIT_SSL_CAINFO=/etc/taskforge/extra-ca.pem PIP_CERT=/etc/taskforge/extra-ca.pem              SSL_CERT_FILE=/etc/taskforge/extra-ca.pem NODE_EXTRA_CA_CERTS=/etc/taskforge/&#39;, &#39;commit&#39;: &#39;9758cb66f47e82328f80ca59974dad0707f9ed48&#39;, &#39;mode&#39;: &#39;source-overlay&#39;}</code></td></tr>
+</table>
+</body>
+</html>

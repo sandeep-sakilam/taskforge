@@ -83,6 +83,10 @@ def image_tag(profile: Profile, dockerfile: str) -> str:
     return f"taskforge-env/{profile.name}:{sha256_text(dockerfile)[:16]}"
 
 
+class ImageBuildError(RuntimeError):
+    """`docker build` of an environment image failed."""
+
+
 def build_image(
     dockerfile: str,
     tag: str,
@@ -106,6 +110,6 @@ def build_image(
             check=False,
         )
         if proc.returncode != 0:
-            raise RuntimeError(f"docker build of {tag} failed:\n{proc.stderr[-4000:]}")
+            raise ImageBuildError(f"docker build of {tag} failed:\n{proc.stderr[-4000:]}")
     finally:
         shutil.rmtree(ctx, ignore_errors=True)

@@ -8,8 +8,9 @@ cost and time, known limits, and every tool and model used.
 
 The design is specified in [`SPEC.md`](../SPEC.md); decisions taken while building are logged
 one per line in [`DECISIONS.md`](../DECISIONS.md); Harbor facts confirmed from the installed
-package are in [`HARBOR_NOTES.md`](HARBOR_NOTES.md); the evidence for the submitted run is in
-[`EVIDENCE.md`](../EVIDENCE.md).
+package are in [`HARBOR_NOTES.md`](HARBOR_NOTES.md); the evidence for the submitted click run
+is in [`EVIDENCE.md`](../EVIDENCE.md), and for the zod run in
+[`EVIDENCE_ZOD.md`](../EVIDENCE_ZOD.md).
 
 ## 1. Problem and approach
 
@@ -106,6 +107,19 @@ The full list, with dates and reasons, is in `DECISIONS.md`. The main ones:
     call.
 - **Budget stop.** The cost ledger is summed across every run. With the budget reached (or set
   to 0), a live run stops before its next model call.
+- **Languages behind one interface.** Everything language-specific lives in
+  `taskforge/languages/` (Python and TypeScript):
+  - parsing test files and their requirement tags;
+  - the public names tests use (G10);
+  - mutation operators (G8) and syntax checks;
+  - the repository's own lint (G13);
+  - the tamper attempt (G6);
+  - prompt wording.
+
+  The profile picks the language. Adding zod needed this layer (TypeScript and vitest) and two
+  repository-agnostic gate fixes the zod run exposed (G10 base names, G12 upstream fallback).
+  One commit of `taskforge/` produces both repositories' tasks: `make reproduce` regenerates
+  the 5 click tasks and the 2 zod tasks byte for byte from it, and only the profile differs.
 - **No hand edits.** Generated tasks are never edited by hand. `MANUAL_FIXES.md` exists to
   disclose any hand edit; for the submitted run it lists none.
 
@@ -225,6 +239,18 @@ Three tasks failed G10 in their first round (a test used a name the instruction 
 state). They were sent back once and accepted in round 2. That is the feedback loop working as
 designed.
 
+Results of the zod run (details in `EVIDENCE_ZOD.md`):
+
+- 2 tasks, both nop 0.0 and oracle 1.0, repeats identical;
+- mutation scores 0.85 and 0.8;
+- all 6 decoys caught, scoring 0.39 to 0.98;
+- 0 feature tests passing upstream.
+
+One task was sent back once by G13 (a new Biome finding) and accepted in round 2. One
+candidate was rejected because its implementation and tests still disagreed after 3 rounds.
+Upstream zod `main` has moved to another package manager, so G12 ran the feature tests on
+upstream's source files over the base dependencies (recorded in `upstream.json`).
+
 ## 6. Reused components
 
 | Component | Use |
@@ -232,7 +258,8 @@ designed.
 | Harbor 0.25 | Task format and the organisers' `harbor run` nop and oracle commands (G2–G4, `make validate`) |
 | Docker (Engine / Desktop, buildx) | Task images, every test run, mutants, decoys, network-off runs |
 | pallets/click 8.5.1 | Pilot repository (BSD-3-Clause), unmodified at `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` |
-| colinhacks/zod | Second profile, the reusability proof (F15): TypeScript, pnpm, vitest |
+| colinhacks/zod v4.5.4 | Second profile, the reusability proof (F15): TypeScript, pnpm 10.12.1, vitest (MIT), unmodified at tag `v4.5.4` |
+| esbuild, Biome, tsx (zod's own dev dependencies) | TypeScript syntax checks of mutants and decoys, the repository's own lint in G13, the implementer's snippet runner |
 | pytest, coverage.py, pytest-cov | Test runner of the click tasks, and the per-test coverage contexts for the capability map |
 | ruff | The repository's own lint config in G13, and TaskForge's own lint and format |
 | Python `ast` | Capability map inventory and the G8 mutator |
@@ -304,7 +331,7 @@ Submitted run `click-8.5.1-r3` (from `runs/click-8.5.1-r3/manifest.json`):
 | Wall time, whole run (5 accepted tasks) | 49 minutes |
 | Time per task (spec to accepted, including the gauntlet) | 2 to 14 minutes |
 | `make reproduce` on a fresh clone (no keys) | 12 seconds |
-| `make validate` on a fresh clone | about 5 minutes for all 5 tasks (image builds plus 10 Harbor trials) |
+| `make validate` on a fresh clone | about 10 minutes for all 7 tasks (image builds plus 14 Harbor trials) |
 
 The whole build, including development runs, stayed under the $50 budget. The budget stop
 means a run can't exceed `TASKFORGE_BUDGET_USD`.
@@ -364,4 +391,5 @@ used to build TaskForge.
 
 - pallets/click 8.5.1 and its test dependencies;
 - `python:3.12-slim` (pinned by digest) as the task base image;
-- for the zod profile (F15, after this pack): Node.js, pnpm, vitest and TypeScript, pinned in `profiles/zod.yaml`.
+- colinhacks/zod v4.5.4 with its locked dev dependencies (vitest, TypeScript, esbuild, Biome, tsx);
+- `node:24-slim` (pinned by digest) with pnpm 10.12.1 via corepack as the zod task base image, all pinned in `profiles/zod.yaml`.

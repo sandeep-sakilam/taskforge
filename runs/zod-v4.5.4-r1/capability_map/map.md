@@ -1,0 +1,767 @@
+# Capability map: https://github.com/colinhacks/zod @ e8e206fa33ac
+
+## Extension points
+- base class ZodStringFormat (subclassed by ZodBase64, ZodBase64URL, ZodCIDRv4, ZodCIDRv6, ZodCUID, ZodCUID2, ZodCreditCard, ZodCustomStringFormat)
+- base class ZodNumberFormat (subclassed by ZodFloat32, ZodFloat64, ZodInt, ZodInt32, ZodUInt32)
+- base class ZodBigIntFormat (subclassed by ZodInt64, ZodUInt64)
+- base class ZodPipe (subclassed by ZodCodec, ZodPreprocess)
+- base class JSONSchemaMeta (subclassed by GlobalMeta)
+- base class ParseContext (subclassed by ParseContextInternal)
+- base class ZodBigInt (subclassed by ZodBigIntFormat)
+- base class ZodNumber (subclassed by ZodNumberFormat)
+- base class ZodUnion (subclassed by ZodDiscriminatedUnion)
+
+## Public API by module
+### zod/v4/classic/checks (packages/zod/src/v4/classic/checks.ts)
+
+### zod/v4/classic/coerce (packages/zod/src/v4/classic/coerce.ts) tests: packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/core/tests/compile.test.ts, packages/zod/src/v4/classic/tests/object.test.ts, packages/zod/src/v4/mini/tests/index.test.ts
+- class ZodCoercedString(_ZodString): 
+- class ZodCoercedNumber(_ZodNumber): 
+- class ZodCoercedBoolean(_ZodBoolean): 
+- class ZodCoercedBigInt(_ZodBigInt): 
+- class ZodCoercedDate(_ZodDate): 
+- def string<T = unknown>(params?: string | core.$ZodStringParams): ZodCoercedString<T>: 
+- def number<T = unknown>(params?: string | core.$ZodNumberParams): ZodCoercedNumber<T>: 
+- def boolean<T = unknown>(params?: string | core.$ZodBooleanParams): ZodCoercedBoolean<T>: 
+- def bigint<T = unknown>(params?: string | core.$ZodBigIntParams): ZodCoercedBigInt<T>: 
+- def date<T = unknown>(params?: string | core.$ZodDateParams): ZodCoercedDate<T>: 
+
+### zod/v4/classic/compat (packages/zod/src/v4/classic/compat.ts) tests: packages/zod/src/v4/classic/tests/transform.test.ts, packages/zod/src/v4/classic/tests/function.test.ts, packages/zod/src/v4/classic/tests/locales_ka.test.ts, packages/zod/src/v4/classic/tests/locales_ro.test.ts
+- def ZodIssueCode: @deprecated Use the raw string literal codes instead, e.g. "invalid_type".
+- def setErrorMap(map: core.$ZodErrorMap): void: @deprecated Use `z.config(params)` instead.
+- def getErrorMap(): core.$ZodErrorMap<core.$ZodIssue> | undefined: @deprecated Use `z.config()` instead.
+
+### zod/v4/classic/deep-partial (packages/zod/src/v4/classic/deep-partial.ts) tests: packages/zod/src/v4/classic/tests/deep-partial.test.ts, packages/zod/src/v4/mini/tests/deep-partial.test.ts
+- def deepPartial<T extends core.SomeType>(schema: T): DeepPartial<T>: Returns a copy of the schema with every nested object's properties made optional.
+
+### zod/v4/classic/errors (packages/zod/src/v4/classic/errors.ts) tests: packages/zod/src/v4/classic/tests/error.test.ts, packages/zod/src/v4/classic/tests/string.test.ts, packages/zod/src/v4/classic/tests/refine.test.ts, packages/zod/src/v4/classic/tests/error-utils.test.ts
+- class ZodError($ZodError): An Error-like class used to store Zod validation issues.
+    - format(): core.$ZodFormattedError<T>
+    - flatten(): core.$ZodFlattenedError<T>
+    - addIssue(issue: core.$ZodIssue): void
+    - addIssues(issues: core.$ZodIssue[]): void
+    - isEmpty: boolean
+- def ZodRealError: core.$constructor<ZodError>: 
+
+### zod/v4/classic/external (packages/zod/src/v4/classic/external.ts)
+
+### zod/v4/classic/from-json-schema (packages/zod/src/v4/classic/from-json-schema.ts) tests: packages/zod/src/v4/classic/tests/from-json-schema.test.ts, packages/zod/src/v4/classic/tests/credit-card.test.ts
+- def fromJSONSchema(schema: JSONSchema.JSONSchema | boolean, params?: FromJSONSchemaParams): ZodType: Converts a JSON Schema to a Zod schema. This function should be considered semi-experimental. It's behavior is liable to change.
+
+### zod/v4/classic/in-out (packages/zod/src/v4/classic/in-out.ts) tests: packages/zod/src/v4/classic/tests/cyclic-data.test.ts, packages/zod/src/v4/classic/tests/index.test.ts, packages/zod/src/v4/mini/tests/index.test.ts, packages/zod/src/v4/classic/tests/in-out.test.ts
+- def input<T extends core.$ZodType>(schema: T): schemas.ZodType<core.input<T>, core.input<T>>: Returns a copy of the schema with every pipe replaced by its input side. A codec's checks are dropped: they constrain the decoded value the input side never pro
+- def output<T extends core.$ZodType>(schema: T): schemas.ZodType<core.output<T>, core.output<T>>: Returns a copy of the schema with every pipe replaced by its output side, carrying over the pipe's own checks.
+
+### zod/v4/classic (packages/zod/src/v4/classic/index.ts)
+
+### zod/v4/classic/iso (packages/zod/src/v4/classic/iso.ts) tests: packages/zod/src/v4/classic/tests/datetime.test.ts, packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/classic/tests/index.test.ts, packages/zod/src/v4/mini/tests/index.test.ts
+- def datetime(params?: string | core.$ZodISODateTimeParams): ZodISODateTime: 
+- def date(params?: string | core.$ZodISODateParams): ZodISODate: 
+- def time(params?: string | core.$ZodISOTimeParams): ZodISOTime: 
+- def duration(params?: string | core.$ZodISODurationParams): ZodISODuration: 
+
+### zod/v4/classic/parse (packages/zod/src/v4/classic/parse.ts) tests: packages/zod/src/v4/classic/tests/string.test.ts, packages/zod/src/v4/mini/tests/index.test.ts, packages/zod/src/v4/classic/tests/template-literal.test.ts, packages/zod/src/v4/classic/tests/index.test.ts
+- def parse: <T extends core.$ZodType>( schema: T, value: unknown, _ctx?: core.ParseContext<core.$ZodIssue>, _params?: { callee?: core.util.AnyFunc: 
+- def parseAsync: <T extends core.$ZodType>( schema: T, value: unknown, _ctx?: core.ParseContext<core.$ZodIssue>, _params?: { callee?: core.util.AnyFunc: 
+- def safeParse: <T extends core.$ZodType>( schema: T, value: unknown, _ctx?: core.ParseContext<core.$ZodIssue> // _params?: { callee?: core.util.AnyFunc; Err?: core.$ZodErrorClass } ) => ZodSafeParseResult: 
+- def safeParseAsync: <T extends core.$ZodType>( schema: T, value: unknown, _ctx?: core.ParseContext<core.$ZodIssue> ) => Promise<ZodSafeParseResult<core.output<T>>>: 
+- def encode: <T extends core.$ZodType>( schema: T, value: core.output<T>, _ctx?: core.ParseContext<core.$ZodIssue>, _params?: { callee?: core.util.AnyFunc: 
+- def decode: <T extends core.$ZodType>( schema: T, value: core.input<T>, _ctx?: core.ParseContext<core.$ZodIssue>, _params?: { callee?: core.util.AnyFunc: 
+- def encodeAsync: <T extends core.$ZodType>( schema: T, value: core.output<T>, _ctx?: core.ParseContext<core.$ZodIssue>, _params?: { callee?: core.util.AnyFunc: 
+- def decodeAsync: <T extends core.$ZodType>( schema: T, value: core.input<T>, _ctx?: core.ParseContext<core.$ZodIssue>, _params?: { callee?: core.util.AnyFunc: 
+- def safeEncode: <T extends core.$ZodType>( schema: T, value: core.output<T>, _ctx?: core.ParseContext<core.$ZodIssue> ) => ZodSafeParseResult<core.input<T>>: 
+- def safeDecode: <T extends core.$ZodType>( schema: T, value: core.input<T>, _ctx?: core.ParseContext<core.$ZodIssue> ) => ZodSafeParseResult<core.output<T>>: 
+- def safeEncodeAsync: <T extends core.$ZodType>( schema: T, value: core.output<T>, _ctx?: core.ParseContext<core.$ZodIssue> ) => Promise<ZodSafeParseResult<core.input<T>>>: 
+- def safeDecodeAsync: <T extends core.$ZodType>( schema: T, value: core.input<T>, _ctx?: core.ParseContext<core.$ZodIssue> ) => Promise<ZodSafeParseResult<core.output<T>>>: 
+
+### zod/v4/classic/schemas (packages/zod/src/v4/classic/schemas.ts) tests: packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/classic/tests/string.test.ts, packages/zod/src/v4/mini/tests/index.test.ts, packages/zod/src/v4/classic/tests/object.test.ts
+- class ZodType($ZodType): 
+    - def: Internals["def"]
+    - type: Internals["def"]["type"]
+    - toJSONSchema(params?: core.ToJSONSchemaParams): core.ZodStandardJSONSchemaPayload<this>
+    - check(...checks: (core.CheckFn<core.output<this>> | core.$ZodCheck<core.output<this>>)[]): this
+    - with(...checks: (core.CheckFn<core.output<this>> | core.$ZodCheck<core.output<this>>)[]): this
+    - clone(def?: Internals["def"], params?: { parent: boolean }): this
+    - register<R extends core.$ZodRegistry>( registry: R, ...meta: this extends R["_schema"] ? undefined extends R["_meta"] ? [core.$replace<R["_meta"], this>?] : [co
+    - brand<T extends PropertyKey = PropertyKey, Dir extends "in" | "out" | "inout" = "out">( value?: T ): PropertyKey extends T ? this : core.$ZodBranded<this, T, Di
+    - parse(data: unknown, params?: core.ParseContext<core.$ZodIssue>): core.output<this>
+    - safeParse(data: unknown, params?: core.ParseContext<core.$ZodIssue>): parse.ZodSafeParseResult<core.output<this>>
+    - parseAsync(data: unknown, params?: core.ParseContext<core.$ZodIssue>): Promise<core.output<this>>
+    - safeParseAsync( data: unknown, params?: core.ParseContext<core.$ZodIssue> ): Promise<parse.ZodSafeParseResult<core.output<this>>>
+    - spa: ( data: unknown, params?: core.ParseContext<core.$ZodIssue> ) => Promise<parse.ZodSafeParseResult<core.output<this>>>
+    - encode(data: core.output<this>, params?: core.ParseContext<core.$ZodIssue>): core.input<this>
+    - decode(data: core.input<this>, params?: core.ParseContext<core.$ZodIssue>): core.output<this>
+    - encodeAsync(data: core.output<this>, params?: core.ParseContext<core.$ZodIssue>): Promise<core.input<this>>
+    - decodeAsync(data: core.input<this>, params?: core.ParseContext<core.$ZodIssue>): Promise<core.output<this>>
+    - safeEncode( data: core.output<this>, params?: core.ParseContext<core.$ZodIssue> ): parse.ZodSafeParseResult<core.input<this>>
+    - safeDecode( data: core.input<this>, params?: core.ParseContext<core.$ZodIssue> ): parse.ZodSafeParseResult<core.output<this>>
+    - safeEncodeAsync( data: core.output<this>, params?: core.ParseContext<core.$ZodIssue> ): Promise<parse.ZodSafeParseResult<core.input<this>>>
+    - safeDecodeAsync( data: core.input<this>, params?: core.ParseContext<core.$ZodIssue> ): Promise<parse.ZodSafeParseResult<core.output<this>>>
+    - refine<Ch extends (arg: core.output<this>) => unknown | Promise<unknown>>( check: Ch, params?: string | core.$ZodCustomParams ): Ch extends (arg: any) => arg is
+    - superRefine( refinement: (arg: core.output<this>, ctx: core.$RefinementCtx<core.output<this>>) => void | Promise<void>, params?: core.$ZodSuperRefineParams ): t
+    - overwrite(fn: (x: core.output<this>) => core.output<this>): this
+    - optional(): ZodOptional<this>
+    - exactOptional(): ZodExactOptional<this>
+    - nonoptional(params?: string | core.$ZodNonOptionalParams): ZodNonOptional<this>
+    - nullable(): ZodNullable<this>
+    - nullish(): ZodOptional<ZodNullable<this>>
+    - default(def: util.NoUndefined<core.output<this>>): ZodDefault<this>
+    - prefault(def: () => core.input<this>): ZodPrefault<this>
+    - array(): ZodArray<this>
+    - or<T extends core.SomeType>(option: T): ZodUnion<[this, T]>
+    - and<T extends core.SomeType>(incoming: T): ZodIntersection<this, T>
+    - transform<NewOut>( transform: (arg: core.output<this>, ctx: core.$RefinementCtx<core.output<this>>) => NewOut | Promise<NewOut> ): ZodPipe<this, ZodTransform<Aw
+    - catch(def: core.output<this>): ZodCatch<this>
+    - pipe<T extends core.$ZodType<any, core.output<this>>>( target: T | core.$ZodType<any, core.output<this>> ): ZodPipe<this, T>
+    - describe(description: string): this
+    - description?: string
+    - meta(): core.$replace<core.GlobalMeta, this> | undefined
+    - isOptional(): boolean
+    - isNullable(): boolean
+    - apply<T, TArgs extends unknown[] = []>(fn: (schema: this, ...args: TArgs) => T, ...args: TArgs): T
+- class ZodString(_ZodString): 
+    - email(params?: string | core.$ZodCheckEmailParams): this
+    - url(params?: string | core.$ZodCheckURLParams): this
+    - jwt(params?: string | core.$ZodCheckJWTParams): this
+    - emoji(params?: string | core.$ZodCheckEmojiParams): this
+    - guid(params?: string | core.$ZodCheckGUIDParams): this
+    - uuid(params?: string | core.$ZodCheckUUIDParams): this
+    - uuidv4(params?: string | core.$ZodCheckUUIDParams): this
+    - uuidv6(params?: string | core.$ZodCheckUUIDParams): this
+    - uuidv7(params?: string | core.$ZodCheckUUIDParams): this
+    - nanoid(params?: string | core.$ZodCheckNanoIDParams): this
+    - cuid(params?: string | core.$ZodCheckCUIDParams): this
+    - cuid2(params?: string | core.$ZodCheckCUID2Params): this
+    - ulid(params?: string | core.$ZodCheckULIDParams): this
+    - base64(params?: string | core.$ZodCheckBase64Params): this
+    - base64url(params?: string | core.$ZodCheckBase64URLParams): this
+    - xid(params?: string | core.$ZodCheckXIDParams): this
+    - ksuid(params?: string | core.$ZodCheckKSUIDParams): this
+    - ipv4(params?: string | core.$ZodCheckIPv4Params): this
+    - ipv6(params?: string | core.$ZodCheckIPv6Params): this
+    - cidrv4(params?: string | core.$ZodCheckCIDRv4Params): this
+    - cidrv6(params?: string | core.$ZodCheckCIDRv6Params): this
+    - e164(params?: string | core.$ZodCheckE164Params): this
+    - datetime(params?: string | core.$ZodCheckISODateTimeParams): this
+    - date(params?: string | core.$ZodCheckISODateParams): this
+    - time( params?: | string // | { // message?: string | undefined; // precision?: number | null; // } | core.$ZodCheckISOTimeParams ): this
+    - duration(params?: string | core.$ZodCheckISODurationParams): this
+- class ZodStringFormat(_ZodString): 
+- class ZodISODateTime(ZodStringFormat): 
+- class ZodISODate(ZodStringFormat): 
+- class ZodISOTime(ZodStringFormat): 
+- class ZodISODuration(ZodStringFormat): 
+- class ZodEmail(ZodStringFormat): 
+- class ZodGUID(ZodStringFormat): 
+- class ZodUUID(ZodStringFormat): 
+- class ZodURL(ZodStringFormat): 
+- class ZodEmoji(ZodStringFormat): 
+- class ZodNanoID(ZodStringFormat): 
+- class ZodCUID(ZodStringFormat): @deprecated CUID v1 is deprecated by its authors due to information leakage
+- class ZodCUID2(ZodStringFormat): 
+- class ZodULID(ZodStringFormat): 
+- class ZodXID(ZodStringFormat): 
+- class ZodKSUID(ZodStringFormat): 
+- class ZodIPv4(ZodStringFormat): 
+- class ZodMAC(ZodStringFormat): 
+- class ZodIPv6(ZodStringFormat): 
+- class ZodCIDRv4(ZodStringFormat): 
+- class ZodCIDRv6(ZodStringFormat): 
+- class ZodBase64(ZodStringFormat): 
+- class ZodBase64URL(ZodStringFormat): 
+- class ZodE164(ZodStringFormat): 
+- class ZodCreditCard(ZodStringFormat): 
+- class ZodJWT(ZodStringFormat): 
+- class ZodCustomStringFormat($ZodCustomStringFormat, ZodStringFormat): 
+- class ZodNumber(_ZodNumber): 
+- class ZodNumberFormat(ZodNumber): 
+- class ZodInt(ZodNumberFormat): 
+- class ZodFloat32(ZodNumberFormat): 
+- class ZodFloat64(ZodNumberFormat): 
+- class ZodInt32(ZodNumberFormat): 
+- class ZodUInt32(ZodNumberFormat): 
+- class ZodBoolean(_ZodBoolean): 
+- class ZodBigInt(_ZodBigInt): 
+- class ZodBigIntFormat(ZodBigInt): 
+- class ZodInt64(ZodBigIntFormat): 
+- class ZodUInt64(ZodBigIntFormat): 
+- class ZodSymbol(_ZodType): 
+- class ZodUndefined(_ZodType): 
+- class ZodNull(_ZodType): 
+- class ZodAny(_ZodType): 
+- class ZodUnknown(_ZodType): 
+- class ZodNever(_ZodType): 
+- class ZodVoid(_ZodType): 
+- class ZodDate(_ZodDate): 
+- class ZodArray($ZodArray, _ZodType): 
+    - element: T
+    - min(minLength: number, params?: string | core.$ZodCheckMinLengthParams): this
+    - nonempty(params?: string | core.$ZodCheckMinLengthParams): this
+    - max(maxLength: number, params?: string | core.$ZodCheckMaxLengthParams): this
+    - length(len: number, params?: string | core.$ZodCheckLengthEqualsParams): this
+    - unwrap(): T
+- class ZodObject($ZodObject, _ZodType): 
+    - shape: Shape
+    - keyof(): ZodEnum<util.ToEnum<keyof Shape & string>>
+    - catchall<T extends core.SomeType>(schema: T): ZodObject<Shape, core.$catchall<T>>
+    - passthrough(): ZodObject<Shape, core.$loose>
+    - loose(): ZodObject<Shape, core.$loose>
+    - strict(): ZodObject<Shape, core.$strict>
+    - strip(): ZodObject<Shape, core.$strip>
+    - extend<U extends core.$ZodLooseShape>(shape: U): ZodObject<util.Extend<Shape, util.Writeable<U>>, Config>
+    - safeExtend<U extends core.$ZodLooseShape>( shape: SafeExtendShape<Shape, U> & Partial<Record<keyof Shape, core.SomeType>> ): ZodObject<util.Extend<Shape, util.W
+    - merge<U extends ZodObject>(other: U): ZodObject<util.Extend<Shape, U["shape"]>, U["_zod"]["config"]>
+    - pick<M extends util.Mask<keyof Shape>>( mask: M & Record<Exclude<keyof M, keyof Shape>, never> ): ZodObject<util.Flatten<Pick<Shape, Extract<keyof Shape, keyof 
+    - omit<M extends util.Mask<keyof Shape>>( mask: M & Record<Exclude<keyof M, keyof Shape>, never> ): ZodObject<util.Flatten<Omit<Shape, Extract<keyof Shape, keyof 
+    - partial(): ZodObject< { -readonly [k in keyof Shape]: ZodOptional<Shape[k]>; }, Config >
+    - exactPartial(): ZodObject< { -readonly [k in keyof Shape]: ZodExactOptional<Shape[k]>; }, Config >
+    - required(): ZodObject< { -readonly [k in keyof Shape]: ZodNonOptional<Shape[k]>; }, Config >
+- class ZodUnion($ZodUnion, _ZodType): 
+    - options: T
+- class ZodXor($ZodXor, _ZodType): 
+    - options: T
+- class ZodDiscriminatedUnion($ZodDiscriminatedUnion, ZodUnion): 
+    - def: core.$ZodDiscriminatedUnionDef<Options, Disc>
+- class ZodIntersection($ZodIntersection, _ZodType): 
+- class ZodTuple($ZodTuple, _ZodType): 
+    - rest<Rest extends core.SomeType = core.$ZodType>(rest: Rest): ZodTuple<T, Rest>
+    - partial(): ZodTuple<{ -readonly [k in keyof T]: ZodOptional<T[k]> }, Rest>
+- class ZodRecord($ZodRecord, _ZodType): 
+    - keyType: Key
+    - valueType: Value
+- class ZodMap($ZodMap, _ZodType): 
+    - keyType: Key
+    - valueType: Value
+    - min(minSize: number, params?: string | core.$ZodCheckMinSizeParams): this
+    - nonempty(params?: string | core.$ZodCheckMinSizeParams): this
+    - max(maxSize: number, params?: string | core.$ZodCheckMaxSizeParams): this
+    - size(size: number, params?: string | core.$ZodCheckSizeEqualsParams): this
+- class ZodSet($ZodSet, _ZodType): 
+    - min(minSize: number, params?: string | core.$ZodCheckMinSizeParams): this
+    - nonempty(params?: string | core.$ZodCheckMinSizeParams): this
+    - max(maxSize: number, params?: string | core.$ZodCheckMaxSizeParams): this
+    - size(size: number, params?: string | core.$ZodCheckSizeEqualsParams): this
+- class ZodEnum($ZodEnum, _ZodType): 
+    - enum: T
+    - options: Array<T[keyof T]>
+    - extract<const U extends readonly (keyof T)[]>( values: U, params?: string | core.$ZodEnumParams ): ZodEnum<util.Flatten<Pick<T, U[number]>>>
+    - exclude<const U extends readonly (keyof T)[]>( values: U, params?: string | core.$ZodEnumParams ): ZodEnum<util.Flatten<Omit<T, U[number]>>>
+- class ZodLiteral($ZodLiteral, _ZodType): 
+    - values: Set<T>
+    - value: T
+- class ZodFile($ZodFile, _ZodType): 
+    - min(size: number, params?: string | core.$ZodCheckMinSizeParams): this
+    - max(size: number, params?: string | core.$ZodCheckMaxSizeParams): this
+    - mime(types: util.MimeTypes | Array<util.MimeTypes>, params?: string | core.$ZodCheckMimeTypeParams): this
+- class ZodTransform($ZodTransform, _ZodType): 
+- class ZodOptional($ZodOptional, _ZodType): 
+    - unwrap(): T
+- class ZodExactOptional($ZodExactOptional, _ZodType): 
+    - unwrap(): T
+- class ZodNullable($ZodNullable, _ZodType): 
+    - unwrap(): T
+- class ZodDefault($ZodDefault, _ZodType): 
+    - unwrap(): T
+    - removeDefault(): T
+- class ZodPrefault($ZodPrefault, _ZodType): 
+    - unwrap(): T
+- class ZodNonOptional($ZodNonOptional, _ZodType): 
+    - unwrap(): T
+- class ZodSuccess($ZodSuccess, _ZodType): 
+    - unwrap(): T
+- class ZodCatch($ZodCatch, _ZodType): 
+    - unwrap(): T
+    - removeCatch(): T
+- class ZodNaN($ZodNaN, _ZodType): 
+- class ZodPipe($ZodPipe, _ZodType): 
+    - in: A
+    - out: B
+- class ZodCodec($ZodCodec, ZodPipe): 
+    - def: core.$ZodCodecDef<A, B>
+- class ZodPreprocess($ZodPreprocess, ZodPipe): 
+    - def: core.$ZodPreprocessDef<B, I>
+- class ZodReadonly($ZodReadonly, _ZodType): 
+    - unwrap(): T
+- class ZodTemplateLiteral($ZodTemplateLiteral, _ZodType): 
+- class ZodLazy($ZodLazy, _ZodType): 
+    - unwrap(): T
+- class ZodPromise($ZodPromise, _ZodType): 
+    - unwrap(): T
+- class ZodFunction($ZodFunction, _ZodType): 
+    - input<const Items extends util.TupleItems, const Rest extends core.$ZodFunctionOut = core.$ZodFunctionOut>( args: Items, rest?: Rest ): ZodFunction<core.$ZodTup
+    - output<NewReturns extends core.$ZodType>(output: NewReturns): ZodFunction<Args, NewReturns>
+- class ZodCustom($ZodCustom, _ZodType): 
+- class ZodJSONSchemaInternals(_ZodJSONSchemaInternals): 
+    - output: util.JSONType
+    - input: util.JSONType
+- class ZodJSONSchema(_ZodJSONSchema): 
+- def string(params?: string | core.$ZodStringParams): ZodString: 
+- def email(params?: string | core.$ZodEmailParams): ZodEmail: 
+- def guid(params?: string | core.$ZodGUIDParams): ZodGUID: 
+- def uuid(params?: string | core.$ZodUUIDParams): ZodUUID: 
+- def uuidv4(params?: string | core.$ZodUUIDv4Params): ZodUUID: 
+- def uuidv6(params?: string | core.$ZodUUIDv6Params): ZodUUID: 
+- def uuidv7(params?: string | core.$ZodUUIDv7Params): ZodUUID: 
+- def url(params?: string | core.$ZodURLParams): ZodURL: 
+- def httpUrl(params?: string | Omit<core.$ZodURLParams, "protocol" | "hostname">): ZodURL: 
+- def emoji(params?: string | core.$ZodEmojiParams): ZodEmoji: 
+- def nanoid(params?: string | core.$ZodNanoIDParams): ZodNanoID: 
+- def cuid(params?: string | core.$ZodCUIDParams): ZodCUID: Validates a CUID v1 string.
+- def cuid2(params?: string | core.$ZodCUID2Params): ZodCUID2: 
+- def ulid(params?: string | core.$ZodULIDParams): ZodULID: 
+- def xid(params?: string | core.$ZodXIDParams): ZodXID: 
+- def ksuid(params?: string | core.$ZodKSUIDParams): ZodKSUID: 
+- def ipv4(params?: string | core.$ZodIPv4Params): ZodIPv4: 
+- def mac(params?: string | core.$ZodMACParams): ZodMAC: 
+- def ipv6(params?: string | core.$ZodIPv6Params): ZodIPv6: 
+- def cidrv4(params?: string | core.$ZodCIDRv4Params): ZodCIDRv4: 
+- def cidrv6(params?: string | core.$ZodCIDRv6Params): ZodCIDRv6: 
+- def base64(params?: string | core.$ZodBase64Params): ZodBase64: 
+- def base64url(params?: string | core.$ZodBase64URLParams): ZodBase64URL: 
+- def e164(params?: string | core.$ZodE164Params): ZodE164: 
+- def creditCard(params?: string | core.$ZodCreditCardParams): ZodCreditCard: 
+- def jwt(params?: string | core.$ZodJWTParams): ZodJWT: 
+- def stringFormat<Format extends string>( format: Format, fnOrRegex: ((arg: string) => util.MaybeAsync<unknown>) | RegExp, _params: string | core.$ZodStringFormatParams =: 
+- def hostname(_params?: string | core.$ZodStringFormatParams): ZodCustomStringFormat<"hostname">: 
+- def hex(_params?: string | core.$ZodStringFormatParams): ZodCustomStringFormat<"hex">: 
+- def hash<Alg extends util.HashAlgorithm, Enc extends util.HashEncoding = "hex">( alg: Alg, params?:: 
+- def number(params?: string | core.$ZodNumberParams): ZodNumber: 
+- def int(params?: string | core.$ZodCheckNumberFormatParams): ZodInt: 
+- def float32(params?: string | core.$ZodCheckNumberFormatParams): ZodFloat32: 
+- def float64(params?: string | core.$ZodCheckNumberFormatParams): ZodFloat64: 
+- def int32(params?: string | core.$ZodCheckNumberFormatParams): ZodInt32: 
+- def uint32(params?: string | core.$ZodCheckNumberFormatParams): ZodUInt32: 
+- def boolean(params?: string | core.$ZodBooleanParams): ZodBoolean: 
+- def bigint(params?: string | core.$ZodBigIntParams): ZodBigInt: 
+- def int64(params?: string | core.$ZodBigIntFormatParams): ZodInt64: 
+- def uint64(params?: string | core.$ZodBigIntFormatParams): ZodUInt64: 
+- def symbol(params?: string | core.$ZodSymbolParams): ZodSymbol: 
+- def any(): ZodAny: 
+- def unknown(): ZodUnknown: 
+- def never(params?: string | core.$ZodNeverParams): ZodNever: 
+- def date(params?: string | core.$ZodDateParams): ZodDate: 
+- def array<T extends core.SomeType>(element: T, params?: string | core.$ZodArrayParams): ZodArray<T>: 
+- def keyof<T extends ZodObject>(schema: T): ZodEnum<util.KeysEnum<T["_zod"]["output"]>>: 
+- def object<T extends core.$ZodLooseShape = Partial<Record<never, core.SomeType>>>( shape?: T, params?: string | core.$ZodObjectParams ): ZodObject<util.Writeable<T>, core.$strip>: 
+- def strictObject<T extends core.$ZodLooseShape>( shape: T, params?: string | core.$ZodObjectParams ): ZodObject<util.Writeable<T>, core.$strict>: 
+- def looseObject<T extends core.$ZodLooseShape>( shape: T, params?: string | core.$ZodObjectParams ): ZodObject<util.Writeable<T>, core.$loose>: 
+- def union<const T extends readonly core.SomeType[]>( options: T, params?: string | core.$ZodUnionParams ): ZodUnion<T>: 
+- def xor<const T extends readonly core.SomeType[]>( options: T, params?: string | core.$ZodXorParams ): ZodXor<T>: Creates an exclusive union (XOR) where exactly one option must match.
+- def discriminatedUnion< Types extends readonly [core.$ZodTypeDiscriminable, ...core.$ZodTypeDiscriminable[]], Disc extends string, >( discriminator: Disc, options: Types, params?: string | core.$ZodDiscri: 
+- def intersection<T extends core.SomeType, U extends core.SomeType>( left: T, right: U ): ZodIntersection<T, U>: 
+- def tuple<T extends readonly [core.SomeType, ...core.SomeType[]]>( items: T, params?: string | core.$ZodTupleParams ): ZodTuple<T, null>: 
+- def record<Key extends core.$ZodRecordKey, Value extends core.SomeType>( keyType: Key, valueType: Value, params?: string | core.$ZodRecordParams ): ZodRecord<Key, Value>: 
+- def partialRecord<Key extends core.$ZodRecordKey, Value extends core.SomeType>( keyType: Key, valueType: Value, params?: string | core.$ZodRecordParams ): ZodRecord<Key & core.$partial, Value>: 
+- def looseRecord<Key extends core.$ZodRecordKey, Value extends core.SomeType>( keyType: Key, valueType: Value, params?: string | core.$ZodRecordParams ): ZodRecord<Key, Value>: 
+- def map<Key extends core.SomeType, Value extends core.SomeType>( keyType: Key, valueType: Value, params?: string | core.$ZodMapParams ): ZodMap<Key, Value>: 
+- def set<Value extends core.SomeType>( valueType: Value, params?: string | core.$ZodSetParams ): ZodSet<Value>: 
+- def nativeEnum<T extends util.EnumLike>(entries: T, params?: string | core.$ZodEnumParams): ZodEnum<T>: @deprecated This API has been merged into `z.enum()`. Use `z.enum()` instead.
+- def literal<const T extends ReadonlyArray<util.Literal>>( value: T, params?: string | core.$ZodLiteralParams ): ZodLiteral<T[number]>: 
+- def file(params?: string | core.$ZodFileParams): ZodFile: 
+- def transform<I = unknown, O = I>( fn: (input: I, ctx: core.$RefinementCtx) => O ): ZodTransform<Awaited<O>, I>: 
+- def optional<T extends core.SomeType>(innerType: T): ZodOptional<T>: 
+- def exactOptional<T extends core.SomeType>(innerType: T): ZodExactOptional<T>: 
+- def nullable<T extends core.SomeType>(innerType: T): ZodNullable<T>: 
+- def nullish<T extends core.SomeType>(innerType: T): ZodOptional<ZodNullable<T>>: 
+- def prefault<T extends core.SomeType>( innerType: T, defaultValue: core.input<T> | (() => core.input<T>) ): ZodPrefault<T>: 
+- def nonoptional<T extends core.SomeType>( innerType: T, params?: string | core.$ZodNonOptionalParams ): ZodNonOptional<T>: 
+- def success<T extends core.SomeType>(innerType: T): ZodSuccess<T>: 
+- def nan(params?: string | core.$ZodNaNParams): ZodNaN: 
+- def pipe< const A extends core.SomeType, B extends core.$ZodType<unknown, core.output<A>> = core.$ZodType<unknown, core.output<A>>, >(in_: A, out: B | core.$ZodType<unknown, core.output<A>>): ZodPipe<A, B: 
+- def codec<const A extends core.SomeType, B extends core.SomeType = core.$ZodType>( in_: A, out: B, params:: 
+- def invertCodec<A extends core.SomeType, B extends core.SomeType>(codec: ZodCodec<A, B>): ZodCodec<B, A>: 
+- def readonly<T extends core.SomeType>(innerType: T): ZodReadonly<T>: 
+- def templateLiteral<const Parts extends core.$ZodTemplateLiteralPart[]>( parts: Parts, params?: string | core.$ZodTemplateLiteralParams ): ZodTemplateLiteral<core.$PartsToTemplateLiteral<Parts>>: 
+- def lazy<T extends core.SomeType>(getter: () => T): ZodLazy<T>: 
+- def promise<T extends core.SomeType>(innerType: T): ZodPromise<T>: 
+- def check<O = unknown>(fn: core.CheckFn<O>): core.$ZodCheck<O>: 
+- def custom<O>( fn?: (data: unknown) => unknown, _params?: string | core.$ZodCustomParams | undefined ): ZodCustom<O, O>: 
+- def refine<T>( fn: (arg: NoInfer<T>) => util.MaybeAsync<unknown>, _params: string | core.$ZodCustomParams =: 
+- def superRefine<T>( fn: (arg: T, payload: core.$RefinementCtx<T>) => void | Promise<void>, params?: core.$ZodSuperRefineParams ): core.$ZodCheck<T>: 
+- def describe: 
+- def meta: 
+- def stringbool: (_params?: string | core.$ZodStringBoolParams) => ZodCodec<ZodString, ZodBoolean>: 
+- def json(params?: string | core.$ZodCustomParams): ZodJSONSchema: 
+- def preprocess<A, U extends core.SomeType, B = unknown>( fn: (arg: B, ctx: core.$RefinementCtx) => A, schema: U ): ZodPreprocess<U, B>: 
+
+### zod/v4/core/api (packages/zod/src/v4/core/api.ts) tests: packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/classic/tests/from-json-schema.test.ts, packages/zod/src/v4/classic/tests/issue-schema.test.ts, packages/zod/src/v4/classic/tests/to-json-schema-methods.test.ts
+- def TimePrecision: 
+- def describe<T>(description: string): checks.$ZodCheck<T>: 
+- def meta<T>(metadata: registries.GlobalMeta): checks.$ZodCheck<T>: 
+
+### zod/v4/core/checks (packages/zod/src/v4/core/checks.ts)
+
+### zod/v4/core/compile (packages/zod/src/v4/core/compile.ts) tests: packages/zod/src/v4/core/tests/compile.test.ts, packages/zod/src/v4/core/tests/compile-differential.test.ts, packages/zod/src/v4/classic/tests/object.test.ts, packages/zod/src/v4/classic/tests/intersection.test.ts
+- class ZodCompileAsyncError(Error): Raised when the schema contains async refinements or transforms. Surfaces only under `compile(schema, { strict: true })`.
+    - constructor(message = "z.compile does not support async refinements, transforms, or checks") { super(message); this.name = "ZodCompileAsyncError"; }
+- class ZodCompileUnsupportedError(Error): Raised when the schema contains a feature whose semantics the fast path
+    - islandable: boolean
+    - constructor(feature: string, islandable = true) { super(`z.compile does not support ${feature}; this schema must use the runtime parser`); this.name = "ZodCompi
+- class CompileOptions: 
+    - strict?: boolean | undefined
+- def INVALID: unique symbol: Sentinel value returned by the compiled fast path when validation fails. Internal.
+- def compile<T extends SomeType>(schema: T, options?: CompileOptions): T: AOT-compile a Zod schema. Returns a clone whose `_zod.run` calls a generated
+- def compileFn<T extends SomeType>(schema: T, options?: CompileFnOptions): CompiledFn<core.output<T>>: Generate the standalone compiled function: a parser by default, a validator under
+
+### zod/v4/core/core (packages/zod/src/v4/core/core.ts) tests: packages/zod/src/v4/classic/tests/issue-schema.test.ts, packages/zod/src/v4/classic/tests/global-config.test.ts, packages/zod/src/v4/classic/tests/default-locale.test.ts, packages/zod/src/v4/core/tests/locales/el.test.ts
+- def NEVER: never: A special constant with type `never`
+- def globalConfig: $ZodConfig: 
+- def config(newConfig?: Partial<$ZodConfig>): $ZodConfig: 
+
+### zod/v4/core/doc (packages/zod/src/v4/core/doc.ts) tests: packages/zod/src/v4/core/tests/compile.test.ts, packages/zod/src/v4/core/tests/compile-differential.test.ts, packages/zod/src/v4/classic/tests/datetime.test.ts, packages/zod/src/v4/core/tests/compile-global.test.ts
+- class Doc: 
+    - args: string[]
+    - closed: Record<string, unknown>
+    - content: string[] = []
+    - indent = 0
+    - constructor(args: string[] = [], closed: Record<string, unknown> = {}) { this.args = args; this.closed = closed; } indented(fn: (doc: Doc) => void) { this.inden
+    - indented(fn: (doc: Doc) => void) { this.indent += 1; fn(this); this.indent -= 1; } write(fn: ModeWriter): void
+    - write(fn: ModeWriter): void
+    - compile(): any { const F = Function; const content = this?.content ?? [``]; const factory = new F( ...Object.keys(this.closed), `return function (${this.args.jo
+
+### zod/v4/core/errors (packages/zod/src/v4/core/errors.ts) tests: packages/zod/src/v4/classic/tests/error-utils.test.ts
+- def flattenError<T>(error: $ZodError<T>): _FlattenedError<T>: 
+- def formatError<T>(error: $ZodError<T>): $ZodFormattedError<T>: 
+- def treeifyError<T>(error: $ZodError<T>): $ZodErrorTree<T>: 
+- def toDotPath(_path: readonly (string | number | symbol | StandardSchemaV1.PathSegment)[]): string: Format a ZodError as a human-readable string in the following form.
+- def prettifyError(error: StandardSchemaV1.FailureResult): string: 
+
+### zod/v4/core (packages/zod/src/v4/core/index.ts)
+
+### zod/v4/core/json-schema-generator (packages/zod/src/v4/core/json-schema-generator.ts) tests: packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/classic/tests/codec.test.ts, packages/zod/src/v4/classic/tests/refine.test.ts, packages/zod/src/v4/classic/tests/issue-schema.test.ts
+- class JSONSchemaGenerator: Legacy class-based interface for JSON Schema generation.
+    - ctx: ToJSONSchemaContext
+    - metadataRegistry(): $ZodRegistry<Record<string, any>> { return this.ctx.metadataRegistry; } /** @deprecated Access via ctx instead */ get target() { return this
+    - target() { return this.ctx.target; } // annotated so the .d.cts emits an indexed access rather than an inline `import()` of an ESM path /** @deprecated Access v
+    - unrepresentable(): ToJSONSchemaContext["unrepresentable"] { return this.ctx.unrepresentable; } /** @deprecated Access via ctx instead */ get override() { return
+    - override() { return this.ctx.override; } /** @deprecated Access via ctx instead */ get io() { return this.ctx.io; } /** @deprecated Access via ctx instead */ ge
+    - io() { return this.ctx.io; } /** @deprecated Access via ctx instead */ get counter() { return this.ctx.counter; } set counter(value: number) { this.ctx.counter 
+    - counter() { return this.ctx.counter; } set counter(value: number) { this.ctx.counter = value; } /** @deprecated Access via ctx instead */ get seen(): Map<schema
+    - seen(): Map<schemas.$ZodType, Seen> { return this.ctx.seen; } constructor(params?: JSONSchemaGeneratorConstructorParams) { // Normalize target for internal cont
+    - constructor(params?: JSONSchemaGeneratorConstructorParams) { // Normalize target for internal context let normalizedTarget: ToJSONSchemaContext["target"] = para
+    - process(schema: schemas.$ZodType, _params: ProcessParams = { path: [], schemaPath: [] }): JSONSchema.BaseSchema { return process(schema, this.ctx, _params); } /
+    - emit(schema: schemas.$ZodType, _params?: EmitParams): JSONSchema.BaseSchema { // Apply emit params to the context if (_params) { if (_params.cycles) this.ctx.cy
+
+### zod/v4/core/json-schema-processors (packages/zod/src/v4/core/json-schema-processors.ts) tests: packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/classic/tests/from-json-schema.test.ts, packages/zod/src/v4/classic/tests/to-json-schema-methods.test.ts, packages/zod/src/v4/classic/tests/datetime.test.ts
+- def stringProcessor: Processor<schemas.$ZodString>: 
+- def numberProcessor: Processor<schemas.$ZodNumber>: 
+- def booleanProcessor: Processor<schemas.$ZodBoolean>: 
+- def bigintProcessor: Processor<schemas.$ZodBigInt>: 
+- def symbolProcessor: Processor<schemas.$ZodSymbol>: 
+- def nullProcessor: Processor<schemas.$ZodNull>: 
+- def undefinedProcessor: Processor<schemas.$ZodUndefined>: 
+- def voidProcessor: Processor<schemas.$ZodVoid>: 
+- def neverProcessor: Processor<schemas.$ZodNever>: 
+- def anyProcessor: Processor<schemas.$ZodAny>: 
+- def unknownProcessor: Processor<schemas.$ZodUnknown>: 
+- def dateProcessor: Processor<schemas.$ZodDate>: 
+- def enumProcessor: Processor<schemas.$ZodEnum>: 
+- def literalProcessor: Processor<schemas.$ZodLiteral>: 
+- def nanProcessor: Processor<schemas.$ZodNaN>: 
+- def templateLiteralProcessor: Processor<schemas.$ZodTemplateLiteral>: 
+- def fileProcessor: Processor<schemas.$ZodFile>: 
+- def successProcessor: Processor<schemas.$ZodSuccess>: 
+- def customProcessor: Processor<schemas.$ZodCustom>: 
+- def functionProcessor: Processor<schemas.$ZodFunction>: 
+- def transformProcessor: Processor<schemas.$ZodTransform>: 
+- def mapProcessor: Processor<schemas.$ZodMap>: 
+- def setProcessor: Processor<schemas.$ZodSet>: 
+- def arrayProcessor: Processor<schemas.$ZodArray>: 
+- def objectProcessor: Processor<schemas.$ZodObject>: 
+- def unionProcessor: Processor<schemas.$ZodUnion>: 
+- def intersectionProcessor: Processor<schemas.$ZodIntersection>: 
+- def tupleProcessor: Processor<schemas.$ZodTuple>: 
+- def recordProcessor: Processor<schemas.$ZodRecord>: 
+- def nullableProcessor: Processor<schemas.$ZodNullable>: 
+- def nonoptionalProcessor: Processor<schemas.$ZodNonOptional>: 
+- def defaultProcessor: Processor<schemas.$ZodDefault>: 
+- def prefaultProcessor: Processor<schemas.$ZodPrefault>: 
+- def catchProcessor: Processor<schemas.$ZodCatch>: 
+- def pipeProcessor: Processor<schemas.$ZodPipe>: 
+- def readonlyProcessor: Processor<schemas.$ZodReadonly>: 
+- def promiseProcessor: Processor<schemas.$ZodPromise>: 
+- def optionalProcessor: Processor<schemas.$ZodOptional>: 
+- def lazyProcessor: Processor<schemas.$ZodLazy>: 
+- def allProcessors: Record<string, Processor<any>>: 
+- def toJSONSchema<T extends schemas.$ZodType>( schema: T, params?: ToJSONSchemaParams ): ZodStandardJSONSchemaPayload<T>: 
+
+### zod/v4/core/json-schema (packages/zod/src/v4/core/json-schema.ts) tests: packages/zod/src/v4/classic/tests/brand.test.ts, packages/zod/src/v4/classic/tests/from-json-schema.test.ts, packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/mini/tests/brand.test.ts
+- class ObjectSchema(JSONSchema): 
+    - type: "object"
+- class ArraySchema(JSONSchema): 
+    - type: "array"
+- class StringSchema(JSONSchema): 
+    - type: "string"
+- class NumberSchema(JSONSchema): 
+    - type: "number"
+- class IntegerSchema(JSONSchema): 
+    - type: "integer"
+- class BooleanSchema(JSONSchema): 
+    - type: "boolean"
+- class NullSchema(JSONSchema): 
+    - type: "null"
+
+### zod/v4/core/memoizer (packages/zod/src/v4/core/memoizer.ts) tests: packages/zod/src/v4/mini/tests/cyclic-data.test.ts, packages/zod/src/v4/classic/tests/cyclic-data.test.ts
+- def isRecursiveSchema(inst: $ZodType): boolean: Whether one parse can re-enter this schema, i.e. its subtree contains a cycle.
+- def memoizer(): $ZodMemoizer: The memoizer that gives containers cycle support. `zod` installs it by default; `zod/mini` opts in with `config({ memoizer: memoizer() })`.
+- def isBackEdge(ctx: object, value: unknown): boolean: Whether this value is a node a back-edge resolved to before it finished.
+
+### zod/v4/core/parse (packages/zod/src/v4/core/parse.ts) tests: packages/zod/src/v4/classic/tests/string.test.ts, packages/zod/src/v4/mini/tests/index.test.ts, packages/zod/src/v4/classic/tests/template-literal.test.ts, packages/zod/src/v4/classic/tests/index.test.ts
+- def parse: $Parse: 
+- def parseAsync: $ParseAsync: 
+- def safeParse: $SafeParse: 
+- def safeParseAsync: $SafeParseAsync: 
+- def validate: $Validate: 
+- def validateAsync: $ValidateAsync: 
+- def encode: $Encode: 
+- def decode: $Decode: 
+- def encodeAsync: $EncodeAsync: 
+- def decodeAsync: $DecodeAsync: 
+- def safeEncode: $SafeEncode: 
+- def safeDecode: $SafeDecode: 
+- def safeEncodeAsync: $SafeEncodeAsync: 
+- def safeDecodeAsync: $SafeDecodeAsync: 
+
+### zod/v4/core/regexes (packages/zod/src/v4/core/regexes.ts) tests: packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/classic/tests/string.test.ts, packages/zod/src/v4/core/tests/compile.test.ts, packages/zod/src/v4/classic/tests/object.test.ts
+- def cuid: RegExp: @deprecated CUID v1 is deprecated by its authors due to information leakage
+- def cuid2: RegExp: 
+- def ulid: RegExp: 
+- def xid: RegExp: 
+- def ksuid: RegExp: 
+- def nanoid: RegExp: 
+- def nanoidOfLength(length: number): RegExp: 
+- def duration: RegExp: ISO 8601-1 duration regex. Does not support the 8601-2 extensions like negative durations or fractional/negative components.
+- def extendedDuration: RegExp: Implements ISO 8601-2 extensions like explicit +- prefixes, mixing weeks with other units, and fractional/negative components.
+- def guid: RegExp: A regex for any UUID-like identifier: 8-4-4-4-12 hex pattern
+- def uuid: Returns a regex for validating an RFC 9562/4122 UUID.
+- def uuid4: RegExp: 
+- def uuid6: RegExp: 
+- def uuid7: RegExp: 
+- def email: RegExp: Practical email validation
+- def html5Email: RegExp: Equivalent to the HTML5 input[type=email] validation implemented by browsers. Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/email
+- def rfc5322Email: The classic emailregex.com regex for RFC 5322-compliant emails
+- def unicodeEmail: A loose regex that allows Unicode characters, enforces length limits, and that's about it.
+- def idnEmail: 
+- def browserEmail: RegExp: 
+- def emoji(): RegExp: 
+- def ipv4: RegExp: 
+- def ipv6: RegExp: 
+- def mac: 
+- def cidrv4: RegExp: 
+- def cidrv6: RegExp: 
+- def base64: RegExp: 
+- def base64url: RegExp: 
+- def hostname: RegExp: 
+- def domain: RegExp: 
+- def httpProtocol: RegExp: 
+- def e164: RegExp: 
+- def creditCard: RegExp: 
+- def date: RegExp: 
+- def time(args:: 
+- def datetime(args:: 
+- def string: 
+- def bigint: RegExp: 
+- def integer: RegExp: 
+- def number: RegExp: 
+- def boolean: RegExp: 
+- def lowercase: RegExp: 
+- def uppercase: RegExp: 
+- def hex: RegExp: 
+- def md5_hex: RegExp: 
+- def md5_base64: RegExp: 
+- def md5_base64url: RegExp: 
+- def sha1_hex: RegExp: 
+- def sha1_base64: RegExp: 
+- def sha1_base64url: RegExp: 
+- def sha256_hex: RegExp: 
+- def sha256_base64: RegExp: 
+- def sha256_base64url: RegExp: 
+- def sha384_hex: RegExp: 
+- def sha384_base64: RegExp: 
+- def sha384_base64url: RegExp: 
+- def sha512_hex: RegExp: 
+- def sha512_base64: RegExp: 
+- def sha512_base64url: RegExp: 
+
+### zod/v4/core/registries (packages/zod/src/v4/core/registries.ts) tests: packages/zod/src/v4/classic/tests/from-json-schema.test.ts, packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/classic/tests/issue-schema.test.ts, packages/zod/src/v4/classic/tests/registries.test.ts
+- class JSONSchemaMeta: 
+    - id?: string | undefined
+    - title?: string | undefined
+    - description?: string | undefined
+    - deprecated?: boolean | undefined
+- class GlobalMeta(JSONSchemaMeta): 
+- def registry<T extends MetadataType = MetadataType, S extends $ZodType = $ZodType>(): $ZodRegistry<T, S>: 
+- def globalRegistry: $ZodRegistry<GlobalMeta>: 
+
+### zod/v4/core/schemas (packages/zod/src/v4/core/schemas.ts) tests: packages/zod/src/v4/classic/tests/error.test.ts, packages/zod/src/v4/classic/tests/refine.test.ts, packages/zod/src/v4/core/tests/locales/uz.test.ts, packages/zod/src/v4/core/tests/locales/he.test.ts
+- class ParseContext: 
+    - error?: errors.$ZodErrorMap<T>
+    - reportInput?: boolean
+    - jitless?: boolean
+- class ParseContextInternal(ParseContext): @internal
+    - direction?: "forward" | "backward"
+    - skipChecks?: boolean
+- class ParsePayload: 
+    - value: T
+    - issues: errors.$ZodRawIssue[]
+    - aborted?: boolean
+    - memo?: boolean | undefined
+- class File(_File): Do not reference this directly.
+    - type: string
+    - size: number
+- def standardProps(inst: $ZodType): StandardSchemaV1.Props<any, any>: 
+- def URL_BAD_FORMAT: The `://` guard rejected the input before the URL constructor saw it.
+- def URL_UNPARSEABLE: The URL constructor rejected the input.
+- def parseURLObject( trimmed: string, def: Pick<$ZodURLDef, "protocol" | "normalize"> ): URL | typeof URL_BAD_FORMAT | typeof URL_UNPARSEABLE: Parses a URL for `$ZodURL`, applying the one guard the URL constructor cannot express. Returns the parsed URL, or a code naming the stage that rejected it — the
+- def stripTabAndNewline(value: string): string: The URL parser deletes every ASCII tab, LF and CR from its input before it parses, so `new URL("https://exa\nmple.com")` reports on `example.com`. Applying the 
+- def urlHostnameOk(url: URL, hostname: RegExp): boolean: 
+- def urlProtocolOk(url: URL, protocol: RegExp): boolean: 
+- def isValidIPv6(value: string): boolean: 
+- def isValidCIDRv6(value: string): boolean: 
+- def isValidBase64(data: string): boolean: 
+- def isValidBase64URL(data: string): boolean: 
+- def isValidCreditCard(input: string): boolean: 
+- def isValidJWT(token: string, algorithm: util.JWTAlgorithm | null = null): boolean: 
+- def getDiscriminatedOption< Options extends readonly SomeType[], Disc extends string, const V extends $DiscriminatorValue<Options, Disc>, >(union: $ZodDiscriminatedUnion<Options, Disc>, value: V): $Discri: Returns the option of `union` whose discriminator claims `value`.
+- def mergeValues( a: any, b: any ):: 
+
+### zod/v4/core/standard-schema (packages/zod/src/v4/core/standard-schema.ts) tests: packages/zod/src/v4/mini/tests/standard-schema.test.ts
+- class StandardTypedV1: The Standard interface.
+- class StandardSchemaV1: The Standard Schema interface.
+- class StandardJSONSchemaV1: The Standard JSON Schema interface.
+- class StandardSchemaWithJSONProps(Props): 
+- class StandardSchemaWithJSON: An interface that combines StandardJSONSchema and StandardSchema.
+
+### zod/v4/core/to-json-schema (packages/zod/src/v4/core/to-json-schema.ts) tests: packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/classic/tests/from-json-schema.test.ts, packages/zod/src/v4/core/tests/compile.test.ts, packages/zod/src/v4/classic/tests/record.test.ts
+- class JSONSchemaGeneratorParams: 
+    - processors: Record<string, Processor>
+    - metadata?: $ZodRegistry<Record<string, any>>
+    - target?: "draft-04" | "draft-07" | "draft-2020-12" | "openapi-3.0" | ({} & string) | undefined
+    - unrepresentable?: "throw" | "any" | UnrepresentableHandler<schemas.$ZodTypes>
+    - override?: (ctx: { zodSchema: schemas.$ZodTypes; jsonSchema: JSONSchema.BaseSchema; path: (string | number)[]; }) => void
+    - io?: "input" | "output"
+    - cycles?: "ref" | "throw"
+    - reused?: "ref" | "inline"
+    - external?: | { registry: $ZodRegistry<{ id?: string | undefined }>; uri?: ((id: string) => string) | undefined; defs: Record<string, JSONSchema.BaseSchema>; } |
+- class RegistryToJSONSchemaParams(ToJSONSchemaParams): Parameters for the toJSONSchema function when passing a registry.
+    - uri?: (id: string) => string
+- class ProcessParams: 
+    - schemaPath: schemas.$ZodType[]
+    - path: (string | number)[]
+- class Seen: 
+    - schema: JSONSchema.BaseSchema
+    - def?: JSONSchema.BaseSchema
+    - defId?: string | undefined
+    - count: number
+    - cycle?: (string | number)[] | undefined
+    - isParent?: boolean | undefined
+    - ref?: schemas.$ZodType | null
+    - path?: (string | number)[] | undefined
+- class ToJSONSchemaContext: 
+    - processors: Record<string, Processor>
+    - metadataRegistry: $ZodRegistry<Record<string, any>>
+    - target: "draft-04" | "draft-07" | "draft-2020-12" | "openapi-3.0" | ({} & string)
+    - unrepresentable: "throw" | "any" | UnrepresentableHandler
+    - override: (ctx: { // must be schemas.$ZodType to prevent recursive type resolution error zodSchema: schemas.$ZodType; jsonSchema: JSONSchema.BaseSchema; path: (
+    - io: "input" | "output"
+    - counter: number
+    - seen: Map<schemas.$ZodType, Seen>
+    - sharedDefsExtractedFor?: ToJSONSchemaContext["external"]
+    - sharedEmitDoneFor?: ToJSONSchemaContext["external"]
+    - cycles: "ref" | "throw"
+    - reused: "ref" | "inline"
+    - intersections: JSONSchema.BaseSchema[][]
+    - deferred: (() => void)[]
+    - external?: | { registry: $ZodRegistry<{ id?: string | undefined }>; uri?: ((id: string) => string) | undefined; defs: Record<string, JSONSchema.BaseSchema>; } |
+- class ZodStandardJSONSchemaPayload(BaseSchema): 
+- def initializeContext(params: JSONSchemaGeneratorParams): ToJSONSchemaContext: 
+- def handleUnrepresentable( schema: schemas.$ZodType, ctx: ToJSONSchemaContext, json: JSONSchema.BaseSchema, params: ProcessParams, message: string ): boolean: Applies the `unrepresentable` setting at a site that has no JSON Schema equivalent. Throws
+- def process<T extends schemas.$ZodType>( schema: T, ctx: ToJSONSchemaContext, _params: ProcessParams =: 
+- def extractDefs<T extends schemas.$ZodType>( ctx: ToJSONSchemaContext, schema: T // params: EmitParams ): void: 
+- def finalize<T extends schemas.$ZodType>( ctx: ToJSONSchemaContext, schema: T ): ZodStandardJSONSchemaPayload<T>: 
+- def createToJSONSchemaMethod: Creates a toJSONSchema method for a schema instance.
+- def createStandardJSONSchemaMethod: 
+
+### zod/v4/core/util (packages/zod/src/v4/core/util.ts) tests: packages/zod/src/v4/classic/tests/deep-partial.test.ts, packages/zod/src/v4/classic/tests/pickomit.test.ts, packages/zod/src/v4/classic/tests/to-json-schema.test.ts, packages/zod/src/v4/classic/tests/object.test.ts
+- class Class: 
+    - constructor(..._args: any[]) {}
+- def assertEqual<A, B>(val: AssertEqual<A, B>): AssertEqual<A, B>: 
+- def assertNotEqual<A, B>(val: AssertNotEqual<A, B>): AssertNotEqual<A, B>: 
+- def toZod<T>(): <S extends schemas.$ZodType>( schema: AssertEqual<S["_zod"]["output"], T> extends true ? S : ToZodTarget<S, T> ) => S: 
+- def assertIs<T>(_arg: T): void: 
+- def assertNever(_x: never): never: 
+- def assert<T>(_: any): asserts _ is T: 
+- def getEnumValues(entries: EnumLike): EnumValue[]: 
+- def joinValues<T extends Primitive[]>(array: T, separator = "|"): string: 
+- def jsonStringifyReplacer(_: string, value: any): any: 
+- def cached<T>(getter: () => T):: 
+- def nullish(input: any): boolean: 
+- def cleanRegex(source: string): string: 
+- def floatSafeRemainder(val: number, step: number): number: 
+- def defineLazy<T, K extends keyof T>(object: T, key: K, getter: () => T[K]): void: 
+- def objectClone(obj: object): 
+- def assignProp<T extends object, K extends PropertyKey>( target: T, prop: K, value: K extends keyof T ? T[K] : any ): void: 
+- def mergeDefs(...defs: Record<string, any>[]): any: 
+- def cloneDef(schema: schemas.$ZodType): any: 
+- def getElementAtPath(obj: any, path: (string | number)[] | null | undefined): any: 
+- def promiseAllObject<T extends object>(promisesObj: T): Promise<: 
+- def randomString(length = 10): string: 
+- def esc(str: string): string: 
+- def slugify(input: string): string: 
+- def captureStackTrace: (targetObject: object, constructorOpt?: Function) => void: 
+- def isObject(data: any): data is Record<PropertyKey, unknown>: 
+- def allowsEval: { value: boolean }: 
+- def isPlainObject(o: any): o is Record<PropertyKey, unknown>: 
+- def shallowClone(o: any): any: 
+- def numKeys(data: any): number: 
+- def getParsedType: 
+- def propertyKeyTypes: Set<string>: 
+- def primitiveTypes: Set<string>: 
+- def escapeRegex(str: string): string: 
+- def clone<T extends schemas.$ZodType>(inst: T, def?: T["_zod"]["def"], params?:: 
+- def normalizeParams<T>(_params: T): Normalize<T>: 
+- def createTransparentProxy<T extends object>(getter: () => T): T: 
+- def stringifyPrimitive(value: any): string: 
+- def optionalKeys(shape: schemas.$ZodShape): string[]: 
+- def NUMBER_FORMAT_RANGES: Record<checks.$ZodNumberFormats, [number, number]>: 
+- def BIGINT_FORMAT_RANGES: Record<checks.$ZodBigIntFormats, [bigint, bigint]>: 
+- def pick(schema: schemas.$ZodObject, mask: Record<string, unknown>): any: 
+- def omit(schema: schemas.$ZodObject, mask: object): any: 
+- def extend(schema: schemas.$ZodObject, shape: schemas.$ZodShape): any: 
+- def safeExtend(schema: schemas.$ZodObject, shape: schemas.$ZodShape): any: 
+- def merge(a: schemas.$ZodObject, b: schemas.$ZodObject): any: 
+- def partial( Class: SchemaClass<schemas.$ZodOptional> | null, schema: schemas.$ZodObject, mask: object | undefined, name = "partial" ): any: 
+- def required( Class: SchemaClass<schemas.$ZodNonOptional>, schema: schemas.$ZodObject, mask: object | undefined ): any: 
+- def aborted(x: schemas.ParsePayload, startIndex = 0): boolean: 
+- def explicitlyAborted(x: schemas.ParsePayload, startIndex = 0): boolean: 
+- def prefixIssues(path: PropertyKey, issues: errors.$ZodRawIssue[]): errors.$ZodRawIssue[]: 
+- def unwrapMessage(message: string |: 
+- def attachSchema(issues: errors.$ZodRawIssue[], start: number, inst: schemas.$ZodType): void: 
+- def finalizeIssue( iss: errors.$ZodRawIssue, ctx: schemas.ParseContextInternal | undefined, config: $ZodConfig ): errors.$ZodIssue: 
+- def getSizableOrigin(input: any): "set" | "map" | "file" | "unknown": 
+- def codePointLength(str: string): number: 
+- def getLengthableOrigin(input: any): "array" | "string" | "unknown": 
+- def parsedType(data: unknown): errors.$ZodInvalidTypeExpected: 
+- def issue(_iss: string, input: any, inst: any): errors.$ZodRawIssue: 
+- def cleanEnum(obj: Record<string, EnumValue>): EnumValue[]: 
+- def base64ToUint8Array(base64: string): InstanceType<typeof Uint8Array>: 
+- def uint8ArrayToBase64(bytes: Uint8Array): string: 
+- def base64urlToUint8Array(base64url: string): InstanceType<typeof Uint8Array>: 
+- def uint8ArrayToBase64url(bytes: Uint8Array): string: 
+- def hexToUint8Array(hex: string): InstanceType<typeof Uint8Array>: 
+- def uint8ArrayToHex(bytes: Uint8Array): string: 
+- def members(proto: object, table: object): void: Installs a trait's members on its prototype. Each value builds that member for the instance on first read; the built value shadows the accessor as an own proper
+- def own<T>(inst: object, key: string, value: T, enumerable = true): T: Shadows a prototype member with an own value, so a getter that builds from the instance runs once.
+- def hide<T>(inst: object, key: string, value: T): T: Like {@link own}, for a member that was never an own data property and has to stay out of `Object.keys`.
+- def defineLazyInternal<T extends: Installs a lazily-derived internal on the `_zod` prototype of `inst`'s
+- def installLazyProp(inst: object, key: string, make: (self: any) => unknown, enumerable: boolean): void: Installs `key` on `inst`'s prototype, computed by `make` on first read and cached there as an own
+- def CONSTANT_CATCH: Marks the thunk `_catch` synthesises for a constant catch value. `Function.length` cannot tell that thunk from a user callback — rest and defaulted parameters b
+- def constantCatch<T>(value: T): () => T: Wraps a constant catch value in a thunk tagged with {@link CONSTANT_CATCH}.
+
+### zod/v4/core/versions (packages/zod/src/v4/core/versions.ts) tests: packages/zod/src/v4/classic/tests/union.test.ts, packages/zod/src/v4/classic/tests/redos.test.ts, packages/zod/src/v4/classic/tests/instance-footprint.test.ts, packages/zod/src/v4/classic/tests/to-json-schema.test.ts
+- def version: 
+
+### zod/v4/core/visit (packages/zod/src/v4/core/visit.ts) tests: packages/zod/src/v4/classic/tests/deep-partial.test.ts
+- def visit(schema: schemas.SomeType, fn: VisitFn): AnyZod: @internal Bottom-up rewrite of a schema tree. Unhandled kinds and unchanged branches keep their
+
+### zod/v4/core/zsf (packages/zod/src/v4/core/zsf.ts)

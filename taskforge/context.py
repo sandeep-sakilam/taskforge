@@ -9,6 +9,7 @@ from pathlib import Path
 from taskforge.config import Settings
 from taskforge.environment import build_image, image_tag, render_dockerfile, uses_bundle
 from taskforge.execution import Executor, ImageRegistry
+from taskforge.languages import Language, language_for
 from taskforge.models import ModelClient, make_client
 from taskforge.profile import Profile, load_profile, profile_hash
 
@@ -59,6 +60,10 @@ class RunContext:
     @cached_property
     def models(self) -> ModelClient:
         return make_client(self.settings, ledger_path=self.run_dir / "cost.json")
+
+    @cached_property
+    def language(self) -> Language:
+        return language_for(self.profile)
 
     @cached_property
     def env_dockerfile(self) -> str:

@@ -1,0 +1,202 @@
+diff --git a/packages/docs/content/api.mdx b/packages/docs/content/api.mdx
+index a66dea9d..3941ce16 100644
+--- a/packages/docs/content/api.mdx
++++ b/packages/docs/content/api.mdx
+@@ -1256,6 +1256,34 @@ DogWithStrings.parse({ name: "Yeller", extraKey: 42 }); // ❌
+ </Tab>
+ </Tabs>
+ 
++### Case-insensitive keys
++
++By default, object keys are matched exactly. Pass `caseInsensitiveKeys: true` to `z.object()`, `z.strictObject()` or `z.looseObject()` to also match input keys that differ only by casing. This is useful for HTTP headers, environment variables and legacy config files. Keys are compared with `String.prototype.toLowerCase()` — no other normalization is performed (`"content-type"` does not match `contentType`).
++
++```ts z.object
++const Headers = z.object({ contentType: z.string() }, { caseInsensitiveKeys: true });
++
++Headers.parse({ CONTENTTYPE: "application/json" }); // => { contentType: "application/json" }
++Headers.parse({ contenttype: "text/plain" }); // => { contentType: "text/plain" }
++```
++
++- The parsed output (and every issue `path`) always uses the shape's spelling.
++- An exact-case input key always wins. Otherwise the first matching key in the input's enumeration order is used.
++- Each declared key consumes at most one input key. Any other input keys — including case variants that lost — are treated as unknown keys and follow the object's usual strip / strict / loose / catchall behavior.
++
++```ts z.object
++const input = { A: "upper", a: "exact", Extra: 1 };
++
++z.object({ a: z.string() }, { caseInsensitiveKeys: true }).parse(input);
++// => { a: "exact" }
++z.looseObject({ a: z.string() }, { caseInsensitiveKeys: true }).parse(input);
++// => { a: "exact", A: "upper", Extra: 1 }
++z.strictObject({ a: z.string() }, { caseInsensitiveKeys: true }).parse(input);
++// ❌ Unrecognized keys: "A", "Extra"
++```
++
++The setting is kept by schemas derived via `.extend()`, `.pick()`, `.omit()`, `.partial()`, `.required()`, `.strict()`, `.loose()`, `.catchall()`, etc. It is not inherited by nested object schemas, and it does not affect inferred types or JSON Schema output.
++
+ 
+ ### `.shape`
+ 
+diff --git a/packages/zod/src/v4/core/compile.ts b/packages/zod/src/v4/core/compile.ts
+index 0a44286f..6a0a2b63 100644
+--- a/packages/zod/src/v4/core/compile.ts
++++ b/packages/zod/src/v4/core/compile.ts
+@@ -1105,7 +1105,16 @@ function generateObjectCheck(
+   accessor: string,
+   buildsValue = true
+ ): string | null {
+-  const def = schema._zod.def as unknown as { shape: Record<string, SomeType>; catchall?: SomeType };
++  const def = schema._zod.def as unknown as {
++    shape: Record<string, SomeType>;
++    catchall?: SomeType;
++    caseInsensitiveKeys?: boolean | undefined;
++  };
++
++  // Case-folded key matching is resolved per input against the input's own keys; the runtime parser handles it.
++  if (def.caseInsensitiveKeys === true) {
++    throw new ZodCompileUnsupportedError("object with caseInsensitiveKeys");
++  }
+ 
+   // Check that input is a non-null, non-array object
+   doc.write(
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 893ff942..bdbe7fe9 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -1904,9 +1904,11 @@ function handlePropertyResult(
+   key: PropertyKey,
+   input: any,
+   optin: "optional" | "defaulted" | undefined,
+-  optout: "optional" | undefined
++  optout: "optional" | undefined,
++  // the input key the value was read from; differs from `key` only for a case-folded match
++  inKey: PropertyKey = key
+ ) {
+-  const isPresent = key in input;
++  const isPresent = inKey in input;
+   const isOptionalOut = optout === "optional";
+   // The middle rung means "absence permitted, nothing supplied in its place", so an absent key contributes nothing — whatever the schema made of `undefined` is invented, not substituted. Only `optional` reaches this with a value: `defaulted` substitutes, and a schema that isn't optional-out has to keep the key.
+   if (!isPresent && isOptionalOut && optin === "optional") {
+@@ -1967,6 +1969,8 @@ export interface $ZodObjectDef<Shape extends $ZodShape = $ZodShape> extends $Zod
+   type: "object";
+   shape: Shape;
+   catchall?: $ZodType | undefined;
++  /** When `true`, each declared string key also matches an input key with the same `toLowerCase()` form. An exact-case input key wins; the output always uses the shape's spelling. Input keys no declared key consumes follow the normal unknown-key handling. */
++  caseInsensitiveKeys?: boolean | undefined;
+ }
+ 
+ export interface $ZodObjectInternals<
+@@ -2024,7 +2028,9 @@ function handleCatchall(
+   payload: ParsePayload,
+   ctx: ParseContext,
+   def: ReturnType<typeof normalizeDef>,
+-  inst: $ZodObject
++  inst: $ZodObject,
++  // input keys a declared key consumed through case folding (`caseInsensitiveKeys`)
++  consumed?: Set<string> | undefined
+ ) {
+   const unrecognized: string[] = [];
+   const keySet = def.keySet;
+@@ -2035,6 +2041,7 @@ function handleCatchall(
+   for (const key in input) {
+     // Must precede the __proto__ branch: a declared key is not unrecognized, even though the shape loop deliberately strips __proto__ from the parsed output.
+     if (keySet.has(key)) continue;
++    if (consumed !== undefined && consumed.has(key)) continue;
+     // Don't copy an undeclared __proto__ into the result; assignment to a plain {} would replace the result prototype. But in strict mode it is still an unknown key, so report it before skipping.
+     if (key === "__proto__") {
+       if (t === "never") unrecognized.push(key);
+@@ -2070,6 +2077,42 @@ function handleCatchall(
+   });
+ }
+ 
++type FoldedKeys = {
++  /** declared key -> the input key it reads from */
++  keys: Map<string, string>;
++  /** the input keys consumed through case folding */
++  consumed: Set<string>;
++};
++
++// For `caseInsensitiveKeys`: assigns each declared string key without an exact-case input key (in shape order) the first input key, in `for...in` order, that case-folds to it and is neither an exact match for another declared key nor already taken. `__proto__` is never folded on either side.
++function resolveFoldedKeys(input: any, def: ReturnType<typeof normalizeDef>): FoldedKeys | undefined {
++  const keySet = def.keySet;
++  let byLower: Map<string, string[]> | undefined;
++  let folded: FoldedKeys | undefined;
++  // a Set iterates in insertion order, i.e. shape order
++  for (const key of keySet) {
++    if (key === "__proto__" || key in input) continue;
++    if (byLower === undefined) {
++      byLower = new Map();
++      for (const k in input) {
++        if (k === "__proto__" || keySet.has(k)) continue;
++        const lower = k.toLowerCase();
++        const list = byLower.get(lower);
++        if (list) list.push(k);
++        else byLower.set(lower, [k]);
++      }
++    }
++    const candidates = byLower.get(key.toLowerCase());
++    if (candidates?.length) {
++      const inKey = candidates.shift()!;
++      folded ??= { keys: new Map(), consumed: new Set() };
++      folded.keys.set(key, inKey);
++      folded.consumed.add(inKey);
++    }
++  }
++  return folded;
++}
++
+ // Whichever object a def's `shape` currently answers from: the one the caller passed until the first read, the frozen copy after it. Keyed by def, so a def rebuilt by a builder is simply absent rather than inheriting the source's. Read its keys with `Object.keys`, which does not invoke them — that is what lets a discriminated union check its discriminator without resolving an option whose getters reference the union being constructed.
+ const propShapes = new WeakMap<object, Record<string, unknown>>();
+ 
+@@ -2115,6 +2158,7 @@ export const $ZodObject: core.$constructor<$ZodObject> = /*@__PURE__*/ core.$con
+ 
+   const isObject = util.isObject;
+   const catchall = def.catchall;
++  const caseInsensitive = def.caseInsensitiveKeys === true;
+ 
+   let value!: typeof _normalized.value;
+   const memo = core.globalConfig.memoizer;
+@@ -2137,18 +2181,21 @@ export const $ZodObject: core.$constructor<$ZodObject> = /*@__PURE__*/ core.$con
+ 
+     const proms: Promise<any>[] = [];
+     const shape = value.shape;
++    const folded = caseInsensitive ? resolveFoldedKeys(input, value) : undefined;
+ 
+     for (const key of value.allKeys) {
+       if (key === "__proto__") continue;
+       const el = (shape as any)[key]!;
+       const optin = el._zod.optin;
+       const optout = el._zod.optout;
++      // symbol keys never fold, so they always read from themselves
++      const inKey: PropertyKey = folded === undefined ? key : (folded.keys.get(key as string) ?? key);
+ 
+-      const r = el._zod.run({ value: input[key], issues: [] }, ctx);
++      const r = el._zod.run({ value: input[inKey], issues: [] }, ctx);
+       if (r instanceof Promise) {
+-        proms.push(r.then((r) => handlePropertyResult(r, payload, key, input, optin, optout)));
++        proms.push(r.then((r) => handlePropertyResult(r, payload, key, input, optin, optout, inKey)));
+       } else {
+-        handlePropertyResult(r, payload, key, input, optin, optout);
++        handlePropertyResult(r, payload, key, input, optin, optout, inKey);
+       }
+     }
+ 
+@@ -2156,7 +2203,7 @@ export const $ZodObject: core.$constructor<$ZodObject> = /*@__PURE__*/ core.$con
+       return proms.length ? Promise.all(proms).then(() => payload) : payload;
+     }
+ 
+-    return handleCatchall(proms, input, payload, ctx, _normalized.value, inst);
++    return handleCatchall(proms, input, payload, ctx, _normalized.value, inst, folded?.consumed);
+   };
+ });
+ 
+@@ -2272,7 +2319,8 @@ export const $ZodObjectJIT: core.$constructor<$ZodObject> = /*@__PURE__*/ core.$
+     const jit = !core.globalConfig.jitless;
+     const allowsEval = util.allowsEval;
+ 
+-    const fastEnabled = jit && allowsEval.value; // && !def.catchall;
++    // case-folded key matching is resolved per input, so it always runs through the interpreted parser
++    const fastEnabled = jit && allowsEval.value && def.caseInsensitiveKeys !== true; // && !def.catchall;
+     const catchall = def.catchall;
+ 
+     let value!: typeof _normalized.value;

@@ -1,0 +1,8 @@
+{
+  "family": "metadata-json-schema",
+  "history": [],
+  "reason": "json-schema-sort-object-keys: implementation and tests still disagree after 3 rounds",
+  "seconds": 1484.2,
+  "state": "rejected",
+  "task_id": "json-schema-sort-object-keys"
+}

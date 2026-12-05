@@ -1,0 +1,31 @@
+{
+  "base_runs": [
+    {
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1, R3: works on ZodNumber subclasses z.int() and z.float64()": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1: accepts numbers with at most 2 decimal places and returns them unchanged": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R1: integers always pass, very large places accept any finite number, original schema unchanged": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2, R5: with a non-English locale the issue fields are unchanged": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: 0.1 + 0.2 and -12.345 give identical issues; parse throws ZodError": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: introspection and JSON Schema unchanged; other too_big messages unchanged": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: issue input only present with reportInput": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: rejects 12.345 with an exact too_big/decimals issue": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: counting is by shortest round-trip form (1.005 has 3 places, -0.05 has 2)": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: exponent notation with places = 7": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: places = 0 accepts integers and large exponents, rejects 0.5": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: factory def has check and places; exported from zod root": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: standalone factory produces the same issues as the method": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: abort stops later checks": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: custom error as string, {error} and {message}": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: error map function receives the issue": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R6: invalid places throw from the standalone factory": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R6: invalid places throw plain Error from the method": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R6: non-number places throw; valid places (0, 100) do not": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: chaining twice keeps both checks": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: composes with max in declaration order with nested path": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: reversed order and custom message in nested object": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: Infinity yields only the invalid_type issue": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: strings and NaN produce only an invalid_type issue": "failed",
+      "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: z.any().check(z.maxDecimals(2)) ignores non-finite-number values": "failed"
+    }
+  ]
+}

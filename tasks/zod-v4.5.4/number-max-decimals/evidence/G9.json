@@ -1,0 +1,70 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2, R5: non-English locale keeps code, origin, maximum and inclusive",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: 0.1 + 0.2 and negative values give identical issues",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: issue input only present with reportInput",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: too many places yields a single too_big decimals issue with exact shape"
+        ],
+        "failing_tests": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2, R5: non-English locale keeps code, origin, maximum and inclusive",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: 0.1 + 0.2 and negative values give identical issues",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: issue input only present with reportInput",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R2: too many places yields a single too_big decimals issue with exact shape",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: exact boundaries on counted places",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: exponent notation with maxDecimals(7)",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: large places values are valid",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R3: maxDecimals(0) accepts integers incl. 1e21 and rejects 0.5",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: example with standalone factory and exponent notation",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: standalone factory produces the same issues as the method",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: abort stops further checks, without abort both issues are reported",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: check-level message outranks parse-context error, which outranks locale",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: error map function receives the decimals issue",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: string, error and message params set a custom message",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: chaining twice keeps both checks in declaration order",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: composes with other checks in order and reports nested path",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: custom message with nested path (example)",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R7: method returns a new schema of the same class and leaves the original unchanged",
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R8: check on z.any() ignores non-finite and non-number values"
+        ],
+        "requirement": "R2",
+        "score": 0.3871,
+        "summary": "The decoy emits the decimals issue with inclusive: false, so the issue shape no longer matches R2 while the pass/fail logic and message stay the same."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: factory def has check and places"
+        ],
+        "failing_tests": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R4: factory def has check and places"
+        ],
+        "requirement": "R4",
+        "score": 0.9677,
+        "summary": "The standalone factory z.maxDecimals() writes the wrong def.check value ('max_decimal' instead of 'max_decimals'), while the method path still works."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: abort stops further checks, without abort both issues are reported"
+        ],
+        "failing_tests": [
+          "packages/zod/src/v4/classic/tests/taskforge-feature.test.ts::R5: abort stops further checks, without abort both issues are reported"
+        ],
+        "requirement": "R5",
+        "score": 0.9677,
+        "summary": "The decimals check always sets continue: true, so abort: true is ignored and later checks still run and add extra issues."
+      }
+    ]
+  },
+  "detail": "R2: score 0.3871, tagged failures 4; R4: score 0.9677, tagged failures 1; R5: score 0.9677, tagged failures 1",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

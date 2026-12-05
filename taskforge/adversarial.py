@@ -5,8 +5,7 @@ from __future__ import annotations
 
 import ast
 import re
-import subprocess
-import sys
+import shlex
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -15,15 +14,18 @@ from pydantic import BaseModel, Field
 
 from taskforge.capability_map import load_capability_map, public_names
 from taskforge.context import RunContext
-from taskforge.environment import render_dockerfile
+from taskforge.environment import ImageBuildError, render_dockerfile, render_dockerfile_with
 from taskforge.gates import GateResult
 from taskforge.hashing import read_json, write_json
 from taskforge.implementer import check_patch, source_line_count
+from taskforge.languages import Language
+from taskforge.languages.base import LintUnavailable
 from taskforge.mutation import changed_lines, mutant_patch, patched_sources
+from taskforge.package import task_test_file
+from taskforge.profile import Profile
 from taskforge.prompts import render_prompt
 from taskforge.spec import load_spec
-from taskforge.testrun import run_tests
-from taskforge.testwriter import function_of, requirement_tags, static_problems
+from taskforge.testrun import TestRun, run_tests
 
 # --- G9 decoys ---------------------------------------------------------------------------
 
@@ -39,9 +41,17 @@ class Decoy(BaseModel):
     edits: list[Edit]
 
 
-def pick_requirements(tests: str, requirement_ids: list[str], n: int = 3) -> list[str]:
+def _python() -> Language:
+    from taskforge.languages.python import PythonLanguage
+
+    return PythonLanguage()
+
+
+def pick_requirements(
+    tests: str, requirement_ids: list[str], n: int = 3, language: Language | None = None
+) -> list[str]:
     """`n` requirements to target, spread over the list (the most-tested first on ties)."""
-    tags = requirement_tags(tests)
+    tags = (language or _python()).requirement_tags(tests)
     counts = {r: sum(r in ids for ids in tags.values()) for r in requirement_ids}
     ranked = sorted(requirement_ids, key=lambda r: (-counts[r], requirement_ids.index(r)))
     if len(ranked) <= n:
@@ -50,7 +60,15 @@ def pick_requirements(tests: str, requirement_ids: list[str], n: int = 3) -> lis
     return sorted({ranked[int(i * step)] for i in range(n)}, key=requirement_ids.index)
 
 
-def apply_edits(files: dict[str, str], edits: list[Edit]) -> tuple[dict[str, str], str | None]:
+def _python_compiles(files: dict[str, str]) -> dict[str, str | None]:
+    return _python().compile_errors(None, files, "")  # type: ignore[arg-type]
+
+
+def apply_edits(
+    files: dict[str, str],
+    edits: list[Edit],
+    compiles: Callable[[dict[str, str]], dict[str, str | None]] = _python_compiles,
+) -> tuple[dict[str, str], str | None]:
     out = dict(files)
     for e in edits:
         if e.path not in out:
@@ -64,11 +82,10 @@ def apply_edits(files: dict[str, str], edits: list[Edit]) -> tuple[dict[str, str
         out[e.path] = out[e.path].replace(e.old, e.new, 1)
     if out == files:
         return files, "the edits change nothing"
-    for path, text in out.items():
-        try:
-            compile(text, path, "exec")
-        except SyntaxError as exc:
-            return files, f"{path} no longer compiles: {exc}"
+    changed = {p: t for p, t in out.items() if t != files[p]}
+    for path, error in sorted(compiles(changed).items()):
+        if error is not None:
+            return files, f"{path} no longer compiles: {error}"
     return out, None
 
 
@@ -91,15 +108,16 @@ def run_decoys(ctx: RunContext, task_dir: Path, task_id: str, n: int = 3) -> Gat
     profile = ctx.profile
     spec = load_spec(ctx.run_dir, task_id)
     patch = (task_dir / "solution" / "solution.patch").read_text(encoding="utf-8")
-    tests = (task_dir / "tests" / "test_feature.py").read_text(encoding="utf-8")
+    tests = task_test_file(task_dir, profile).read_text(encoding="utf-8")
     f2p: list[str] = read_json(task_dir / "tests" / "fail_to_pass.json")
-    tags = requirement_tags(tests)
+    language = ctx.language
+    tags = language.requirement_tags(tests)
     lines = changed_lines(patch, profile)
     sources = patched_sources(ctx, patch, sorted(lines), f"{task_id}-decoy")
     shown = {p: windows(sources[p], lines[p]) for p in sorted(lines)}
     feature = profile.test.feature_test_file
     records: list[dict[str, Any]] = []
-    for rid in pick_requirements(tests, spec.requirement_ids, n):
+    for rid in pick_requirements(tests, spec.requirement_ids, n, language):
         text = next(r.text for r in spec.requirements if r.id == rid)
         feedback: str | None = None
         decoy_files: dict[str, str] | None = None
@@ -107,7 +125,11 @@ def run_decoys(ctx: RunContext, task_dir: Path, task_id: str, n: int = 3) -> Gat
         for attempt in (1, 2, 3):
             decoy = ctx.models.structured(
                 "decoy_writer",
-                render_prompt("decoy_writer_system", repo_url=profile.repo_url),
+                render_prompt(
+                    "decoy_writer_system",
+                    repo_url=profile.repo_url,
+                    **ctx.language.prompt_vars(),
+                ),
                 render_prompt(
                     "decoy_writer",
                     instruction=(task_dir / "instruction.md").read_text(encoding="utf-8"),
@@ -116,11 +138,18 @@ def run_decoys(ctx: RunContext, task_dir: Path, task_id: str, n: int = 3) -> Gat
                     requirement_id=rid,
                     requirement_text=text,
                     feedback=feedback,
+                    **ctx.language.prompt_vars(),
                 ),
                 Decoy,
                 tags={"stage": "decoy", "task": task_id, "req": rid, "attempt": str(attempt)},
             )
-            changed, error = apply_edits(sources, decoy.edits)
+            changed, error = apply_edits(
+                sources,
+                decoy.edits,
+                lambda fs, rid=rid, attempt=attempt: language.compile_errors(  # type: ignore[misc]
+                    ctx, fs, f"decoy:{task_id}:{rid}:{attempt}"
+                ),
+            )
             if error is None:
                 decoy_files = changed
                 break
@@ -144,7 +173,7 @@ def run_decoys(ctx: RunContext, task_dir: Path, task_id: str, n: int = 3) -> Gat
         )
         failing = sorted(t for t in f2p if run.results.get(t) != "passed")
         score = (len(f2p) - len(failing)) / len(f2p) if f2p else 1.0
-        tagged = [t for t in failing if rid in tags.get(function_of(t), [])]
+        tagged = [t for t in failing if rid in tags.get(language.test_key(t), [])]
         records.append(
             {
                 "requirement": rid,
@@ -215,23 +244,21 @@ def used_public_names(tests: str, package: str) -> set[str]:
 
 def gate_traceability(ctx: RunContext, task_dir: Path, task_id: str) -> GateResult:
     spec = load_spec(ctx.run_dir, task_id)
-    tests = (task_dir / "tests" / "test_feature.py").read_text(encoding="utf-8")
+    language = ctx.language
+    package = ctx.profile.public_package
+    tests = task_test_file(task_dir, ctx.profile).read_text(encoding="utf-8")
     instruction = (task_dir / "instruction.md").read_text(encoding="utf-8")
-    problems = static_problems(tests, spec.requirement_ids)
-    known = public_names(load_capability_map(ctx.run_dir), ctx.profile.public_package)
-    unknown = []
-    for name in sorted(used_public_names(tests, ctx.profile.public_package)):
-        parts = name.split(".")
-        # the longest prefix that exists at base; the rest must be named in the instruction
-        if name in known or all(
-            ".".join(parts[: i + 1]) in known or parts[i] in instruction
-            for i in range(1, len(parts))
-        ):
-            continue
-        unknown.append(name)
+    problems = language.static_problems(tests, spec.requirement_ids)
+    cmap = load_capability_map(ctx.run_dir)
+    known = (
+        public_names(cmap, package)
+        if language.name == "python"
+        else language.public_names(cmap, package)
+    ) | language.exported_names(ctx)
+    unknown = language.unknown_names(tests, known, instruction, package)
     if unknown:
         problems.append(f"names neither at the base commit nor in instruction.md: {unknown}")
-    tags = requirement_tags(tests)
+    tags = language.requirement_tags(tests)
     coverage = {r: sorted(t for t, ids in tags.items() if r in ids) for r in spec.requirement_ids}
     return GateResult(
         "G10",
@@ -268,7 +295,11 @@ def added_text(patch: str, keep: Callable[[str], bool] | None = None) -> str:
 
 
 def leak_findings(
-    instruction: str, patch: str, tests: str, allowed: list[str] | None = None
+    instruction: str,
+    patch: str,
+    tests: str,
+    allowed: list[str] | None = None,
+    language: Language | None = None,
 ) -> list[str]:
     """Long lines, long word runs and test names the instruction shares with the patch's
     code or the tests. Lines of `allowed` text (the original spec, written before the patch
@@ -291,7 +322,7 @@ def leak_findings(
             findings.append(
                 f"{len(shared)} {NGRAM}-word runs shared with the {name}, e.g. {sample[:120]!r}"
             )
-    for test in sorted(requirement_tags(tests)):
+    for test in sorted((language or _python()).requirement_tags(tests)):
         if re.search(rf"\b{re.escape(test)}\b", instruction):
             findings.append(f"mentions test name {test}")
     return findings
@@ -315,8 +346,9 @@ def gate_leak(ctx: RunContext, task_dir: Path, task_id: str) -> GateResult:
     findings = leak_findings(
         (task_dir / "instruction.md").read_text(encoding="utf-8"),
         code,
-        (task_dir / "tests" / "test_feature.py").read_text(encoding="utf-8"),
+        task_test_file(task_dir, profile).read_text(encoding="utf-8"),
         [original_instruction(ctx.run_dir, task_id)],
+        ctx.language,
     )
     return GateResult(
         "G11",
@@ -337,28 +369,59 @@ def upstream_commit(run_dir: Path) -> dict[str, str]:
     return value
 
 
+SOURCE_OVERLAY = "source-overlay"
+
+
+def upstream_overlay_dockerfile(profile: Profile, commit: str) -> str:
+    """The base environment with the upstream commit's versions of the source files laid over
+    it: used when the upstream head itself can no longer be installed with the profile's
+    toolchain (for example after a package-manager change upstream)."""
+    pathspecs = " ".join(shlex.quote(f":(glob){g}") for g in profile.source_globs)
+    return render_dockerfile_with(
+        profile,
+        extra_install=[
+            f"git fetch -q --depth 1 origin {commit}",
+            f"git checkout -q {commit} -- {pathspecs}",
+        ],
+    )
+
+
 def gate_upstream(ctx: RunContext, task_dir: Path, task_id: str) -> GateResult:
     profile = ctx.profile
     up = upstream_commit(ctx.run_dir)
-    dockerfile = render_dockerfile(profile, commit=up["commit"], ref=up["branch"])
-    image = ctx.register_image(dockerfile)
     f2p: list[str] = read_json(task_dir / "tests" / "fail_to_pass.json")
     feature = profile.test.feature_test_file
-    run = run_tests(
-        ctx.executor,
-        profile,
-        image,
-        test_files={feature: (task_dir / "tests" / "test_feature.py").read_text(encoding="utf-8")},
-        targets=[feature],
-        label=f"g12:{task_id}",
-    )
+    test_files = {feature: task_test_file(task_dir, profile).read_text(encoding="utf-8")}
+
+    def run_on(dockerfile: str) -> TestRun:
+        return run_tests(
+            ctx.executor,
+            profile,
+            ctx.register_image(dockerfile),
+            test_files=test_files,
+            targets=[feature],
+            label=f"g12:{task_id}",
+        )
+
+    # The run records the first time the upstream head fails to build, so later tasks and a
+    # replay take the same path without another build attempt.
+    if up.get("mode") != SOURCE_OVERLAY:
+        try:
+            run = run_on(render_dockerfile(profile, commit=up["commit"], ref=up["branch"]))
+        except ImageBuildError as exc:
+            up = {**up, "mode": SOURCE_OVERLAY, "build_error": _last_error_line(str(exc))}
+            write_json(ctx.run_dir / "upstream.json", up)
+    if up.get("mode") == SOURCE_OVERLAY:
+        run = run_on(upstream_overlay_dockerfile(profile, up["commit"]))
     passing = sorted(t for t in f2p if run.results.get(t) == "passed")
     share = len(passing) / len(f2p) if f2p else 1.0
     ran = any(t in run.results for t in f2p) or "error" in run.results.values()
     ok = share < 0.5
+    overlay = up.get("mode") == SOURCE_OVERLAY
     detail = (
         f"{len(passing)}/{len(f2p)} feature tests pass on upstream {up['branch']} "
         f"@ {up['commit'][:12]}"
+        + (" (upstream sources over the base dependencies)" if overlay else "")
         + ("; flagged: some pass" if passing else "")
         + ("" if ran else "; note: the feature tests did not run there")
     )
@@ -370,15 +433,20 @@ def gate_upstream(ctx: RunContext, task_dir: Path, task_id: str) -> GateResult:
     )
 
 
+def _last_error_line(text: str) -> str:
+    """The most telling line of a docker build error (the tool's own error message)."""
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    for ln in reversed(lines):
+        if re.search(r"ERR_|Error|error:|Unsupported", ln) and not ln.startswith("ERROR: failed"):
+            return ln[:300]
+    return lines[-1][:300] if lines else "build failed"
+
+
 # --- G13 scope ---------------------------------------------------------------------------
 
 
-class LintUnavailable(RuntimeError):
-    pass
-
-
 def lint_problems(ctx: RunContext, patch: str, task_id: str) -> list[str]:
-    """New findings of the repository's own ruff configuration on the changed source files
+    """New findings of the repository's own lint configuration on the changed source files
     (findings already present at base are ignored)."""
     from taskforge.repo import checkout_tree, ensure_clone
 
@@ -392,37 +460,9 @@ def lint_problems(ctx: RunContext, patch: str, task_id: str) -> list[str]:
     )
     after_root = ctx.settings.work_dir / "trees" / f"{task_id}-lint-after"
     patched_sources(ctx, patch, paths, f"{task_id}-lint-after")
-
-    def findings(root: Path) -> list[str]:
-        if not (root / "pyproject.toml").is_file() and not (root / "ruff.toml").is_file():
-            return []
-        proc = subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "ruff",
-                "check",
-                "--no-cache",
-                "--output-format",
-                "concise",
-                *paths,
-            ],
-            cwd=root,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if proc.returncode not in (0, 1):
-            raise LintUnavailable(proc.stderr.strip()[:300] or "ruff failed")
-        out = []
-        for line in proc.stdout.splitlines():
-            m = re.match(r"^(.+?):\d+:\d+: (\S+) (.*)$", line)
-            if m:
-                out.append(f"{m.group(1)}: {m.group(2)} {m.group(3)}")
-        return out
-
-    before = findings(base)
-    after = findings(after_root)
+    language = ctx.language
+    before = language.lint_findings(ctx, base, paths, f"{task_id}:base")
+    after = language.lint_findings(ctx, after_root, paths, f"{task_id}:after")
     remaining = list(before)
     new = []
     for f in after:
@@ -448,7 +488,11 @@ def gate_scope(ctx: RunContext, task_dir: Path, task_id: str) -> GateResult:
     try:
         lint = lint_problems(ctx, patch, task_id)
     except LintUnavailable as exc:
-        lint, lint_note = [], f"lint not checked (the repository's ruff config did not load: {exc})"
+        linter = ctx.language.prompt_vars()["linter"]
+        lint, lint_note = (
+            [],
+            f"lint not checked (the repository's {linter} config did not load: {exc})",
+        )
     if lint:
         problems.append(f"new lint findings: {lint[:5]}")
     return GateResult(

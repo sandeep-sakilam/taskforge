@@ -91,12 +91,12 @@ class TestWriterState:
 
     def write_test_file(self, args: dict[str, Any]) -> str:
         content = str(args.get("content", ""))
-        try:
-            ast.parse(content)
-        except SyntaxError as exc:
-            raise ToolError(f"syntax error: {exc}") from exc
+        language = self.ctx.language
+        error = language.syntax_error(content)
+        if error is not None:
+            raise ToolError(error)
         self.content = content
-        problems = static_problems(content, self.spec.requirement_ids)
+        problems = language.static_problems(content, self.spec.requirement_ids)
         note = "\nformat problems to fix:\n- " + "\n- ".join(problems) if problems else ""
         return f"saved {self.test_path} ({len(content.splitlines())} lines){note}"
 
@@ -114,7 +114,8 @@ class TestWriterState:
         )
         self.base_runs.append(run.results)
         lines = [f"{o:8s} {t}" for t, o in sorted(run.results.items())]
-        collected = "collection error!" if run.collection_errors else "collected cleanly"
+        load_error = self.ctx.language.collection_error(run.log)
+        collected = "collection error!" if load_error else "collected cleanly"
         passed = [t for t, o in run.results.items() if o == "passed"]
         warn = f"\nWARNING: {len(passed)} tests pass without the feature." if passed else ""
         return (
@@ -166,7 +167,9 @@ def build_context(
     test_path = profile.test.feature_test_file
     state = TestWriterState(ctx, spec, test_path)
     system = render_prompt(
-        "test_writer_system", repo_url=profile.repo_url, adapter=profile.test.adapter
+        "test_writer_system",
+        repo_url=profile.repo_url,
+        test_rules=ctx.language.test_rules(profile.test.adapter, profile.public_package),
     )
     task = render_prompt(
         "test_writer",
@@ -196,7 +199,7 @@ def write_tests(
     def on_submit(_result: TestFileSummary) -> str | None:
         if not state.content:
             return "write the test file with write_test_file before submitting"
-        problems = static_problems(state.content, spec.requirement_ids)
+        problems = ctx.language.static_problems(state.content, spec.requirement_ids)
         if problems:
             return "fix these format problems first:\n- " + "\n- ".join(problems)
         return None
@@ -214,7 +217,8 @@ def write_tests(
         on_submit=on_submit,
     )
     out = spec_dir(ctx.run_dir, spec.id)
-    (out / f"test_feature.attempt{attempt}.py").write_text(state.content, encoding="utf-8")
+    suffix = ctx.profile.feature_suffix
+    (out / f"test_feature.attempt{attempt}{suffix}").write_text(state.content, encoding="utf-8")
     write_json(out / f"testwriter.attempt{attempt}.json", {"base_runs": state.base_runs})
     return state.content
 
@@ -228,13 +232,28 @@ def load_text(path: Path) -> str:
 
 
 def render_test_sh(profile: Profile) -> str:
-    """The task's tests/test.sh for a pytest profile."""
+    """The task's tests/test.sh for the profile's test runner."""
     from taskforge.environment import render_template
 
     test = profile.test
     targets = list(test.suite_paths)
     if not any(test.feature_test_file.startswith(p.rstrip("/") + "/") for p in targets):
         targets.append(test.feature_test_file)
+    if test.adapter == "vitest":
+        from taskforge.adapters.vitest_adapter import VitestAdapter
+
+        return render_template(
+            "test_vitest.sh.j2",
+            trim=True,
+            base_commit=profile.base_commit,
+            workdir=profile.environment.workdir,
+            restore_paths=test.restore_paths,
+            feature_test_file=test.feature_test_file,
+            suffix=profile.feature_suffix,
+            vitest_config=VitestAdapter(profile).config_files()["vitest.config.mjs"].rstrip("\n"),
+            timeout_sec=test.timeout_sec,
+            targets=" ".join(targets),
+        )
     return render_template(
         "test_pytest.sh.j2",
         trim=True,
