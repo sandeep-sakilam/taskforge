@@ -226,6 +226,32 @@ def run_cmd(
     if publish and summary["accepted"]:
         for path in publish_tasks(ctx, summary["accepted"]):
             click.echo(f"published {path}")
+    from taskforge.report import build_report
+
+    build_report(ctx, published=publish)
+    click.echo(f"report: {ctx.run_dir / 'report' / 'index.html'}")
+
+
+@cli.command("report")
+@PROFILE_OPT
+@RUN_ID_OPT
+@click.option("--published", is_flag=True, help="Read task folders from tasks/.")
+@click.option(
+    "--evidence",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="Also write EVIDENCE.md to this path.",
+)
+def report_cmd(profile_path: Path, run_id: str, published: bool, evidence: Path | None) -> None:
+    """Write runs/<run-id>/report/index.html (and optionally EVIDENCE.md) for a run."""
+    from taskforge.context import RunContext
+    from taskforge.report import build_report
+
+    ctx = RunContext.create(profile_path, run_id, load_settings(), "replay")
+    data = build_report(ctx, published=published, evidence_path=evidence)
+    click.echo(
+        f"{len(data['accepted'])} accepted; report at {ctx.run_dir / 'report' / 'index.html'}"
+    )
 
 
 @cli.command("package")
