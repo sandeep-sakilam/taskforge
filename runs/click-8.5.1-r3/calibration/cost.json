@@ -1,10 +1,10 @@
 {
   "budget_usd": 34.0,
   "by_role": {
-    "independent_solver": 0.460181
+    "independent_solver": 0.556958
   },
   "cached_calls": 8,
-  "calls": 49,
+  "calls": 58,
   "entries": [
     {
       "cache_creation_input_tokens": 5119,
@@ -642,10 +642,127 @@
       "tag_attempt": "1",
       "tag_stage": "calibrate",
       "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 3713,
+      "cache_read_input_tokens": 6694,
+      "cached": false,
+      "cost_usd": 0.025566,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 1561,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 2621,
+      "cache_read_input_tokens": 10407,
+      "cached": false,
+      "cost_usd": 0.011307,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 371,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 451,
+      "cache_read_input_tokens": 13028,
+      "cached": false,
+      "cost_usd": 0.011324,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 889,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 1321,
+      "cache_read_input_tokens": 13479,
+      "cached": false,
+      "cost_usd": 0.007774,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 312,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 1493,
+      "cache_read_input_tokens": 14800,
+      "cached": false,
+      "cost_usd": 0.006196,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 98,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 199,
+      "cache_read_input_tokens": 16293,
+      "cached": false,
+      "cost_usd": 0.007961,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 583,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 873,
+      "cache_read_input_tokens": 16492,
+      "cached": false,
+      "cost_usd": 0.005236,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 140,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 5937,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.01587,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 102,
+      "role": "independent_solver",
+      "tag_attempt": "2",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
+    },
+    {
+      "cache_creation_input_tokens": 790,
+      "cache_read_input_tokens": 5937,
+      "cached": false,
+      "cost_usd": 0.005543,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 297,
+      "role": "independent_solver",
+      "tag_attempt": "2",
+      "tag_stage": "calibrate",
+      "tag_task": "mutually-exclusive-decorator"
     }
   ],
-  "input_tokens": 471846,
-  "live_usd": 0.40006,
-  "output_tokens": 18107,
-  "recorded_usd": 0.460181
+  "input_tokens": 586394,
+  "live_usd": 0.496837,
+  "output_tokens": 22460,
+  "recorded_usd": 0.556958
 }
