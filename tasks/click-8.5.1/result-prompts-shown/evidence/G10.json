@@ -1,0 +1,63 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_builtin_input_mixed_with_click_prompt",
+        "test_echo_stdin_runner_records_prompts",
+        "test_err_prompts_recorded_like_stdout",
+        "test_full_example_visible_hidden_confirmation_confirm",
+        "test_prompt_and_confirm_recorded_output_unchanged",
+        "test_prompt_suffix_and_show_default_false",
+        "test_prompts_shown_is_list_of_str"
+      ],
+      "R2": [
+        "test_custom_confirmation_prompt_text",
+        "test_full_example_visible_hidden_confirmation_confirm",
+        "test_hidden_confirmation_mismatch_recorded_each_time",
+        "test_hidden_prompt_without_confirmation"
+      ],
+      "R3": [
+        "test_confirm_default_none_and_true",
+        "test_confirm_reprompt_after_invalid_input",
+        "test_default_used_on_empty_line_recorded_once",
+        "test_option_prompt_invalid_reprompt_and_none",
+        "test_reprompt_after_empty_and_invalid_input"
+      ],
+      "R4": [
+        "test_choice_prompt_records_choices",
+        "test_option_prompt_invalid_reprompt_and_none",
+        "test_option_prompts_recorded",
+        "test_option_values_on_command_line_no_prompts"
+      ],
+      "R5": [
+        "test_ansi_stripped_confirm_and_hidden_with_color",
+        "test_ansi_stripped_with_color_false",
+        "test_ansi_stripped_with_color_true",
+        "test_err_prompts_recorded_like_stdout"
+      ],
+      "R6": [
+        "test_eof_hidden_and_confirm_after_answers",
+        "test_eof_records_prompt_and_aborts",
+        "test_exception_after_prompt_caught",
+        "test_exception_not_caught_propagates_then_next_invoke_fresh"
+      ],
+      "R7": [
+        "test_builtin_input_mixed_with_click_prompt",
+        "test_exception_not_caught_propagates_then_next_invoke_fresh",
+        "test_getchar_pause_and_builtin_input_not_recorded",
+        "test_isolation_still_yields_three_streams",
+        "test_no_prompts_gives_empty_list",
+        "test_per_invocation_recording",
+        "test_prompt_outside_invocation_not_recorded_and_restored",
+        "test_result_constructed_directly",
+        "test_result_default_lists_not_shared",
+        "test_result_prompts_shown_keyword_only"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

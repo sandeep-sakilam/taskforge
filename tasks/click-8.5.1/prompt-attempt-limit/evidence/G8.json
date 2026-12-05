@@ -1,0 +1,399 @@
+{
+  "data": {
+    "generated": 18,
+    "killed": 18,
+    "mutants": [
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_match_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts"
+        ],
+        "id": "6573059fb2",
+        "killed": true,
+        "line": 245,
+        "operator": "boolop-swap",
+        "original": "attempt_limit is not None and attempt_limit < 1",
+        "path": "src/click/termui.py",
+        "replacement": "attempt_limit is not None or attempt_limit < 1"
+      },
+      {
+        "description": "Lt -> LtE",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_empty_with_valid_default_returns_default",
+          "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr",
+          "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error",
+          "tests/test_taskforge_feature.py::test_limit_one_aborts_after_first_failure"
+        ],
+        "id": "9d11733c3e",
+        "killed": true,
+        "line": 245,
+        "operator": "boundary-shift",
+        "original": "attempt_limit < 1",
+        "path": "src/click/termui.py",
+        "replacement": "attempt_limit <= 1"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_non_positive_limit_in_command_before_prompt",
+          "tests/test_taskforge_feature.py::test_non_positive_limit_value_error[-1]",
+          "tests/test_taskforge_feature.py::test_non_positive_limit_value_error[-5]",
+          "tests/test_taskforge_feature.py::test_non_positive_limit_value_error[0]",
+          "tests/test_taskforge_feature.py::test_none_limit_eof_still_aborts",
+          "tests/test_taskforge_feature.py::test_none_limit_unlimited_retries",
+          "tests/test_taskforge_feature.py::test_omitted_limit_unchanged_alongside_limited_prompt",
+          "tests/test_taskforge_feature.py::test_zero_limit_message_exact"
+        ],
+        "id": "5bc8ba2dfd",
+        "killed": true,
+        "line": 245,
+        "operator": "compare-flip",
+        "original": "attempt_limit is not None",
+        "path": "src/click/termui.py",
+        "replacement": "attempt_limit is None"
+      },
+      {
+        "description": "Lt -> GtE",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_match_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts"
+        ],
+        "id": "b42c4e0031",
+        "killed": true,
+        "line": 245,
+        "operator": "compare-flip",
+        "original": "attempt_limit < 1",
+        "path": "src/click/termui.py",
+        "replacement": "attempt_limit >= 1"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_empty_with_valid_default_returns_default",
+          "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr",
+          "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error",
+          "tests/test_taskforge_feature.py::test_limit_one_aborts_after_first_failure"
+        ],
+        "id": "b2efbc84f5",
+        "killed": true,
+        "line": 245,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/termui.py",
+        "replacement": "2"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_match_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts"
+        ],
+        "id": "5785991c23",
+        "killed": true,
+        "line": 245,
+        "operator": "negate-condition",
+        "original": "attempt_limit is not None and attempt_limit < 1",
+        "path": "src/click/termui.py",
+        "replacement": "not (attempt_limit is not None and attempt_limit < 1)"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_non_positive_limit_in_command_before_prompt",
+          "tests/test_taskforge_feature.py::test_non_positive_limit_value_error[-1]",
+          "tests/test_taskforge_feature.py::test_non_positive_limit_value_error[-5]",
+          "tests/test_taskforge_feature.py::test_non_positive_limit_value_error[0]",
+          "tests/test_taskforge_feature.py::test_zero_limit_message_exact"
+        ],
+        "id": "44b18d5233",
+        "killed": true,
+        "line": 246,
+        "operator": "drop-raise",
+        "original": "raise ValueError(\n            \"attempt_limit must be a positive integer or None,\"\n            f\" got {attempt_limit!r}.\"\n        )",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "0 -> 1",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_match_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_invalid_default_and_bad_input_share_count",
+          "tests/test_taskforge_feature.py::test_mismatch_then_conversion_share_count",
+          "tests/test_taskforge_feature.py::test_non_standalone_invoke_raises_abort",
+          "tests/test_taskforge_feature.py::test_shared_count_success_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_three_failures_abort_standalone",
+          "tests/test_taskforge_feature.py::test_valid_on_last_attempt"
+        ],
+        "id": "5551a1ee85",
+        "killed": true,
+        "line": 276,
+        "operator": "constant-change",
+        "original": "0",
+        "path": "src/click/termui.py",
+        "replacement": "1"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_match_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_invalid_default_and_bad_input_share_count",
+          "tests/test_taskforge_feature.py::test_mismatch_then_conversion_share_count",
+          "tests/test_taskforge_feature.py::test_non_standalone_invoke_raises_abort",
+          "tests/test_taskforge_feature.py::test_shared_count_success_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_three_failures_abort_standalone",
+          "tests/test_taskforge_feature.py::test_valid_on_last_attempt"
+        ],
+        "id": "ead0706365",
+        "killed": true,
+        "line": 280,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/termui.py",
+        "replacement": "2"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr",
+          "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error"
+        ],
+        "id": "aeb7045c44",
+        "killed": true,
+        "line": 280,
+        "operator": "delete-statement",
+        "original": "failed_attempts += 1",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_match_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_eof_before_limit_aborts_immediately",
+          "tests/test_taskforge_feature.py::test_invalid_default_and_bad_input_share_count",
+          "tests/test_taskforge_feature.py::test_mismatch_then_conversion_share_count",
+          "tests/test_taskforge_feature.py::test_non_standalone_invoke_raises_abort",
+          "tests/test_taskforge_feature.py::test_none_limit_eof_still_aborts",
+          "tests/test_taskforge_feature.py::test_none_limit_unlimited_retries"
+        ],
+        "id": "27ec5d6eb1",
+        "killed": true,
+        "line": 282,
+        "operator": "boolop-swap",
+        "original": "attempt_limit is not None and failed_attempts >= attempt_limit",
+        "path": "src/click/termui.py",
+        "replacement": "attempt_limit is not None or failed_attempts >= attempt_limit"
+      },
+      {
+        "description": "GtE -> Gt",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr",
+          "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error"
+        ],
+        "id": "27e747f572",
+        "killed": true,
+        "line": 282,
+        "operator": "boundary-shift",
+        "original": "failed_attempts >= attempt_limit",
+        "path": "src/click/termui.py",
+        "replacement": "failed_attempts > attempt_limit"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr",
+          "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error"
+        ],
+        "id": "6d832327ad",
+        "killed": true,
+        "line": 282,
+        "operator": "compare-flip",
+        "original": "attempt_limit is not None",
+        "path": "src/click/termui.py",
+        "replacement": "attempt_limit is None"
+      },
+      {
+        "description": "GtE -> Lt",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_match_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_eof_before_limit_aborts_immediately"
+        ],
+        "id": "e0e01b1b68",
+        "killed": true,
+        "line": 282,
+        "operator": "compare-flip",
+        "original": "failed_attempts >= attempt_limit",
+        "path": "src/click/termui.py",
+        "replacement": "failed_attempts < attempt_limit"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_match_on_last_attempt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_eof_before_limit_aborts_immediately"
+        ],
+        "id": "4fe6fa5305",
+        "killed": true,
+        "line": 282,
+        "operator": "negate-condition",
+        "original": "attempt_limit is not None and failed_attempts >= attempt_limit",
+        "path": "src/click/termui.py",
+        "replacement": "not (attempt_limit is not None and failed_attempts >= attempt_limit)"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr",
+          "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error"
+        ],
+        "id": "ded876f971",
+        "killed": true,
+        "line": 283,
+        "operator": "drop-raise",
+        "original": "raise Abort() from None",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_direct_call_raises_abort",
+          "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts",
+          "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts",
+          "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr",
+          "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error",
+          "tests/test_taskforge_feature.py::test_invalid_default_and_bad_input_share_count",
+          "tests/test_taskforge_feature.py::test_limit_one_aborts_after_first_failure",
+          "tests/test_taskforge_feature.py::test_mismatch_then_conversion_share_count"
+        ],
+        "id": "f06455871b",
+        "killed": true,
+        "line": 301,
+        "operator": "delete-statement",
+        "original": "fail_attempt()",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one",
+          "tests/test_taskforge_feature.py::test_confirmation_mismatches_count",
+          "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count",
+          "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted",
+          "tests/test_taskforge_feature.py::test_mismatch_then_conversion_share_count"
+        ],
+        "id": "4c8c2734c0",
+        "killed": true,
+        "line": 313,
+        "operator": "delete-statement",
+        "original": "fail_attempt()",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 18
+  },
+  "detail": "mutation score 1.00 (18/18 killed, 18 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

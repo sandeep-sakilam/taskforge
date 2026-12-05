@@ -1,0 +1,304 @@
+{
+  "data": {
+    "generated": 15,
+    "killed": 12,
+    "mutants": [
+      {
+        "description": "'The prompt strings shown durin' -> 'XXThe prompt'",
+        "failing_tests": [],
+        "id": "fdd871e618",
+        "killed": false,
+        "line": 268,
+        "operator": "constant-change",
+        "original": "\"\"\"The prompt strings shown during the invocation, in the order shown.\n\n    Each entry is the exact text passed to the prompt (message, choices,\n    default preview and suffix), with ANSI escape sequences removed and no\n    trailing newline added. This includes visible prompts from\n    :func:`~click.prompt`, hidden prompts from ``prompt(hide_input=True)``,\n    confirmation prompts, prompts repeated after empty or invalid input, and\n    :func:`~click.confirm` prompts. Empty if nothing was prompted.\n\n    .. versionadded:: 8.6\n    \"\"\"",
+        "path": "src/click/testing.py",
+        "replacement": "'XXThe prompt strings shown during the invocation, in the order shown.\\n\\n    Each entry is the exact text passed to the prompt (message, choices,\\n    default preview and suffix), with ANSI escape sequences removed and no\\n    trailing newline added. This includes visible prompts from\\n    :func:`~click.prompt`, hidden prompts from ``prompt(hide_input=True)``,\\n    confirmation prompts, prompts repeated after empty or invalid input, and\\n    :func:`~click.confirm` prompts. Empty if nothing was prompted.\\n\\n    .. versionadded:: 8.6\\n    '"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [],
+        "id": "da0da50314",
+        "killed": false,
+        "line": 268,
+        "operator": "delete-statement",
+        "original": "\"\"\"The prompt strings shown during the invocation, in the order shown.\n\n    Each entry is the exact text passed to the prompt (message, choices,\n    default preview and suffix), with ANSI escape sequences removed and no\n    trailing newline added. This includes visible prompts from\n    :func:`~click.prompt`, hidden prompts from ``prompt(hide_input=True)``,\n    confirmation prompts, prompts repeated after empty or invalid input, and\n    :func:`~click.confirm` prompts. Empty if nothing was prompted.\n\n    .. versionadded:: 8.6\n    \"\"\"",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts"
+        ],
+        "id": "640f70b985",
+        "killed": true,
+        "line": 301,
+        "operator": "compare-flip",
+        "original": "prompts_shown is not None",
+        "path": "src/click/testing.py",
+        "replacement": "prompts_shown is None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts"
+        ],
+        "id": "d20d7e216d",
+        "killed": true,
+        "line": 301,
+        "operator": "delete-statement",
+        "original": "self.prompts_shown = list(prompts_shown) if prompts_shown is not None else []",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts"
+        ],
+        "id": "1cfb252d1b",
+        "killed": true,
+        "line": 301,
+        "operator": "negate-condition",
+        "original": "prompts_shown is not None",
+        "path": "src/click/testing.py",
+        "replacement": "not (prompts_shown is not None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts"
+        ],
+        "id": "ef98a3c1ff",
+        "killed": true,
+        "line": 380,
+        "operator": "delete-statement",
+        "original": "_prompts_shown: list[str] | None = None",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts"
+        ],
+        "id": "38db4c52db",
+        "killed": true,
+        "line": 496,
+        "operator": "delete-statement",
+        "original": "prompts_shown: list[str] = []",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Or -> And",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts",
+          "tests/test_taskforge_feature.py::test_eof_hidden_and_confirm_after_answers"
+        ],
+        "id": "293112361a",
+        "killed": true,
+        "line": 500,
+        "operator": "boolop-swap",
+        "original": "prompt or \"\"",
+        "path": "src/click/testing.py",
+        "replacement": "prompt and ''"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts",
+          "tests/test_taskforge_feature.py::test_eof_hidden_and_confirm_after_answers"
+        ],
+        "id": "70133020d3",
+        "killed": true,
+        "line": 500,
+        "operator": "delete-statement",
+        "original": "prompts_shown.append(strip_ansi(prompt or \"\"))",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Or -> And",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_eof_hidden_and_confirm_after_answers",
+          "tests/test_taskforge_feature.py::test_full_example_visible_hidden_confirmation_confirm",
+          "tests/test_taskforge_feature.py::test_hidden_confirmation_mismatch_recorded_each_time",
+          "tests/test_taskforge_feature.py::test_hidden_prompt_without_confirmation"
+        ],
+        "id": "b050310aa6",
+        "killed": true,
+        "line": 512,
+        "operator": "boolop-swap",
+        "original": "prompt or \"\"",
+        "path": "src/click/testing.py",
+        "replacement": "prompt and ''"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_eof_hidden_and_confirm_after_answers",
+          "tests/test_taskforge_feature.py::test_full_example_visible_hidden_confirmation_confirm",
+          "tests/test_taskforge_feature.py::test_hidden_confirmation_mismatch_recorded_each_time",
+          "tests/test_taskforge_feature.py::test_hidden_prompt_without_confirmation"
+        ],
+        "id": "12c37d8d69",
+        "killed": true,
+        "line": 512,
+        "operator": "delete-statement",
+        "original": "prompts_shown.append(strip_ansi(prompt or \"\"))",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts"
+        ],
+        "id": "2eab9506b2",
+        "killed": true,
+        "line": 545,
+        "operator": "delete-statement",
+        "original": "old_prompts_shown = self._prompts_shown",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts"
+        ],
+        "id": "8f262b4a5a",
+        "killed": true,
+        "line": 546,
+        "operator": "delete-statement",
+        "original": "self._prompts_shown = prompts_shown",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [],
+        "id": "5adb12d012",
+        "killed": false,
+        "line": 623,
+        "operator": "delete-statement",
+        "original": "self._prompts_shown = old_prompts_shown",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_and_hidden_with_color",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true",
+          "tests/test_taskforge_feature.py::test_builtin_input_mixed_with_click_prompt",
+          "tests/test_taskforge_feature.py::test_choice_prompt_records_choices",
+          "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+          "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+          "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text",
+          "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once",
+          "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts"
+        ],
+        "id": "e4baee690f",
+        "killed": true,
+        "line": 700,
+        "operator": "delete-statement",
+        "original": "prompts_shown = self._prompts_shown",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      }
+    ],
+    "score": 0.8,
+    "threshold": 0.8,
+    "total": 15
+  },
+  "detail": "mutation score 0.80 (12/15 killed, 15 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/testing.py:268 constant-change: `\"\"\"The prompt strings shown during the invocation, in the order shown.\n\n    Each` -> `'XXThe prompt strings shown during the invocation, in the order shown.\\n\\n    Ea` still passes every test\n- src/click/testing.py:268 delete-statement: `\"\"\"The prompt strings shown during the invocation, in the order shown.\n\n    Each` -> `pass` still passes every test\n- src/click/testing.py:623 delete-statement: `self._prompts_shown = old_prompts_shown` -> `pass` still passes every test",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

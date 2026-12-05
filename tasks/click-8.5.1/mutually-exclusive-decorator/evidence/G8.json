@@ -1,0 +1,781 @@
+{
+  "data": {
+    "generated": 64,
+    "killed": 36,
+    "mutants": [
+      {
+        "description": "statement deleted",
+        "failing_tests": [],
+        "id": "565207c494",
+        "killed": false,
+        "line": 1082,
+        "operator": "delete-statement",
+        "original": "self._mutually_exclusive: list[tuple[tuple[str, ...], bool]] = []",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command"
+        ],
+        "id": "e9be9948a1",
+        "killed": true,
+        "line": 1391,
+        "operator": "negate-condition",
+        "original": "not ctx.resilient_parsing",
+        "path": "src/click/core.py",
+        "replacement": "not (not ctx.resilient_parsing)"
+      },
+      {
+        "description": "'_mutually_exclusive' -> 'XX_mutually_'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command"
+        ],
+        "id": "c36bebe117",
+        "killed": true,
+        "line": 1414,
+        "operator": "constant-change",
+        "original": "\"_mutually_exclusive\"",
+        "path": "src/click/core.py",
+        "replacement": "'XX_mutually_exclusive'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_ctx_invoke_and_forward_do_not_check"
+        ],
+        "id": "651f292fa2",
+        "killed": true,
+        "line": 1414,
+        "operator": "delete-statement",
+        "original": "groups = getattr(self, \"_mutually_exclusive\", None)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command"
+        ],
+        "id": "cd9c2db119",
+        "killed": true,
+        "line": 1419,
+        "operator": "delete-statement",
+        "original": "options: dict[str, Option] = {}",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand"
+        ],
+        "id": "c928c67961",
+        "killed": true,
+        "line": 1422,
+        "operator": "compare-flip",
+        "original": "param.name is not None",
+        "path": "src/click/core.py",
+        "replacement": "param.name is None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand"
+        ],
+        "id": "bc0478d8de",
+        "killed": true,
+        "line": 1422,
+        "operator": "negate-condition",
+        "original": "isinstance(param, Option) and param.name is not None",
+        "path": "src/click/core.py",
+        "replacement": "not (isinstance(param, Option) and param.name is not None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command"
+        ],
+        "id": "55e2074457",
+        "killed": true,
+        "line": 1426,
+        "operator": "delete-statement",
+        "original": "ordered = list(reversed(groups))",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "NotIn -> In",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command"
+        ],
+        "id": "cb519d5565",
+        "killed": true,
+        "line": 1430,
+        "operator": "compare-flip",
+        "original": "name not in options",
+        "path": "src/click/core.py",
+        "replacement": "name in options"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_unknown_name_raises_at_parse_time"
+        ],
+        "id": "f9cbfc60dc",
+        "killed": true,
+        "line": 1431,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\n                        f\"mutually_exclusive(): no option named {name!r} on\"\n                        f\" command {self.name!r}.\"\n                    )",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "' / ' -> 'XX / '",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_option_with_explicit_name_uses_option_strings",
+          "tests/test_taskforge_feature.py::test_required_message_formatting",
+          "tests/test_taskforge_feature.py::test_short_and_long_option_strings",
+          "tests/test_taskforge_feature.py::test_three_options_with_short_name_example"
+        ],
+        "id": "4fa30c6862",
+        "killed": true,
+        "line": 1443,
+        "operator": "constant-change",
+        "original": "\" / \"",
+        "path": "src/click/core.py",
+        "replacement": "'XX / '"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_below_options"
+        ],
+        "id": "e04fb6cc92",
+        "killed": true,
+        "line": 1443,
+        "operator": "return-none",
+        "original": "return \" / \".join(f\"'{opt}'\" for opt in options[name].opts)",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "In -> NotIn",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_below_options"
+        ],
+        "id": "93dd51d719",
+        "killed": true,
+        "line": 1449,
+        "operator": "compare-flip",
+        "original": "ctx.get_parameter_source(name) in explicit_sources",
+        "path": "src/click/core.py",
+        "replacement": "ctx.get_parameter_source(name) not in explicit_sources"
+      },
+      {
+        "description": "Gt -> GtE",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_below_options",
+          "tests/test_taskforge_feature.py::test_decorator_between_options_and_options_above_command",
+          "tests/test_taskforge_feature.py::test_deepcopy_and_pickle_keep_constraint",
+          "tests/test_taskforge_feature.py::test_default_map_does_not_count",
+          "tests/test_taskforge_feature.py::test_environment_variable_counts",
+          "tests/test_taskforge_feature.py::test_feature_switch_shared_name",
+          "tests/test_taskforge_feature.py::test_group_checks_before_subcommand"
+        ],
+        "id": "94787a4c2c",
+        "killed": true,
+        "line": 1452,
+        "operator": "boundary-shift",
+        "original": "len(given) > 1",
+        "path": "src/click/core.py",
+        "replacement": "len(given) >= 1"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_below_options"
+        ],
+        "id": "60b7c7a214",
+        "killed": true,
+        "line": 1452,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/core.py",
+        "replacement": "2"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_below_options"
+        ],
+        "id": "e1a5babe5e",
+        "killed": true,
+        "line": 1453,
+        "operator": "delete-statement",
+        "original": "ctx.fail(\n                    _(\"Options {options} and {last} are mutually exclusive.\").format(\n                        options=\", \".join(display(name) for name in given[:-1]),\n                        last=display(given[-1]),\n                    )\n                )",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'Options {options} and {last} a' -> 'XXOptions {o'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_below_options",
+          "tests/test_taskforge_feature.py::test_decorator_between_options_and_options_above_command"
+        ],
+        "id": "5988a34f9e",
+        "killed": true,
+        "line": 1454,
+        "operator": "constant-change",
+        "original": "\"Options {options} and {last} are mutually exclusive.\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXOptions {options} and {last} are mutually exclusive.'"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_below_options",
+          "tests/test_taskforge_feature.py::test_decorator_between_options_and_options_above_command"
+        ],
+        "id": "d98ed6d4cf",
+        "killed": true,
+        "line": 1455,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/core.py",
+        "replacement": "2"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_below_options",
+          "tests/test_taskforge_feature.py::test_decorator_between_options_and_options_above_command"
+        ],
+        "id": "29a41d9366",
+        "killed": true,
+        "line": 1456,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/core.py",
+        "replacement": "2"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_below_options",
+          "tests/test_taskforge_feature.py::test_decorator_between_options_and_options_above_command",
+          "tests/test_taskforge_feature.py::test_deepcopy_and_pickle_keep_constraint",
+          "tests/test_taskforge_feature.py::test_default_map_does_not_count",
+          "tests/test_taskforge_feature.py::test_eager_help_and_version_take_precedence",
+          "tests/test_taskforge_feature.py::test_environment_variable_counts",
+          "tests/test_taskforge_feature.py::test_feature_switch_shared_name"
+        ],
+        "id": "ad1b5333c1",
+        "killed": true,
+        "line": 1460,
+        "operator": "negate-condition",
+        "original": "required and not given",
+        "path": "src/click/core.py",
+        "replacement": "not (required and (not given))"
+      },
+      {
+        "description": "'One of the options {options} i' -> 'XXOne of the'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_eager_help_and_version_take_precedence",
+          "tests/test_taskforge_feature.py::test_multiple_groups_mixed_placement_order",
+          "tests/test_taskforge_feature.py::test_required_defaults_do_not_satisfy",
+          "tests/test_taskforge_feature.py::test_required_message_formatting",
+          "tests/test_taskforge_feature.py::test_required_none_given"
+        ],
+        "id": "45801da945",
+        "killed": true,
+        "line": 1462,
+        "operator": "constant-change",
+        "original": "\"One of the options {options} is required.\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXOne of the options {options} is required.'"
+      },
+      {
+        "description": "', ' -> 'XX, '",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_eager_help_and_version_take_precedence",
+          "tests/test_taskforge_feature.py::test_multiple_groups_mixed_placement_order",
+          "tests/test_taskforge_feature.py::test_required_defaults_do_not_satisfy",
+          "tests/test_taskforge_feature.py::test_required_message_formatting",
+          "tests/test_taskforge_feature.py::test_required_none_given"
+        ],
+        "id": "ebde644060",
+        "killed": true,
+        "line": 1463,
+        "operator": "constant-change",
+        "original": "\", \"",
+        "path": "src/click/core.py",
+        "replacement": "'XX, '"
+      },
+      {
+        "description": "0 -> 1",
+        "failing_tests": [],
+        "id": "10bdaf3704",
+        "killed": false,
+        "line": 257,
+        "operator": "constant-change",
+        "original": "0",
+        "path": "src/click/decorators.py",
+        "replacement": "1"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand"
+        ],
+        "id": "762c7c88d4",
+        "killed": true,
+        "line": 257,
+        "operator": "delete-statement",
+        "original": "_get_mutually_exclusive(cmd)[:0] = exclusive_groups",
+        "path": "src/click/decorators.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'_mutually_exclusive' -> 'XX_mutually_'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_multiple_groups_mixed_placement_order"
+        ],
+        "id": "c0457c7e4f",
+        "killed": true,
+        "line": 391,
+        "operator": "constant-change",
+        "original": "\"_mutually_exclusive\"",
+        "path": "src/click/decorators.py",
+        "replacement": "'XX_mutually_exclusive'"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_multiple_groups_mixed_placement_order"
+        ],
+        "id": "9b33f195e3",
+        "killed": true,
+        "line": 394,
+        "operator": "negate-condition",
+        "original": "groups is None",
+        "path": "src/click/decorators.py",
+        "replacement": "not (groups is None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [],
+        "id": "031cd115d8",
+        "killed": false,
+        "line": 395,
+        "operator": "delete-statement",
+        "original": "groups = cmd._mutually_exclusive = []",
+        "path": "src/click/decorators.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "False -> True",
+        "failing_tests": [],
+        "id": "3ddb1a1349",
+        "killed": false,
+        "line": 401,
+        "operator": "constant-change",
+        "original": "False",
+        "path": "src/click/decorators.py",
+        "replacement": "True"
+      },
+      {
+        "description": "Lt -> LtE",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_ctx_invoke_and_forward_do_not_check"
+        ],
+        "id": "c50df319f1",
+        "killed": true,
+        "line": 442,
+        "operator": "boundary-shift",
+        "original": "len(param_names) < 2",
+        "path": "src/click/decorators.py",
+        "replacement": "len(param_names) <= 2"
+      },
+      {
+        "description": "2 -> 3",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_ctx_invoke_and_forward_do_not_check"
+        ],
+        "id": "4201f152ae",
+        "killed": true,
+        "line": 442,
+        "operator": "constant-change",
+        "original": "2",
+        "path": "src/click/decorators.py",
+        "replacement": "3"
+      },
+      {
+        "description": "'mutually_exclusive() requires ' -> 'XXmutually_e'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_too_few_names"
+        ],
+        "id": "891d4268d9",
+        "killed": true,
+        "line": 443,
+        "operator": "constant-change",
+        "original": "\"mutually_exclusive() requires at least two parameter names.\"",
+        "path": "src/click/decorators.py",
+        "replacement": "'XXmutually_exclusive() requires at least two parameter names.'"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_too_few_names"
+        ],
+        "id": "a7dbc23e8c",
+        "killed": true,
+        "line": 443,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\"mutually_exclusive() requires at least two parameter names.\")",
+        "path": "src/click/decorators.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "In -> NotIn",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_ctx_invoke_and_forward_do_not_check"
+        ],
+        "id": "7423960f7f",
+        "killed": true,
+        "line": 448,
+        "operator": "compare-flip",
+        "original": "name in seen",
+        "path": "src/click/decorators.py",
+        "replacement": "name not in seen"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_ctx_invoke_and_forward_do_not_check"
+        ],
+        "id": "a08cbdb7d0",
+        "killed": true,
+        "line": 448,
+        "operator": "negate-condition",
+        "original": "name in seen",
+        "path": "src/click/decorators.py",
+        "replacement": "not (name in seen)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_duplicate_names"
+        ],
+        "id": "1248cdab16",
+        "killed": true,
+        "line": 453,
+        "operator": "delete-statement",
+        "original": "seen.add(name)",
+        "path": "src/click/decorators.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_decorator_above_command"
+        ],
+        "id": "4666f704e8",
+        "killed": true,
+        "line": 458,
+        "operator": "negate-condition",
+        "original": "isinstance(f, Command)",
+        "path": "src/click/decorators.py",
+        "replacement": "not (isinstance(f, Command))"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decorator_above_command",
+          "tests/test_taskforge_feature.py::test_decorator_above_group_and_on_subcommand",
+          "tests/test_taskforge_feature.py::test_decorator_between_options_and_options_above_command",
+          "tests/test_taskforge_feature.py::test_deepcopy_and_pickle_keep_constraint",
+          "tests/test_taskforge_feature.py::test_multiple_groups_mixed_placement_order",
+          "tests/test_taskforge_feature.py::test_required_defaults_do_not_satisfy",
+          "tests/test_taskforge_feature.py::test_returns_same_kind",
+          "tests/test_taskforge_feature.py::test_shell_completion_unaffected"
+        ],
+        "id": "fbf237c0e4",
+        "killed": true,
+        "line": 459,
+        "operator": "delete-statement",
+        "original": "_get_mutually_exclusive(f).append(group)",
+        "path": "src/click/decorators.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_ctx_invoke_and_forward_do_not_check"
+        ],
+        "id": "0307727917",
+        "killed": true,
+        "line": 461,
+        "operator": "negate-condition",
+        "original": "not hasattr(f, \"__click_mutually_exclusive__\")",
+        "path": "src/click/decorators.py",
+        "replacement": "not (not hasattr(f, '__click_mutually_exclusive__'))"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_ctx_invoke_and_forward_do_not_check"
+        ],
+        "id": "8d91d57c11",
+        "killed": true,
+        "line": 462,
+        "operator": "delete-statement",
+        "original": "f.__click_mutually_exclusive__ = []",
+        "path": "src/click/decorators.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_name_is_not_an_option",
+          "tests/test_taskforge_feature.py::test_auto_envvar_prefix_counts",
+          "tests/test_taskforge_feature.py::test_command_without_params_raises_at_parse_time",
+          "tests/test_taskforge_feature.py::test_conflict_exact_output_and_exit_code",
+          "tests/test_taskforge_feature.py::test_conflict_in_non_standalone_mode",
+          "tests/test_taskforge_feature.py::test_conflict_order_of_command_line_does_not_matter",
+          "tests/test_taskforge_feature.py::test_conflict_raises_plain_usage_error_with_context",
+          "tests/test_taskforge_feature.py::test_constraint_before_extra_arguments_check",
+          "tests/test_taskforge_feature.py::test_conversion_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_ctx_invoke_and_forward_do_not_check"
+        ],
+        "id": "4743642316",
+        "killed": true,
+        "line": 466,
+        "operator": "return-none",
+        "original": "return f",
+        "path": "src/click/decorators.py",
+        "replacement": "return None"
+      }
+    ],
+    "score": 0.9,
+    "threshold": 0.8,
+    "total": 40
+  },
+  "detail": "mutation score 0.90 (36/40 killed, 64 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/core.py:1082 delete-statement: `self._mutually_exclusive: list[tuple[tuple[str, ...], bool]] = []` -> `pass` still passes every test\n- src/click/decorators.py:257 constant-change: `0` -> `1` still passes every test\n- src/click/decorators.py:395 delete-statement: `groups = cmd._mutually_exclusive = []` -> `pass` still passes every test\n- src/click/decorators.py:401 constant-change: `False` -> `True` still passes every test",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

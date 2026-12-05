@@ -1,0 +1,856 @@
+{
+  "after_filter": 14,
+  "cards": {
+    "auto-envvar-arguments": {
+      "assertion_kinds": [
+        "return_value",
+        "parameter_interaction",
+        "side_effect"
+      ],
+      "change_kind": "opt-in-behaviour",
+      "expected_source_lines": 40,
+      "family": "defaults-value-sources",
+      "files_likely_touched": [
+        "src/click/core.py"
+      ],
+      "id": "auto-envvar-arguments",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "auto_envvar_arguments"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "setting",
+          "name": "auto_envvar_arguments",
+          "signature": "Context(..., auto_envvar_arguments: bool | None = None)  # inherited from parent, usable via context_settings"
+        }
+      ],
+      "title": "auto_envvar_prefix also covers arguments",
+      "user_story": "As a CLI author using auto_envvar_prefix, I want positional arguments such as SRC to be fillable from MYTOOL_SRC too, so containerized deployments can configure everything through the environment.",
+      "why_maintainers_accept": "Today auto envvars are applied only to options, which surprises users. When the setting is on and an argument has no explicit envvar, Argument.resolve_envvar_value builds the name {PREFIX}_{NAME}. The variable is split with the type's split_envvar_value for nargs != 1. ctx.get_parameter_source reports ENVIRONMENT for values filled this way. The behaviour is off by default."
+    },
+    "bytesize-type": {
+      "assertion_kinds": [
+        "return_value",
+        "exception",
+        "output_text"
+      ],
+      "change_kind": "new-class",
+      "expected_source_lines": 80,
+      "family": "parameter-types",
+      "files_likely_touched": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "id": "bytesize-type",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "ByteSize"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "class",
+          "name": "ByteSize",
+          "signature": "class ByteSize(ParamType[int]): def __init__(self, min: int | None = None, max: int | None = None) -> None"
+        }
+      ],
+      "title": "ByteSize parameter type",
+      "user_story": "As a CLI author, I want an option like --max-size 1.5MiB or --cache 200K to be converted into an integer number of bytes, so I don't reimplement unit parsing in every tool.",
+      "why_maintainers_accept": "It is a small, self-contained ParamType following the conventions of IntRange and DateTime, with no parser changes. Units are case-insensitive. B, K/KB, M/MB, G/GB and T/TB are decimal; KiB, MiB, GiB and TiB are binary. Decimal numbers are accepted and the result is rounded down to an int. Invalid input fails with \"'abc' is not a valid byte size.\" and out-of-range values fail with a range message. to_info_dict reports min and max."
+    },
+    "close-callback-receives-exception": {
+      "assertion_kinds": [
+        "side_effect",
+        "parameter_interaction"
+      ],
+      "change_kind": "new-parameter",
+      "expected_source_lines": 50,
+      "family": "context-lifecycle",
+      "files_likely_touched": [
+        "src/click/core.py"
+      ],
+      "id": "close-callback-receives-exception",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "receive_exception"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "parameter",
+          "name": "receive_exception",
+          "signature": "Context.call_on_close(self, f: t.Callable[..., t.Any], receive_exception: bool = False) -> t.Callable[..., t.Any]"
+        }
+      ],
+      "title": "call_on_close callbacks can receive the exception",
+      "user_story": "As a CLI author managing a database transaction on the context, I want my close callback to know whether the command failed, so I can roll back instead of commit.",
+      "why_maintainers_accept": "This fills a real gap in resource handling: with_resource context managers already see exceptions, but plain callbacks cannot. Context.__exit__ and scope() forward the active exception to the exit stack, and an explicit close() passes None. Callbacks registered without the flag keep their exact current behaviour."
+    },
+    "command-alias-names": {
+      "assertion_kinds": [
+        "return_value",
+        "output_text",
+        "exception"
+      ],
+      "change_kind": "new-parameter",
+      "expected_source_lines": 80,
+      "family": "groups-dispatch",
+      "files_likely_touched": [
+        "src/click/core.py"
+      ],
+      "id": "command-alias-names",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "alias_names"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "parameter",
+          "name": "alias_names",
+          "signature": "Command(..., alias_names: cabc.Sequence[str] | None = None)"
+        },
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "attribute",
+          "name": "alias_names",
+          "signature": "Command.alias_names: list[str]"
+        }
+      ],
+      "title": "Built-in command aliases",
+      "user_story": "As a CLI author, I want `tool rm` to run the `remove` command and to show the alias in the group's help, without subclassing Group.",
+      "why_maintainers_accept": "This replaces the AliasedGroup recipe with a declarative option on Command, and the change stays contained in Group. Group.get_command resolves an alias to its command, and ctx.info_name keeps the name the user typed. list_commands returns only canonical names. format_commands renders the name column as 'remove (rm)'. Registering an alias that clashes with another command's name raises ValueError."
+    },
+    "group-prefix-matching": {
+      "assertion_kinds": [
+        "return_value",
+        "exception",
+        "output_text"
+      ],
+      "change_kind": "opt-in-behaviour",
+      "expected_source_lines": 45,
+      "family": "groups-dispatch",
+      "files_likely_touched": [
+        "src/click/core.py"
+      ],
+      "id": "group-prefix-matching",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "allow_command_prefix"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "parameter",
+          "name": "allow_command_prefix",
+          "signature": "Group(..., allow_command_prefix: bool = False, **kwargs)"
+        }
+      ],
+      "title": "Unique-prefix subcommand matching",
+      "user_story": "As a user of a tool with long subcommand names, I want `tool stat` to run `status` when the prefix is unambiguous, like git or hg do.",
+      "why_maintainers_accept": "The docs already carry a recipe for this, which shows demand. An opt-in flag on Group makes it robust, and resolve_command is the single place to change. An exact match always wins. An ambiguous prefix raises UsageError \"Ambiguous command 'st': could be 'start', 'status'.\" A prefix with no match falls through to the existing NoSuchCommand error."
+    },
+    "mutually-exclusive-decorator": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "parameter_interaction"
+      ],
+      "change_kind": "new-helper",
+      "expected_source_lines": 90,
+      "family": "option-argument-semantics",
+      "files_likely_touched": [
+        "src/click/decorators.py",
+        "src/click/core.py",
+        "src/click/__init__.py"
+      ],
+      "id": "mutually-exclusive-decorator",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "mutually_exclusive"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "function",
+          "name": "mutually_exclusive",
+          "signature": "def mutually_exclusive(*param_names: str, required: bool = False) -> t.Callable[[FC], FC]"
+        }
+      ],
+      "title": "mutually_exclusive decorator for options",
+      "user_story": "As a CLI author, I want to mark --json and --yaml as mutually exclusive with one decorator, so Click rejects invocations that pass both without me writing a check in every callback.",
+      "why_maintainers_accept": "This avoids users pulling in third-party packages for a common rule. The decorator records the constraint on the function or command, and Command.parse_args enforces it after values are processed. Only values not coming from defaults count. Passing both raises UsageError \"Options '--json' and '--yaml' are mutually exclusive.\" With required=True and neither given, it raises \"One of the options '--json', '--yaml' is required.\""
+    },
+    "nushell-completion": {
+      "assertion_kinds": [
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-class",
+      "expected_source_lines": 70,
+      "family": "shell-completion",
+      "files_likely_touched": [
+        "src/click/shell_completion.py"
+      ],
+      "id": "nushell-completion",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "NushellComplete"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click.shell_completion",
+          "is_new": true,
+          "kind": "class",
+          "name": "NushellComplete",
+          "signature": "class NushellComplete(ShellComplete): name = 'nu'"
+        }
+      ],
+      "title": "Nushell completion support",
+      "user_story": "As a Nushell user, I want `_FOO_COMPLETE=nu_source foo` to generate an external completer so Click programs complete in my shell.",
+      "why_maintainers_accept": "It follows the PowerShell addition in 8.5.0 using the existing ShellComplete extension point. The class has a source template, a get_completion_args that reads COMP_WORDS and COMP_CWORD, and a format_completion. format_completion returns 'value' or 'value<TAB>help', and is deterministic and testable offline. The class is registered under 'nu' via add_completion_class."
+    },
+    "option-help-section": {
+      "assertion_kinds": [
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-parameter",
+      "expected_source_lines": 70,
+      "family": "help-usage",
+      "files_likely_touched": [
+        "src/click/core.py"
+      ],
+      "id": "option-help-section",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "help_section"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "parameter",
+          "name": "help_section",
+          "signature": "Option(..., help_section: str | None = None, **attrs)"
+        },
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "attribute",
+          "name": "help_section",
+          "signature": "Option.help_section: str | None"
+        }
+      ],
+      "title": "Group options under custom help headings",
+      "user_story": "As the author of a command with twenty options, I want to show --host and --port under a 'Network' heading and --verbose under 'Output', so the help page is scannable.",
+      "why_maintainers_accept": "Option groups in help are among the most requested formatting features. This version adds no new class, only a string attribute consumed by Command.format_options. Options without a section stay under 'Options'. Each named section follows as its own heading, in order of first appearance. The section is included in to_info_dict."
+    },
+    "option-requires-options": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "parameter_interaction"
+      ],
+      "change_kind": "new-parameter",
+      "expected_source_lines": 60,
+      "family": "option-argument-semantics",
+      "files_likely_touched": [
+        "src/click/core.py"
+      ],
+      "id": "option-requires-options",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "requires_options"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "parameter",
+          "name": "requires_options",
+          "signature": "Option(..., requires_options: cabc.Sequence[str] | None = None, **attrs)"
+        }
+      ],
+      "title": "Option dependencies via requires_options",
+      "user_story": "As a CLI author, I want to declare that an option such as --port only makes sense together with --host, so users get a clear usage error instead of my callback silently ignoring --port.",
+      "why_maintainers_accept": "Dependent options are a long-standing request. Scoping it to a single opt-in Option argument keeps the parser untouched, and the check reuses ParameterSource. A value from the command line or an envvar triggers the check; a default does not. The error is a BadOptionUsage that names the option by its spec: \"Option '--port' requires option '--host'.\""
+    },
+    "path-allowed-suffixes": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-parameter",
+      "expected_source_lines": 45,
+      "family": "parameter-types",
+      "files_likely_touched": [
+        "src/click/types.py"
+      ],
+      "id": "path-allowed-suffixes",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "allowed_suffixes"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "parameter",
+          "name": "allowed_suffixes",
+          "signature": "Path(..., allowed_suffixes: cabc.Sequence[str] | None = None)"
+        }
+      ],
+      "title": "Restrict Path values to allowed file suffixes",
+      "user_story": "As a CLI author accepting an input data file, I want Path to reject files that don't end in .csv or .tsv, so users get an immediate, consistent error rather than a parse failure later.",
+      "why_maintainers_accept": "This extends the existing Path checks (exists, file_okay, executable) with one more opt-in check, which is a natural fit. Matching uses endswith, so multi-part suffixes like .tar.gz work. '-' is exempt when allow_dash is set. A failure reads \"File 'data.txt' does not have an allowed suffix: .csv, .tsv.\" The suffixes are also reported in to_info_dict."
+    },
+    "prompt-attempt-limit": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "parameter_interaction"
+      ],
+      "change_kind": "new-parameter",
+      "expected_source_lines": 35,
+      "family": "terminal-ui",
+      "files_likely_touched": [
+        "src/click/termui.py"
+      ],
+      "id": "prompt-attempt-limit",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "attempt_limit"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "parameter",
+          "name": "attempt_limit",
+          "signature": "prompt(text: str, ..., attempt_limit: int | None = None) -> V"
+        }
+      ],
+      "title": "Limit retries in prompt()",
+      "user_story": "As a CLI author, I want a prompt to give up after three invalid answers instead of looping forever, so scripted or confused users don't get stuck.",
+      "why_maintainers_accept": "This is a small opt-in addition to the existing retry loop. Conversion failures and confirmation mismatches both count as attempts. Once the limit is reached the usual error is echoed and Abort is raised, so standalone mode prints 'Aborted!' and exits with code 1. A non-positive limit raises ValueError. None keeps today's unlimited loop."
+    },
+    "prompt-menu-helper": {
+      "assertion_kinds": [
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-helper",
+      "expected_source_lines": 50,
+      "family": "terminal-ui",
+      "files_likely_touched": [
+        "src/click/termui.py",
+        "src/click/__init__.py"
+      ],
+      "id": "prompt-menu-helper",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "prompt_menu"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "function",
+          "name": "prompt_menu",
+          "signature": "def prompt_menu(text: str, items: cabc.Sequence[V], default: int | None = None, err: bool = False) -> V"
+        }
+      ],
+      "title": "Numbered menu selection prompt",
+      "user_story": "As a CLI author, I want to show a numbered list of environments and let the user pick one by number, getting back the chosen item.",
+      "why_maintainers_accept": "It builds on prompt() with an IntRange type and adds no new terminal machinery. It echoes lines like '1) staging' and '2) production', then prompts 'Select environment [1]: '. It returns items[n-1]. Invalid input reuses IntRange's message, e.g. 'Error: 3 is not in the range 1<=x<=2.', and asks again. An empty items list raises ValueError."
+    },
+    "report-all-missing": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "parameter_interaction"
+      ],
+      "change_kind": "opt-in-behaviour",
+      "expected_source_lines": 70,
+      "family": "validation-errors",
+      "files_likely_touched": [
+        "src/click/core.py"
+      ],
+      "id": "report-all-missing",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "report_all_missing"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click",
+          "is_new": true,
+          "kind": "setting",
+          "name": "report_all_missing",
+          "signature": "Context(..., report_all_missing: bool | None = None)  # inherited from parent, usable via context_settings"
+        }
+      ],
+      "title": "Report all missing required parameters at once",
+      "user_story": "As a user of a command with several required options, I want to see every missing option in one error instead of fixing them one run at a time.",
+      "why_maintainers_accept": "The setting is opt-in and the default behaviour is unchanged. Command.parse_args collects the MissingParameter errors raised while processing parameters. A single missing parameter keeps today's message. Several are raised as one UsageError listing their specs in processing order: \"Missing parameters: '--name', '--token', 'SRC'.\" The exit code stays 2."
+    },
+    "result-prompts-shown": {
+      "assertion_kinds": [
+        "return_value",
+        "side_effect"
+      ],
+      "change_kind": "component-interaction",
+      "expected_source_lines": 45,
+      "family": "testing-utilities",
+      "files_likely_touched": [
+        "src/click/testing.py"
+      ],
+      "id": "result-prompts-shown",
+      "is_bug_fix": false,
+      "needs_network_or_credentials": false,
+      "needs_new_dependency": false,
+      "new_public_names": [
+        "prompts_shown"
+      ],
+      "public_api": [
+        {
+          "importable_from": "click.testing",
+          "is_new": true,
+          "kind": "attribute",
+          "name": "prompts_shown",
+          "signature": "Result.prompts_shown: list[str]"
+        }
+      ],
+      "title": "CliRunner records the prompts shown to the user",
+      "user_story": "As a test author, I want to assert exactly which prompts my command asked, in order, without parsing them out of mixed output.",
+      "why_maintainers_accept": "CliRunner.isolation already replaces the visible and hidden prompt functions and getchar. Recording each prompt string there links termui prompts to test result inspection with very little code. Each entry is the full prompt text without ANSI styles, for example 'Name [bob]: '. Confirmation prompts and hidden prompts are included. Result gets a new keyword-only constructor argument that defaults to an empty list."
+    }
+  },
+  "dropped": [
+    {
+      "id": "choice-did-you-mean",
+      "reasons": [
+        "adds no new public name (nothing to observe)"
+      ],
+      "stage": "filter",
+      "title": "Choice suggests the closest valid value"
+    },
+    {
+      "id": "bool-value-completion",
+      "reasons": [
+        "adds no new public name (nothing to observe)"
+      ],
+      "stage": "filter",
+      "title": "Shell completion for boolean option values"
+    }
+  ],
+  "duplicate_judgements": [
+    {
+      "a": "auto-envvar-arguments",
+      "b": "mutually-exclusive-decorator",
+      "is_duplicate": false,
+      "reasoning": "Task A extends auto_envvar_prefix so positional arguments can be populated from environment variables via a new Context setting. Task B adds a decorator that makes options mutually exclusive and rejects invocations passing more than one. They share only the Click codebase. The behaviours, APIs, and code areas (environment variable resolution vs. parameter validation) are unrelated, so B is not a rewording or trivial variation of A."
+    },
+    {
+      "a": "auto-envvar-arguments",
+      "b": "nushell-completion",
+      "is_duplicate": false,
+      "reasoning": "Task A changes how Context resolves environment variables for positional arguments via auto_envvar_prefix. Task B adds a Nushell shell completion class. They touch different parts of Click (context/parameter env var resolution vs. shell completion) and introduce unrelated behaviors, so B is not a rewording or trivial variation of A."
+    },
+    {
+      "a": "auto-envvar-arguments",
+      "b": "prompt-attempt-limit",
+      "is_duplicate": false,
+      "reasoning": "Task A adds environment variable resolution for positional arguments via auto_envvar_prefix on Context. Task B adds a retry limit to the prompt() function. They affect different code paths (parameter value resolution vs. interactive prompting) and introduce unrelated behaviours, so B is not a rewording or trivial variation of A."
+    },
+    {
+      "a": "auto-envvar-arguments",
+      "b": "result-prompts-shown",
+      "is_duplicate": false,
+      "reasoning": "Task A changes how Context resolves positional arguments from environment variables when auto_envvar_prefix is set. Task B adds a testing feature to CliRunner's Result that records the prompts shown during an invocation. They touch different parts of click (context/parameter resolution vs. click.testing), have different public APIs, and deliver unrelated behaviour. Not a rewording or trivial variation."
+    },
+    {
+      "a": "mutually-exclusive-decorator",
+      "b": "nushell-completion",
+      "is_duplicate": false,
+      "reasoning": "Task A adds a decorator for validating mutually exclusive CLI options, which is parameter validation behaviour. Task B adds shell completion support for Nushell, which is a different feature in a different module. They share no underlying behaviour change, so B is not a rewording or trivial variation of A."
+    },
+    {
+      "a": "mutually-exclusive-decorator",
+      "b": "prompt-attempt-limit",
+      "is_duplicate": false,
+      "reasoning": "Task A adds a decorator that enforces mutual exclusivity among command parameters, rejecting invocations that pass conflicting options. Task B adds a retry limit to prompt() so it stops after repeated invalid input. They touch different parts of click (parameter validation in commands vs. interactive prompting) and implement unrelated behaviours. Neither is a rewording or trivial variation of the other."
+    },
+    {
+      "a": "mutually-exclusive-decorator",
+      "b": "result-prompts-shown",
+      "is_duplicate": false,
+      "reasoning": "Task A adds a decorator for validating mutually exclusive CLI options, changing parameter parsing/validation behavior for command authors. Task B adds a testing feature to CliRunner's Result that records prompts shown during a run. They touch different modules (core/decorators vs. testing), serve different users, and implement unrelated behavior. Not a rewording or trivial variation."
+    },
+    {
+      "a": "nushell-completion",
+      "b": "prompt-attempt-limit",
+      "is_duplicate": false,
+      "reasoning": "Task A adds Nushell shell completion support via a new ShellComplete subclass in click.shell_completion. Task B adds a retry limit to the prompt() function for invalid input. They affect different modules, behaviours, and APIs, with no shared underlying change. Not duplicates."
+    },
+    {
+      "a": "nushell-completion",
+      "b": "result-prompts-shown",
+      "is_duplicate": false,
+      "reasoning": "Task A adds Nushell shell completion support in click.shell_completion, a new ShellComplete subclass. Task B adds a Result.prompts_shown attribute to click.testing so tests can inspect prompts. They involve different modules, different user stories, and entirely different behaviours, so B is not a rewording or trivial variation of A."
+    },
+    {
+      "a": "prompt-attempt-limit",
+      "b": "result-prompts-shown",
+      "is_duplicate": false,
+      "reasoning": "Task A changes runtime behavior of prompt() by adding an attempt limit that aborts after repeated invalid input. Task B adds a testing feature in CliRunner's Result to record the prompts shown. They touch related prompting code but implement different behaviors, with different APIs, audiences, and purposes. B is not a rewording or trivial variation of A."
+    }
+  ],
+  "fingerprints": {
+    "auto-envvar-arguments": {
+      "assertion_kinds": [
+        "parameter_interaction",
+        "return_value",
+        "side_effect"
+      ],
+      "change_kind": "opt-in-behaviour",
+      "family": "defaults-value-sources",
+      "files": [
+        "src/click/core.py"
+      ],
+      "public_names": [
+        "auto_envvar_arguments"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_termui.py"
+      ]
+    },
+    "bytesize-type": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-class",
+      "family": "parameter-types",
+      "files": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "public_names": [
+        "ByteSize"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_deprecations.py",
+        "tests/test_imports.py",
+        "tests/test_options.py",
+        "tests/test_termui.py",
+        "tests/test_types/test_Path.py"
+      ]
+    },
+    "close-callback-receives-exception": {
+      "assertion_kinds": [
+        "parameter_interaction",
+        "side_effect"
+      ],
+      "change_kind": "new-parameter",
+      "family": "context-lifecycle",
+      "files": [
+        "src/click/core.py"
+      ],
+      "public_names": [
+        "receive_exception"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_termui.py"
+      ]
+    },
+    "command-alias-names": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-parameter",
+      "family": "groups-dispatch",
+      "files": [
+        "src/click/core.py"
+      ],
+      "public_names": [
+        "alias_names"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_termui.py"
+      ]
+    },
+    "group-prefix-matching": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "opt-in-behaviour",
+      "family": "groups-dispatch",
+      "files": [
+        "src/click/core.py"
+      ],
+      "public_names": [
+        "allow_command_prefix"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_termui.py"
+      ]
+    },
+    "mutually-exclusive-decorator": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "parameter_interaction"
+      ],
+      "change_kind": "new-helper",
+      "family": "option-argument-semantics",
+      "files": [
+        "src/click/__init__.py",
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "public_names": [
+        "mutually_exclusive"
+      ],
+      "test_modules": [
+        "tests/test_arguments.py",
+        "tests/test_basic.py",
+        "tests/test_deprecations.py",
+        "tests/test_imports.py",
+        "tests/test_options.py",
+        "tests/test_termui.py",
+        "tests/test_types/test_Path.py"
+      ]
+    },
+    "nushell-completion": {
+      "assertion_kinds": [
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-class",
+      "family": "shell-completion",
+      "files": [
+        "src/click/shell_completion.py"
+      ],
+      "public_names": [
+        "NushellComplete"
+      ],
+      "test_modules": [
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py"
+      ]
+    },
+    "option-help-section": {
+      "assertion_kinds": [
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-parameter",
+      "family": "help-usage",
+      "files": [
+        "src/click/core.py"
+      ],
+      "public_names": [
+        "help_section"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_termui.py"
+      ]
+    },
+    "option-requires-options": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "parameter_interaction"
+      ],
+      "change_kind": "new-parameter",
+      "family": "option-argument-semantics",
+      "files": [
+        "src/click/core.py"
+      ],
+      "public_names": [
+        "requires_options"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_termui.py"
+      ]
+    },
+    "path-allowed-suffixes": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-parameter",
+      "family": "parameter-types",
+      "files": [
+        "src/click/types.py"
+      ],
+      "public_names": [
+        "allowed_suffixes"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_termui.py"
+      ]
+    },
+    "prompt-attempt-limit": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "parameter_interaction"
+      ],
+      "change_kind": "new-parameter",
+      "family": "terminal-ui",
+      "files": [
+        "src/click/termui.py"
+      ],
+      "public_names": [
+        "attempt_limit"
+      ],
+      "test_modules": [
+        "tests/test_termui.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_style.py"
+      ]
+    },
+    "prompt-menu-helper": {
+      "assertion_kinds": [
+        "output_text",
+        "return_value"
+      ],
+      "change_kind": "new-helper",
+      "family": "terminal-ui",
+      "files": [
+        "src/click/__init__.py",
+        "src/click/termui.py"
+      ],
+      "public_names": [
+        "prompt_menu"
+      ],
+      "test_modules": [
+        "tests/test_deprecations.py",
+        "tests/test_imports.py",
+        "tests/test_termui.py",
+        "tests/test_types/test_Path.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_style.py"
+      ]
+    },
+    "report-all-missing": {
+      "assertion_kinds": [
+        "exception",
+        "output_text",
+        "parameter_interaction"
+      ],
+      "change_kind": "opt-in-behaviour",
+      "family": "validation-errors",
+      "files": [
+        "src/click/core.py"
+      ],
+      "public_names": [
+        "report_all_missing"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_termui.py"
+      ]
+    },
+    "result-prompts-shown": {
+      "assertion_kinds": [
+        "return_value",
+        "side_effect"
+      ],
+      "change_kind": "component-interaction",
+      "family": "testing-utilities",
+      "files": [
+        "src/click/testing.py"
+      ],
+      "public_names": [
+        "prompts_shown"
+      ],
+      "test_modules": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_termui.py"
+      ]
+    }
+  },
+  "generated": 16,
+  "reserves": [
+    "prompt-menu-helper",
+    "bytesize-type",
+    "path-allowed-suffixes",
+    "close-callback-receives-exception",
+    "option-help-section",
+    "command-alias-names",
+    "group-prefix-matching",
+    "option-requires-options",
+    "report-all-missing"
+  ],
+  "selected": [
+    "auto-envvar-arguments",
+    "mutually-exclusive-decorator",
+    "nushell-completion",
+    "prompt-attempt-limit",
+    "result-prompts-shown"
+  ],
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+}

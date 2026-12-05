@@ -1,0 +1,2138 @@
+{
+  "accepted": [
+    {
+      "change_kind": "opt-in-behaviour",
+      "cost_usd": 2.84,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R1",
+          "score": 0.5758
+        },
+        {
+          "caught": true,
+          "requirement": "R3",
+          "score": 0.9091
+        },
+        {
+          "caught": true,
+          "requirement": "R5",
+          "score": 0.8788
+        }
+      ],
+      "family": "defaults-value-sources",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/33 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "53 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 33, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "33 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.95 (18/19 killed, 19 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/core.py:524 delete-statement: `auto_envvar_arguments = False` -> `pass` still passes every test",
+        "G9": "R1: score 0.5758, tagged failures 5; R3: score 0.9091, tagged failures 3; R5: score 0.8788, tagged failures 4"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": false,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "auto-envvar-arguments",
+      "link": "tasks/click-8.5.1/auto-envvar-arguments",
+      "mutation": 0.9474,
+      "mutation_counts": "18/19",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G10",
+        "round 2 failed nothing"
+      ],
+      "seconds": 842.3,
+      "state": "accepted",
+      "title": "auto_envvar_prefix also covers arguments",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    },
+    {
+      "change_kind": "new-helper",
+      "cost_usd": 2.33,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.92
+        },
+        {
+          "caught": true,
+          "requirement": "R5",
+          "score": 0.9
+        },
+        {
+          "caught": true,
+          "requirement": "R6",
+          "score": 0.96
+        }
+      ],
+      "family": "option-argument-semantics",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/50 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "159 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 50, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 50, 'fail_to_pass_total': 50, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "50 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.90 (36/40 killed, 64 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/core.py:1082 delete-statement: `self._mutually_exclusive: list[tuple[tuple[str, ...], bool]] = []` -> `pass` still passes every test\n- src/click/decorators.py:257 constant-change: `0` -> `1` still passes every test\n- src/click/decorators.py:395 delete-statement: `groups = cmd._mutually_exclusive = []` -> `pass` still passes every test\n- src/click/decorators.py:401 constant-change: `False` -> `True` still passes every test",
+        "G9": "R4: score 0.92, tagged failures 4; R5: score 0.9, tagged failures 3; R6: score 0.96, tagged failures 2"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        }
+      ],
+      "id": "mutually-exclusive-decorator",
+      "link": "tasks/click-8.5.1/mutually-exclusive-decorator",
+      "mutation": 0.9,
+      "mutation_counts": "36/40",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed nothing"
+      ],
+      "seconds": 134.9,
+      "state": "accepted",
+      "title": "mutually_exclusive decorator for options",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    },
+    {
+      "change_kind": "new-class",
+      "cost_usd": 1.5,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R3",
+          "score": 0.9655
+        },
+        {
+          "caught": true,
+          "requirement": "R5",
+          "score": 0.8966
+        },
+        {
+          "caught": true,
+          "requirement": "R6",
+          "score": 0.8966
+        }
+      ],
+      "family": "shell-completion",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/29 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "84 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 29, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 29, 'fail_to_pass_total': 29, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "29 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.96 (24/25 killed, 25 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/shell_completion.py:277 constant-change: `\"\"\"\\\nlet %(complete_func)s_fallback = $env.config.completions?.external?.complet` -> `'XXlet %(complete_func)s_fallback = $env.config.completions?.external?.completer` still passes every test",
+        "G9": "R3: score 0.9655, tagged failures 1; R5: score 0.8966, tagged failures 3; R6: score 0.8966, tagged failures 2"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        }
+      ],
+      "id": "nushell-completion",
+      "link": "tasks/click-8.5.1/nushell-completion",
+      "mutation": 0.96,
+      "mutation_counts": "24/25",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed nothing"
+      ],
+      "seconds": 479.1,
+      "state": "accepted",
+      "title": "Nushell completion support",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    },
+    {
+      "change_kind": "new-parameter",
+      "cost_usd": 1.98,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R1",
+          "score": 0.6061
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.9394
+        },
+        {
+          "caught": true,
+          "requirement": "R7",
+          "score": 0.9394
+        }
+      ],
+      "family": "terminal-ui",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/33 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "27 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 33, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "33 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 1.00 (18/18 killed, 18 generated, threshold 0.8)",
+        "G9": "R1: score 0.6061, tagged failures 6; R4: score 0.9394, tagged failures 2; R7: score 0.9394, tagged failures 2"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": false,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "prompt-attempt-limit",
+      "link": "tasks/click-8.5.1/prompt-attempt-limit",
+      "mutation": 1.0,
+      "mutation_counts": "18/18",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G10",
+        "round 2 failed nothing"
+      ],
+      "seconds": 765.3,
+      "state": "accepted",
+      "title": "Limit retries in prompt()",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    },
+    {
+      "change_kind": "component-interaction",
+      "cost_usd": 1.96,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R3",
+          "score": 0.8788
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.9091
+        },
+        {
+          "caught": true,
+          "requirement": "R7",
+          "score": 0.9697
+        }
+      ],
+      "family": "testing-utilities",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/33 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "37 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 33, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "33 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.80 (12/15 killed, 15 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/testing.py:268 constant-change: `\"\"\"The prompt strings shown during the invocation, in the order shown.\n\n    Each` -> `'XXThe prompt strings shown during the invocation, in the order shown.\\n\\n    Ea` still passes every test\n- src/click/testing.py:268 delete-statement: `\"\"\"The prompt strings shown during the invocation, in the order shown.\n\n    Each` -> `pass` still passes every test\n- src/click/testing.py:623 delete-statement: `self._prompts_shown = old_prompts_shown` -> `pass` still passes every test",
+        "G9": "R3: score 0.8788, tagged failures 4; R4: score 0.9091, tagged failures 3; R7: score 0.9697, tagged failures 1"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": false,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "result-prompts-shown",
+      "link": "tasks/click-8.5.1/result-prompts-shown",
+      "mutation": 0.8,
+      "mutation_counts": "12/15",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G10",
+        "round 2 failed nothing"
+      ],
+      "seconds": 701.7,
+      "state": "accepted",
+      "title": "CliRunner records the prompts shown to the user",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    }
+  ],
+  "funnel": {
+    "accepted": 5,
+    "after_filter": 14,
+    "attempted": 5,
+    "drop_reasons": {
+      "adds no new public name (nothing to observe)": 2
+    },
+    "dropped": [
+      {
+        "id": "choice-did-you-mean",
+        "reasons": [
+          "adds no new public name (nothing to observe)"
+        ],
+        "stage": "filter",
+        "title": "Choice suggests the closest valid value"
+      },
+      {
+        "id": "bool-value-completion",
+        "reasons": [
+          "adds no new public name (nothing to observe)"
+        ],
+        "stage": "filter",
+        "title": "Shell completion for boolean option values"
+      }
+    ],
+    "generated": 16,
+    "per_gate": {
+      "G1": 5,
+      "G10": 5,
+      "G11": 5,
+      "G12": 5,
+      "G13": 5,
+      "G2": 5,
+      "G3": 5,
+      "G4": 5,
+      "G5": 5,
+      "G6": 5,
+      "G7": 5,
+      "G8": 5,
+      "G9": 5
+    },
+    "reached_gauntlet": 5,
+    "rejected": []
+  },
+  "gate_names": {
+    "G1": "Build",
+    "G10": "Traceability",
+    "G11": "Leak",
+    "G12": "Upstream absence",
+    "G13": "Scope",
+    "G2": "Baseline (nop)",
+    "G3": "Oracle",
+    "G4": "Repeatability",
+    "G5": "Fail for the right reason",
+    "G6": "Tamper",
+    "G7": "Network off",
+    "G8": "Mutation",
+    "G9": "Decoys"
+  },
+  "gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "G12",
+    "G13"
+  ],
+  "manifest": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "base_image": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "base_ref": "8.5.1",
+    "calls": 262,
+    "cost_usd": 11.031624,
+    "finished_at": "2026-12-05T11:38:49+00:00",
+    "harbor_version": "0.25.0",
+    "images": {
+      "taskforge-env/click:21c39c456db6999f": "sha256:684b6c5b86183b4103fb168bd320bdb1f98a9d5bdd51c12f56d123850d72d498"
+    },
+    "input_tokens": 5338313,
+    "live_cost_usd": 7.727557,
+    "models": {
+      "decoy_writer": {
+        "effort": "medium",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "duplicate_judge": {
+        "effort": "low",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "filter": {
+        "effort": "low",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "ideation": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "implementer": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "independent_solver": {
+        "effort": "medium",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "reviewer": {
+        "effort": "medium",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "spec_writer": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "test_writer": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      }
+    },
+    "output_tokens": 290034,
+    "profile": "click",
+    "profile_hash": "4671c191f13ff245f3d8ee2b140fad68f34ee32fab25e77ec4a075caa40b4fcd",
+    "repo": "https://github.com/pallets/click",
+    "run_id": "click-8.5.1-r3",
+    "seed": "none: candidate order and selection are deterministic; model outputs are recorded and replayed",
+    "started_at": "2026-12-05T10:50:03+00:00",
+    "taskforge_commit": "77be9e337f64af2ca0d41b22236f642f2a7f4ca7",
+    "taskforge_version": "0.1.0",
+    "upstream": {
+      "branch": "main",
+      "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    }
+  },
+  "rows": [
+    {
+      "change_kind": "opt-in-behaviour",
+      "cost_usd": 2.84,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R1",
+          "score": 0.5758
+        },
+        {
+          "caught": true,
+          "requirement": "R3",
+          "score": 0.9091
+        },
+        {
+          "caught": true,
+          "requirement": "R5",
+          "score": 0.8788
+        }
+      ],
+      "family": "defaults-value-sources",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/33 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "53 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 33, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "33 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.95 (18/19 killed, 19 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/core.py:524 delete-statement: `auto_envvar_arguments = False` -> `pass` still passes every test",
+        "G9": "R1: score 0.5758, tagged failures 5; R3: score 0.9091, tagged failures 3; R5: score 0.8788, tagged failures 4"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": false,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "auto-envvar-arguments",
+      "link": "tasks/click-8.5.1/auto-envvar-arguments",
+      "mutation": 0.9474,
+      "mutation_counts": "18/19",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G10",
+        "round 2 failed nothing"
+      ],
+      "seconds": 842.3,
+      "state": "accepted",
+      "title": "auto_envvar_prefix also covers arguments",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    },
+    {
+      "change_kind": "new-helper",
+      "cost_usd": 2.33,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.92
+        },
+        {
+          "caught": true,
+          "requirement": "R5",
+          "score": 0.9
+        },
+        {
+          "caught": true,
+          "requirement": "R6",
+          "score": 0.96
+        }
+      ],
+      "family": "option-argument-semantics",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/50 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "159 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 50, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 50, 'fail_to_pass_total': 50, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "50 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.90 (36/40 killed, 64 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/core.py:1082 delete-statement: `self._mutually_exclusive: list[tuple[tuple[str, ...], bool]] = []` -> `pass` still passes every test\n- src/click/decorators.py:257 constant-change: `0` -> `1` still passes every test\n- src/click/decorators.py:395 delete-statement: `groups = cmd._mutually_exclusive = []` -> `pass` still passes every test\n- src/click/decorators.py:401 constant-change: `False` -> `True` still passes every test",
+        "G9": "R4: score 0.92, tagged failures 4; R5: score 0.9, tagged failures 3; R6: score 0.96, tagged failures 2"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        }
+      ],
+      "id": "mutually-exclusive-decorator",
+      "link": "tasks/click-8.5.1/mutually-exclusive-decorator",
+      "mutation": 0.9,
+      "mutation_counts": "36/40",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed nothing"
+      ],
+      "seconds": 134.9,
+      "state": "accepted",
+      "title": "mutually_exclusive decorator for options",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    },
+    {
+      "change_kind": "new-class",
+      "cost_usd": 1.5,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R3",
+          "score": 0.9655
+        },
+        {
+          "caught": true,
+          "requirement": "R5",
+          "score": 0.8966
+        },
+        {
+          "caught": true,
+          "requirement": "R6",
+          "score": 0.8966
+        }
+      ],
+      "family": "shell-completion",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/29 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "84 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 29, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 29, 'fail_to_pass_total': 29, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "29 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.96 (24/25 killed, 25 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/shell_completion.py:277 constant-change: `\"\"\"\\\nlet %(complete_func)s_fallback = $env.config.completions?.external?.complet` -> `'XXlet %(complete_func)s_fallback = $env.config.completions?.external?.completer` still passes every test",
+        "G9": "R3: score 0.9655, tagged failures 1; R5: score 0.8966, tagged failures 3; R6: score 0.8966, tagged failures 2"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        }
+      ],
+      "id": "nushell-completion",
+      "link": "tasks/click-8.5.1/nushell-completion",
+      "mutation": 0.96,
+      "mutation_counts": "24/25",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed nothing"
+      ],
+      "seconds": 479.1,
+      "state": "accepted",
+      "title": "Nushell completion support",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    },
+    {
+      "change_kind": "new-parameter",
+      "cost_usd": 1.98,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R1",
+          "score": 0.6061
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.9394
+        },
+        {
+          "caught": true,
+          "requirement": "R7",
+          "score": 0.9394
+        }
+      ],
+      "family": "terminal-ui",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/33 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "27 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 33, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "33 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 1.00 (18/18 killed, 18 generated, threshold 0.8)",
+        "G9": "R1: score 0.6061, tagged failures 6; R4: score 0.9394, tagged failures 2; R7: score 0.9394, tagged failures 2"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": false,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "prompt-attempt-limit",
+      "link": "tasks/click-8.5.1/prompt-attempt-limit",
+      "mutation": 1.0,
+      "mutation_counts": "18/18",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G10",
+        "round 2 failed nothing"
+      ],
+      "seconds": 765.3,
+      "state": "accepted",
+      "title": "Limit retries in prompt()",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    },
+    {
+      "change_kind": "component-interaction",
+      "cost_usd": 1.96,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R3",
+          "score": 0.8788
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.9091
+        },
+        {
+          "caught": true,
+          "requirement": "R7",
+          "score": 0.9697
+        }
+      ],
+      "family": "testing-utilities",
+      "gate_details": {
+        "G1": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/33 feature tests pass on upstream main @ 08b803cf32ce",
+        "G13": "37 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 33, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "33 feature tests, all fail individually at base",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 0.80 (12/15 killed, 15 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/testing.py:268 constant-change: `\"\"\"The prompt strings shown during the invocation, in the order shown.\n\n    Each` -> `'XXThe prompt strings shown during the invocation, in the order shown.\\n\\n    Ea` still passes every test\n- src/click/testing.py:268 delete-statement: `\"\"\"The prompt strings shown during the invocation, in the order shown.\n\n    Each` -> `pass` still passes every test\n- src/click/testing.py:623 delete-statement: `self._prompts_shown = old_prompts_shown` -> `pass` still passes every test",
+        "G9": "R3: score 0.8788, tagged failures 4; R4: score 0.9091, tagged failures 3; R7: score 0.9697, tagged failures 1"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": false,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "result-prompts-shown",
+      "link": "tasks/click-8.5.1/result-prompts-shown",
+      "mutation": 0.8,
+      "mutation_counts": "12/15",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G10",
+        "round 2 failed nothing"
+      ],
+      "seconds": 701.7,
+      "state": "accepted",
+      "title": "CliRunner records the prompts shown to the user",
+      "upstream": "0 pass",
+      "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    }
+  ],
+  "total_cost": 10.61,
+  "variation": {
+    "grid": {
+      "defaults-value-sources": {
+        "opt-in-behaviour": [
+          "auto-envvar-arguments"
+        ]
+      },
+      "option-argument-semantics": {
+        "new-helper": [
+          "mutually-exclusive-decorator"
+        ]
+      },
+      "shell-completion": {
+        "new-class": [
+          "nushell-completion"
+        ]
+      },
+      "terminal-ui": {
+        "new-parameter": [
+          "prompt-attempt-limit"
+        ]
+      },
+      "testing-utilities": {
+        "component-interaction": [
+          "result-prompts-shown"
+        ]
+      }
+    },
+    "pairs": [
+      {
+        "a": "auto-envvar-arguments",
+        "b": "mutually-exclusive-decorator",
+        "duplicate_judge": false,
+        "files": 0.333,
+        "note": "defaults-value-sources vs option-argument-semantics; opt-in-behaviour vs new-helper; new names Context.__init__ auto_envvar_arguments, Context.auto_envvar_arguments vs mutually_exclusive; shared files: src/click/core.py",
+        "public_names": 0.0,
+        "requirements": 0.201,
+        "shared_names": [],
+        "test_modules": 0.429
+      },
+      {
+        "a": "auto-envvar-arguments",
+        "b": "nushell-completion",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "defaults-value-sources vs shell-completion; opt-in-behaviour vs new-class; new names Context.__init__ auto_envvar_arguments, Context.auto_envvar_arguments vs NushellComplete, NushellComplete.format_completion, NushellComplete.get_completion_args; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.108,
+        "shared_names": [],
+        "test_modules": 0.0
+      },
+      {
+        "a": "auto-envvar-arguments",
+        "b": "prompt-attempt-limit",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "defaults-value-sources vs terminal-ui; opt-in-behaviour vs new-parameter; new names Context.__init__ auto_envvar_arguments, Context.auto_envvar_arguments vs prompt; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.134,
+        "shared_names": [],
+        "test_modules": 0.2
+      },
+      {
+        "a": "auto-envvar-arguments",
+        "b": "result-prompts-shown",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "defaults-value-sources vs testing-utilities; opt-in-behaviour vs component-interaction; new names Context.__init__ auto_envvar_arguments, Context.auto_envvar_arguments vs Result.__init__, Result.prompts_shown; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.116,
+        "shared_names": [],
+        "test_modules": 1.0
+      },
+      {
+        "a": "mutually-exclusive-decorator",
+        "b": "nushell-completion",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "option-argument-semantics vs shell-completion; new-helper vs new-class; new names mutually_exclusive vs NushellComplete, NushellComplete.format_completion, NushellComplete.get_completion_args; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.082,
+        "shared_names": [],
+        "test_modules": 0.0
+      },
+      {
+        "a": "mutually-exclusive-decorator",
+        "b": "prompt-attempt-limit",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "option-argument-semantics vs terminal-ui; new-helper vs new-parameter; new names mutually_exclusive vs prompt; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.185,
+        "shared_names": [],
+        "test_modules": 0.111
+      },
+      {
+        "a": "mutually-exclusive-decorator",
+        "b": "result-prompts-shown",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "option-argument-semantics vs testing-utilities; new-helper vs component-interaction; new names mutually_exclusive vs Result.__init__, Result.prompts_shown; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.137,
+        "shared_names": [],
+        "test_modules": 0.429
+      },
+      {
+        "a": "nushell-completion",
+        "b": "prompt-attempt-limit",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "shell-completion vs terminal-ui; new-class vs new-parameter; new names NushellComplete, NushellComplete.format_completion, NushellComplete.get_completion_args vs prompt; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.075,
+        "shared_names": [],
+        "test_modules": 0.0
+      },
+      {
+        "a": "nushell-completion",
+        "b": "result-prompts-shown",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "shell-completion vs testing-utilities; new-class vs component-interaction; new names NushellComplete, NushellComplete.format_completion, NushellComplete.get_completion_args vs Result.__init__, Result.prompts_shown; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.102,
+        "shared_names": [],
+        "test_modules": 0.0
+      },
+      {
+        "a": "prompt-attempt-limit",
+        "b": "result-prompts-shown",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "terminal-ui vs testing-utilities; new-parameter vs component-interaction; new names prompt vs Result.__init__, Result.prompts_shown; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.196,
+        "shared_names": [],
+        "test_modules": 0.2
+      }
+    ],
+    "rules": {
+      "change_kinds_at_least_4": true,
+      "distinct_families": true,
+      "duplicate_judge_all_no": true,
+      "file_jaccard_at_most_0.5": true,
+      "no_shared_public_names": true
+    },
+    "tasks": [
+      {
+        "change_kind": "opt-in-behaviour",
+        "family": "defaults-value-sources",
+        "files": [
+          "src/click/core.py"
+        ],
+        "id": "auto-envvar-arguments",
+        "public_names": [
+          "Context.__init__ auto_envvar_arguments",
+          "Context.auto_envvar_arguments"
+        ],
+        "requirement_words": [
+          "abc",
+          "argument",
+          "arguments",
+          "auto_envvar_arguments",
+          "auto_envvar_prefix",
+          "automatic",
+          "back",
+          "child",
+          "click",
+          "clirunner",
+          "cmd",
+          "code",
+          "command",
+          "commandline",
+          "context",
+          "context_settings",
+          "copy",
+          "count",
+          "counts",
+          "created",
+          "ctx",
+          "declared",
+          "decorated",
+          "def",
+          "default",
+          "default_map",
+          "dir",
+          "dst",
+          "echoes",
+          "empty",
+          "enabled",
+          "env",
+          "environment",
+          "envvar",
+          "error",
+          "exactly",
+          "example",
+          "exit",
+          "exits",
+          "explicit",
+          "explicitly",
+          "falls",
+          "false",
+          "get_parameter_source",
+          "gives",
+          "group",
+          "has",
+          "help",
+          "ignore",
+          "inherits",
+          "int",
+          "integer",
+          "invalid",
+          "invoke",
+          "invoked",
+          "invoking",
+          "just",
+          "like",
+          "line",
+          "lookup",
+          "missing",
+          "mytool",
+          "mytool_count",
+          "mytool_dst",
+          "mytool_pair",
+          "mytool_src",
+          "mytool_src_dir",
+          "mytool_sync_src",
+          "name",
+          "nargs",
+          "nerror",
+          "none",
+          "ntry",
+          "off",
+          "omitted",
+          "options",
+          "output",
+          "outputs",
+          "overrides",
+          "pair",
+          "param",
+          "parent",
+          "parent_ctx",
+          "passing",
+          "precedence",
+          "prefix",
+          "python",
+          "r1",
+          "r5",
+          "reads",
+          "receives",
+          "reported",
+          "required",
+          "running",
+          "set",
+          "setting",
+          "source",
+          "split",
+          "split_envvar_value",
+          "src",
+          "string",
+          "sub",
+          "subcommand",
+          "sync",
+          "taken",
+          "takes",
+          "then",
+          "through",
+          "true",
+          "txt",
+          "type",
+          "under",
+          "unset",
+          "upper",
+          "usage",
+          "using",
+          "valid",
+          "value",
+          "variable",
+          "variables",
+          "whose"
+        ],
+        "test_modules": [
+          "tests/test_basic.py",
+          "tests/test_options.py",
+          "tests/test_termui.py"
+        ],
+        "title": "auto_envvar_prefix also covers arguments"
+      },
+      {
+        "change_kind": "new-helper",
+        "family": "option-argument-semantics",
+        "files": [
+          "src/click/__init__.py",
+          "src/click/core.py",
+          "src/click/decorators.py"
+        ],
+        "id": "mutually-exclusive-decorator",
+        "public_names": [
+          "mutually_exclusive"
+        ],
+        "requirement_words": [
+          "above",
+          "after",
+          "all",
+          "app_json",
+          "appear",
+          "appears",
+          "argument",
+          "arguments",
+          "badoptionusage",
+          "badparameter",
+          "because",
+          "been",
+          "before",
+          "below",
+          "boolean",
+          "bottom",
+          "but",
+          "call",
+          "callback",
+          "check",
+          "checked",
+          "cli",
+          "click",
+          "clirunner",
+          "command",
+          "commandline",
+          "completely",
+          "completion",
+          "constraint",
+          "context",
+          "conversion",
+          "count",
+          "counts",
+          "ctx",
+          "declarations",
+          "declared",
+          "decorator",
+          "decorators",
+          "def",
+          "default",
+          "default_map",
+          "defaults",
+          "do",
+          "does",
+          "duplicate",
+          "during",
+          "eager",
+          "echo",
+          "ends",
+          "env",
+          "environment",
+          "envvar",
+          "error",
+          "exactly",
+          "example",
+          "except",
+          "exception",
+          "exclusive",
+          "exit_code",
+          "explicitly",
+          "extra",
+          "fails",
+          "false",
+          "falsy",
+          "first",
+          "flag",
+          "flags",
+          "formatted",
+          "get_parameter_source",
+          "given",
+          "got",
+          "group",
+          "groups",
+          "grp",
+          "has",
+          "have",
+          "help",
+          "here",
+          "holds",
+          "immediately",
+          "including",
+          "invalid",
+          "invoke",
+          "is_flag",
+          "joined",
+          "json",
+          "last",
+          "least",
+          "listed",
+          "lists",
+          "match",
+          "matches",
+          "message",
+          "missing",
+          "more",
+          "mutually",
+          "mutually_exclusive",
+          "name",
+          "named",
+          "names",
+          "nerror",
+          "non",
+          "ntry",
+          "one",
+          "option",
+          "options",
+          "opts",
+          "order",
+          "output",
+          "outputs",
+          "own",
+          "parameter",
+          "parameters",
+          "parametersource",
+          "parses",
+          "passing",
+          "placed",
+          "precedence",
+          "primary",
+          "processed",
+          "prompt",
+          "quotes",
+          "r1",
+          "r4",
+          "raise",
+          "raises",
+          "refers",
+          "reported",
+          "required",
+          "requires",
+          "resilient_parsing",
+          "resolved",
+          "result",
+          "run",
+          "runs",
+          "secondary_opts",
+          "several",
+          "shell",
+          "shown",
+          "single",
+          "skipped",
+          "source",
+          "still",
+          "strings",
+          "sub",
+          "subclass",
+          "subcommand",
+          "succeeds",
+          "such",
+          "suffix",
+          "takes",
+          "their",
+          "then",
+          "there",
+          "they",
+          "three",
+          "toml",
+          "top",
+          "true",
+          "two",
+          "type",
+          "typeerror",
+          "under",
+          "unexpected",
+          "usage",
+          "usageerror",
+          "var",
+          "version",
+          "violated",
+          "where",
+          "whether",
+          "which",
+          "whose",
+          "without",
+          "works",
+          "written",
+          "xml",
+          "yaml"
+        ],
+        "test_modules": [
+          "tests/test_arguments.py",
+          "tests/test_basic.py",
+          "tests/test_deprecations.py",
+          "tests/test_imports.py",
+          "tests/test_options.py",
+          "tests/test_termui.py",
+          "tests/test_types/test_Path.py"
+        ],
+        "title": "mutually_exclusive decorator for options"
+      },
+      {
+        "change_kind": "new-class",
+        "family": "shell-completion",
+        "files": [
+          "src/click/shell_completion.py"
+        ],
+        "id": "nushell-completion",
+        "public_names": [
+          "NushellComplete",
+          "NushellComplete.format_completion",
+          "NushellComplete.get_completion_args"
+        ],
+        "requirement_words": [
+          "_cli_complete",
+          "_x_complete",
+          "bee",
+          "cli",
+          "click",
+          "clirunner",
+          "code",
+          "collapsed",
+          "command",
+          "commands",
+          "comp_cword",
+          "comp_words",
+          "completer",
+          "completionitem",
+          "completions",
+          "config",
+          "contains",
+          "dir",
+          "ends",
+          "env",
+          "environment",
+          "equals",
+          "every",
+          "exactly",
+          "exits",
+          "external",
+          "file",
+          "format_completion",
+          "get_completion_args",
+          "get_completion_class",
+          "group",
+          "help",
+          "import",
+          "invoke",
+          "issubclass",
+          "line1",
+          "line2",
+          "name",
+          "nc",
+          "nline2",
+          "none",
+          "nothing",
+          "nplain",
+          "nu",
+          "nu_complete",
+          "nu_source",
+          "nushell",
+          "nushellcomplete",
+          "ny",
+          "one",
+          "opt",
+          "option",
+          "output",
+          "params",
+          "path",
+          "plain",
+          "quote",
+          "replaced",
+          "returns",
+          "shell_completion",
+          "shellcomplete",
+          "space",
+          "src",
+          "stripped",
+          "sub",
+          "substrings",
+          "tbee",
+          "th",
+          "tline1",
+          "true",
+          "tx",
+          "type",
+          "unclosed",
+          "works"
+        ],
+        "test_modules": [
+          "tests/test_parser.py",
+          "tests/test_shell_completion.py"
+        ],
+        "title": "Nushell completion support"
+      },
+      {
+        "change_kind": "new-parameter",
+        "family": "terminal-ui",
+        "files": [
+          "src/click/termui.py"
+        ],
+        "id": "prompt-attempt-limit",
+        "public_names": [
+          "prompt"
+        ],
+        "requirement_words": [
+          "abort",
+          "aborted",
+          "add",
+          "after",
+          "allowed",
+          "answer",
+          "answers",
+          "appears",
+          "argument",
+          "attempt",
+          "attempt_limit",
+          "attempts",
+          "available",
+          "badparameter",
+          "before",
+          "behaviour",
+          "calling",
+          "calls",
+          "cli",
+          "click",
+          "clirunner",
+          "code",
+          "command",
+          "confirmation",
+          "confirmation_prompt",
+          "conversion",
+          "count",
+          "counted",
+          "counts",
+          "ctrl",
+          "default",
+          "directly",
+          "do",
+          "does",
+          "echoed",
+          "echoes",
+          "echoing",
+          "empty",
+          "entered",
+          "eof",
+          "error",
+          "exactly",
+          "example",
+          "exception",
+          "exceptions",
+          "existing",
+          "exit",
+          "exit_code",
+          "exits",
+          "failed",
+          "fails",
+          "failures",
+          "formatted",
+          "four",
+          "fourth",
+          "given",
+          "giving",
+          "goes",
+          "got",
+          "has",
+          "holds",
+          "including",
+          "input",
+          "inside",
+          "int",
+          "integer",
+          "invoke",
+          "isinstance",
+          "isolation",
+          "just",
+          "last",
+          "limit",
+          "lines",
+          "match",
+          "message",
+          "messages",
+          "mismatches",
+          "mode",
+          "n1",
+          "n2",
+          "n5",
+          "n7",
+          "naborted",
+          "nb",
+          "nc",
+          "ncode",
+          "nd",
+          "nerror",
+          "ngot",
+          "nn",
+          "nnumber",
+          "none",
+          "normally",
+          "nrepeat",
+          "number",
+          "omitted",
+          "one",
+          "out",
+          "output",
+          "outside",
+          "positive",
+          "prompt",
+          "raise",
+          "raised",
+          "raises",
+          "re",
+          "read",
+          "repr",
+          "result",
+          "returned",
+          "returns",
+          "run",
+          "runs",
+          "shared",
+          "show",
+          "shown",
+          "shows",
+          "standalone",
+          "stderr",
+          "stdin",
+          "still",
+          "str",
+          "systemexit",
+          "text",
+          "then",
+          "through",
+          "today",
+          "true",
+          "two",
+          "type",
+          "up",
+          "usageerror",
+          "used",
+          "valid",
+          "value",
+          "valueerror",
+          "values",
+          "where",
+          "whose",
+          "within",
+          "writes",
+          "written"
+        ],
+        "test_modules": [
+          "tests/test_termui.py",
+          "tests/test_utils/test_echo_via_pager.py",
+          "tests/test_utils/test_style.py"
+        ],
+        "title": "Limit retries in prompt()"
+      },
+      {
+        "change_kind": "component-interaction",
+        "family": "testing-utilities",
+        "files": [
+          "src/click/testing.py"
+        ],
+        "id": "result-prompts-shown",
+        "public_names": [
+          "Result.__init__",
+          "Result.prompts_shown"
+        ],
+        "requirement_words": [
+          "after",
+          "again",
+          "age",
+          "alice",
+          "ansi",
+          "answer",
+          "answering",
+          "anything",
+          "args",
+          "argument",
+          "because",
+          "before",
+          "bob",
+          "body",
+          "built",
+          "but",
+          "calls",
+          "catch_exceptions",
+          "cli",
+          "click",
+          "clirunner",
+          "codes",
+          "color",
+          "command",
+          "confirm",
+          "confirmation",
+          "confirmation_prompt",
+          "consecutive",
+          "contain",
+          "contains",
+          "continue",
+          "default",
+          "did",
+          "directly",
+          "echoes",
+          "empty",
+          "entries",
+          "escape",
+          "every",
+          "exactly",
+          "exception",
+          "exit_code",
+          "feature",
+          "fg",
+          "first",
+          "followed",
+          "force",
+          "gets",
+          "give",
+          "given",
+          "gives",
+          "go",
+          "has",
+          "have",
+          "hidden",
+          "hide_input",
+          "input",
+          "int",
+          "invalid",
+          "invocation",
+          "invoke",
+          "invoked",
+          "invoking",
+          "is_flag",
+          "line",
+          "matching",
+          "maybe",
+          "mismatched",
+          "n5",
+          "name",
+          "nb",
+          "nc",
+          "ncontinue",
+          "never",
+          "newline",
+          "nn",
+          "none",
+          "nothing",
+          "nx",
+          "ny",
+          "one",
+          "option",
+          "out",
+          "output",
+          "pair",
+          "password",
+          "per",
+          "prompt",
+          "prompted",
+          "prompting",
+          "prompts",
+          "prompts_shown",
+          "raises",
+          "recorded",
+          "recording",
+          "red",
+          "repeat",
+          "repeated",
+          "respectively",
+          "result",
+          "runner",
+          "runs",
+          "second",
+          "sequences",
+          "shown",
+          "still",
+          "style",
+          "then",
+          "time",
+          "trailing",
+          "true",
+          "two",
+          "type",
+          "value",
+          "was",
+          "way",
+          "whatever",
+          "while",
+          "whose",
+          "without"
+        ],
+        "test_modules": [
+          "tests/test_basic.py",
+          "tests/test_options.py",
+          "tests/test_termui.py"
+        ],
+        "title": "CliRunner records the prompts shown to the user"
+      }
+    ]
+  }
+}

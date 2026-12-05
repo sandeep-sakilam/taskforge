@@ -1,0 +1,55 @@
+{
+  "data": {
+    "counts": {
+      "fail_to_pass_passed": 33,
+      "fail_to_pass_total": 33,
+      "pass_to_pass_failed_count": 0,
+      "pass_to_pass_total": 2434
+    },
+    "exception": null,
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_abort_with_more_input_available_no_extra_prompt": "passed",
+        "tests/test_taskforge_feature.py::test_confirmation_match_on_last_attempt": "passed",
+        "tests/test_taskforge_feature.py::test_confirmation_mismatch_limit_one": "passed",
+        "tests/test_taskforge_feature.py::test_confirmation_mismatches_count": "passed",
+        "tests/test_taskforge_feature.py::test_conversion_and_mismatch_share_count": "passed",
+        "tests/test_taskforge_feature.py::test_direct_call_raises_abort": "passed",
+        "tests/test_taskforge_feature.py::test_empty_answers_not_counted": "passed",
+        "tests/test_taskforge_feature.py::test_empty_answers_not_counted_then_failure_aborts": "passed",
+        "tests/test_taskforge_feature.py::test_empty_confirmation_not_counted": "passed",
+        "tests/test_taskforge_feature.py::test_empty_with_invalid_default_counts": "passed",
+        "tests/test_taskforge_feature.py::test_empty_with_valid_default_returns_default": "passed",
+        "tests/test_taskforge_feature.py::test_eof_before_limit_aborts_immediately": "passed",
+        "tests/test_taskforge_feature.py::test_err_true_goes_to_stderr": "passed",
+        "tests/test_taskforge_feature.py::test_hidden_input_masks_last_error": "passed",
+        "tests/test_taskforge_feature.py::test_invalid_default_and_bad_input_share_count": "passed",
+        "tests/test_taskforge_feature.py::test_limit_one_aborts_after_first_failure": "passed",
+        "tests/test_taskforge_feature.py::test_mismatch_then_conversion_share_count": "passed",
+        "tests/test_taskforge_feature.py::test_non_positive_limit_in_command_before_prompt": "passed",
+        "tests/test_taskforge_feature.py::test_non_positive_limit_value_error[-1]": "passed",
+        "tests/test_taskforge_feature.py::test_non_positive_limit_value_error[-5]": "passed",
+        "tests/test_taskforge_feature.py::test_non_positive_limit_value_error[0]": "passed",
+        "tests/test_taskforge_feature.py::test_non_standalone_invoke_raises_abort": "passed",
+        "tests/test_taskforge_feature.py::test_none_limit_eof_still_aborts": "passed",
+        "tests/test_taskforge_feature.py::test_none_limit_unlimited_retries": "passed",
+        "tests/test_taskforge_feature.py::test_omitted_limit_unchanged_alongside_limited_prompt": "passed",
+        "tests/test_taskforge_feature.py::test_shared_count_success_on_last_attempt": "passed",
+        "tests/test_taskforge_feature.py::test_three_failures_abort_standalone": "passed",
+        "tests/test_taskforge_feature.py::test_valid_first_answer_returned": "passed",
+        "tests/test_taskforge_feature.py::test_valid_on_last_attempt": "passed",
+        "tests/test_taskforge_feature.py::test_valid_within_large_limit": "passed",
+        "tests/test_taskforge_feature.py::test_value_proc_other_exception_propagates": "passed",
+        "tests/test_taskforge_feature.py::test_value_proc_usage_error_counts": "passed",
+        "tests/test_taskforge_feature.py::test_zero_limit_message_exact": "passed"
+      },
+      "pass_to_pass_failed": []
+    },
+    "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r3/prompt-attempt-limit/oracle-1",
+    "reward": 1.0
+  },
+  "detail": "oracle reward 1.0; {'fail_to_pass_passed': 33, 'fail_to_pass_total': 33, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+  "gate": "G3",
+  "passed": true,
+  "required": true
+}

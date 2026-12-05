@@ -29,3 +29,6 @@ tasks/**/environment/*.crt
 .DS_Store
 .idea/
 .vscode/
+
+# Task folders are also written inside each run; the committed copies live in tasks/.
+runs/*/packages/

@@ -1,0 +1,55 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_add_completion_class_overrides_nu",
+        "test_nushell_class_importable_and_subclass",
+        "test_nushell_not_exported_from_click",
+        "test_nushell_registered_under_nu_only",
+        "test_nushell_registration_keeps_other_shells"
+      ],
+      "R2": [
+        "test_nu_source_method_matches_cli_output",
+        "test_nu_source_output",
+        "test_nu_source_uses_lf_line_endings",
+        "test_nu_source_uses_prog_name_and_complete_var"
+      ],
+      "R3": [
+        "test_get_completion_args_empty_and_past_end",
+        "test_get_completion_args_errors_like_bash",
+        "test_get_completion_args_middle_word",
+        "test_get_completion_args_trailing_space",
+        "test_get_completion_args_unclosed_quote"
+      ],
+      "R4": [
+        "test_format_completion_empty_help_and_comma_value",
+        "test_format_completion_plain_and_help",
+        "test_format_completion_types"
+      ],
+      "R5": [
+        "test_format_completion_help_not_stripped",
+        "test_format_completion_help_whitespace_replaced",
+        "test_format_completion_single_line_single_tab",
+        "test_full_complete_option_help_and_no_completions"
+      ],
+      "R6": [
+        "test_full_complete_example_trailing_space",
+        "test_full_complete_group",
+        "test_full_complete_group_prefix",
+        "test_full_complete_option_help_and_no_completions",
+        "test_other_shells_complete_output_unchanged",
+        "test_unknown_instruction_and_shell_still_fail"
+      ],
+      "R7": [
+        "test_full_complete_dir_type",
+        "test_full_complete_path_empty",
+        "test_full_complete_path_partial"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

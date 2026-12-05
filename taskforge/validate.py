@@ -126,6 +126,11 @@ def validate_task(task_dir: Path, jobs_root: Path, extra_ca_file: str | None = N
     return result
 
 
+def format_reward(reward: float) -> str:
+    """0.0 and 1.0 as such; partial rewards with up to 4 significant digits."""
+    return f"{reward:.1f}" if reward in (0.0, 1.0) else f"{reward:.4g}"
+
+
 def format_table(results: list[TaskResult]) -> str:
     rows: list[tuple[str, ...]] = [("task", "nop", "oracle", "result")]
     for res in results:
@@ -138,7 +143,7 @@ def format_table(results: list[TaskResult]) -> str:
             elif run.exception:
                 cells.append(f"error ({run.exception[:40]})")
             else:
-                cells.append("none" if run.reward is None else f"{run.reward:.4g}")
+                cells.append("none" if run.reward is None else format_reward(run.reward))
         rows.append(
             (
                 f"{res.task_dir.parent.name}/{res.task_dir.name}",

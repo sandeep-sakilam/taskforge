@@ -8,6 +8,7 @@ Harbor gates (G2-G4) run the organisers' commands; their results are recorded in
 from __future__ import annotations
 
 import json
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -178,10 +179,25 @@ def _harbor_grading(out_dir: Path) -> dict[str, Any]:
     return value
 
 
+HARBOR_LOGS = ("reward.txt", "grading.json", "pytest.log", "test-stdout.txt", "restore.log")
+
+
+def collect_harbor_logs(out_dir: Path, dest: Path) -> None:
+    """Keep a Harbor trial's verifier logs and result (not the bulky JUnit XML) in evidence."""
+    trials = sorted(p.parent for p in out_dir.glob("*/*/result.json"))
+    if not trials:
+        return
+    trial = trials[-1]
+    dest.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(trial / "result.json", dest / "result.json")
+    for name in HARBOR_LOGS:
+        src = trial / "verifier" / name
+        if src.is_file():
+            shutil.copyfile(src, dest / name)
+
+
 def harbor_gates(task_dir: Path, jobs_root: Path, extra_ca_file: str | None) -> list[GateResult]:
     """G2, G3 and G4 with the organisers' Harbor commands: nop 2 times, oracle 3 times."""
-    import shutil
-
     from taskforge.validate import CA_NAME
 
     ca_dest = task_dir / "environment" / CA_NAME
@@ -194,6 +210,7 @@ def harbor_gates(task_dir: Path, jobs_root: Path, extra_ca_file: str | None) -> 
             for i in range(count):
                 out = jobs_root / task_dir.name / f"{agent}-{i + 1}"
                 run = run_agent(task_dir, agent, out)
+                collect_harbor_logs(out, task_dir / "evidence" / "harbor" / f"{agent}-{i + 1}")
                 grading = _harbor_grading(out)
                 runs[agent].append(
                     {
@@ -297,8 +314,11 @@ def run_core_gates(
         jobs = jobs_root or ctx.settings.root / "jobs" / "gauntlet" / ctx.run_id
         results += harbor_gates(task_dir, jobs, ctx.settings.extra_ca_file)
     else:
+        source = task_dir
+        if ctx.recorded_evidence is not None:
+            source = ctx.recorded_evidence / task_dir.name
         for gate in ("G2", "G3", "G4"):
-            res = load_gate(task_dir, gate)
+            res = load_gate(source, gate)
             results.append(res or GateResult(gate, False, "no recorded Harbor result"))
     results += [
         gate_fail_reason(ctx, task_dir),

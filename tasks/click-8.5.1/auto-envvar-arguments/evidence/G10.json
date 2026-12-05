@@ -1,0 +1,70 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_argument_reads_auto_envvar",
+        "test_example_single_and_variadic",
+        "test_help_unchanged_with_setting",
+        "test_make_context_extra",
+        "test_parameter_source_environment_for_variadic"
+      ],
+      "R2": [
+        "test_hyphenated_argument_name",
+        "test_prefix_normalised_by_context",
+        "test_setting_via_invoke_extra",
+        "test_subcommand_does_not_read_parent_prefix_name",
+        "test_subcommand_inherits_setting"
+      ],
+      "R3": [
+        "test_command_line_wins_variadic",
+        "test_example_single_and_variadic",
+        "test_invalid_variadic_value_from_auto_envvar",
+        "test_nargs_fixed_int_conversion",
+        "test_nargs_split_uses_path_type_split",
+        "test_nargs_two_split",
+        "test_nargs_variadic_split",
+        "test_nargs_wrong_count_from_auto_envvar",
+        "test_parameter_source_environment_for_variadic",
+        "test_variadic_empty_or_missing_auto_envvar"
+      ],
+      "R4": [
+        "test_auto_envvar_beats_default_map_and_default",
+        "test_command_line_wins",
+        "test_command_line_wins_variadic",
+        "test_explicit_envvar_list_order_then_auto",
+        "test_explicit_envvar_wins_and_falls_back"
+      ],
+      "R5": [
+        "test_child_override_false_ignores_auto_envvar",
+        "test_explicit_false_ignores_auto_envvar",
+        "test_off_by_default_ignores_auto_envvar",
+        "test_options_unaffected_by_setting",
+        "test_setting_without_prefix_reads_only_explicit"
+      ],
+      "R6": [
+        "test_empty_auto_envvar_is_missing",
+        "test_empty_auto_envvar_uses_default",
+        "test_variadic_empty_or_missing_auto_envvar"
+      ],
+      "R7": [
+        "test_invalid_value_from_auto_envvar",
+        "test_invalid_value_from_auto_envvar_matches_command_line",
+        "test_invalid_variadic_value_from_auto_envvar",
+        "test_nargs_wrong_count_from_auto_envvar"
+      ],
+      "R8": [
+        "test_child_override_false_ignores_auto_envvar",
+        "test_context_attribute_defaults",
+        "test_context_attribute_inheritance",
+        "test_make_context_extra",
+        "test_setting_via_invoke_extra",
+        "test_subcommand_inherits_setting"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

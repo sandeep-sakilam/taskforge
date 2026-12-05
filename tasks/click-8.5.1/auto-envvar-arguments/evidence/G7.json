@@ -1,0 +1,46 @@
+{
+  "data": {
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_argument_reads_auto_envvar": "passed",
+        "tests/test_taskforge_feature.py::test_auto_envvar_beats_default_map_and_default": "passed",
+        "tests/test_taskforge_feature.py::test_child_override_false_ignores_auto_envvar": "passed",
+        "tests/test_taskforge_feature.py::test_command_line_wins": "passed",
+        "tests/test_taskforge_feature.py::test_command_line_wins_variadic": "passed",
+        "tests/test_taskforge_feature.py::test_context_attribute_defaults": "passed",
+        "tests/test_taskforge_feature.py::test_context_attribute_inheritance": "passed",
+        "tests/test_taskforge_feature.py::test_empty_auto_envvar_is_missing": "passed",
+        "tests/test_taskforge_feature.py::test_empty_auto_envvar_uses_default": "passed",
+        "tests/test_taskforge_feature.py::test_example_single_and_variadic": "passed",
+        "tests/test_taskforge_feature.py::test_explicit_envvar_list_order_then_auto": "passed",
+        "tests/test_taskforge_feature.py::test_explicit_envvar_wins_and_falls_back": "passed",
+        "tests/test_taskforge_feature.py::test_explicit_false_ignores_auto_envvar": "passed",
+        "tests/test_taskforge_feature.py::test_help_unchanged_with_setting": "passed",
+        "tests/test_taskforge_feature.py::test_hyphenated_argument_name": "passed",
+        "tests/test_taskforge_feature.py::test_invalid_value_from_auto_envvar": "passed",
+        "tests/test_taskforge_feature.py::test_invalid_value_from_auto_envvar_matches_command_line": "passed",
+        "tests/test_taskforge_feature.py::test_invalid_variadic_value_from_auto_envvar": "passed",
+        "tests/test_taskforge_feature.py::test_make_context_extra": "passed",
+        "tests/test_taskforge_feature.py::test_nargs_fixed_int_conversion": "passed",
+        "tests/test_taskforge_feature.py::test_nargs_split_uses_path_type_split": "passed",
+        "tests/test_taskforge_feature.py::test_nargs_two_split": "passed",
+        "tests/test_taskforge_feature.py::test_nargs_variadic_split": "passed",
+        "tests/test_taskforge_feature.py::test_nargs_wrong_count_from_auto_envvar": "passed",
+        "tests/test_taskforge_feature.py::test_off_by_default_ignores_auto_envvar": "passed",
+        "tests/test_taskforge_feature.py::test_options_unaffected_by_setting": "passed",
+        "tests/test_taskforge_feature.py::test_parameter_source_environment_for_variadic": "passed",
+        "tests/test_taskforge_feature.py::test_prefix_normalised_by_context": "passed",
+        "tests/test_taskforge_feature.py::test_setting_via_invoke_extra": "passed",
+        "tests/test_taskforge_feature.py::test_setting_without_prefix_reads_only_explicit": "passed",
+        "tests/test_taskforge_feature.py::test_subcommand_does_not_read_parent_prefix_name": "passed",
+        "tests/test_taskforge_feature.py::test_subcommand_inherits_setting": "passed",
+        "tests/test_taskforge_feature.py::test_variadic_empty_or_missing_auto_envvar": "passed"
+      },
+      "pass_to_pass_failed": []
+    }
+  },
+  "detail": "oracle reward with --network none: 1.0",
+  "gate": "G7",
+  "passed": true,
+  "required": true
+}

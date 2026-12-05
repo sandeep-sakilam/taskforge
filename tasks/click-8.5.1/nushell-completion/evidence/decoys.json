@@ -1,0 +1,51 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_get_completion_args_unclosed_quote"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_get_completion_args_unclosed_quote"
+    ],
+    "patch": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -607,7 +607,7 @@\n     source_template: t.ClassVar[str] = _SOURCE_NU\n \n     def get_completion_args(self) -> tuple[list[str], str]:\n-        cwords = split_arg_string(os.environ[\"COMP_WORDS\"])\n+        cwords = os.environ[\"COMP_WORDS\"].split()\n         cword = int(os.environ[\"COMP_CWORD\"])\n         args = cwords[1:cword]\n \n",
+    "requirement": "R3",
+    "score": 0.9655,
+    "summary": "get_completion_args uses str.split instead of split_arg_string, so quoted words and unclosed quotes are not parsed correctly."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+      "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+      "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+      "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+      "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab"
+    ],
+    "patch": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -624,7 +624,7 @@\n         # description. Keep each completion on one line with at most one tab\n         # by replacing line breaks and tabs in the help text with spaces.\n         if item.help:\n-            help_ = item.help.replace(\"\\r\", \" \").replace(\"\\n\", \" \").replace(\"\\t\", \" \")\n+            help_ = \" \".join(item.help.split())\n             return f\"{item.type},{item.value}\\t{help_}\"\n \n         return f\"{item.type},{item.value}\"\n",
+    "requirement": "R5",
+    "score": 0.8966,
+    "summary": "Help text whitespace is collapsed via split/join instead of replacing each \\r, \\n, \\t with exactly one space, so the \\r\\n pair becomes one space and edges get stripped."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_full_complete_group",
+      "tests/test_taskforge_feature.py::test_unknown_instruction_and_shell_still_fail"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_full_complete_group",
+      "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+      "tests/test_taskforge_feature.py::test_unknown_instruction_and_shell_still_fail"
+    ],
+    "patch": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -608,6 +608,8 @@\n \n     def get_completion_args(self) -> tuple[list[str], str]:\n         cwords = split_arg_string(os.environ[\"COMP_WORDS\"])\n+        if not cwords:\n+            return [], \"\\x00\"\n         cword = int(os.environ[\"COMP_CWORD\"])\n         args = cwords[1:cword]\n \n",
+    "requirement": "R6",
+    "score": 0.8966,
+    "summary": "With an empty COMP_WORDS, the Nushell completer uses a bogus incomplete value, so the empty-input case lists no completions instead of every top-level command."
+  }
+]

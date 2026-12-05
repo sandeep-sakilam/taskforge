@@ -1,0 +1,38 @@
+{
+  "base_runs": [
+    {
+      "tests/test_taskforge_feature.py::test_auto_envvar_beats_default": "failed",
+      "tests/test_taskforge_feature.py::test_auto_envvar_beats_default_map_and_default": "failed",
+      "tests/test_taskforge_feature.py::test_commandline_wins": "failed",
+      "tests/test_taskforge_feature.py::test_commandline_wins_variadic": "failed",
+      "tests/test_taskforge_feature.py::test_context_attribute_default_and_explicit": "failed",
+      "tests/test_taskforge_feature.py::test_context_attribute_inheritance": "failed",
+      "tests/test_taskforge_feature.py::test_disabled_child_overrides_group": "failed",
+      "tests/test_taskforge_feature.py::test_empty_auto_envvar_required_missing": "failed",
+      "tests/test_taskforge_feature.py::test_empty_auto_envvar_uses_default": "failed",
+      "tests/test_taskforge_feature.py::test_enabled_without_prefix_ignores_auto_envvar": "failed",
+      "tests/test_taskforge_feature.py::test_example_single_and_variadic": "failed",
+      "tests/test_taskforge_feature.py::test_explicit_envvar_list_order_then_auto": "failed",
+      "tests/test_taskforge_feature.py::test_explicit_envvar_wins_then_falls_back": "failed",
+      "tests/test_taskforge_feature.py::test_explicitly_disabled_ignores_auto_envvar": "failed",
+      "tests/test_taskforge_feature.py::test_group_argument_and_subcommand_argument": "failed",
+      "tests/test_taskforge_feature.py::test_help_and_info_dict_unchanged": "failed",
+      "tests/test_taskforge_feature.py::test_hyphenated_argument_name": "failed",
+      "tests/test_taskforge_feature.py::test_hyphenated_prefix": "failed",
+      "tests/test_taskforge_feature.py::test_invalid_value_from_auto_envvar": "failed",
+      "tests/test_taskforge_feature.py::test_invalid_value_matches_commandline_error": "failed",
+      "tests/test_taskforge_feature.py::test_make_context_extra": "failed",
+      "tests/test_taskforge_feature.py::test_nargs_split_uses_type_split": "failed",
+      "tests/test_taskforge_feature.py::test_nargs_two_split": "failed",
+      "tests/test_taskforge_feature.py::test_nargs_two_wrong_count": "failed",
+      "tests/test_taskforge_feature.py::test_nargs_variadic_split": "failed",
+      "tests/test_taskforge_feature.py::test_off_by_default_ignores_auto_envvar": "failed",
+      "tests/test_taskforge_feature.py::test_options_unaffected_by_setting": "failed",
+      "tests/test_taskforge_feature.py::test_settings_via_invoke_extra": "failed",
+      "tests/test_taskforge_feature.py::test_single_argument_from_auto_envvar": "failed",
+      "tests/test_taskforge_feature.py::test_subcommand_does_not_read_unextended_name": "failed",
+      "tests/test_taskforge_feature.py::test_subcommand_inherits_setting": "failed",
+      "tests/test_taskforge_feature.py::test_variadic_empty_or_missing_auto_envvar": "failed"
+    }
+  ]
+}

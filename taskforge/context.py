@@ -20,6 +20,9 @@ class RunContext:
     run_id: str
     settings: Settings
     executor: Executor
+    # Replay only: folder holding committed task folders whose evidence/ has the recorded
+    # Harbor gate results (G2-G4), read instead of running Harbor.
+    recorded_evidence: Path | None = None
 
     @classmethod
     def create(

@@ -1,0 +1,54 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+      "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+      "tests/test_taskforge_feature.py::test_option_prompt_invalid_reprompt_and_none",
+      "tests/test_taskforge_feature.py::test_reprompt_after_empty_and_invalid_input"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_confirm_default_none_and_true",
+      "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input",
+      "tests/test_taskforge_feature.py::test_option_prompt_invalid_reprompt_and_none",
+      "tests/test_taskforge_feature.py::test_reprompt_after_empty_and_invalid_input"
+    ],
+    "patch": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -497,7 +497,9 @@\n \n         @_pause_echo(echo_input)  # type: ignore\n         def visible_input(prompt: str | None = None) -> str:\n-            prompts_shown.append(strip_ansi(prompt or \"\"))\n+            _entry = strip_ansi(prompt or \"\")\n+            if not prompts_shown or prompts_shown[-1] != _entry:\n+                prompts_shown.append(_entry)\n             sys.stdout.write(prompt or \"\")\n             try:\n                 val = next(text_input).rstrip(\"\\r\\n\")\n",
+    "requirement": "R3",
+    "score": 0.8788,
+    "summary": "Visible prompts are de-duplicated against the previous recorded entry, so re-prompts after empty or invalid input are recorded only once, while hidden and confirmation prompts still work."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_option_prompt_invalid_reprompt_and_none",
+      "tests/test_taskforge_feature.py::test_option_prompts_recorded",
+      "tests/test_taskforge_feature.py::test_option_values_on_command_line_no_prompts"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_option_prompt_invalid_reprompt_and_none",
+      "tests/test_taskforge_feature.py::test_option_prompts_recorded",
+      "tests/test_taskforge_feature.py::test_option_values_on_command_line_no_prompts"
+    ],
+    "patch": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -497,7 +497,15 @@\n \n         @_pause_echo(echo_input)  # type: ignore\n         def visible_input(prompt: str | None = None) -> str:\n-            prompts_shown.append(strip_ansi(prompt or \"\"))\n+            _frame = sys._getframe(1)\n+            _from_option = False\n+            while _frame is not None:\n+                if _frame.f_code.co_name == \"prompt_for_value\":\n+                    _from_option = True\n+                    break\n+                _frame = _frame.f_back\n+            if not _from_option:\n+                prompts_shown.append(strip_ansi(prompt or \"\"))\n             sys.stdout.write(prompt or \"\")\n             try:\n                 val = next(text_input).rstrip(\"\\r\\n\")\n",
+    "requirement": "R4",
+    "score": 0.9091,
+    "summary": "Prompts triggered by option prompting (Option.prompt_for_value) are skipped, so option prompts never appear in prompts_shown."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_result_default_lists_not_shared"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_result_default_lists_not_shared"
+    ],
+    "patch": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -227,6 +227,9 @@\n         input = input.encode(charset)\n \n     return io.BytesIO(input)\n+\n+\n+_DEFAULT_PROMPTS: list[str] = []\n \n \n class Result:\n@@ -298,7 +301,9 @@\n         self.exit_code = exit_code\n         self.exception = exception\n         self.exc_info = exc_info\n-        self.prompts_shown = list(prompts_shown) if prompts_shown is not None else []\n+        if prompts_shown is None:\n+            prompts_shown = _DEFAULT_PROMPTS\n+        self.prompts_shown = prompts_shown\n \n     @property\n     def output(self) -> str:\n",
+    "requirement": "R7",
+    "score": 0.9697,
+    "summary": "Result keeps the caller's prompts_shown list object, and when omitted shares a class-level list, so state leaks between Results and instances instead of each getting a fresh list."
+  }
+]

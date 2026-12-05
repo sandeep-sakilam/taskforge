@@ -1,0 +1,36 @@
+{
+  "base_runs": [
+    {
+      "tests/test_taskforge_feature.py::test_abort_on_confirm_records_prompt": "failed",
+      "tests/test_taskforge_feature.py::test_ansi_stripped_confirm_color_true": "failed",
+      "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_false": "failed",
+      "tests/test_taskforge_feature.py::test_ansi_stripped_with_color_true": "failed",
+      "tests/test_taskforge_feature.py::test_confirm_default_variants": "failed",
+      "tests/test_taskforge_feature.py::test_confirm_reprompt_after_invalid_input": "failed",
+      "tests/test_taskforge_feature.py::test_custom_confirmation_prompt_text": "failed",
+      "tests/test_taskforge_feature.py::test_default_used_on_empty_line_recorded_once": "failed",
+      "tests/test_taskforge_feature.py::test_echo_stdin_runner_records_prompts": "failed",
+      "tests/test_taskforge_feature.py::test_eof_hidden_and_confirm_recorded": "failed",
+      "tests/test_taskforge_feature.py::test_eof_prompt_still_recorded": "failed",
+      "tests/test_taskforge_feature.py::test_err_prompts_recorded_same_text": "failed",
+      "tests/test_taskforge_feature.py::test_exception_after_prompt_caught": "failed",
+      "tests/test_taskforge_feature.py::test_exception_propagates_and_globals_restored": "failed",
+      "tests/test_taskforge_feature.py::test_full_example_visible_hidden_confirmation_confirm": "failed",
+      "tests/test_taskforge_feature.py::test_getchar_pause_and_builtin_input_not_recorded": "failed",
+      "tests/test_taskforge_feature.py::test_hidden_confirmation_mismatch_recorded_each_time": "failed",
+      "tests/test_taskforge_feature.py::test_no_prompts_empty_list": "failed",
+      "tests/test_taskforge_feature.py::test_option_int_prompt_example": "failed",
+      "tests/test_taskforge_feature.py::test_option_prompts_recorded": "failed",
+      "tests/test_taskforge_feature.py::test_option_values_on_command_line_no_prompts": "failed",
+      "tests/test_taskforge_feature.py::test_partial_option_prompting": "failed",
+      "tests/test_taskforge_feature.py::test_prompt_and_confirm_recorded_in_order": "failed",
+      "tests/test_taskforge_feature.py::test_prompts_shown_is_list_of_str": "failed",
+      "tests/test_taskforge_feature.py::test_recording_is_per_invocation": "failed",
+      "tests/test_taskforge_feature.py::test_reprompt_after_empty_and_invalid_input": "failed",
+      "tests/test_taskforge_feature.py::test_result_constructed_directly_default": "failed",
+      "tests/test_taskforge_feature.py::test_result_constructed_with_prompts_shown": "failed",
+      "tests/test_taskforge_feature.py::test_suffix_show_default_and_choices": "failed",
+      "tests/test_taskforge_feature.py::test_visible_confirmation_prompt_recorded": "failed"
+    }
+  ]
+}

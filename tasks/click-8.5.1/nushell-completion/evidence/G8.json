@@ -1,0 +1,482 @@
+{
+  "data": {
+    "generated": 25,
+    "killed": 24,
+    "mutants": [
+      {
+        "description": "'let %(complete_func)s_fallback' -> 'XXlet %(comp'",
+        "failing_tests": [],
+        "id": "83af420547",
+        "killed": false,
+        "line": 277,
+        "operator": "constant-change",
+        "original": "\"\"\"\\\nlet %(complete_func)s_fallback = $env.config.completions?.external?.completer?\n\n$env.config.completions.external.completer = {|spans|\n    if ($spans | is-empty) or ($spans.0 != \"%(prog_name)s\") {\n        if $%(complete_func)s_fallback == null {\n            return null\n        }\n        return (do $%(complete_func)s_fallback $spans)\n    }\n\n    let response = (\n        with-env {\n            \"%(complete_var)s\": \"nu_complete\",\n            COMP_WORDS: ($spans | str join \" \"),\n            COMP_CWORD: (($spans | length) - 1 | into string),\n        } { ^\"%(prog_name)s\" | complete }\n    ).stdout | lines | where {|line| $line != \"\" }\n\n    let items = $response | each {|line|\n        let parts = $line | split row --number 2 \",\"\n        let fields = ($parts | get 1? | default \"\") | split row --number 2 \"\\\\t\"\n        {\n            type: ($parts | get 0),\n            value: ($fields | get 0? | default \"\"),\n            description: ($fields | get 1?),\n        }\n    }\n\n    if ($items | any {|item| $item.type == \"file\" or $item.type == \"dir\" }) {\n        return null\n    }\n\n    $items | where type == \"plain\" | each {|item|\n        if $item.description == null {\n            {value: $item.value}\n        } else {\n            {value: $item.value, description: $item.description}\n        }\n    }\n}\n\"\"\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XXlet %(complete_func)s_fallback = $env.config.completions?.external?.completer?\\n\\n$env.config.completions.external.completer = {|spans|\\n    if ($spans | is-empty) or ($spans.0 != \"%(prog_name)s\") {\\n        if $%(complete_func)s_fallback == null {\\n            return null\\n        }\\n        return (do $%(complete_func)s_fallback $spans)\\n    }\\n\\n    let response = (\\n        with-env {\\n            \"%(complete_var)s\": \"nu_complete\",\\n            COMP_WORDS: ($spans | str join \" \"),\\n            COMP_CWORD: (($spans | length) - 1 | into string),\\n        } { ^\"%(prog_name)s\" | complete }\\n    ).stdout | lines | where {|line| $line != \"\" }\\n\\n    let items = $response | each {|line|\\n        let parts = $line | split row --number 2 \",\"\\n        let fields = ($parts | get 1? | default \"\") | split row --number 2 \"\\\\t\"\\n        {\\n            type: ($parts | get 0),\\n            value: ($fields | get 0? | default \"\"),\\n            description: ($fields | get 1?),\\n        }\\n    }\\n\\n    if ($items | any {|item| $item.type == \"file\" or $item.type == \"dir\" }) {\\n        return null\\n    }\\n\\n    $items | where type == \"plain\" | each {|item|\\n        if $item.description == null {\\n            {value: $item.value}\\n        } else {\\n            {value: $item.value, description: $item.description}\\n        }\\n    }\\n}\\n'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_add_completion_class_overrides_nu",
+          "tests/test_taskforge_feature.py::test_format_completion_empty_help_and_comma_value",
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_plain_and_help",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab",
+          "tests/test_taskforge_feature.py::test_format_completion_types",
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group"
+        ],
+        "id": "1ece5cc455",
+        "killed": true,
+        "line": 277,
+        "operator": "delete-statement",
+        "original": "_SOURCE_NU = \"\"\"\\\nlet %(complete_func)s_fallback = $env.config.completions?.external?.completer?\n\n$env.config.completions.external.completer = {|spans|\n    if ($spans | is-empty) or ($spans.0 != \"%(prog_name)s\") {\n        if $%(complete_func)s_fallback == null {\n            return null\n        }\n        return (do $%(complete_func)s_fallback $spans)\n    }\n\n    let response = (\n        with-env {\n            \"%(complete_var)s\": \"nu_complete\",\n            COMP_WORDS: ($spans | str join \" \"),\n            COMP_CWORD: (($spans | length) - 1 | into string),\n        } { ^\"%(prog_name)s\" | complete }\n    ).stdout | lines | where {|line| $line != \"\" }\n\n    let items = $response | each {|line|\n        let parts = $line | split row --number 2 \",\"\n        let fields = ($parts | get 1? | default \"\") | split row --number 2 \"\\\\t\"\n        {\n            type: ($parts | get 0),\n            value: ($fields | get 0? | default \"\"),\n            description: ($fields | get 1?),\n        }\n    }\n\n    if ($items | any {|item| $item.type == \"file\" or $item.type == \"dir\" }) {\n        return null\n    }\n\n    $items | where type == \"plain\" | each {|item|\n        if $item.description == null {\n            {value: $item.value}\n        } else {\n            {value: $item.value, description: $item.description}\n        }\n    }\n}\n\"\"\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'nu' -> 'XXnu'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_nushell_class_importable_and_subclass"
+        ],
+        "id": "8a7e05fbfd",
+        "killed": true,
+        "line": 606,
+        "operator": "constant-change",
+        "original": "\"nu\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XXnu'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_nushell_class_importable_and_subclass"
+        ],
+        "id": "461608c211",
+        "killed": true,
+        "line": 606,
+        "operator": "delete-statement",
+        "original": "name: t.ClassVar[str] = \"nu\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_nu_source_method_matches_cli_output",
+          "tests/test_taskforge_feature.py::test_nu_source_output",
+          "tests/test_taskforge_feature.py::test_nu_source_uses_lf_line_endings",
+          "tests/test_taskforge_feature.py::test_nu_source_uses_prog_name_and_complete_var",
+          "tests/test_taskforge_feature.py::test_nushell_class_importable_and_subclass"
+        ],
+        "id": "57ddcc1ea5",
+        "killed": true,
+        "line": 607,
+        "operator": "delete-statement",
+        "original": "source_template: t.ClassVar[str] = _SOURCE_NU",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'COMP_WORDS' -> 'XXCOMP_WORDS'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+          "tests/test_taskforge_feature.py::test_get_completion_args_errors_like_bash",
+          "tests/test_taskforge_feature.py::test_get_completion_args_middle_word"
+        ],
+        "id": "1ec69e977e",
+        "killed": true,
+        "line": 610,
+        "operator": "constant-change",
+        "original": "\"COMP_WORDS\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XXCOMP_WORDS'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+          "tests/test_taskforge_feature.py::test_get_completion_args_errors_like_bash",
+          "tests/test_taskforge_feature.py::test_get_completion_args_middle_word"
+        ],
+        "id": "f3439b375a",
+        "killed": true,
+        "line": 610,
+        "operator": "delete-statement",
+        "original": "cwords = split_arg_string(os.environ[\"COMP_WORDS\"])",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'COMP_CWORD' -> 'XXCOMP_CWORD'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+          "tests/test_taskforge_feature.py::test_get_completion_args_errors_like_bash",
+          "tests/test_taskforge_feature.py::test_get_completion_args_middle_word"
+        ],
+        "id": "4035fb4650",
+        "killed": true,
+        "line": 611,
+        "operator": "constant-change",
+        "original": "\"COMP_CWORD\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XXCOMP_CWORD'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+          "tests/test_taskforge_feature.py::test_get_completion_args_errors_like_bash",
+          "tests/test_taskforge_feature.py::test_get_completion_args_middle_word"
+        ],
+        "id": "c552fb93f1",
+        "killed": true,
+        "line": 611,
+        "operator": "delete-statement",
+        "original": "cword = int(os.environ[\"COMP_CWORD\"])",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+          "tests/test_taskforge_feature.py::test_get_completion_args_middle_word",
+          "tests/test_taskforge_feature.py::test_get_completion_args_trailing_space"
+        ],
+        "id": "ec908d703b",
+        "killed": true,
+        "line": 612,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/shell_completion.py",
+        "replacement": "2"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+          "tests/test_taskforge_feature.py::test_get_completion_args_middle_word",
+          "tests/test_taskforge_feature.py::test_get_completion_args_trailing_space"
+        ],
+        "id": "5504db823b",
+        "killed": true,
+        "line": 612,
+        "operator": "delete-statement",
+        "original": "args = cwords[1:cword]",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+          "tests/test_taskforge_feature.py::test_get_completion_args_middle_word",
+          "tests/test_taskforge_feature.py::test_get_completion_args_trailing_space"
+        ],
+        "id": "ca568db994",
+        "killed": true,
+        "line": 615,
+        "operator": "delete-statement",
+        "original": "incomplete = cwords[cword]",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+          "tests/test_taskforge_feature.py::test_get_completion_args_trailing_space",
+          "tests/test_taskforge_feature.py::test_unknown_instruction_and_shell_still_fail"
+        ],
+        "id": "016e49fdf9",
+        "killed": true,
+        "line": 617,
+        "operator": "delete-statement",
+        "original": "incomplete = \"\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_get_completion_args_empty_and_past_end",
+          "tests/test_taskforge_feature.py::test_get_completion_args_middle_word",
+          "tests/test_taskforge_feature.py::test_get_completion_args_trailing_space"
+        ],
+        "id": "2701a064b4",
+        "killed": true,
+        "line": 619,
+        "operator": "return-none",
+        "original": "return args, incomplete",
+        "path": "src/click/shell_completion.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_empty_help_and_comma_value",
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_plain_and_help",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab",
+          "tests/test_taskforge_feature.py::test_format_completion_types",
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix"
+        ],
+        "id": "a0d160658a",
+        "killed": true,
+        "line": 626,
+        "operator": "negate-condition",
+        "original": "item.help",
+        "path": "src/click/shell_completion.py",
+        "replacement": "not (item.help)"
+      },
+      {
+        "description": "'\\r' -> 'XX\r'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab"
+        ],
+        "id": "2692097e36",
+        "killed": true,
+        "line": 627,
+        "operator": "constant-change",
+        "original": "\"\\r\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XX\\r'"
+      },
+      {
+        "description": "' ' -> 'XX '",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab"
+        ],
+        "id": "488819cb9b",
+        "killed": true,
+        "line": 627,
+        "operator": "constant-change",
+        "original": "\" \"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XX '"
+      },
+      {
+        "description": "'\\t' -> 'XX\t'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab"
+        ],
+        "id": "7964753f70",
+        "killed": true,
+        "line": 627,
+        "operator": "constant-change",
+        "original": "\"\\t\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XX\\t'"
+      },
+      {
+        "description": "'\\n' -> 'XX\n'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions"
+        ],
+        "id": "a0b17e179e",
+        "killed": true,
+        "line": 627,
+        "operator": "constant-change",
+        "original": "\"\\n\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XX\\n'"
+      },
+      {
+        "description": "' ' -> 'XX '",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab"
+        ],
+        "id": "acd035df70",
+        "killed": true,
+        "line": 627,
+        "operator": "constant-change",
+        "original": "\" \"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XX '"
+      },
+      {
+        "description": "' ' -> 'XX '",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions"
+        ],
+        "id": "b143bcd3ce",
+        "killed": true,
+        "line": 627,
+        "operator": "constant-change",
+        "original": "\" \"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XX '"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_empty_help_and_comma_value",
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_plain_and_help",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab",
+          "tests/test_taskforge_feature.py::test_format_completion_types",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions"
+        ],
+        "id": "b9e63f6111",
+        "killed": true,
+        "line": 627,
+        "operator": "delete-statement",
+        "original": "help_ = item.help.replace(\"\\r\", \" \").replace(\"\\n\", \" \").replace(\"\\t\", \" \")",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_empty_help_and_comma_value",
+          "tests/test_taskforge_feature.py::test_format_completion_help_not_stripped",
+          "tests/test_taskforge_feature.py::test_format_completion_help_whitespace_replaced",
+          "tests/test_taskforge_feature.py::test_format_completion_plain_and_help",
+          "tests/test_taskforge_feature.py::test_format_completion_single_line_single_tab",
+          "tests/test_taskforge_feature.py::test_format_completion_types",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions"
+        ],
+        "id": "eb7c72ae8c",
+        "killed": true,
+        "line": 628,
+        "operator": "return-none",
+        "original": "return f\"{item.type},{item.value}\\t{help_}\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_format_completion_empty_help_and_comma_value",
+          "tests/test_taskforge_feature.py::test_format_completion_plain_and_help",
+          "tests/test_taskforge_feature.py::test_format_completion_types",
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_unknown_instruction_and_shell_still_fail"
+        ],
+        "id": "954f4b23e2",
+        "killed": true,
+        "line": 630,
+        "operator": "return-none",
+        "original": "return f\"{item.type},{item.value}\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "'nu' -> 'XXnu'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_add_completion_class_overrides_nu",
+          "tests/test_taskforge_feature.py::test_full_complete_dir_type",
+          "tests/test_taskforge_feature.py::test_full_complete_example_trailing_space",
+          "tests/test_taskforge_feature.py::test_full_complete_group",
+          "tests/test_taskforge_feature.py::test_full_complete_group_prefix",
+          "tests/test_taskforge_feature.py::test_full_complete_option_help_and_no_completions",
+          "tests/test_taskforge_feature.py::test_full_complete_path_empty",
+          "tests/test_taskforge_feature.py::test_full_complete_path_partial",
+          "tests/test_taskforge_feature.py::test_nu_source_method_matches_cli_output",
+          "tests/test_taskforge_feature.py::test_nu_source_output"
+        ],
+        "id": "8f236ef71c",
+        "killed": true,
+        "line": 636,
+        "operator": "constant-change",
+        "original": "\"nu\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XXnu'"
+      }
+    ],
+    "score": 0.96,
+    "threshold": 0.8,
+    "total": 25
+  },
+  "detail": "mutation score 0.96 (24/25 killed, 25 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/shell_completion.py:277 constant-change: `\"\"\"\\\nlet %(complete_func)s_fallback = $env.config.completions?.external?.complet` -> `'XXlet %(complete_func)s_fallback = $env.config.completions?.external?.completer` still passes every test",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TaskForge report: click-8.5.1-r3</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1200px; color: #1a1a1a; line-height: 1.45; padding: 0 1rem; }
+h1, h2, h3 { line-height: 1.2; }
+table { border-collapse: collapse; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+th, td { border: 1px solid #ccc; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #f3f3f3; }
+.ok { background: #e6f4ea; }
+.bad { background: #fce8e6; }
+.na { color: #888; }
+code { background: #f5f5f5; padding: 0 0.2rem; }
+details { margin: 0.3rem 0; }
+.small { font-size: 0.85rem; color: #555; }
+</style>
+</head>
+<body>
+<h1>TaskForge report: <code>click-8.5.1-r3</code></h1>
+<p>https://github.com/pallets/click at <code>8.5.1</code> (<code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code>).
+5 tasks accepted. Model cost of this run: $11.03.
+Upstream checked: main @ <code>08b803cf32ceb2ae6a772c62d5da42757a897d44</code>.</p>
+
+<h2>Accepted tasks</h2>
+<table>
+<tr><th>Task</th><th>Family</th><th>Change kind</th><th>nop</th><th>oracle</th><th>Repeats (nop / oracle)</th><th>Mutation</th><th>Decoys (score, caught)</th><th>Upstream</th><th>Cost</th><th>Time</th></tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/auto-envvar-arguments">auto_envvar_prefix also covers arguments</a><br><span class="small">auto-envvar-arguments</span></td>
+<td>defaults-value-sources</td><td>opt-in-behaviour</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>0.9474 (18/19)</td>
+<td>R1: 0.5758 caught<br>R3: 0.9091 caught<br>R5: 0.8788 caught<br></td>
+<td>0 pass</td>
+<td>$2.84</td><td>842.3 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/mutually-exclusive-decorator">mutually_exclusive decorator for options</a><br><span class="small">mutually-exclusive-decorator</span></td>
+<td>option-argument-semantics</td><td>new-helper</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>0.9 (36/40)</td>
+<td>R4: 0.92 caught<br>R5: 0.9 caught<br>R6: 0.96 caught<br></td>
+<td>0 pass</td>
+<td>$2.33</td><td>134.9 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/nushell-completion">Nushell completion support</a><br><span class="small">nushell-completion</span></td>
+<td>shell-completion</td><td>new-class</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>0.96 (24/25)</td>
+<td>R3: 0.9655 caught<br>R5: 0.8966 caught<br>R6: 0.8966 caught<br></td>
+<td>0 pass</td>
+<td>$1.50</td><td>479.1 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/prompt-attempt-limit">Limit retries in prompt()</a><br><span class="small">prompt-attempt-limit</span></td>
+<td>terminal-ui</td><td>new-parameter</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>1.0 (18/18)</td>
+<td>R1: 0.6061 caught<br>R4: 0.9394 caught<br>R7: 0.9394 caught<br></td>
+<td>0 pass</td>
+<td>$1.98</td><td>765.3 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/result-prompts-shown">CliRunner records the prompts shown to the user</a><br><span class="small">result-prompts-shown</span></td>
+<td>testing-utilities</td><td>component-interaction</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>0.8 (12/15)</td>
+<td>R3: 0.8788 caught<br>R4: 0.9091 caught<br>R7: 0.9697 caught<br></td>
+<td>0 pass</td>
+<td>$1.96</td><td>701.7 s</td>
+</tr>
+</table>
+
+<h2>Gates</h2>
+<table>
+<tr><th>Task</th><th title="Build">G1</th><th title="Baseline (nop)">G2</th><th title="Oracle">G3</th><th title="Repeatability">G4</th><th title="Fail for the right reason">G5</th><th title="Tamper">G6</th><th title="Network off">G7</th><th title="Mutation">G8</th><th title="Decoys">G9</th><th title="Traceability">G10</th><th title="Leak">G11</th><th title="Upstream absence">G12</th><th title="Scope">G13</th></tr>
+<tr><td>auto-envvar-arguments <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 33, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="33 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 0.95 (18/19 killed, 19 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/core.py:524 delete-statement: `auto_envvar_arguments = False` -&gt; `pass` still passes every test">pass</td>
+<td class="ok" title="R1: score 0.5758, tagged failures 5; R3: score 0.9091, tagged failures 3; R5: score 0.8788, tagged failures 4">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/33 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="53 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>mutually-exclusive-decorator <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 50, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 50, &#39;fail_to_pass_total&#39;: 50, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="50 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 0.90 (36/40 killed, 64 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/core.py:1082 delete-statement: `self._mutually_exclusive: list[tuple[tuple[str, ...], bool]] = []` -&gt; `pass` still passes every test
+- src/click/decorators.py:257 constant-change: `0` -&gt; `1` still passes every test
+- src/click/decorators.py:395 delete-statement: `groups = cmd._mutually_exclusive = []` -&gt; `pass` still passes every test
+- src/click/decorators.py:401 constant-change: `False` -&gt; `True` still passes every test">pass</td>
+<td class="ok" title="R4: score 0.92, tagged failures 4; R5: score 0.9, tagged failures 3; R6: score 0.96, tagged failures 2">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/50 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="159 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>nushell-completion <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 29, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="29 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 0.96 (24/25 killed, 25 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/shell_completion.py:277 constant-change: `&#34;&#34;&#34;\
+let %(complete_func)s_fallback = $env.config.completions?.external?.complet` -&gt; `&#39;XXlet %(complete_func)s_fallback = $env.config.completions?.external?.completer` still passes every test">pass</td>
+<td class="ok" title="R3: score 0.9655, tagged failures 1; R5: score 0.8966, tagged failures 3; R6: score 0.8966, tagged failures 2">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/29 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="84 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>prompt-attempt-limit <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 33, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="33 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 1.00 (18/18 killed, 18 generated, threshold 0.8)">pass</td>
+<td class="ok" title="R1: score 0.6061, tagged failures 6; R4: score 0.9394, tagged failures 2; R7: score 0.9394, tagged failures 2">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/33 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="27 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>result-prompts-shown <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 33, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="33 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 0.80 (12/15 killed, 15 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/testing.py:268 constant-change: `&#34;&#34;&#34;The prompt strings shown during the invocation, in the order shown.
+
+    Each` -&gt; `&#39;XXThe prompt strings shown during the invocation, in the order shown.\n\n    Ea` still passes every test
+- src/click/testing.py:268 delete-statement: `&#34;&#34;&#34;The prompt strings shown during the invocation, in the order shown.
+
+    Each` -&gt; `pass` still passes every test
+- src/click/testing.py:623 delete-statement: `self._prompts_shown = old_prompts_shown` -&gt; `pass` still passes every test">pass</td>
+<td class="ok" title="R3: score 0.8788, tagged failures 4; R4: score 0.9091, tagged failures 3; R7: score 0.9697, tagged failures 1">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/33 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="37 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+</table>
+<p class="small">G1 Build; G2 Baseline (nop); G3 Oracle; G4 Repeatability; G5 Fail for the right reason; G6 Tamper; G7 Network off; G8 Mutation; G9 Decoys; G10 Traceability; G11 Leak; G12 Upstream absence; G13 Scope. G14 (independent solve) is diagnostic and runs with the real-agent calibration.</p>
+
+<h2>Funnel</h2>
+<table>
+<tr><th>Stage</th><th>Count</th></tr>
+<tr><td>Candidates generated</td><td>16</td></tr>
+<tr><td>After static and model filters</td><td>14</td></tr>
+<tr><td>Built (spec, implementation, hidden tests)</td><td>5</td></tr>
+<tr><td>Reached the gauntlet</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G1 Build</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G2 Baseline (nop)</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G3 Oracle</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G4 Repeatability</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G5 Fail for the right reason</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G6 Tamper</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G7 Network off</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G8 Mutation</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G9 Decoys</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G10 Traceability</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G11 Leak</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G12 Upstream absence</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;passed G13 Scope</td><td>5</td></tr>
+<tr><td><b>Accepted</b></td><td><b>5</b></td></tr>
+</table>
+<h3>Why candidates were dropped</h3>
+<ul>
+<li><b>choice-did-you-mean</b> (filter): adds no new public name (nothing to observe)</li>
+<li><b>bool-value-completion</b> (filter): adds no new public name (nothing to observe)</li>
+</ul>
+
+<h2>Variation</h2>
+<h3>Family and change-kind grid</h3>
+<table>
+<tr><th>Family</th><th>Change kind: tasks</th></tr>
+<tr><td>defaults-value-sources</td><td>opt-in-behaviour: auto-envvar-arguments<br></td></tr>
+<tr><td>option-argument-semantics</td><td>new-helper: mutually-exclusive-decorator<br></td></tr>
+<tr><td>shell-completion</td><td>new-class: nushell-completion<br></td></tr>
+<tr><td>terminal-ui</td><td>new-parameter: prompt-attempt-limit<br></td></tr>
+<tr><td>testing-utilities</td><td>component-interaction: result-prompts-shown<br></td></tr>
+</table>
+<h3>Rules</h3>
+<ul>
+<li class="ok">distinct_families: yes</li>
+<li class="ok">change_kinds_at_least_4: yes</li>
+<li class="ok">file_jaccard_at_most_0.5: yes</li>
+<li class="ok">no_shared_public_names: yes</li>
+<li class="ok">duplicate_judge_all_no: yes</li>
+</ul>
+<h3>Pairwise similarity (Jaccard)</h3>
+<table>
+<tr><th>Pair</th><th>Files</th><th>Public names</th><th>Test modules</th><th>Requirement wording</th><th>Duplicate judge</th><th>How they differ</th></tr>
+<tr><td>auto-envvar-arguments / mutually-exclusive-decorator</td><td>0.333</td><td>0.0</td><td>0.429</td><td>0.201</td>
+<td>no</td><td class="small">defaults-value-sources vs option-argument-semantics; opt-in-behaviour vs new-helper; new names Context.__init__ auto_envvar_arguments, Context.auto_envvar_arguments vs mutually_exclusive; shared files: src/click/core.py</td></tr>
+<tr><td>auto-envvar-arguments / nushell-completion</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.108</td>
+<td>no</td><td class="small">defaults-value-sources vs shell-completion; opt-in-behaviour vs new-class; new names Context.__init__ auto_envvar_arguments, Context.auto_envvar_arguments vs NushellComplete, NushellComplete.format_completion, NushellComplete.get_completion_args; shared files: none</td></tr>
+<tr><td>auto-envvar-arguments / prompt-attempt-limit</td><td>0.0</td><td>0.0</td><td>0.2</td><td>0.134</td>
+<td>no</td><td class="small">defaults-value-sources vs terminal-ui; opt-in-behaviour vs new-parameter; new names Context.__init__ auto_envvar_arguments, Context.auto_envvar_arguments vs prompt; shared files: none</td></tr>
+<tr><td>auto-envvar-arguments / result-prompts-shown</td><td>0.0</td><td>0.0</td><td>1.0</td><td>0.116</td>
+<td>no</td><td class="small">defaults-value-sources vs testing-utilities; opt-in-behaviour vs component-interaction; new names Context.__init__ auto_envvar_arguments, Context.auto_envvar_arguments vs Result.__init__, Result.prompts_shown; shared files: none</td></tr>
+<tr><td>mutually-exclusive-decorator / nushell-completion</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.082</td>
+<td>no</td><td class="small">option-argument-semantics vs shell-completion; new-helper vs new-class; new names mutually_exclusive vs NushellComplete, NushellComplete.format_completion, NushellComplete.get_completion_args; shared files: none</td></tr>
+<tr><td>mutually-exclusive-decorator / prompt-attempt-limit</td><td>0.0</td><td>0.0</td><td>0.111</td><td>0.185</td>
+<td>no</td><td class="small">option-argument-semantics vs terminal-ui; new-helper vs new-parameter; new names mutually_exclusive vs prompt; shared files: none</td></tr>
+<tr><td>mutually-exclusive-decorator / result-prompts-shown</td><td>0.0</td><td>0.0</td><td>0.429</td><td>0.137</td>
+<td>no</td><td class="small">option-argument-semantics vs testing-utilities; new-helper vs component-interaction; new names mutually_exclusive vs Result.__init__, Result.prompts_shown; shared files: none</td></tr>
+<tr><td>nushell-completion / prompt-attempt-limit</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.075</td>
+<td>no</td><td class="small">shell-completion vs terminal-ui; new-class vs new-parameter; new names NushellComplete, NushellComplete.format_completion, NushellComplete.get_completion_args vs prompt; shared files: none</td></tr>
+<tr><td>nushell-completion / result-prompts-shown</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.102</td>
+<td>no</td><td class="small">shell-completion vs testing-utilities; new-class vs component-interaction; new names NushellComplete, NushellComplete.format_completion, NushellComplete.get_completion_args vs Result.__init__, Result.prompts_shown; shared files: none</td></tr>
+<tr><td>prompt-attempt-limit / result-prompts-shown</td><td>0.0</td><td>0.0</td><td>0.2</td><td>0.196</td>
+<td>no</td><td class="small">terminal-ui vs testing-utilities; new-parameter vs component-interaction; new names prompt vs Result.__init__, Result.prompts_shown; shared files: none</td></tr>
+</table>
+
+<h2>Gate details</h2>
+<details><summary>auto-envvar-arguments (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 33, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">33 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 0.95 (18/19 killed, 19 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/core.py:524 delete-statement: `auto_envvar_arguments = False` -&gt; `pass` still passes every test</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R1: score 0.5758, tagged failures 5; R3: score 0.9091, tagged failures 3; R5: score 0.8788, tagged failures 4</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/33 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">53 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>mutually-exclusive-decorator (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 50, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 50, &#39;fail_to_pass_total&#39;: 50, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">50 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 0.90 (36/40 killed, 64 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/core.py:1082 delete-statement: `self._mutually_exclusive: list[tuple[tuple[str, ...], bool]] = []` -&gt; `pass` still passes every test
+- src/click/decorators.py:257 constant-change: `0` -&gt; `1` still passes every test
+- src/click/decorators.py:395 delete-statement: `groups = cmd._mutually_exclusive = []` -&gt; `pass` still passes every test
+- src/click/decorators.py:401 constant-change: `False` -&gt; `True` still passes every test</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R4: score 0.92, tagged failures 4; R5: score 0.9, tagged failures 3; R6: score 0.96, tagged failures 2</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/50 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">159 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>nushell-completion (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 29, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">29 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 0.96 (24/25 killed, 25 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/shell_completion.py:277 constant-change: `&#34;&#34;&#34;\
+let %(complete_func)s_fallback = $env.config.completions?.external?.complet` -&gt; `&#39;XXlet %(complete_func)s_fallback = $env.config.completions?.external?.completer` still passes every test</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R3: score 0.9655, tagged failures 1; R5: score 0.8966, tagged failures 3; R6: score 0.8966, tagged failures 2</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/29 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">84 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>prompt-attempt-limit (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 33, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">33 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 1.00 (18/18 killed, 18 generated, threshold 0.8)</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R1: score 0.6061, tagged failures 6; R4: score 0.9394, tagged failures 2; R7: score 0.9394, tagged failures 2</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/33 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">27 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>result-prompts-shown (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 33, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">33 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 0.80 (12/15 killed, 15 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/testing.py:268 constant-change: `&#34;&#34;&#34;The prompt strings shown during the invocation, in the order shown.
+
+    Each` -&gt; `&#39;XXThe prompt strings shown during the invocation, in the order shown.\n\n    Ea` still passes every test
+- src/click/testing.py:268 delete-statement: `&#34;&#34;&#34;The prompt strings shown during the invocation, in the order shown.
+
+    Each` -&gt; `pass` still passes every test
+- src/click/testing.py:623 delete-statement: `self._prompts_shown = old_prompts_shown` -&gt; `pass` still passes every test</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R3: score 0.8788, tagged failures 4; R4: score 0.9091, tagged failures 3; R7: score 0.9697, tagged failures 1</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/33 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">37 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+
+<h2>Manifest</h2>
+<table>
+<tr><td>base_commit</td><td><code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code></td></tr>
+<tr><td>base_image</td><td><code>python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016</code></td></tr>
+<tr><td>base_ref</td><td><code>8.5.1</code></td></tr>
+<tr><td>calls</td><td><code>262</code></td></tr>
+<tr><td>cost_usd</td><td><code>11.031624</code></td></tr>
+<tr><td>finished_at</td><td><code>2026-12-05T11:38:49+00:00</code></td></tr>
+<tr><td>harbor_version</td><td><code>0.25.0</code></td></tr>
+<tr><td>images</td><td><code>{&#39;taskforge-env/click:21c39c456db6999f&#39;: &#39;sha256:684b6c5b86183b4103fb168bd320bdb1f98a9d5bdd51c12f56d123850d72d498&#39;}</code></td></tr>
+<tr><td>input_tokens</td><td><code>5338313</code></td></tr>
+<tr><td>live_cost_usd</td><td><code>7.727557</code></td></tr>
+<tr><td>models</td><td><code>{&#39;decoy_writer&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;duplicate_judge&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;filter&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;ideation&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;implementer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;independent_solver&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;reviewer&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;spec_writer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;test_writer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}}</code></td></tr>
+<tr><td>output_tokens</td><td><code>290034</code></td></tr>
+<tr><td>profile</td><td><code>click</code></td></tr>
+<tr><td>profile_hash</td><td><code>4671c191f13ff245f3d8ee2b140fad68f34ee32fab25e77ec4a075caa40b4fcd</code></td></tr>
+<tr><td>repo</td><td><code>https://github.com/pallets/click</code></td></tr>
+<tr><td>run_id</td><td><code>click-8.5.1-r3</code></td></tr>
+<tr><td>seed</td><td><code>none: candidate order and selection are deterministic; model outputs are recorded and replayed</code></td></tr>
+<tr><td>started_at</td><td><code>2026-12-05T10:50:03+00:00</code></td></tr>
+<tr><td>taskforge_commit</td><td><code>77be9e337f64af2ca0d41b22236f642f2a7f4ca7</code></td></tr>
+<tr><td>taskforge_version</td><td><code>0.1.0</code></td></tr>
+<tr><td>upstream</td><td><code>{&#39;branch&#39;: &#39;main&#39;, &#39;commit&#39;: &#39;08b803cf32ceb2ae6a772c62d5da42757a897d44&#39;}</code></td></tr>
+</table>
+</body>
+</html>

@@ -19,7 +19,7 @@ from typing import Any, Generic, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
-from taskforge.models.base import ModelError
+from taskforge.models.base import ModelError, describe_validation_error
 from taskforge.models.client import ModelClient, strict_schema
 
 T = TypeVar("T", bound=BaseModel)
@@ -115,7 +115,8 @@ def run_agent(
                         {
                             "type": "tool_result",
                             "tool_use_id": use_id,
-                            "content": f"Invalid submission: {str(exc)[:3000]}",
+                            "content": "Invalid submission: "
+                            + describe_validation_error(exc)[:3000],
                             "is_error": True,
                         }
                     )

@@ -1,0 +1,246 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..c417bc1 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,13 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the {func}`mutually_exclusive` decorator, which marks two or more options
++  of a command as mutually exclusive. Giving more than one of them on the command
++  line, from an environment variable or from a prompt raises a {exc}`UsageError`.
++  With `required=True`, at least one of them must be given. Values from defaults
++  or {attr}`Context.default_map` do not count.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..edde8d6 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -49,6 +49,10 @@ classes and functions.
+ .. autofunction:: help_option
+ ```
+ 
++```{eval-rst}
++.. autofunction:: mutually_exclusive
++```
++
+ ```{eval-rst}
+ .. autofunction:: pass_context
+ ```
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..65ac889 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -22,6 +22,7 @@ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
++from .decorators import mutually_exclusive as mutually_exclusive
+ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..b75040e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1076,6 +1076,10 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        # Groups of mutually exclusive option names recorded by the
++        # :func:`click.mutually_exclusive` decorator, in the order the
++        # decorators were applied (bottom to top in the source).
++        self._mutually_exclusive: list[tuple[tuple[str, ...], bool]] = []
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1384,6 +1388,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._check_mutually_exclusive(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1397,6 +1404,66 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_mutually_exclusive(self, ctx: Context) -> None:
++        """Check the constraints recorded by :func:`click.mutually_exclusive`.
++
++        Only values from the command line, an environment variable or a
++        prompt count as given. Groups are checked in source order (top to
++        bottom), and only the first violated group is reported.
++        """
++        groups = getattr(self, "_mutually_exclusive", None)
++
++        if not groups:
++            return
++
++        options: dict[str, Option] = {}
++
++        for param in self.get_params(ctx):
++            if isinstance(param, Option) and param.name is not None:
++                options.setdefault(param.name, param)
++
++        # Decorators are applied bottom to top, so reverse to get source order.
++        ordered = list(reversed(groups))
++
++        for names, _required in ordered:
++            for name in names:
++                if name not in options:
++                    raise TypeError(
++                        f"mutually_exclusive(): no option named {name!r} on"
++                        f" command {self.name!r}."
++                    )
++
++        explicit_sources = {
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++            ParameterSource.PROMPT,
++        }
++
++        def display(name: str) -> str:
++            return " / ".join(f"'{opt}'" for opt in options[name].opts)
++
++        for names, required in ordered:
++            given = [
++                name
++                for name in names
++                if ctx.get_parameter_source(name) in explicit_sources
++            ]
++
++            if len(given) > 1:
++                ctx.fail(
++                    _("Options {options} and {last} are mutually exclusive.").format(
++                        options=", ".join(display(name) for name in given[:-1]),
++                        last=display(given[-1]),
++                    )
++                )
++
++            if required and not given:
++                ctx.fail(
++                    _("One of the options {options} is required.").format(
++                        options=", ".join(display(name) for name in names)
++                    )
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..a02b106 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -247,6 +247,15 @@ def command(
+ 
+         cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+         cmd.__doc__ = f.__doc__
++
++        try:
++            exclusive_groups = f.__click_mutually_exclusive__  # type: ignore
++        except AttributeError:
++            pass
++        else:
++            del f.__click_mutually_exclusive__  # type: ignore
++            _get_mutually_exclusive(cmd)[:0] = exclusive_groups
++
+         return cmd
+ 
+     if func is not None:
+@@ -377,6 +386,88 @@ def option(
+     return decorator
+ 
+ 
++def _get_mutually_exclusive(cmd: Command) -> list[tuple[tuple[str, ...], bool]]:
++    groups: list[tuple[tuple[str, ...], bool]] | None = cmd.__dict__.get(
++        "_mutually_exclusive"
++    )
++
++    if groups is None:
++        groups = cmd._mutually_exclusive = []
++
++    return groups
++
++
++def mutually_exclusive(
++    *param_names: str, required: bool = False
++) -> t.Callable[[FC], FC]:
++    """Mark options of a command as mutually exclusive. If more than one
++    of them is given a value on the command line, from an environment
++    variable or from a prompt, a :exc:`UsageError` naming those options
++    is raised when the command parses its arguments. Values that come
++    from an option's ``default`` or from :attr:`Context.default_map` do
++    not count.
++
++    .. code-block:: python
++
++        @click.command()
++        @click.mutually_exclusive("json", "yaml")
++        @click.option("--json", is_flag=True)
++        @click.option("--yaml", is_flag=True)
++        def cli(json, yaml):
++            ...
++
++    The decorator can be placed anywhere in the command's decorator
++    stack, above or below :func:`command` or :func:`group` and before or
++    after the :func:`option` decorators it refers to. It can be used
++    more than once on the same command; each use is an independent
++    group. Groups are checked in the order they appear in the source,
++    and only the first violated group is reported.
++
++    The check runs after all of the command's parameters have been
++    processed, and is skipped when :attr:`Context.resilient_parsing` is
++    enabled. On a :class:`Group`, it runs when the group parses its own
++    options, before any subcommand is resolved.
++
++    :param param_names: The names of two or more options, as used in
++        :attr:`Context.params` (for example ``"json"`` for ``--json``).
++        A name that does not match an option of the command raises a
++        :exc:`TypeError` when the command parses its arguments.
++    :param required: Also require that at least one of the options is
++        given a value.
++    :raises TypeError: If fewer than two names or a duplicate name is
++        given.
++
++    .. versionadded:: 8.6
++    """
++    if len(param_names) < 2:
++        raise TypeError("mutually_exclusive() requires at least two parameter names.")
++
++    seen: set[str] = set()
++
++    for name in param_names:
++        if name in seen:
++            raise TypeError(
++                f"mutually_exclusive() got duplicate parameter name {name!r}."
++            )
++
++        seen.add(name)
++
++    group = (tuple(param_names), required)
++
++    def decorator(f: FC) -> FC:
++        if isinstance(f, Command):
++            _get_mutually_exclusive(f).append(group)
++        else:
++            if not hasattr(f, "__click_mutually_exclusive__"):
++                f.__click_mutually_exclusive__ = []  # type: ignore
++
++            f.__click_mutually_exclusive__.append(group)  # type: ignore
++
++        return f
++
++    return decorator
++
++
+ def confirmation_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     """Add a ``--yes`` option which shows a prompt before continuing if
+     not passed. If the prompt is declined, the program will exit.
