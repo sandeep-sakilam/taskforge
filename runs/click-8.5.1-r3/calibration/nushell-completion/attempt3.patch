@@ -1,0 +1,13 @@
+diff --git a/docs/shell-completion.md b/docs/shell-completion.md
+index 2cc3c84..d534ba0 100644
+--- a/docs/shell-completion.md
++++ b/docs/shell-completion.md
+@@ -29,7 +29,7 @@ depending on the shell you are using. Click will output it when called with `_{F
+ `{shell}_source`. `{FOO_BAR}` is the executable name in uppercase with dashes replaced by underscores. It is
+ conventional but not strictly required for environment variable names to be in upper case. This convention helps
+ distinguish environment variables from regular shell variables and commands, making scripts and configuration files more
+-readable and easier to maintain. The built-in shells are `bash`, `zsh`, `fish`, and `powershell`.
++readable and easier to maintain. The built-in shells are `bash`, `zsh`, `fish`, `powershell`, and `nu`.
+ 
+ Provide your users with the following instructions customized to your program name. This uses `foo-bar` as an example.
+ 

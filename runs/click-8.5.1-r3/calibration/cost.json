@@ -1,11 +1,11 @@
 {
   "budget_usd": 34.0,
   "by_role": {
-    "independent_solver": 1.085094,
-    "triage": 0.033286
+    "independent_solver": 1.192141,
+    "triage": 0.067519
   },
   "cached_calls": 18,
-  "calls": 99,
+  "calls": 109,
   "entries": [
     {
       "cache_creation_input_tokens": 5119,
@@ -1293,10 +1293,140 @@
       "tag_attempt": "3",
       "tag_stage": "calibrate",
       "tag_task": "nushell-completion"
+    },
+    {
+      "cache_creation_input_tokens": 3535,
+      "cache_read_input_tokens": 6385,
+      "cached": false,
+      "cost_usd": 0.01084,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 136,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "nushell-completion"
+    },
+    {
+      "cache_creation_input_tokens": 1137,
+      "cache_read_input_tokens": 9920,
+      "cached": false,
+      "cost_usd": 0.020119,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 1628,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "nushell-completion"
+    },
+    {
+      "cache_creation_input_tokens": 1665,
+      "cache_read_input_tokens": 11057,
+      "cached": false,
+      "cost_usd": 0.021492,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 1622,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "nushell-completion"
+    },
+    {
+      "cache_creation_input_tokens": 2219,
+      "cache_read_input_tokens": 12722,
+      "cached": false,
+      "cost_usd": 0.008104,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 128,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "nushell-completion"
+    },
+    {
+      "cache_creation_input_tokens": 145,
+      "cache_read_input_tokens": 14941,
+      "cached": false,
+      "cost_usd": 0.002751,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 89,
+      "role": "independent_solver",
+      "tag_attempt": "3",
+      "tag_stage": "calibrate",
+      "tag_task": "nushell-completion"
+    },
+    {
+      "cache_creation_input_tokens": 13310,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.034233,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 95,
+      "role": "triage",
+      "tag_attempt": "3",
+      "tag_stage": "triage",
+      "tag_task": "nushell-completion"
+    },
+    {
+      "cache_creation_input_tokens": 5112,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.014528,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 174,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "result-prompts-shown"
+    },
+    {
+      "cache_creation_input_tokens": 1224,
+      "cache_read_input_tokens": 5112,
+      "cached": false,
+      "cost_usd": 0.005545,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 197,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "result-prompts-shown"
+    },
+    {
+      "cache_creation_input_tokens": 6824,
+      "cache_read_input_tokens": 6336,
+      "cached": false,
+      "cost_usd": 0.020068,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 237,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "result-prompts-shown"
+    },
+    {
+      "cache_creation_input_tokens": 512,
+      "cache_read_input_tokens": 13160,
+      "cached": false,
+      "cost_usd": 0.0036,
+      "input_tokens": 2,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 100,
+      "role": "independent_solver",
+      "tag_attempt": "1",
+      "tag_stage": "calibrate",
+      "tag_task": "result-prompts-shown"
     }
   ],
-  "input_tokens": 1043559,
-  "live_usd": 0.915438,
-  "output_tokens": 47410,
-  "recorded_usd": 1.11838
+  "input_tokens": 1158899,
+  "live_usd": 1.056718,
+  "output_tokens": 51816,
+  "recorded_usd": 1.25966
 }
