@@ -1,16 +1,16 @@
 {
   "budget_usd": 38.0,
   "by_role": {
-    "decoy_writer": 0.248938,
+    "decoy_writer": 0.388949,
     "duplicate_judge": 0.033204,
     "ideation": 0.523021,
-    "implementer": 2.577812,
+    "implementer": 2.718793,
     "reviewer": 0.444669,
     "spec_writer": 2.339007,
     "test_writer": 6.710439
   },
   "cached_calls": 3,
-  "calls": 241,
+  "calls": 248,
   "entries": [
     {
       "cache_creation_input_tokens": 24945,
@@ -3085,10 +3085,104 @@
       "tag_attempt": "1",
       "tag_stage": "tests",
       "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 17512,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.046458,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 267,
+      "role": "decoy_writer",
+      "tag_attempt": "1",
+      "tag_req": "R1",
+      "tag_stage": "decoy",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 17479,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.045075,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 137,
+      "role": "decoy_writer",
+      "tag_attempt": "1",
+      "tag_req": "R4",
+      "tag_stage": "decoy",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 17468,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.048478,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 480,
+      "role": "decoy_writer",
+      "tag_attempt": "1",
+      "tag_req": "R8",
+      "tag_stage": "decoy",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 17871,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.092451,
+      "input_tokens": 4,
+      "model": "claude-opus-5-5",
+      "output_tokens": 154,
+      "role": "implementer",
+      "tag_attempt": "2",
+      "tag_stage": "implement",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 554,
+      "cache_read_input_tokens": 17871,
+      "cached": false,
+      "cost_usd": 0.008612,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 113,
+      "role": "implementer",
+      "tag_attempt": "2",
+      "tag_stage": "implement",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 4135,
+      "cache_read_input_tokens": 18425,
+      "cached": false,
+      "cost_usd": 0.030828,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 323,
+      "role": "implementer",
+      "tag_attempt": "2",
+      "tag_stage": "implement",
+      "tag_task": "object-case-insensitive-keys"
+    },
+    {
+      "cache_creation_input_tokens": 470,
+      "cache_read_input_tokens": 22560,
+      "cached": false,
+      "cost_usd": 0.00909,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 111,
+      "role": "implementer",
+      "tag_attempt": "2",
+      "tag_stage": "implement",
+      "tag_task": "object-case-insensitive-keys"
     }
   ],
-  "input_tokens": 8335859,
-  "live_usd": 12.752621,
-  "output_tokens": 322935,
-  "recorded_usd": 12.87709
+  "input_tokens": 8470226,
+  "live_usd": 13.033613,
+  "output_tokens": 324520,
+  "recorded_usd": 13.158082
 }
