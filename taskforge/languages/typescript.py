@@ -10,6 +10,7 @@ every mutant and decoy must pass before it counts.
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections import Counter
 from dataclasses import dataclass
@@ -89,6 +90,14 @@ for setup in ("scripts/fail-on-console.ts",):
 open("vitest.config.ts", "w").write("export default { test: { include: [] } };\n")
 PY
 """
+
+
+EXPORTED = re.compile(
+    r"\bexport\s+(?:declare\s+)?(?:default\s+)?(?:abstract\s+)?(?:async\s+)?"
+    r"(?:function\*?|const|let|var|class|interface|type|enum|namespace)\s+([A-Za-z_$][\w$]*)"
+    r"|\bexport\s+\*\s+as\s+([A-Za-z_$][\w$]*)"
+)
+EXPORT_LIST = re.compile(r"\bexport\s+(?:type\s+)?\{([^}]*)\}")
 
 
 @dataclass(frozen=True)
@@ -405,6 +414,19 @@ class TypeScriptLanguage(Language):
             },
         }
 
+    def exported_names(self, ctx: RunContext) -> set[str]:
+        """Every name exported by a source file under the package directories' common parent
+        at base (e.g. `v4/locales`, which the capability map leaves out but `z.locales`
+        re-exports)."""
+        from taskforge.repo import checkout_tree, ensure_clone
+
+        profile = ctx.profile
+        repo = ensure_clone(profile.repo_url, ctx.repo_dir, profile.base_commit)
+        tree = checkout_tree(
+            repo, profile.base_commit, ctx.settings.work_dir / "trees" / "base-exports"
+        )
+        return exported_names(tree, profile.package_dirs)
+
     def public_names(self, inventory: dict[str, Any], package: str) -> set[str]:
         names: set[str] = {package}
         for mod, entry in inventory["modules"].items():
@@ -562,6 +584,27 @@ class TypeScriptLanguage(Language):
 
 
 # --- helpers ------------------------------------------------------------------------------
+
+
+def exported_names(tree_root: Path, package_dirs: list[str]) -> set[str]:
+    """Names exported by the non-test source files under the common parent of
+    `package_dirs` (the parent of the only one, if there is one)."""
+    root = tree_root / os.path.commonpath(package_dirs)
+    if len(package_dirs) == 1:
+        root = root.parent
+    names: set[str] = set()
+    for path in sorted(root.rglob("*.ts")):
+        rel = path.relative_to(tree_root).as_posix()
+        if "/tests/" in rel or rel.endswith((".test.ts", ".d.ts")):
+            continue
+        text = path.read_text(encoding="utf-8")
+        names.update(a or b for a, b in EXPORTED.findall(text))
+        for group in EXPORT_LIST.findall(text):
+            for item in group.split(","):
+                words = item.split()
+                if words:
+                    names.add(words[-1])
+    return {n for n in names if n.isidentifier()}
 
 
 def module_path(rel: str, package: str) -> str:

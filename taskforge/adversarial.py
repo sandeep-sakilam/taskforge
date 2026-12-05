@@ -254,7 +254,7 @@ def gate_traceability(ctx: RunContext, task_dir: Path, task_id: str) -> GateResu
         public_names(cmap, package)
         if language.name == "python"
         else language.public_names(cmap, package)
-    )
+    ) | language.exported_names(ctx)
     unknown = language.unknown_names(tests, known, instruction, package)
     if unknown:
         problems.append(f"names neither at the base commit nor in instruction.md: {unknown}")

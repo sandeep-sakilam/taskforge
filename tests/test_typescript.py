@@ -167,3 +167,23 @@ def test_upstream_overlay_dockerfile_takes_only_source_files_from_upstream() -> 
         "ERROR: failed to build: failed to solve: exit code: 1"
     )
     assert _last_error_line(err) == "#10 2.4 Unsupported package manager specification (nub@0.8.3)"
+
+
+def test_exported_names_cover_re_exports_outside_the_package_dirs(tmp_path: Path) -> None:
+    from taskforge.languages.typescript import exported_names
+
+    src = tmp_path / "pkg" / "src" / "v4"
+    (src / "classic").mkdir(parents=True)
+    (src / "locales").mkdir()
+    (src / "classic" / "external.ts").write_text(
+        'export * as locales from "../locales/index.js";\nexport function number() {}\n'
+    )
+    (src / "locales" / "index.ts").write_text(
+        'export { default as fr } from "./fr.js";\nexport type { Thing, Other as Alias };\n'
+    )
+    (src / "classic" / "tests").mkdir()
+    (src / "classic" / "tests" / "a.test.ts").write_text("export const hidden = 1;\n")
+    names = exported_names(tmp_path, ["pkg/src/v4/classic"])
+    assert {"locales", "number", "fr", "Thing", "Alias"} <= names
+    assert "hidden" not in names
+    assert "default" not in names

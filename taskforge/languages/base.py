@@ -71,6 +71,11 @@ class Language(ABC):
     def public_names(self, inventory: dict[str, Any], package: str) -> set[str]:
         """Every public name that exists at the base commit."""
 
+    def exported_names(self, ctx: RunContext) -> set[str]:
+        """Further names the package exports at the base commit, beyond the capability map
+        (G10 counts them as existing). None by default."""
+        return set()
+
     @abstractmethod
     def test_map(self, ctx: RunContext, tree_root: Path, cmap: dict[str, Any]) -> dict[str, Any]:
         """{"source_to_tests": ..., "test_to_sources": ...}."""
