@@ -123,26 +123,49 @@ class ContainerTools:
         if not code.strip():
             raise ToolError("`code` is empty")
         patch = self._diff()
+        env = self.ctx.profile.environment
+        if env.snippet_command is None:
+            run = "timeout 120 python /tf/in/snippet.py"
+            name = "snippet.py"
+        else:
+            # The snippet runs from inside the work dir so the project's own module
+            # resolution applies; it is removed afterwards.
+            ext = self.ctx.language.source_suffixes[0]
+            name = f"snippet{ext}"
+            target = f"{env.workdir}/.taskforge-snippet{ext}"
+            run = f"cp /tf/in/{name} {target} && timeout 120 " + env.snippet_command.format(
+                file=target
+            )
         script = "\n".join(
             [
                 "set -u",
-                f"cd {self.ctx.profile.environment.workdir}",
+                f"cd {env.workdir}",
                 "git apply --whitespace=nowarn /tf/in/change.diff 2>&1 || echo 'PATCH FAILED'",
-                'timeout 120 python /tf/in/snippet.py > /tf/out/out.txt 2>&1; echo "exit=$?" >> /tf/out/out.txt',
+                f'{run} > /tf/out/out.txt 2>&1; echo "exit=$?" >> /tf/out/out.txt',
             ]
         )
         result = self.ctx.executor.run(
             ExecRequest(
                 image=self.ctx.env_image,
                 script=script + "\n",
-                files={"change.diff": patch, "snippet.py": code},
+                files={"change.diff": patch, name: code},
                 collect=("out.txt",),
-                label=f"{self.label}:run_python",
+                label=f"{self.label}:run_{self.ctx.language.name}",
                 timeout_sec=300,
             )
         )
         out = result.outputs.get("out.txt", result.stdout + result.stderr)
         return out[-12000:]
+
+    def _snippet_tool(self, obj: dict[str, Any]) -> Tool:
+        language = self.ctx.language
+        name, description = _snippet_tool_spec(language.name, language.display)
+        return Tool(
+            name,
+            description,
+            {**obj, "properties": {"code": {"type": "string"}}, "required": ["code"]},
+            self.run_python,
+        )
 
     def tools(self) -> list[Tool]:
         obj = {"type": "object", "additionalProperties": False}
@@ -158,14 +181,23 @@ class ContainerTools:
                 },
                 self.run_tests,
             ),
-            Tool(
-                "run_python",
-                "Run a Python snippet in the project's environment with your current changes "
-                "applied (the package is installed in editable mode). Returns stdout/stderr.",
-                {**obj, "properties": {"code": {"type": "string"}}, "required": ["code"]},
-                self.run_python,
-            ),
+            self._snippet_tool(obj),
         ]
+
+
+def _snippet_tool_spec(language_name: str, display: str) -> tuple[str, str]:
+    if language_name == "python":
+        return (
+            "run_python",
+            "Run a Python snippet in the project's environment with your current changes "
+            "applied (the package is installed in editable mode). Returns stdout/stderr.",
+        )
+    return (
+        f"run_{language_name}",
+        f"Run a {display} snippet (a whole module, imports included, e.g. the package's "
+        "public entry point) in the project's environment with your current changes applied. "
+        "Returns stdout/stderr.",
+    )
 
 
 def changelog_note(profile: Profile) -> str:
@@ -226,7 +258,9 @@ def implement(
     run_agent(
         ctx.models,
         "implementer",
-        render_prompt("implementer_system", repo_url=profile.repo_url),
+        render_prompt(
+            "implementer_system", repo_url=profile.repo_url, **ctx.language.prompt_vars()
+        ),
         task,
         tools,
         ImplementationSummary,

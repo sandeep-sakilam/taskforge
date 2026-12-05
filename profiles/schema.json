@@ -41,6 +41,19 @@
           "title": "Install Commands",
           "type": "array"
         },
+        "snippet_command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the implementer's snippet tool runs a file, with {file} for its path (run from the work dir). Unset for Python: `python {file}`.",
+          "title": "Snippet Command"
+        },
         "system_packages": {
           "items": {
             "type": "string"

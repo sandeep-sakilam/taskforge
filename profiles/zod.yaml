@@ -1,0 +1,156 @@
+# Repository profile for colinhacks/zod (TypeScript, pnpm, vitest): the reusability proof.
+# Same pipeline as click; only this file differs. Validated against profiles/schema.json.
+# v4.5.4 is the latest release built with pnpm (later releases moved to another package
+# manager); see DECISIONS.md.
+name: zod
+repo_url: https://github.com/colinhacks/zod
+base_ref: "v4.5.4"
+base_commit: e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653
+upstream_branch: main
+license: MIT
+language: typescript
+
+environment:
+  # Node 24 as in the repository's .nvmrc.
+  base_image: node:24-slim
+  base_image_digest: sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+  # python3 runs the standard-library grader (tests/grade.py).
+  system_packages: [git, ca-certificates, python3]
+  workdir: /app
+  install_commands:
+    - export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+    # pnpm version from the repository's packageManager field; the lockfile is used as is.
+    - corepack enable
+    - corepack prepare pnpm@10.12.1 --activate
+    - pnpm install --frozen-lockfile
+  # The implementer's snippet tool: TypeScript run with the source export condition, as the
+  # repository's own vitest config resolves `zod/v4` to src/.
+  snippet_command: node_modules/.bin/tsx --conditions=@zod/source {file}
+
+test:
+  adapter: vitest
+  test_id_format: "vitest JUnit id: <test file path relative to the repository root>::<describe > ... > test title>"
+  suite_paths: [packages/zod/src/v4]
+  feature_test_file: packages/zod/src/v4/classic/tests/taskforge-feature.test.ts
+  restore_paths:
+    - packages/zod/src/v4/classic/tests
+    - packages/zod/src/v4/core/tests
+    - packages/zod/src/v4/mini/tests
+    - scripts
+  # Fixed vitest configuration for every run (intake, gates and the task's test.sh): the
+  # runtime part of the repository's own root and package configs at the base commit, limited
+  # to the v4 tests. Type-level checks (vitest typecheck with tsc) are not part of grading.
+  vitest_config: |
+    const conditions = ["@zod/source", "default"];
+    export default {
+      resolve: { conditions, externalConditions: conditions },
+      ssr: { resolve: { conditions, externalConditions: conditions } },
+      test: {
+        include: ["packages/zod/src/v4/**/*.test.ts"],
+        watch: false,
+        isolate: true,
+        setupFiles: ["/app/scripts/fail-on-console.ts"],
+        typecheck: { enabled: false },
+        silent: true,
+      },
+    };
+  baseline_runs: 3
+  timeout_sec: 900
+
+source_globs: ["packages/zod/src/v4/**/*.ts"]
+docs_globs: ["packages/docs/content/**/*.mdx", "packages/docs/content/**/*.md"]
+forbidden_paths:
+  - "packages/zod/src/**/tests/**"
+  - "packages/zod/src/**/*.test.ts"
+  - "**/package.json"
+  - "pnpm-lock.yaml"
+  - "pnpm-workspace.yaml"
+  - "**/tsconfig*.json"
+  - "**/vitest*.ts"
+  - "vitest.root.mjs"
+  - "biome.jsonc"
+  - "scripts/**"
+  - ".github/**"
+  - ".configs/**"
+package_dirs: [packages/zod/src/v4/classic, packages/zod/src/v4/core]
+public_package: zod
+
+style_notes: |
+  - TypeScript (strict), ES modules with explicit `.js` extensions in relative imports
+    (`import * as core from "../core/index.js";`). Formatting is Biome: 2-space indent,
+    double quotes, semicolons, trailing commas (es5), line width 120.
+  - Users import the classic API as `import * as z from "zod/v4"` (also re-exported from
+    "zod"). Schemas are built with factory functions (`z.string()`, `z.object({...})`) and
+    refined with chainable methods (`.min(5)`, `.optional()`).
+  - Each schema has an interface (`ZodString`) and a constructor made with
+    `core.$constructor("ZodString", (inst, def) => { ... })` in
+    `packages/zod/src/v4/classic/schemas.ts`; the engine (parsing, checks, issues) lives in
+    `packages/zod/src/v4/core/` (`$ZodString`, `$ZodCheck...`), the classic API wraps it.
+  - Validation failures are reported as issues (`code`, `path`, `message`, plus
+    code-specific fields such as `minimum`, `format`) collected in a `ZodError`;
+    `safeParse` returns `{ success, data | error }`, `parse` throws. Default messages come
+    from the English locale (`packages/zod/src/v4/locales/en.ts`).
+  - New public API is documented in `packages/docs/content/` (MDX). There is no changelog
+    file: release notes are written on GitHub.
+  - Tests are vitest: `import { expect, test } from "vitest";` and
+    `import * as z from "zod/v4";`, with `test("...", () => { ... })` and `expect(...)`
+    assertions (`toEqual`, `toThrow`, `toMatchInlineSnapshot` is not used in hidden tests).
+
+feature_families:
+  - id: string-formats
+    name: String formats and checks
+    description: New string formats or options on existing string checks (z.email, z.uuid, ...).
+  - id: number-checks
+    name: Number, bigint and date checks
+    description: New numeric or date constraints, or options on existing ones.
+  - id: object-shapes
+    name: Object and record shaping
+    description: New object, record or map helpers and key handling (pick, omit, catchall, ...).
+  - id: collections
+    name: Arrays, tuples and sets
+    description: New collection constraints or helpers.
+  - id: unions-discrimination
+    name: Unions, intersections and discrimination
+    description: New behaviour for unions, discriminated unions and intersections.
+  - id: transforms-pipes
+    name: Transforms, defaults and pipes
+    description: New transform, preprocess, default, catch or pipe behaviour.
+  - id: errors-formatting
+    name: Errors and error formatting
+    description: New issue information, error formatting or flattening helpers.
+  - id: metadata-json-schema
+    name: Metadata and JSON Schema
+    description: Registries, metadata and JSON Schema conversion options.
+  - id: coercion-parsing
+    name: Coercion and parsing modes
+    description: New coercion targets or parse options.
+
+change_kinds:
+  - id: new-parameter
+    name: A new option or parameter on an existing public API
+  - id: new-class
+    name: A new schema type or class
+  - id: new-helper
+    name: A new factory function, method or helper
+  - id: opt-in-behaviour
+    name: An opt-in behaviour change behind a flag or option
+  - id: component-interaction
+    name: A new interaction between two existing components
+
+mutation:
+  adapter: token
+  operators:
+    - compare-flip
+    - boolop-swap
+    - constant-change
+    - boundary-shift
+    - negate-condition
+    - delete-statement
+    - drop-raise
+    - return-none
+  max_mutants: 40
+  min_score: 0.8
+
+limits:
+  max_source_lines: 400
+  min_source_lines: 5

@@ -292,7 +292,7 @@ def build_capability_map(ctx: RunContext, with_coverage: bool = True) -> dict[st
     tree = checkout_tree(
         repo, profile.base_commit, ctx.settings.work_dir / "trees" / f"{profile.name}-base"
     )
-    inv = inventory(tree, profile.package_dirs)
+    inv = ctx.language.inventory(tree, profile)
     cmap: dict[str, Any] = {
         "repo": profile.repo_url,
         "base_commit": profile.base_commit,
@@ -303,7 +303,7 @@ def build_capability_map(ctx: RunContext, with_coverage: bool = True) -> dict[st
         "tests": {"source_to_tests": {}, "test_to_sources": {}},
     }
     if with_coverage:
-        cmap["tests"] = build_test_map(coverage_map(ctx))
+        cmap["tests"] = ctx.language.test_map(ctx, tree, cmap)
     out = ctx.stage_dir("capability_map")
     write_json(out / "map.json", cmap)
     (out / "map.md").write_text(render_excerpt(cmap), encoding="utf-8")

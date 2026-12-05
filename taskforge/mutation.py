@@ -59,12 +59,15 @@ class Mutant:
 
 def changed_lines(patch: str, profile: Profile) -> dict[str, set[int]]:
     """Added or changed line numbers (in the patched file) of source files in the patch."""
+    from taskforge.languages import language_for
+
+    language = language_for(profile)
     out: dict[str, set[int]] = {}
     for pf in PatchSet(patch):
         path = pf.target_file[2:] if pf.target_file.startswith("b/") else pf.target_file
         if pf.is_removed_file or profile.classify_path(path) != "source":
             continue
-        if not path.endswith(".py"):
+        if not language.is_source_file(path):
             continue
         lines = {ln.target_line_no for h in pf for ln in h if ln.is_added and ln.target_line_no}
         if lines:
@@ -230,13 +233,17 @@ def run_mutation(
     """G8 on a packaged task."""
     profile = ctx.profile
     patch = (task_dir / "solution" / "solution.patch").read_text(encoding="utf-8")
-    tests = (task_dir / "tests" / "test_feature.py").read_text(encoding="utf-8")
+    from taskforge.package import task_test_file
+
+    tests = task_test_file(task_dir, profile).read_text(encoding="utf-8")
     f2p: list[str] = read_json(task_dir / "tests" / "fail_to_pass.json")
     lines = changed_lines(patch, profile)
     sources = patched_sources(ctx, patch, sorted(lines), f"{task_id}-mutation")
     every: list[Mutant] = []
     for path in sorted(lines):
-        every += generate_mutants(path, sources[path], lines[path], profile.mutation.operators)
+        every += ctx.language.generate_mutants(
+            ctx, path, sources[path], lines[path], profile.mutation.operators
+        )
     chosen = select_mutants(every, profile.mutation.max_mutants)
     feature = profile.test.feature_test_file
 

@@ -13,7 +13,7 @@
 {% for path, text in files.items() %}
 ## {{ path }} (changed region)
 
-```python
+```{{ fence }}
 {{ text }}
 ```
 {% endfor %}

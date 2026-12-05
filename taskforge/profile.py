@@ -29,6 +29,11 @@ class EnvironmentSpec(_Strict):
     system_packages: list[str] = Field(default_factory=list)
     workdir: str = "/app"
     install_commands: list[str] = Field(min_length=1)
+    snippet_command: str | None = Field(
+        default=None,
+        description="How the implementer's snippet tool runs a file, with {file} for its path "
+        "(run from the work dir). Unset for Python: `python {file}`.",
+    )
 
 
 class TestSpec(_Strict):
@@ -95,6 +100,15 @@ class Profile(_Strict):
     @property
     def change_kind_ids(self) -> list[str]:
         return [c.id for c in self.change_kinds]
+
+    @property
+    def feature_suffix(self) -> str:
+        """Suffix of the feature test file ('.py', '.test.ts'): used for the task's
+        tests/test_feature<suffix> and the per-attempt test files."""
+        name = self.test.feature_test_file.rsplit("/", 1)[-1]
+        if self.language == "python":
+            return "." + name.rsplit(".", 1)[-1]
+        return name[name.index(".") :] if "." in name else ""
 
     @property
     def tasks_dirname(self) -> str:

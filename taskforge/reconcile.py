@@ -3,7 +3,6 @@ reviewer decides which side is wrong and that side is regenerated (at most 3 rou
 
 from __future__ import annotations
 
-import ast
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
@@ -13,10 +12,11 @@ from taskforge.context import RunContext
 from taskforge.hashing import write_json
 from taskforge.implementer import implement
 from taskforge.intake import load_baseline
+from taskforge.languages import Language
 from taskforge.prompts import render_prompt
 from taskforge.spec import FeatureSpec, render_instruction, save_spec, spec_dir
 from taskforge.testrun import run_tests
-from taskforge.testwriter import function_of, write_tests
+from taskforge.testwriter import write_tests
 
 
 class ReconcileError(RuntimeError):
@@ -38,16 +38,13 @@ class Reconciled:
     rounds: list[dict[str, Any]] = field(default_factory=list)
 
 
-def failing_source(tests: str, test_ids: list[str]) -> str:
-    """Source of the named test functions (plus nothing else)."""
-    wanted = {function_of(t) for t in test_ids}
-    tree = ast.parse(tests)
-    chunks = [
-        ast.get_source_segment(tests, node) or ""
-        for node in tree.body
-        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef) and node.name in wanted
-    ]
-    return "\n\n\n".join(chunks)
+def failing_source(tests: str, test_ids: list[str], language: Language | None = None) -> str:
+    """Source of the named tests (plus nothing else)."""
+    if language is None:
+        from taskforge.languages.python import PythonLanguage
+
+        language = PythonLanguage()
+    return language.test_sources(tests, {language.test_key(t) for t in test_ids})
 
 
 def check_against_patch(
@@ -124,9 +121,10 @@ def reconcile(
                 render_prompt(
                     "reviewer",
                     instruction=render_instruction(state.spec),
-                    failing_source=failing_source(state.tests, bad_feature),
+                    failing_source=failing_source(state.tests, bad_feature, ctx.language),
                     log=log[-12000:],
                     patch=state.patch,
+                    fence=ctx.language.fence,
                 ),
                 Verdict,
                 tags={"stage": "reconcile", "task": spec.id, "round": str(round_no)},

@@ -103,13 +103,14 @@ def build_task(ctx: RunContext, card: Candidate, log: Log) -> Path:
         log(f"{card.id}: implementing")
         implement(ctx, spec, 1)
         impl_n = 1
-    test_n = _attempt_number(folder, "test_feature", ".py")
+    suffix = ctx.profile.feature_suffix
+    test_n = _attempt_number(folder, "test_feature", suffix)
     if test_n == 0:
         log(f"{card.id}: writing hidden tests")
         write_tests(ctx, spec, 1)
         test_n = 1
     patch = (folder / f"solution.attempt{impl_n}.patch").read_text(encoding="utf-8")
-    tests = (folder / f"test_feature.attempt{test_n}.py").read_text(encoding="utf-8")
+    tests = (folder / f"test_feature.attempt{test_n}{suffix}").read_text(encoding="utf-8")
     log(f"{card.id}: reconciling")
     reconcile(ctx, spec, patch, tests, impl_attempt=impl_n, test_attempt=test_n)
     dest = package_dir(ctx, card.id)
@@ -166,8 +167,9 @@ def process_task(ctx: RunContext, card: Candidate, log: Log, harbor: bool = True
             folder = spec_dir(ctx.run_dir, card.id)
             spec = load_spec(ctx.run_dir, card.id)
             if side == "tests":
-                n = _attempt_number(folder, "test_feature", ".py")
-                prev = (folder / f"test_feature.attempt{n}.py").read_text(encoding="utf-8")
+                suffix = ctx.profile.feature_suffix
+                n = _attempt_number(folder, "test_feature", suffix)
+                prev = (folder / f"test_feature.attempt{n}{suffix}").read_text(encoding="utf-8")
                 write_tests(ctx, spec, n + 1, reason, prev)
             else:
                 n = _attempt_number(folder, "solution", ".patch")

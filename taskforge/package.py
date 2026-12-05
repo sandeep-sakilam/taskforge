@@ -37,6 +37,11 @@ def tasks_root(profile: Profile, root: Path) -> Path:
     return root / "tasks" / f"{profile.name}-{profile.base_ref}"
 
 
+def task_test_file(task_dir: Path, profile: Profile) -> Path:
+    """The hidden feature test file inside a task folder."""
+    return task_dir / "tests" / f"test_feature{profile.feature_suffix}"
+
+
 def latest_attempt(folder: Path, stem: str, suffix: str) -> Path:
     """The highest-numbered `<stem>.attemptN<suffix>` file in `folder`."""
     found: list[tuple[int, Path]] = []
@@ -54,12 +59,9 @@ def assemble_inputs(run_dir: Path, profile: Profile, task_id: str) -> TaskInputs
     folder = spec_dir(run_dir, task_id)
     spec = load_spec(run_dir, task_id)
     patch = latest_attempt(folder, "solution", ".patch").read_text(encoding="utf-8")
-    test_path = latest_attempt(folder, "test_feature", ".py")
-    record = read_json(
-        test_path.with_name(test_path.name.replace("test_feature", "testwriter")).with_suffix(
-            ".json"
-        )
-    )
+    test_path = latest_attempt(folder, "test_feature", profile.feature_suffix)
+    stem = test_path.name.replace("test_feature", "testwriter").removesuffix(profile.feature_suffix)
+    record = read_json(test_path.with_name(stem + ".json"))
     assert isinstance(record, dict)
     runs = record.get("base_runs") or []
     if not runs:
@@ -149,7 +151,7 @@ def write_task(
     (tests / "test.sh").write_text(render_test_sh(profile), encoding="utf-8")
     (tests / "test.sh").chmod(0o755)
     (tests / "grade.py").write_text(grader_source(), encoding="utf-8")
-    (tests / "test_feature.py").write_text(inputs.test_file, encoding="utf-8")
+    task_test_file(dest, profile).write_text(inputs.test_file, encoding="utf-8")
     (tests / "fail_to_pass.json").write_text(_json_list(inputs.fail_to_pass), encoding="utf-8")
     (tests / "pass_to_pass.json").write_text(_json_list(inputs.pass_to_pass), encoding="utf-8")
     if not keep_evidence:
