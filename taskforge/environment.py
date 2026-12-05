@@ -26,6 +26,16 @@ def render_template(name: str, **context: object) -> str:
 
 def render_dockerfile(profile: Profile, commit: str | None = None, ref: str | None = None) -> str:
     """The task environment Dockerfile for the profile (optionally at another commit)."""
+    return render_dockerfile_with(profile, commit=commit, ref=ref)
+
+
+def render_dockerfile_with(
+    profile: Profile,
+    commit: str | None = None,
+    ref: str | None = None,
+    extra_install: list[str] | None = None,
+) -> str:
+    """Dockerfile with optional extra install commands (analysis images, not tasks)."""
     env = profile.environment
     return render_template(
         "Dockerfile.j2",
@@ -36,7 +46,7 @@ def render_dockerfile(profile: Profile, commit: str | None = None, ref: str | No
         base_image_digest=env.base_image_digest,
         system_packages=env.system_packages,
         workdir=env.workdir,
-        install_commands=env.install_commands,
+        install_commands=[*env.install_commands, *(extra_install or [])],
         bundle=uses_bundle(profile),
     )
 

@@ -61,6 +61,28 @@ def intake(profile_path: Path, run_id: str, exec_mode: str | None) -> None:
     )
 
 
+@cli.command("capability-map")
+@PROFILE_OPT
+@RUN_ID_OPT
+@EXEC_OPT
+@click.option("--no-coverage", is_flag=True, help="Skip the coverage-based test map.")
+def capability_map_cmd(
+    profile_path: Path, run_id: str, exec_mode: str | None, no_coverage: bool
+) -> None:
+    """Build the capability map (API inventory, extension points, test map)."""
+    from taskforge.capability_map import build_capability_map
+    from taskforge.context import RunContext
+
+    ctx = RunContext.create(profile_path, run_id, load_settings(), exec_mode)
+    cmap = build_capability_map(ctx, with_coverage=not no_coverage)
+    n_cls = sum(len(m["classes"]) for m in cmap["modules"].values())
+    n_fn = sum(len(m["functions"]) for m in cmap["modules"].values())
+    click.echo(
+        f"{len(cmap['modules'])} modules, {n_cls} classes, {n_fn} functions, "
+        f"{len(cmap['tests']['source_to_tests'])} source files with test coverage"
+    )
+
+
 def main() -> None:
     """Console-script entry point."""
     cli()
