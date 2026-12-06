@@ -1,0 +1,42 @@
+{
+  "data": {
+    "errors": [],
+    "outcomes": {
+      "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help": "failed",
+      "tests/test_taskforge_feature.py::test_choice_help_attribute": "failed",
+      "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged": "failed",
+      "tests/test_taskforge_feature.py::test_empty_description_shell_output": "failed",
+      "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help": "failed",
+      "tests/test_taskforge_feature.py::test_empty_string_description_is_none": "failed",
+      "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name": "failed",
+      "tests/test_taskforge_feature.py::test_enum_member_and_name_keys": "failed",
+      "tests/test_taskforge_feature.py::test_enum_member_wins_over_name": "failed",
+      "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match": "failed",
+      "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help": "failed",
+      "tests/test_taskforge_feature.py::test_full_fish_complete": "failed",
+      "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix": "failed",
+      "tests/test_taskforge_feature.py::test_full_powershell_complete": "failed",
+      "tests/test_taskforge_feature.py::test_full_zsh_complete": "failed",
+      "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape": "failed",
+      "tests/test_taskforge_feature.py::test_key_neither_original_nor_normalized_does_not_match": "failed",
+      "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key": "failed",
+      "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func": "failed",
+      "tests/test_taskforge_feature.py::test_no_choice_help_completion_output_unchanged": "failed",
+      "tests/test_taskforge_feature.py::test_non_string_choices": "failed",
+      "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help": "failed",
+      "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized": "failed",
+      "tests/test_taskforge_feature.py::test_positional_third_parameter_and_existing_signature": "failed",
+      "tests/test_taskforge_feature.py::test_shell_complete_filtered_out_choices_with_help": "failed",
+      "tests/test_taskforge_feature.py::test_shell_complete_items_have_help": "failed",
+      "tests/test_taskforge_feature.py::test_shell_complete_prefix_filter": "failed",
+      "tests/test_taskforge_feature.py::test_shell_complete_with_real_context_example": "failed",
+      "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help": "failed",
+      "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help": "failed",
+      "tests/test_taskforge_feature.py::test_unknown_keys_ignored_without_warning": "failed"
+    }
+  },
+  "detail": "31 feature tests, all fail individually at base",
+  "gate": "G5",
+  "passed": true,
+  "required": true
+}

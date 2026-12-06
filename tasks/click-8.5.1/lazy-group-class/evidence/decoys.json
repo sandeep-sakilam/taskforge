@@ -1,0 +1,48 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand",
+      "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand_with_args"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand",
+      "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand_with_args"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2294,6 +2294,11 @@\n         if cached is not None:\n             return cached\n \n+        for other in self.lazy_subcommands:\n+            if other != cmd_name and other not in self._lazy_cache:\n+                if super().get_command(ctx, other) is None:\n+                    self._lazy_cache[other] = self._load_lazy_command(other)\n+\n         rv = self._load_lazy_command(cmd_name)\n \n         if self.chain:\n",
+    "requirement": "R2",
+    "score": 0.9608,
+    "summary": "On a successful lazy lookup the group eagerly resolves every other lazy entry too, so a broken unrelated lazy entry makes invoking a good command fail."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2299,7 +2299,6 @@\n         if self.chain:\n             _check_nested_chain(self, cmd_name, rv)\n \n-        self._lazy_cache[cmd_name] = rv\n         return rv\n \n     def _load_lazy_command(self, cmd_name: str) -> Command:\n",
+    "requirement": "R3",
+    "score": 0.9804,
+    "summary": "Resolved lazy commands are never stored in the cache, so every lookup re-imports and re-resolves the target instead of returning the cached object."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+      "tests/test_taskforge_feature.py::test_did_you_mean_without_import"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+      "tests/test_taskforge_feature.py::test_did_you_mean_without_import"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2330,11 +2330,10 @@\n         try:\n             return super().resolve_command(ctx, args)\n         except NoSuchCommand as e:\n-            # Suggest from both the eager and the lazy names.\n             raise NoSuchCommand(\n                 e.command_name,\n                 message=e.message,\n-                possibilities=self.list_commands(ctx),\n+                possibilities=sorted(Group.list_commands(self, ctx)),\n                 ctx=e.ctx,\n             ) from None\n \n",
+    "requirement": "R7",
+    "score": 0.9608,
+    "summary": "Did-you-mean suggestions for unknown commands come only from eager names, so lazy names like 'deploy' are never suggested."
+  }
+]

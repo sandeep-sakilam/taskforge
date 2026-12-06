@@ -1,0 +1,52 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+      "tests/test_taskforge_feature.py::test_expected_not_stripped",
+      "tests/test_taskforge_feature.py::test_surrounding_whitespace_stripped",
+      "tests/test_taskforge_feature.py::test_tab_whitespace_stripped"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+      "tests/test_taskforge_feature.py::test_expected_not_stripped",
+      "tests/test_taskforge_feature.py::test_surrounding_whitespace_stripped",
+      "tests/test_taskforge_feature.py::test_tab_whitespace_stripped"
+    ],
+    "patch": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -386,7 +386,7 @@\n     prompt = f\"{text} {instruction}\" if text else instruction\n \n     try:\n-        value = _readline_prompt(visible_prompt_func, prompt, err).strip()\n+        value = _readline_prompt(visible_prompt_func, prompt, err).rstrip()\n     except (KeyboardInterrupt, EOFError):\n         # Make sure the prompt is written out before the abort message.\n         stream = sys.stderr if err else sys.stdout\n",
+    "requirement": "R2",
+    "score": 0.9091,
+    "summary": "Only trailing whitespace is stripped from the input (rstrip instead of strip), so input with leading whitespace such as '  mydb  ' wrongly returns False."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+    ],
+    "patch": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -399,7 +399,7 @@\n     if case_sensitive:\n         rv = value == expected\n     else:\n-        rv = value.casefold() == expected.casefold()\n+        rv = value.lower() == expected.lower()\n \n     if abort and not rv:\n         raise Abort()\n",
+    "requirement": "R3",
+    "score": 0.9773,
+    "summary": "Case-insensitive mode compares with str.lower() instead of str.casefold(), so 'STRASSE' no longer matches 'straße'."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_err_returns_value_and_mismatch",
+      "tests/test_taskforge_feature.py::test_err_sends_prompt_to_stderr"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_err_returns_value_and_mismatch",
+      "tests/test_taskforge_feature.py::test_err_sends_prompt_to_stderr"
+    ],
+    "patch": "--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -386,7 +386,7 @@\n     prompt = f\"{text} {instruction}\" if text else instruction\n \n     try:\n-        value = _readline_prompt(visible_prompt_func, prompt, err).strip()\n+        value = _readline_prompt(visible_prompt_func, prompt, False).strip()\n     except (KeyboardInterrupt, EOFError):\n         # Make sure the prompt is written out before the abort message.\n         stream = sys.stderr if err else sys.stdout\n",
+    "requirement": "R6",
+    "score": 0.9545,
+    "summary": "The err flag is not passed to the prompt reader, so the prompt and echoed input always go to stdout even with err=True."
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_default_output_unchanged_direct_show_with_color_ctx",
+          "tests/test_taskforge_feature.py::test_only_label_is_styled",
+          "tests/test_taskforge_feature.py::test_red_label_exact_output",
+          "tests/test_taskforge_feature.py::test_red_label_via_context_kwarg_and_direct_show",
+          "tests/test_taskforge_feature.py::test_standalone_mode_false_then_show"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]",
+          "tests/test_taskforge_feature.py::test_bad_option_usage_raised_exact",
+          "tests/test_taskforge_feature.py::test_context_color_true_overrides_runner_default",
+          "tests/test_taskforge_feature.py::test_default_output_unchanged_direct_show_with_color_ctx",
+          "tests/test_taskforge_feature.py::test_group_color_true_inherited_with_style",
+          "tests/test_taskforge_feature.py::test_group_error_inherits_into_deep_nesting",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style0]",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style1]",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style2]",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style3]",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style4]"
+        ],
+        "requirement": "R2",
+        "score": 0.4355,
+        "summary": "The styled label also covers the trailing space after 'Error:', so the output is '\\x1b[31mError: \\x1b[0mMissing...' instead of styling only the label."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_context_color_false_overrides_runner_color",
+          "tests/test_taskforge_feature.py::test_direct_show_color_none_non_tty_and_color_false",
+          "tests/test_taskforge_feature.py::test_runner_default_color_strips_styling"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]",
+          "tests/test_taskforge_feature.py::test_context_color_false_overrides_runner_color",
+          "tests/test_taskforge_feature.py::test_default_output_unchanged_runner_default_color",
+          "tests/test_taskforge_feature.py::test_direct_show_color_none_non_tty_and_color_false",
+          "tests/test_taskforge_feature.py::test_runner_default_color_strips_styling"
+        ],
+        "requirement": "R3",
+        "score": 0.7903,
+        "summary": "The error line is echoed with color=True whenever a style is configured, so styling ignores the runner default and an explicit context color=False."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_subcommand_empty_mapping_disables"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_subcommand_empty_mapping_disables"
+        ],
+        "requirement": "R5",
+        "score": 0.9677,
+        "summary": "An explicit empty error_prefix_style on a child context is treated like unset, so the child inherits the parent's styling instead of disabling it."
+      }
+    ]
+  },
+  "detail": "R2: score 0.4355, tagged failures 5; R3: score 0.7903, tagged failures 3; R5: score 0.9677, tagged failures 2",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

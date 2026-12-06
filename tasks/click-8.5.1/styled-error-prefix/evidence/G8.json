@@ -1,0 +1,765 @@
+{
+  "data": {
+    "generated": 42,
+    "killed": 36,
+    "mutants": [
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]"
+        ],
+        "id": "4fcb450d33",
+        "killed": true,
+        "line": 124,
+        "operator": "delete-statement",
+        "original": "_ERROR_PREFIX_STYLE_KEYS = frozenset(\n    (\n        \"fg\",\n        \"bg\",\n        \"bold\",\n        \"dim\",\n        \"underline\",\n        \"overline\",\n        \"italic\",\n        \"blink\",\n        \"reverse\",\n        \"strikethrough\",\n    )\n)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'fg' -> 'XXfg'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]"
+        ],
+        "id": "345a062d22",
+        "killed": true,
+        "line": 126,
+        "operator": "constant-change",
+        "original": "\"fg\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXfg'"
+      },
+      {
+        "description": "'bg' -> 'XXbg'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_invalid_color_raises_value_error[style1]",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style1]",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style5]"
+        ],
+        "id": "6b456dda43",
+        "killed": true,
+        "line": 127,
+        "operator": "constant-change",
+        "original": "\"bg\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXbg'"
+      },
+      {
+        "description": "'bold' -> 'XXbold'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style2]",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style6]",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_value_accepted",
+          "tests/test_taskforge_feature.py::test_only_label_is_styled",
+          "tests/test_taskforge_feature.py::test_style_order_follows_click_style",
+          "tests/test_taskforge_feature.py::test_subcommand_setting_not_merged"
+        ],
+        "id": "91a9a59794",
+        "killed": true,
+        "line": 128,
+        "operator": "constant-change",
+        "original": "\"bold\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXbold'"
+      },
+      {
+        "description": "'dim' -> 'XXdim'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style3]"
+        ],
+        "id": "58034c5f9f",
+        "killed": true,
+        "line": 129,
+        "operator": "constant-change",
+        "original": "\"dim\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXdim'"
+      },
+      {
+        "description": "'underline' -> 'XXunderline'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style2]"
+        ],
+        "id": "32e3644a82",
+        "killed": true,
+        "line": 130,
+        "operator": "constant-change",
+        "original": "\"underline\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXunderline'"
+      },
+      {
+        "description": "'overline' -> 'XXoverline'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style7]"
+        ],
+        "id": "82f8ec3f26",
+        "killed": true,
+        "line": 131,
+        "operator": "constant-change",
+        "original": "\"overline\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXoverline'"
+      },
+      {
+        "description": "'italic' -> 'XXitalic'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style3]"
+        ],
+        "id": "182eca2cef",
+        "killed": true,
+        "line": 132,
+        "operator": "constant-change",
+        "original": "\"italic\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXitalic'"
+      },
+      {
+        "description": "'blink' -> 'XXblink'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style7]"
+        ],
+        "id": "b56fa00255",
+        "killed": true,
+        "line": 133,
+        "operator": "constant-change",
+        "original": "\"blink\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXblink'"
+      },
+      {
+        "description": "'reverse' -> 'XXreverse'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style7]"
+        ],
+        "id": "0ba8ef7dfa",
+        "killed": true,
+        "line": 134,
+        "operator": "constant-change",
+        "original": "\"reverse\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXreverse'"
+      },
+      {
+        "description": "'strikethrough' -> 'XXstrikethro'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_label_equals_click_style[style3]"
+        ],
+        "id": "b6a3d827e7",
+        "killed": true,
+        "line": 135,
+        "operator": "constant-change",
+        "original": "\"strikethrough\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXstrikethrough'"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]"
+        ],
+        "id": "92ffa48d67",
+        "killed": true,
+        "line": 145,
+        "operator": "negate-condition",
+        "original": "not isinstance(value, cabc.Mapping)",
+        "path": "src/click/core.py",
+        "replacement": "not (not isinstance(value, cabc.Mapping))"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [],
+        "id": "40b5a6bf59",
+        "killed": false,
+        "line": 146,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\n            \"'error_prefix_style' must be a mapping of 'click.style()' keyword\"\n            f\" arguments, not {type(value).__name__!r}.\"\n        )",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "NotIn -> In",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]"
+        ],
+        "id": "8f9544c08d",
+        "killed": true,
+        "line": 151,
+        "operator": "compare-flip",
+        "original": "key not in _ERROR_PREFIX_STYLE_KEYS",
+        "path": "src/click/core.py",
+        "replacement": "key in _ERROR_PREFIX_STYLE_KEYS"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]"
+        ],
+        "id": "2cbddd20d5",
+        "killed": true,
+        "line": 151,
+        "operator": "delete-statement",
+        "original": "unknown = [key for key in value if key not in _ERROR_PREFIX_STYLE_KEYS]",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]"
+        ],
+        "id": "f480559db7",
+        "killed": true,
+        "line": 153,
+        "operator": "negate-condition",
+        "original": "unknown",
+        "path": "src/click/core.py",
+        "replacement": "not (unknown)"
+      },
+      {
+        "description": "', ' -> 'XX, '",
+        "failing_tests": [],
+        "id": "f1e45857f9",
+        "killed": false,
+        "line": 154,
+        "operator": "constant-change",
+        "original": "\", \"",
+        "path": "src/click/core.py",
+        "replacement": "'XX, '"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_child_invalid_setting_raises",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[color]",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[colour]",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[foo]",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[reset]",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[text]",
+          "tests/test_taskforge_feature.py::test_invalid_setting_via_context_settings_raises_at_construction"
+        ],
+        "id": "2f9bbb88a5",
+        "killed": true,
+        "line": 154,
+        "operator": "delete-statement",
+        "original": "allowed = \", \".join(sorted(_ERROR_PREFIX_STYLE_KEYS))",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[reset]"
+        ],
+        "id": "9d18ee50a6",
+        "killed": true,
+        "line": 155,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\n            f\"Invalid 'error_prefix_style' key(s): {', '.join(map(repr, unknown))}.\"\n            f\" Allowed keys are: {allowed}.\"\n        )",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_child_invalid_setting_raises",
+          "tests/test_taskforge_feature.py::test_invalid_color_raises_value_error[style0]",
+          "tests/test_taskforge_feature.py::test_invalid_color_raises_value_error[style1]",
+          "tests/test_taskforge_feature.py::test_invalid_color_raises_value_error[style2]",
+          "tests/test_taskforge_feature.py::test_invalid_color_raises_value_error[style3]",
+          "tests/test_taskforge_feature.py::test_invalid_setting_via_context_settings_raises_at_construction"
+        ],
+        "id": "1eca2951de",
+        "killed": true,
+        "line": 160,
+        "operator": "delete-statement",
+        "original": "style(\"\", **value)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "001e088609",
+        "killed": true,
+        "line": 561,
+        "operator": "negate-condition",
+        "original": "error_prefix_style is None",
+        "path": "src/click/core.py",
+        "replacement": "not (error_prefix_style is None)"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "af127ee3cd",
+        "killed": true,
+        "line": 562,
+        "operator": "compare-flip",
+        "original": "parent is not None",
+        "path": "src/click/core.py",
+        "replacement": "parent is None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "e0e54f19d3",
+        "killed": true,
+        "line": 562,
+        "operator": "negate-condition",
+        "original": "parent is not None",
+        "path": "src/click/core.py",
+        "replacement": "not (parent is not None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_group_color_true_inherited_with_style",
+          "tests/test_taskforge_feature.py::test_group_error_inherits_into_deep_nesting",
+          "tests/test_taskforge_feature.py::test_subcommand_inherits_setting"
+        ],
+        "id": "c5a0560759",
+        "killed": true,
+        "line": 563,
+        "operator": "delete-statement",
+        "original": "error_prefix_style = parent.error_prefix_style",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_child_invalid_setting_raises",
+          "tests/test_taskforge_feature.py::test_invalid_color_raises_value_error[style0]",
+          "tests/test_taskforge_feature.py::test_invalid_color_raises_value_error[style1]",
+          "tests/test_taskforge_feature.py::test_invalid_color_raises_value_error[style2]",
+          "tests/test_taskforge_feature.py::test_invalid_color_raises_value_error[style3]",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[color]",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[colour]",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[foo]",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[reset]",
+          "tests/test_taskforge_feature.py::test_invalid_key_raises_type_error[text]"
+        ],
+        "id": "93121241f8",
+        "killed": true,
+        "line": 565,
+        "operator": "delete-statement",
+        "original": "_validate_error_prefix_style(error_prefix_style)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "af1b10ffa3",
+        "killed": true,
+        "line": 571,
+        "operator": "delete-statement",
+        "original": "self.error_prefix_style = error_prefix_style",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'{message}' -> 'XX{message}'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "891c465cc9",
+        "killed": true,
+        "line": 44,
+        "operator": "constant-change",
+        "original": "\"{message}\"",
+        "path": "src/click/exceptions.py",
+        "replacement": "'XX{message}'"
+      },
+      {
+        "description": "0 -> 1",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "e93908d17c",
+        "killed": true,
+        "line": 44,
+        "operator": "constant-change",
+        "original": "0",
+        "path": "src/click/exceptions.py",
+        "replacement": "1"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "e6e92c8481",
+        "killed": true,
+        "line": 44,
+        "operator": "delete-statement",
+        "original": "prefix = template.partition(\"{message}\")[0]",
+        "path": "src/click/exceptions.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "f28235c0b1",
+        "killed": true,
+        "line": 45,
+        "operator": "delete-statement",
+        "original": "label = prefix.rstrip()",
+        "path": "src/click/exceptions.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Or -> And",
+        "failing_tests": [],
+        "id": "72632c549d",
+        "killed": false,
+        "line": 47,
+        "operator": "boolop-swap",
+        "original": "not label or not error_line.startswith(prefix)",
+        "path": "src/click/exceptions.py",
+        "replacement": "not label and (not error_line.startswith(prefix))"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "b68634d937",
+        "killed": true,
+        "line": 47,
+        "operator": "negate-condition",
+        "original": "not label or not error_line.startswith(prefix)",
+        "path": "src/click/exceptions.py",
+        "replacement": "not (not label or not error_line.startswith(prefix))"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [],
+        "id": "3a5faf4ea8",
+        "killed": false,
+        "line": 48,
+        "operator": "return-none",
+        "original": "return error_line",
+        "path": "src/click/exceptions.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "f164adfb59",
+        "killed": true,
+        "line": 50,
+        "operator": "return-none",
+        "original": "return f\"{style(label, **styles)}{error_line[len(label) :]}\"",
+        "path": "src/click/exceptions.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "'Error: {message}' -> 'XXError: {me'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]"
+        ],
+        "id": "ef0ea6b5df",
+        "killed": true,
+        "line": 122,
+        "operator": "constant-change",
+        "original": "\"Error: {message}\"",
+        "path": "src/click/exceptions.py",
+        "replacement": "'XXError: {message}'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]"
+        ],
+        "id": "db58877b73",
+        "killed": true,
+        "line": 122,
+        "operator": "delete-statement",
+        "original": "template = _(\"Error: {message}\")",
+        "path": "src/click/exceptions.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]"
+        ],
+        "id": "4ec4e4e8b3",
+        "killed": true,
+        "line": 123,
+        "operator": "delete-statement",
+        "original": "error_line = template.format(message=self.format_message())",
+        "path": "src/click/exceptions.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "f70709fa2d",
+        "killed": true,
+        "line": 127,
+        "operator": "delete-statement",
+        "original": "error_prefix_style = self.ctx.error_prefix_style",
+        "path": "src/click/exceptions.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "1d91fbd91b",
+        "killed": true,
+        "line": 129,
+        "operator": "negate-condition",
+        "original": "error_prefix_style",
+        "path": "src/click/exceptions.py",
+        "replacement": "not (error_prefix_style)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_all_allowed_keys_accepted",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_argument_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_option_usage_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[bad_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[extra_args]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_option]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[missing_parameter_raised]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_command]",
+          "tests/test_taskforge_feature.py::test_all_usage_error_subclasses_styled[no_such_option]"
+        ],
+        "id": "20e84355e8",
+        "killed": true,
+        "line": 130,
+        "operator": "delete-statement",
+        "original": "error_line = _style_error_label(\n                    template, error_line, error_prefix_style\n                )",
+        "path": "src/click/exceptions.py",
+        "replacement": "pass"
+      }
+    ],
+    "score": 0.9,
+    "threshold": 0.8,
+    "total": 40
+  },
+  "detail": "mutation score 0.90 (36/40 killed, 42 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/core.py:146 drop-raise: `raise TypeError(\n            \"'error_prefix_style' must be a mapping of 'click.s` -> `pass` still passes every test\n- src/click/core.py:154 constant-change: `\", \"` -> `'XX, '` still passes every test\n- src/click/exceptions.py:47 boolop-swap: `not label or not error_line.startswith(prefix)` -> `not label and (not error_line.startswith(prefix))` still passes every test\n- src/click/exceptions.py:48 return-none: `return error_line` -> `return None` still passes every test",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

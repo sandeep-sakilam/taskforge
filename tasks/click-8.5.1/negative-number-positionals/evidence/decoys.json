@@ -1,0 +1,55 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_group_add_both_negative",
+      "tests/test_taskforge_feature.py::test_group_add_negative_second"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+      "tests/test_taskforge_feature.py::test_extra_args",
+      "tests/test_taskforge_feature.py::test_group_add_both_negative",
+      "tests/test_taskforge_feature.py::test_group_add_negative_second",
+      "tests/test_taskforge_feature.py::test_numeric_flag_option_and_positional",
+      "tests/test_taskforge_feature.py::test_optional_value_option_not_consuming_negative",
+      "tests/test_taskforge_feature.py::test_scale_with_variadic_floats"
+    ],
+    "patch": "--- a/src/click/parser.py\n+++ b/src/click/parser.py\n@@ -334,6 +334,7 @@\n         state.rargs = []\n \n     def _process_args_for_options(self, state: _ParsingState) -> None:\n+        self._seen_positional = bool(state.largs)\n         while state.rargs:\n             arg = state.rargs.pop(0)\n             arglen = len(arg)\n@@ -349,6 +350,7 @@\n                 self._process_opts(arg, state)\n             elif self.allow_interspersed_args:\n                 state.largs.append(arg)\n+                self._seen_positional = True\n             else:\n                 state.rargs.insert(0, arg)\n                 return\n@@ -382,6 +384,9 @@\n         if not self.allow_negative_numbers:\n             return False\n \n+        if self._seen_positional:\n+            return False\n+\n         if _negative_number_re.fullmatch(arg) is None:\n             return False\n \n",
+    "requirement": "R1",
+    "score": 0.8654,
+    "summary": "Negative numbers are only treated as positional when they are the first token; a negative number after another positional (e.g. [\"add\", \"3\", \"-5\"]) is still parsed as an option."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-.5--.]",
+      "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-5.--5]"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-.5--.]",
+      "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-5.--5]"
+    ],
+    "patch": "--- a/src/click/parser.py\n+++ b/src/click/parser.py\n@@ -49,7 +49,7 @@\n V = t.TypeVar(\"V\")\n \n # Matches tokens such as ``-5`` or ``-2.5``. Only ASCII digits are accepted.\n-_negative_number_re = re.compile(r\"-[0-9]+(?:\\.[0-9]+)?\")\n+_negative_number_re = re.compile(r\"-(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)\")\n \n \n def _unpack_args(\n",
+    "requirement": "R3",
+    "score": 0.9615,
+    "summary": "The decoy's regex accepts a trailing dot or a leading dot (e.g. -5. and -.5) as negative numbers, so those tokens become positional instead of going through option parsing."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+      "tests/test_taskforge_feature.py::test_subcommand_opts_out"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+      "tests/test_taskforge_feature.py::test_subcommand_opts_out"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -517,7 +517,7 @@\n         #: Show option default values when formatting help text.\n         self.show_default = show_default\n \n-        if allow_negative_numbers is None:\n+        if not allow_negative_numbers:\n             if parent is not None:\n                 allow_negative_numbers = parent.allow_negative_numbers\n             else:\n",
+    "requirement": "R6",
+    "score": 0.9615,
+    "summary": "The decoy treats an explicit False on a child context as 'unset' and inherits the parent's True, so a subcommand cannot opt back out."
+  }
+]

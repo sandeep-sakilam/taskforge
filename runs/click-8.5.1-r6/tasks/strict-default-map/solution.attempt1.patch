@@ -1,0 +1,182 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..e83d47a 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,13 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the `strict_default_map` context setting, inherited by child contexts.
++  When enabled, keys in {attr}`Context.default_map` that are neither a
++  parameter name of the command nor, for a {class}`Group`, a subcommand name
++  are reported as a {class}`UsageError`. The default is off, so unknown keys
++  are still ignored unless the setting is enabled.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/commands.md b/docs/commands.md
+index ba064f5..25fc9dd 100644
+--- a/docs/commands.md
++++ b/docs/commands.md
+@@ -380,6 +380,44 @@ default_map = {
+ }
+ ```
+ 
++### Rejecting unknown keys
++
++```{versionadded} 8.6
++```
++
++By default, keys in the default map that don't match anything are ignored, so
++a typo in a configuration file such as `prot` instead of `port` silently has no
++effect. Set `strict_default_map=True` on the context to report such keys as a
++usage error instead. A key is known if it is the name of one of the command's
++parameters or, for a group, the name of one of its subcommands. The setting is
++inherited by subcommands, and each nested map is checked in its subcommand's
++own context, after that command's parameters have been processed.
++
++```{eval-rst}
++.. click:example::
++
++    import click
++
++    @click.group(context_settings={"strict_default_map": True})
++    def cli():
++        pass
++
++    @cli.command()
++    @click.option('--port', default=8000)
++    def runserver(port):
++        click.echo(f"Serving on http://127.0.0.1:{port}/")
++
++And in action:
++
++.. click:run::
++
++    invoke(cli, prog_name='cli', args=['runserver'], default_map={
++        'runserver': {
++            'prot': 5000
++        }
++    })
++```
++
+ ## Context Defaults
+ 
+ ```{versionadded} 2.0
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..652cb0a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -280,6 +280,15 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param strict_default_map: Fail with a usage error if ``default_map``
++        contains keys that are neither the name of one of the command's
++        parameters nor, for a group, the name of a subcommand. The check
++        runs after the command's parameters are processed. If this value
++        is not set, it defaults to the value from the parent context, or
++        ``False`` if there is no parent.
++
++    .. versionchanged:: 8.6
++        Added the ``strict_default_map`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +345,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    strict_default_map: bool
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +370,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        strict_default_map: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +518,17 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if strict_default_map is None:
++            strict_default_map = (
++                parent.strict_default_map if parent is not None else False
++            )
++
++        #: Fail with a usage error if :attr:`default_map` contains keys
++        #: that the command does not know about.
++        #:
++        #: .. versionadded:: 8.6
++        self.strict_default_map = bool(strict_default_map)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -1393,10 +1415,47 @@ class Command:
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        if (
++            ctx.strict_default_map
++            and not ctx.resilient_parsing
++            and ctx.default_map is not None
++        ):
++            self._check_default_map_keys(ctx)
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _is_known_default_map_key(self, ctx: Context, key: t.Any) -> bool:
++        """Check if a key of :attr:`Context.default_map` refers to something
++        this command knows about. For a command, that is the name of one of
++        its parameters.
++        """
++        return any(param.name == key for param in self.get_params(ctx))
++
++    def _check_default_map_keys(self, ctx: Context) -> None:
++        """Fail with a usage error if :attr:`Context.default_map` contains
++        keys that this command does not know about. Used when
++        :attr:`Context.strict_default_map` is enabled.
++        """
++        if ctx.default_map is None:
++            return
++
++        unknown = [
++            key
++            for key in ctx.default_map
++            if not self._is_known_default_map_key(ctx, key)
++        ]
++
++        if unknown:
++            ctx.fail(
++                ngettext(
++                    "Unknown key in default map: {keys}.",
++                    "Unknown keys in default map: {keys}.",
++                    len(unknown),
++                ).format(keys=", ".join(map(repr, unknown)))
++            )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2017,6 +2076,12 @@ class Group(Command):
+ 
+         return ctx.args
+ 
++    def _is_known_default_map_key(self, ctx: Context, key: t.Any) -> bool:
++        if super()._is_known_default_map_key(ctx, key):
++            return True
++
++        return isinstance(key, str) and self.get_command(ctx, key) is not None
++
+     def invoke(self, ctx: Context) -> t.Any:
+         def _process_result(value: t.Any) -> t.Any:
+             if self._result_callback is not None:

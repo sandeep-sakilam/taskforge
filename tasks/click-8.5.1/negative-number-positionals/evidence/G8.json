@@ -1,0 +1,553 @@
+{
+  "data": {
+    "generated": 28,
+    "killed": 23,
+    "mutants": [
+      {
+        "description": "Is -> IsNot",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_context_attribute_defaults_and_inheritance",
+          "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_negative_command_name_resolves"
+        ],
+        "id": "0ec87c00f4",
+        "killed": true,
+        "line": 520,
+        "operator": "compare-flip",
+        "original": "allow_negative_numbers is None",
+        "path": "src/click/core.py",
+        "replacement": "allow_negative_numbers is not None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_context_attribute_defaults_and_inheritance",
+          "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_negative_command_name_resolves"
+        ],
+        "id": "7238ff0018",
+        "killed": true,
+        "line": 520,
+        "operator": "negate-condition",
+        "original": "allow_negative_numbers is None",
+        "path": "src/click/core.py",
+        "replacement": "not (allow_negative_numbers is None)"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_context_attribute_defaults_and_inheritance",
+          "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option",
+          "tests/test_taskforge_feature.py::test_parent_numeric_option_does_not_affect_subcommand"
+        ],
+        "id": "8bd9fdc08e",
+        "killed": true,
+        "line": 521,
+        "operator": "compare-flip",
+        "original": "parent is not None",
+        "path": "src/click/core.py",
+        "replacement": "parent is None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_context_attribute_defaults_and_inheritance",
+          "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option",
+          "tests/test_taskforge_feature.py::test_parent_numeric_option_does_not_affect_subcommand"
+        ],
+        "id": "b749434c98",
+        "killed": true,
+        "line": 521,
+        "operator": "negate-condition",
+        "original": "parent is not None",
+        "path": "src/click/core.py",
+        "replacement": "not (parent is not None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_context_attribute_defaults_and_inheritance",
+          "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option",
+          "tests/test_taskforge_feature.py::test_parent_numeric_option_does_not_affect_subcommand",
+          "tests/test_taskforge_feature.py::test_subcommand_context_inherits_value"
+        ],
+        "id": "584a567c57",
+        "killed": true,
+        "line": 522,
+        "operator": "delete-statement",
+        "original": "allow_negative_numbers = parent.allow_negative_numbers",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "False -> True",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_context_attribute_defaults_and_inheritance",
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default"
+        ],
+        "id": "307f28edbd",
+        "killed": true,
+        "line": 524,
+        "operator": "constant-change",
+        "original": "False",
+        "path": "src/click/core.py",
+        "replacement": "True"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [],
+        "id": "497d949a80",
+        "killed": false,
+        "line": 524,
+        "operator": "delete-statement",
+        "original": "allow_negative_numbers = False",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_context_attribute_defaults_and_inheritance",
+          "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_false_on_command",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works"
+        ],
+        "id": "8000ad5058",
+        "killed": true,
+        "line": 531,
+        "operator": "delete-statement",
+        "original": "self.allow_negative_numbers = bool(allow_negative_numbers)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'-[0-9]+(?:\\\\.[0-9]+)?' -> 'XX-[0-9]+(?:'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_negative_command_name_resolves",
+          "tests/test_taskforge_feature.py::test_group_negative_number_as_command_name",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option"
+        ],
+        "id": "57d8503aa6",
+        "killed": true,
+        "line": 52,
+        "operator": "constant-change",
+        "original": "r\"-[0-9]+(?:\\.[0-9]+)?\"",
+        "path": "src/click/parser.py",
+        "replacement": "'XX-[0-9]+(?:\\\\.[0-9]+)?'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_negative_command_name_resolves",
+          "tests/test_taskforge_feature.py::test_group_negative_number_as_command_name",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option"
+        ],
+        "id": "a65c776fef",
+        "killed": true,
+        "line": 52,
+        "operator": "delete-statement",
+        "original": "_negative_number_re = re.compile(r\"-[0-9]+(?:\\.[0-9]+)?\")",
+        "path": "src/click/parser.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "False -> True",
+        "failing_tests": [],
+        "id": "1c8fc29732",
+        "killed": false,
+        "line": 262,
+        "operator": "constant-change",
+        "original": "False",
+        "path": "src/click/parser.py",
+        "replacement": "True"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [],
+        "id": "38db536434",
+        "killed": false,
+        "line": 262,
+        "operator": "delete-statement",
+        "original": "self.allow_negative_numbers: bool = False",
+        "path": "src/click/parser.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_negative_command_name_resolves",
+          "tests/test_taskforge_feature.py::test_group_negative_number_as_command_name",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option"
+        ],
+        "id": "4be788e498",
+        "killed": true,
+        "line": 267,
+        "operator": "delete-statement",
+        "original": "self.allow_negative_numbers = ctx.allow_negative_numbers",
+        "path": "src/click/parser.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_negative_command_name_resolves"
+        ],
+        "id": "c5ad3550fc",
+        "killed": true,
+        "line": 345,
+        "operator": "boolop-swap",
+        "original": "arg[:1] in self._opt_prefixes\n                and arglen > 1\n                and not self._is_positional_negative_number(arg)",
+        "path": "src/click/parser.py",
+        "replacement": "arg[:1] in self._opt_prefixes or arglen > 1 or (not self._is_positional_negative_number(arg))"
+      },
+      {
+        "description": "In -> NotIn",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_false_on_command",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option",
+          "tests/test_taskforge_feature.py::test_no_interspersed_args"
+        ],
+        "id": "bb8fed1506",
+        "killed": true,
+        "line": 345,
+        "operator": "compare-flip",
+        "original": "arg[:1] in self._opt_prefixes",
+        "path": "src/click/parser.py",
+        "replacement": "arg[:1] not in self._opt_prefixes"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_false_on_command",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-1.\\u0663]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-1\\u0663]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\u0663]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\uff15]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\xb2]"
+        ],
+        "id": "2ab0fb60fa",
+        "killed": true,
+        "line": 345,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/parser.py",
+        "replacement": "2"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_false_on_command",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second"
+        ],
+        "id": "3154d4cafe",
+        "killed": true,
+        "line": 345,
+        "operator": "negate-condition",
+        "original": "arg[:1] in self._opt_prefixes\n                and arglen > 1\n                and not self._is_positional_negative_number(arg)",
+        "path": "src/click/parser.py",
+        "replacement": "not (arg[:1] in self._opt_prefixes and arglen > 1 and (not self._is_positional_negative_number(arg)))"
+      },
+      {
+        "description": "Gt -> GtE",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash"
+        ],
+        "id": "404b6e954c",
+        "killed": true,
+        "line": 346,
+        "operator": "boundary-shift",
+        "original": "arglen > 1",
+        "path": "src/click/parser.py",
+        "replacement": "arglen >= 1"
+      },
+      {
+        "description": "Gt -> LtE",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_false_on_command",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option",
+          "tests/test_taskforge_feature.py::test_no_interspersed_args",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-1.\\u0663]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-1\\u0663]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\u0663]"
+        ],
+        "id": "f90e3c8865",
+        "killed": true,
+        "line": 346,
+        "operator": "compare-flip",
+        "original": "arglen > 1",
+        "path": "src/click/parser.py",
+        "replacement": "arglen <= 1"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_false_on_command",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\u0663]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\uff15]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\xb2]",
+          "tests/test_taskforge_feature.py::test_numeric_flag_option_and_positional",
+          "tests/test_taskforge_feature.py::test_numeric_option_alias",
+          "tests/test_taskforge_feature.py::test_numeric_secondary_name"
+        ],
+        "id": "af131a161b",
+        "killed": true,
+        "line": 346,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/parser.py",
+        "replacement": "2"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_false_on_command",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second"
+        ],
+        "id": "495364700c",
+        "killed": true,
+        "line": 382,
+        "operator": "negate-condition",
+        "original": "not self.allow_negative_numbers",
+        "path": "src/click/parser.py",
+        "replacement": "not (not self.allow_negative_numbers)"
+      },
+      {
+        "description": "False -> True",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_default_unchanged_and_explicit_false",
+          "tests/test_taskforge_feature.py::test_explicit_false_on_command",
+          "tests/test_taskforge_feature.py::test_explicit_none_setting_is_default",
+          "tests/test_taskforge_feature.py::test_subcommand_opts_out"
+        ],
+        "id": "bff7a3372f",
+        "killed": true,
+        "line": 383,
+        "operator": "constant-change",
+        "original": "False",
+        "path": "src/click/parser.py",
+        "replacement": "True"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [],
+        "id": "bbf11c86d3",
+        "killed": false,
+        "line": 383,
+        "operator": "return-none",
+        "original": "return False",
+        "path": "src/click/parser.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "Is -> IsNot",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_negative_command_name_resolves",
+          "tests/test_taskforge_feature.py::test_group_negative_number_as_command_name",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option"
+        ],
+        "id": "59f03105de",
+        "killed": true,
+        "line": 385,
+        "operator": "compare-flip",
+        "original": "_negative_number_re.fullmatch(arg) is None",
+        "path": "src/click/parser.py",
+        "replacement": "_negative_number_re.fullmatch(arg) is not None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_negative_command_name_resolves",
+          "tests/test_taskforge_feature.py::test_group_negative_number_as_command_name",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option"
+        ],
+        "id": "8e7c1a7d91",
+        "killed": true,
+        "line": 385,
+        "operator": "negate-condition",
+        "original": "_negative_number_re.fullmatch(arg) is None",
+        "path": "src/click/parser.py",
+        "replacement": "not (_negative_number_re.fullmatch(arg) is None)"
+      },
+      {
+        "description": "False -> True",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_no_interspersed_args",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-1.\\u0663]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-1\\u0663]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\u0663]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\uff15]",
+          "tests/test_taskforge_feature.py::test_non_ascii_digits_do_not_match[-\\xb2]",
+          "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[--5---5]",
+          "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-.5--.]",
+          "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-0x1F--0]"
+        ],
+        "id": "878e9d9867",
+        "killed": true,
+        "line": 386,
+        "operator": "constant-change",
+        "original": "False",
+        "path": "src/click/parser.py",
+        "replacement": "True"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [],
+        "id": "cd14e0f3f0",
+        "killed": false,
+        "line": 386,
+        "operator": "return-none",
+        "original": "return False",
+        "path": "src/click/parser.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_float_argument_and_scientific_rejected",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_double_dash_still_works",
+          "tests/test_taskforge_feature.py::test_group_add_negative_first",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_group_negative_command_name_resolves",
+          "tests/test_taskforge_feature.py::test_group_negative_number_as_command_name",
+          "tests/test_taskforge_feature.py::test_group_numeric_option_still_option"
+        ],
+        "id": "9a8d4b0b26",
+        "killed": true,
+        "line": 388,
+        "operator": "return-none",
+        "original": "return not any(\n            arg.startswith(name) for name in (*self._short_opt, *self._long_opt)\n        )",
+        "path": "src/click/parser.py",
+        "replacement": "return None"
+      }
+    ],
+    "score": 0.8214,
+    "threshold": 0.8,
+    "total": 28
+  },
+  "detail": "mutation score 0.82 (23/28 killed, 28 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/core.py:524 delete-statement: `allow_negative_numbers = False` -> `pass` still passes every test\n- src/click/parser.py:262 constant-change: `False` -> `True` still passes every test\n- src/click/parser.py:262 delete-statement: `self.allow_negative_numbers: bool = False` -> `pass` still passes every test\n- src/click/parser.py:383 return-none: `return False` -> `return None` still passes every test\n- src/click/parser.py:386 return-none: `return False` -> `return None` still passes every test",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

@@ -1,0 +1,64 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_case_insensitive_prefix_with_help",
+        "test_conversion_errors_and_help_unchanged",
+        "test_positional_third_parameter_and_existing_signature",
+        "test_shell_complete_filtered_out_choices_with_help",
+        "test_shell_complete_items_have_help",
+        "test_shell_complete_prefix_filter",
+        "test_shell_complete_with_real_context_example"
+      ],
+      "R2": [
+        "test_case_insensitive_prefix_with_help",
+        "test_enum_member_wins_over_name",
+        "test_key_neither_original_nor_normalized_does_not_match",
+        "test_lookup_by_original_and_normalized_key",
+        "test_lookup_uses_token_normalize_func",
+        "test_non_string_choices",
+        "test_original_value_wins_over_normalized",
+        "test_positional_third_parameter_and_existing_signature",
+        "test_shell_complete_filtered_out_choices_with_help"
+      ],
+      "R3": [
+        "test_enum_case_insensitive_normalized_name",
+        "test_enum_member_and_name_keys",
+        "test_enum_member_wins_over_name",
+        "test_enum_value_key_does_not_match"
+      ],
+      "R4": [
+        "test_conversion_errors_and_help_unchanged",
+        "test_empty_description_shell_output",
+        "test_full_bash_complete_ignores_help",
+        "test_full_powershell_complete",
+        "test_full_zsh_complete",
+        "test_full_zsh_complete_prefix_and_colon_escape",
+        "test_no_choice_help_completion_output_unchanged"
+      ],
+      "R5": [
+        "test_empty_description_shell_output",
+        "test_full_fish_complete",
+        "test_full_fish_complete_with_prefix",
+        "test_no_choice_help_completion_output_unchanged"
+      ],
+      "R6": [
+        "test_empty_description_shell_output",
+        "test_empty_mapping_gives_no_help",
+        "test_empty_string_description_is_none",
+        "test_unknown_keys_ignored_without_warning"
+      ],
+      "R7": [
+        "test_choice_help_attribute",
+        "test_option_info_dict_includes_choice_help",
+        "test_to_info_dict_with_choice_help",
+        "test_to_info_dict_without_and_empty_choice_help"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

@@ -1,0 +1,24 @@
+{
+  "agreed": true,
+  "rounds": [
+    {
+      "failing_feature_tests": [
+        "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+      ],
+      "failing_regression_tests": [],
+      "round": 1,
+      "verdict": {
+        "clarified_requirement": "A key counts as known if it equals the name of any parameter returned by the command's get_params(ctx), including expose_value=False parameters, the automatically added help option (name 'help') and a version option (name 'version').",
+        "reason": "R4 says the help option's name (`help`) is a known key, because it is a parameter returned by `get_params(ctx)`. Here a command with `strict_default_map=True` and `default_map={'port': 1, 'secret': 'x', 'help': False, 'version': False}` fails with \"Unknown key in default map: 'help'.\" The known-key check does not recognise the help option, even though it is part of the command's parameters for this context. Possible causes are a help option whose name is not `help`, or a check that runs against a parameter list that leaves it out. Make the check accept the `name` of every parameter returned by `get_params(ctx)`, including the automatically added help option. Then `help` is accepted, alongside `version` and `expose_value=False` params, while a typo like `helps` is still reported.",
+        "requirement_id": "R4",
+        "side": "implementation"
+      }
+    },
+    {
+      "failing_feature_tests": [],
+      "failing_regression_tests": [],
+      "result": "agreed",
+      "round": 2
+    }
+  ]
+}

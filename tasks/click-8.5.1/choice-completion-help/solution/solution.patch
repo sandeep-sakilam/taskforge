@@ -1,0 +1,195 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..0b55099 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,12 @@
++## Version 8.6.0
++
++Unreleased
++
++- {class}`Choice` accepts a `choice_help` mapping of choices to short
++  descriptions. {meth}`Choice.shell_complete` sets each item's `help` from it,
++  so Zsh, Fish, and PowerShell show the description next to the completed
++  value. {meth}`Choice.to_info_dict` includes the mapping when given.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/parameter-types.md b/docs/parameter-types.md
+index 470eb07..c290d44 100644
+--- a/docs/parameter-types.md
++++ b/docs/parameter-types.md
+@@ -65,6 +65,14 @@ list or tuple of valid choices.
+ 
+ Choices should be unique after normalization, see {meth}`Choice.normalize_choice` for more info.
+ 
++Pass `choice_help` to map choices to short descriptions. They are shown next to each value during shell completion in
++shells that support it (Zsh, Fish, and PowerShell). Keys may be the original choice values or their normalized strings.
++They are not shown in `--help` output or error messages.
++
++```python
++click.Choice(["fast", "safe"], choice_help={"fast": "Skip checks", "safe": "Run all checks"})
++```
++
+ ```{versionchanged} 7.1
+ The resulting value from an option will always be one of the originally passed choices
+ regardless of `case_sensitive`.
+@@ -76,6 +84,10 @@ regardless of `case_sensitive`.
+ strings) to enable type-checked consumers.
+ ```
+ 
++```{versionadded} 8.6
++The `choice_help` parameter, used to describe choices during shell completion.
++```
++
+ (ranges)=
+ 
+ ### Int and Float Ranges
+diff --git a/docs/shell-completion.md b/docs/shell-completion.md
+index 2cc3c84..6a23128 100644
+--- a/docs/shell-completion.md
++++ b/docs/shell-completion.md
+@@ -136,6 +136,30 @@ of time and distribute them with your program to save your users a step.
+ 
+ After modifying the shell config, you need to start a new shell in order for the changes to be loaded.
+ 
++## Describing Choice Values
++
++A {class}`~click.Choice` parameter completes its choices. Pass `choice_help` to describe what each choice means. Zsh,
++Fish, and PowerShell show the description next to the completed value; Bash ignores it. Keys may be the original choice
++values or their normalized strings, see {meth}`~click.Choice.normalize_choice`. Choices without a description are
++completed without help.
++
++```python
++@click.command()
++@click.option(
++    "--mode",
++    type=click.Choice(
++        ["fast", "safe"],
++        choice_help={"fast": "Skip checks", "safe": "Run all checks"},
++    ),
++)
++def cli(mode):
++    click.echo(mode)
++```
++
++```{versionadded} 8.6
++The `choice_help` parameter of {class}`~click.Choice`.
++```
++
+ ## Custom Type Completion
+ 
+ When creating a custom {class}`~click.ParamType`, override its {meth}`~click.ParamType.shell_complete` method to provide
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..e5fd679 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -332,11 +332,13 @@ if t.TYPE_CHECKING:
+     class ChoiceInfoDict(ParamTypeInfoDict, t.Generic[_ValueT_co]):
+         choices: tuple[_ValueT_co, ...]
+         case_sensitive: bool
++        choice_help: te.NotRequired[dict[t.Any, str]]
+ else:
+ 
+     class ChoiceInfoDict(ParamTypeInfoDict):
+         choices: tuple[t.Any, ...]
+         case_sensitive: bool
++        choice_help: dict[t.Any, str]
+ 
+ 
+ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+@@ -352,6 +354,15 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param choice_help: A mapping of choices to short descriptions shown
++        next to each value during shell completion (by shells that support
++        it). Keys may be the original choice values or the normalized
++        strings returned by :meth:`normalize_choice`. If both are present
++        for a choice, the original value takes precedence. Empty
++        descriptions and keys that match no choice are ignored.
++
++    .. versionadded:: 8.6
++        The ``choice_help`` parameter.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -371,20 +382,30 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    choice_help: dict[t.Any, str] | None
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        choice_help: cabc.Mapping[t.Any, str] | None = None,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.choice_help = dict(choice_help) if choice_help is not None else None
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+-        return {
++        info_dict: ChoiceInfoDict[_ValueT_co] = {
+             "choices": self.choices,
+             "case_sensitive": self.case_sensitive,
+             **super().to_info_dict(),
+         }
+ 
++        if self.choice_help is not None:
++            info_dict["choice_help"] = self.choice_help
++
++        return info_dict
++
+     def _normalized_mapping(
+         self, ctx: Context | None = None
+     ) -> cabc.Mapping[_ValueT_co, str]:
+@@ -501,18 +522,41 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         :param param: The parameter that is requesting completion.
+         :param incomplete: Value being completed. May be empty.
+ 
++        .. versionchanged:: 8.6
++            Each item's ``help`` is set from ``choice_help``.
++
+         .. versionadded:: 8.0
+         """
+         from click.shell_completion import CompletionItem
+ 
+-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]
++        pairs = [(o, self.normalize_choice(o, ctx)) for o in self.choices]
++
+         if self.case_sensitive:
+-            matched = (c for c in str_choices if c.startswith(incomplete))
++            matched = [(o, c) for o, c in pairs if c.startswith(incomplete)]
+         else:
+             incomplete = incomplete.lower()
+-            matched = (c for c in str_choices if c.lower().startswith(incomplete))
++            matched = [(o, c) for o, c in pairs if c.lower().startswith(incomplete)]
++
++        return [
++            CompletionItem(c, help=self._get_choice_help(o, c)) for o, c in matched
++        ]
++
++    def _get_choice_help(self, choice: t.Any, normalized: str) -> str | None:
++        """Look up the description for a choice in :attr:`choice_help`,
++        first by the original choice value, then by its normalized string.
++        Empty descriptions are treated as missing.
++        """
++        if not self.choice_help:
++            return None
++
++        try:
++            if choice in self.choice_help:
++                return self.choice_help[choice] or None
++        except TypeError:
++            # Unhashable choice values can't be mapping keys.
++            pass
+ 
+-        return [CompletionItem(c) for c in matched]
++        return self.choice_help.get(normalized) or None
+ 
+ 
+ class DateTimeInfoDict(ParamTypeInfoDict):

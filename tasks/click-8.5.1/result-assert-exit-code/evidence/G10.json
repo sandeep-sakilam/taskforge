@@ -1,0 +1,51 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_chaining_from_invoke",
+        "test_result_unchanged_after_calls",
+        "test_success_returns_self_default",
+        "test_success_returns_self_positional_and_keyword"
+      ],
+      "R2": [
+        "test_matching_nonzero_code_returns_self",
+        "test_mismatch_default_expected_is_zero",
+        "test_mismatch_message_exact",
+        "test_mismatch_message_uses_expected_value"
+      ],
+      "R3": [
+        "test_output_inserted_verbatim_with_ansi",
+        "test_output_mixes_stdout_and_stderr",
+        "test_output_order_stderr_first"
+      ],
+      "R4": [
+        "test_custom_exception_chained",
+        "test_exception_chained_as_cause",
+        "test_exception_chained_default_argument",
+        "test_result_unchanged_after_calls"
+      ],
+      "R5": [
+        "test_click_exception_no_cause",
+        "test_ctx_exit_no_cause",
+        "test_success_with_wrong_expected_no_cause",
+        "test_sys_exit_string_no_cause"
+      ],
+      "R6": [
+        "test_click_exception_matching_code_passes",
+        "test_exception_with_matching_code_passes",
+        "test_manual_result_exception_with_zero_code_passes",
+        "test_result_unchanged_after_calls"
+      ],
+      "R7": [
+        "test_empty_output_message",
+        "test_empty_output_message_explicit_expected",
+        "test_mismatch_default_expected_is_zero"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

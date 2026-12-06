@@ -1,0 +1,138 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..76fa51b 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {func}`confirm_by_typing`, which asks the user to type an exact value,
++  such as the name of a resource, to confirm a destructive action. It asks
++  only once and returns `False` or raises {class}`Abort` on a mismatch.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..6421af8 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -88,6 +88,10 @@ classes and functions.
+ .. autofunction:: confirm
+ ```
+ 
++```{eval-rst}
++.. autofunction:: confirm_by_typing
++```
++
+ ```{eval-rst}
+ .. autofunction:: progressbar
+ ```
+diff --git a/docs/prompts.md b/docs/prompts.md
+index f11b416..f0c965b 100644
+--- a/docs/prompts.md
++++ b/docs/prompts.md
+@@ -124,6 +124,17 @@ There is also the option to make the function automatically abort the execution
+ click.confirm('Do you want to continue?', abort=True)
+ ```
+ 
++For destructive actions, a single `y` is easy to type out of habit. The {func}`confirm_by_typing` function asks the
++user to type an exact value instead, such as the name of the resource being deleted. Surrounding whitespace is ignored.
++The user is asked only once; a mismatch returns `False`, or raises {exc}`Abort` if `abort=True` is passed:
++
++```python
++click.confirm_by_typing('Delete the database?', 'mydb', abort=True)
++```
++
++This shows the prompt `Delete the database? Type 'mydb' to confirm: `. Pass `case_sensitive=False` to compare the
++values case-insensitively.
++
+ ## Dynamic Defaults for Prompts
+ 
+ The `auto_envvar_prefix` and `default_map` options for the context allow the program to read option values from the
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..702e97f 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -42,6 +42,7 @@ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+ from .termui import confirm as confirm
++from .termui import confirm_by_typing as confirm_by_typing
+ from .termui import echo_via_pager as echo_via_pager
+ from .termui import edit as edit
+ from .termui import get_pager_file as get_pager_file
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..1660ca1 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -345,6 +345,68 @@ def confirm(
+     return rv
+ 
+ 
++def confirm_by_typing(
++    text: str,
++    expected: str,
++    abort: bool = False,
++    case_sensitive: bool = True,
++    err: bool = False,
++) -> bool:
++    """Asks the user to type an exact value to confirm an action, such as
++    the name of a resource that is about to be deleted.
++
++    The prompt is ``{text} Type '{expected}' to confirm: ``, or only
++    ``Type '{expected}' to confirm: `` if ``text`` is empty. The user is
++    asked only once. Surrounding whitespace is stripped from the input
++    before it is compared to ``expected``.
++
++    If the user aborts the input by sending an interrupt signal or
++    closing the input, this function raises :exc:`Abort`, regardless of
++    ``abort``.
++
++    :param text: the text to show before the instruction to type.
++    :param expected: the value the user must type to confirm. Must not
++        be empty.
++    :param abort: if this is set to ``True`` a mismatching input raises
++        :exc:`Abort` instead of returning ``False``.
++    :param case_sensitive: if set to ``False``, both values are compared
++        using :meth:`str.casefold`.
++    :param err: if set to true the file defaults to ``stderr`` instead of
++        ``stdout``, the same as with echo.
++    :return: ``True`` if the input matches ``expected``, ``False``
++        otherwise.
++    :raises ValueError: if ``expected`` is empty or only whitespace.
++
++    .. versionadded:: 8.6
++    """
++    if not expected.strip():
++        raise ValueError("'expected' must not be empty.")
++
++    instruction = _("Type '{expected}' to confirm: ").format(expected=expected)
++    prompt = f"{text} {instruction}" if text else instruction
++
++    try:
++        value = _readline_prompt(visible_prompt_func, prompt, err).strip()
++    except (KeyboardInterrupt, EOFError):
++        # Make sure the prompt is written out before the abort message.
++        stream = sys.stderr if err else sys.stdout
++
++        if stream is not None:
++            stream.flush()
++
++        raise Abort() from None
++
++    if case_sensitive:
++        rv = value == expected
++    else:
++        rv = value.casefold() == expected.casefold()
++
++    if abort and not rv:
++        raise Abort()
++
++    return rv
++
++
+ def get_pager_file(
+     color: bool | None = None,
+ ) -> t.ContextManager[t.TextIO]:

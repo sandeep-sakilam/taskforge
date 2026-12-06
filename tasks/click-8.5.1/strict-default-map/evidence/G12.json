@@ -1,0 +1,15 @@
+{
+  "data": {
+    "flag": false,
+    "passing": [],
+    "share": 0.0,
+    "upstream": {
+      "branch": "main",
+      "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+    }
+  },
+  "detail": "0/39 feature tests pass on upstream main @ 08b803cf32ce",
+  "gate": "G12",
+  "passed": true,
+  "required": true
+}

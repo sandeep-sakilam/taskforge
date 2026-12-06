@@ -1,0 +1,34 @@
+{
+  "data": {
+    "errors": [],
+    "outcomes": {
+      "tests/test_taskforge_feature.py::test_chaining_from_invoke": "failed",
+      "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes": "failed",
+      "tests/test_taskforge_feature.py::test_click_exception_no_cause": "failed",
+      "tests/test_taskforge_feature.py::test_ctx_exit_no_cause": "failed",
+      "tests/test_taskforge_feature.py::test_custom_exception_chained": "failed",
+      "tests/test_taskforge_feature.py::test_empty_output_message": "failed",
+      "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected": "failed",
+      "tests/test_taskforge_feature.py::test_exception_chained_as_cause": "failed",
+      "tests/test_taskforge_feature.py::test_exception_chained_default_argument": "failed",
+      "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes": "failed",
+      "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes": "failed",
+      "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self": "failed",
+      "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero": "failed",
+      "tests/test_taskforge_feature.py::test_mismatch_message_exact": "failed",
+      "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value": "failed",
+      "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi": "failed",
+      "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr": "failed",
+      "tests/test_taskforge_feature.py::test_output_order_stderr_first": "failed",
+      "tests/test_taskforge_feature.py::test_result_unchanged_after_calls": "failed",
+      "tests/test_taskforge_feature.py::test_success_returns_self_default": "failed",
+      "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword": "failed",
+      "tests/test_taskforge_feature.py::test_success_with_wrong_expected_no_cause": "failed",
+      "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause": "failed"
+    }
+  },
+  "detail": "23 feature tests, all fail individually at base",
+  "gate": "G5",
+  "passed": true,
+  "required": true
+}

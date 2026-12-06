@@ -1,0 +1,63 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_chaining_from_invoke",
+      "tests/test_taskforge_feature.py::test_result_unchanged_after_calls",
+      "tests/test_taskforge_feature.py::test_success_returns_self_default",
+      "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_chaining_from_invoke",
+      "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes",
+      "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes",
+      "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+      "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self",
+      "tests/test_taskforge_feature.py::test_result_unchanged_after_calls",
+      "tests/test_taskforge_feature.py::test_success_returns_self_default",
+      "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword"
+    ],
+    "patch": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -327,7 +327,7 @@\n         .. versionadded:: 8.6\n         \"\"\"\n         if self.exit_code == expected:\n-            return self\n+            return None  # type: ignore[return-value]\n \n         message = \"Expected exit code {expected}, got {exit_code}.\\nOutput:\\n{output}\"\n         error = AssertionError(\n",
+    "requirement": "R1",
+    "score": 0.6522,
+    "summary": "On a match the method returns None instead of the Result, so chaining and the `is r` identity check fail, while failure messages and causes remain correct."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_custom_exception_chained",
+      "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+      "tests/test_taskforge_feature.py::test_exception_chained_default_argument"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_custom_exception_chained",
+      "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+      "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+      "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes"
+    ],
+    "patch": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -335,9 +335,6 @@\n                 expected=expected, exit_code=self.exit_code, output=self.output\n             )\n         )\n-\n-        if self.exception is not None and not isinstance(self.exception, SystemExit):\n-            raise error from self.exception\n \n         raise error\n \n",
+    "requirement": "R4",
+    "score": 0.8261,
+    "summary": "The decoy never chains the caught exception as __cause__, so AssertionError.__cause__ is always None even for non-SystemExit exceptions."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes",
+      "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+      "tests/test_taskforge_feature.py::test_result_unchanged_after_calls"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes",
+      "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+      "tests/test_taskforge_feature.py::test_result_unchanged_after_calls"
+    ],
+    "patch": "--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -326,7 +326,9 @@\n \n         .. versionadded:: 8.6\n         \"\"\"\n-        if self.exit_code == expected:\n+        if self.exit_code == expected and (\n+            self.exception is None or isinstance(self.exception, SystemExit)\n+        ):\n             return self\n \n         message = \"Expected exit code {expected}, got {exit_code}.\\nOutput:\\n{output}\"\n",
+    "requirement": "R6",
+    "score": 0.8696,
+    "summary": "The decoy also fails when a non-SystemExit exception was recorded even if the exit code matches, so assert_exit_code(1) on a ValueError command raises instead of passing."
+  }
+]
