@@ -12,7 +12,7 @@ help:
 	@echo "make reproduce     regenerate tasks/ from the recorded runs and compare (no keys)"
 	@echo "make validate      organiser nop/oracle Harbor runs on every task in tasks/ (Docker)"
 	@echo "make fresh-clone   judge check: fresh clone, no .env, make reproduce + make validate"
-	@echo "make demo          replay one committed task end to end (no keys, no Docker)"
+	@echo "make demo          replay the first task of run click-8.5.1-r3 end to end (no keys, no Docker)"
 	@echo "make fmt           apply ruff formatting and safe fixes"
 
 $(PY):
@@ -57,7 +57,7 @@ validate: $(VENV)/.installed
 	$(PY) -m taskforge validate
 
 demo: $(VENV)/.installed
-	$(PY) -m taskforge demo
+	$(PY) -m taskforge demo --run-id click-8.5.1-r3
 
 fresh-clone:
 	scripts/check_fresh_clone.sh
