@@ -203,3 +203,13 @@ def test_rewritten_ctest_junit_is_read_by_the_grader(tmp_path: Path) -> None:
         "src/test_lib_json/main.cpp::ValueTest/size": "passed",
         "src/f.cpp::FeatureTest/R1_x": "failed",
     }
+
+
+def test_run_targets_add_the_feature_file_only_when_no_suite_path_holds_it() -> None:
+    assert PROFILE.run_targets == [
+        "src/test_lib_json/main.cpp",
+        "src/test_lib_json/taskforge_feature.cpp",
+    ]
+    for name in ("click", "zod"):
+        other = load_profile(ROOT / "profiles" / f"{name}.yaml")
+        assert other.run_targets == list(other.test.suite_paths)

@@ -1,0 +1,8 @@
+{
+  "family": "value-modification",
+  "history": [],
+  "reason": "merge-patch: implementation and tests still disagree after 3 rounds",
+  "seconds": 1233.5,
+  "state": "rejected",
+  "task_id": "merge-patch"
+}

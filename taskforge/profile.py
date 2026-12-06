@@ -135,6 +135,16 @@ class Profile(_Strict):
         return name[name.index(".") :] if "." in name else ""
 
     @property
+    def run_targets(self) -> list[str]:
+        """What a full run covers: the regression suite paths, plus the feature test file
+        when no suite path contains it (jsoncpp's suite is a single file)."""
+        targets = list(self.test.suite_paths)
+        feature = self.test.feature_test_file
+        if not any(feature == p or feature.startswith(p.rstrip("/") + "/") for p in targets):
+            targets.append(feature)
+        return targets
+
+    @property
     def tasks_dirname(self) -> str:
         return f"{self.name}-{self.base_ref}"
 

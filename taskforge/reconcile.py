@@ -60,7 +60,7 @@ def check_against_patch(
         ctx.env_image,
         patches=[patch],
         test_files={feature: tests},
-        targets=list(profile.test.suite_paths),
+        targets=profile.run_targets,
         label=label,
     )
     regression = load_baseline(ctx.run_dir)["regression"]

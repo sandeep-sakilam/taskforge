@@ -242,9 +242,7 @@ def render_test_sh(profile: Profile) -> str:
     from taskforge.environment import render_template
 
     test = profile.test
-    targets = list(test.suite_paths)
-    if not any(test.feature_test_file.startswith(p.rstrip("/") + "/") for p in targets):
-        targets.append(test.feature_test_file)
+    targets = profile.run_targets
     if test.adapter == "vitest":
         from taskforge.adapters.vitest_adapter import VitestAdapter
 
