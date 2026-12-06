@@ -21,7 +21,9 @@ run_id = "click-8.5.1-r6"
 task_id = "choice-completion-help"
 family = "shell-completion"
 change_kind = "new-parameter"
-difficulty = "not yet calibrated"
+difficulty = "easy"
+solve_rate = "3/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
 feature_tests = 31
 regression_tests = 2434
 

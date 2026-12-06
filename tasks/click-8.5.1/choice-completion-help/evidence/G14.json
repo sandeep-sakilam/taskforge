@@ -1,0 +1,24 @@
+{
+  "data": {
+    "difficulty": "easy",
+    "k": 3,
+    "rewards": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "solve_rate": 1.0,
+    "solved": 3,
+    "solver": {
+      "agent": "taskforge-solver",
+      "effort": "medium",
+      "model": "claude-sonnet-5-5"
+    },
+    "task_id": "choice-completion-help",
+    "triage": {}
+  },
+  "detail": "3/3 independent attempts solved it (claude-sonnet-5-5, medium effort): easy",
+  "gate": "G14",
+  "passed": true,
+  "required": false
+}

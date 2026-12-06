@@ -1,0 +1,62 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..702e97f 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -42,6 +42,7 @@ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+ from .termui import confirm as confirm
++from .termui import confirm_by_typing as confirm_by_typing
+ from .termui import echo_via_pager as echo_via_pager
+ from .termui import edit as edit
+ from .termui import get_pager_file as get_pager_file
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..ca2971b 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -345,6 +345,45 @@ def confirm(
+     return rv
+ 
+ 
++def confirm_by_typing(
++    text: str,
++    expected: str,
++    abort: bool = False,
++    case_sensitive: bool = True,
++    err: bool = False,
++) -> bool:
++    """Ask the user to type ``expected`` to confirm. Asks only once.
++
++    :param text: the question to ask.
++    :param expected: the word that must be typed.
++    :param abort: raise :exc:`Abort` on mismatch instead of returning False.
++    :param case_sensitive: compare with ``str.casefold()`` if False.
++    :param err: write the prompt to stderr.
++
++    .. versionadded:: 8.6
++    """
++    if not expected.strip():
++        raise ValueError("'expected' must not be empty.")
++
++    prompt = f"Type '{expected}' to confirm: "
++    if text:
++        prompt = f"{text} {prompt}"
++
++    try:
++        value = _readline_prompt(visible_prompt_func, prompt, err).strip()
++    except (KeyboardInterrupt, EOFError):
++        raise Abort() from None
++
++    if case_sensitive:
++        rv = value == expected
++    else:
++        rv = value.casefold() == expected.casefold()
++
++    if abort and not rv:
++        raise Abort()
++    return rv
++
++
+ def get_pager_file(
+     color: bool | None = None,
+ ) -> t.ContextManager[t.TextIO]:

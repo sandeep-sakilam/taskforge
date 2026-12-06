@@ -1,0 +1,50 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..0b2e4d8 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {meth}`Result.assert_exit_code`, which checks the exit code and fails with
++  the captured output and the caught exception as the cause.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..318b279 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,30 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def assert_exit_code(self, expected: int = 0) -> Result:
++        """Assert that the exit code equals ``expected`` and return this
++        result. On mismatch, raise :exc:`AssertionError` with the output in
++        the message; a caught non-``SystemExit`` exception is chained as
++        the cause.
++
++        :param expected: the expected exit code.
++
++        .. versionadded:: 8.6
++        """
++        if self.exit_code == expected:
++            return self
++
++        error = AssertionError(
++            "Expected exit code {}, got {}.\nOutput:\n{}".format(
++                expected, self.exit_code, self.output
++            )
++        )
++
++        if self.exception is not None and not isinstance(self.exception, SystemExit):
++            raise error from self.exception
++
++        raise error
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

@@ -706,7 +706,198 @@
       "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
     }
   ],
-  "calibration": {},
+  "calibration": {
+    "cost_usd": 1.78,
+    "failures": [
+      {
+        "attempt": 1,
+        "category": "agent_error",
+        "reason": "On EOF the output was \"Aborted!\\nDelete the database? Type 'mydb' to confirm: \", so the prompt came after the Aborted! text. The agent used `_readline_prompt(visible_prompt_func, prompt, err)`, which skips the `click.confirm` pattern of echoing a newline before raising Abort. The description says to read input the same way `click.confirm` does and gives the expected EOF output (\"...confirm: Aborted!\\n\"), so the agent did not follow it.",
+        "task": "confirm-by-typing"
+      },
+      {
+        "attempt": 2,
+        "category": "agent_error",
+        "reason": "The spec's EOF example expects \"Delete the database? Type 'mydb' to confirm: Aborted!\\n\". On EOF, click.confirm/prompt echo a newline before raising Abort, which puts \"Aborted!\" on the prompt line. The agent's `except` block raised Abort without echoing that newline, so the output came out as \"Aborted!\\nDelete the database? ...\" with the streams interleaved. The description said the helper should read input the same way `click.confirm` does, so the agent should have copied its EOF handling.",
+        "task": "confirm-by-typing"
+      },
+      {
+        "attempt": 3,
+        "category": "agent_error",
+        "reason": "R5 gives the exact EOF output \"Delete the database? Type 'mydb' to confirm: Aborted!\\n\". The agent's output was \"Aborted!\\nDelete the database? Type 'mydb' to confirm: \", so the prompt came after Aborted! and had no newline. `click.confirm` and `click.prompt` write the prompt and then echo a newline in their EOF handler before raising Abort. The agent skipped that, and the description says the helper reads input the same way as `click.confirm`.",
+        "task": "confirm-by-typing"
+      },
+      {
+        "attempt": 1,
+        "category": "agent_error",
+        "reason": "R4 says a key is known if it equals the name of any parameter from `get_params(ctx)`, including the help option (`help`). The agent used `self.get_params(ctx)`, but the check runs inside `parse_args` after `--help` has been processed, so the help option is missing from the known set. The agent apparently did not account for the help param being added in `get_params`; the failure is a clear implementation miss against a stated requirement.",
+        "task": "strict-default-map"
+      },
+      {
+        "attempt": 2,
+        "category": "agent_error",
+        "reason": "R4 says known keys come from `get_params(ctx)` and explicitly includes the help option (`help`). The agent called `self.get_params(ctx)`, but ran the check inside `parse_args`, where `get_params` is expected to include the help option. The log shows `'help'` flagged unknown, which means the agent's check did not follow the stated rule. The description was clear, so this is an implementation error.",
+        "task": "strict-default-map"
+      },
+      {
+        "attempt": 3,
+        "category": "agent_error",
+        "reason": "R4 says known keys come from `get_params(ctx)` and explicitly includes the help option (`help`). The agent called `self.get_params(ctx)`, but the check runs inside `parse_args` before `get_params` has added the help option. Here `help` is not yet cached, so it was reported as unknown. The agent did not follow R4's explicit requirement and never tested a `help` key.",
+        "task": "strict-default-map"
+      }
+    ],
+    "k": 3,
+    "tasks": {
+      "atomic-file-skip-unchanged": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "atomic-file-skip-unchanged",
+        "triage": {}
+      },
+      "choice-completion-help": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "choice-completion-help",
+        "triage": {}
+      },
+      "confirm-by-typing": {
+        "difficulty": "very hard",
+        "k": 3,
+        "rewards": [
+          0.9545454545454546,
+          0.9545454545454546,
+          0.9545454545454546
+        ],
+        "solve_rate": 0.0,
+        "solved": 0,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "confirm-by-typing",
+        "triage": {
+          "agent_error": 3
+        }
+      },
+      "lazy-group-class": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "lazy-group-class",
+        "triage": {}
+      },
+      "negative-number-positionals": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "negative-number-positionals",
+        "triage": {}
+      },
+      "result-assert-exit-code": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "result-assert-exit-code",
+        "triage": {}
+      },
+      "strict-default-map": {
+        "difficulty": "very hard",
+        "k": 3,
+        "rewards": [
+          0.9743589743589743,
+          0.9743589743589743,
+          0.9743589743589743
+        ],
+        "solve_rate": 0.0,
+        "solved": 0,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "strict-default-map",
+        "triage": {
+          "agent_error": 3
+        }
+      },
+      "styled-error-prefix": {
+        "difficulty": "easy",
+        "k": 3,
+        "rewards": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "solve_rate": 1.0,
+        "solved": 3,
+        "solver": {
+          "agent": "taskforge-solver",
+          "effort": "medium",
+          "model": "claude-sonnet-5-5"
+        },
+        "task_id": "styled-error-prefix",
+        "triage": {}
+      }
+    }
+  },
   "funnel": {
     "accepted": 7,
     "after_filter": 13,

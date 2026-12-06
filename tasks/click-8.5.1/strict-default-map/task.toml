@@ -21,7 +21,9 @@ run_id = "click-8.5.1-r6"
 task_id = "strict-default-map"
 family = "defaults-value-sources"
 change_kind = "opt-in-behaviour"
-difficulty = "not yet calibrated"
+difficulty = "very hard"
+solve_rate = "0/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
 feature_tests = 39
 regression_tests = 2434
 

@@ -1,0 +1,74 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..18a4f10 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -280,6 +280,16 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param strict_default_map: If true, unknown keys in ``default_map``
++        raise a :exc:`UsageError` after the command's parameters are
++        processed. If not set, it defaults to the value from the parent
++        context, or ``False``.
++
++    .. versionchanged:: 8.6
++        Added the ``strict_default_map`` parameter.
++
++    .. versionadded:: 8.6
++        ``strict_default_map``.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -360,6 +370,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        strict_default_map: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +518,14 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if strict_default_map is None:
++            strict_default_map = (
++                parent.strict_default_map if parent is not None else False
++            )
++
++        #: Whether unknown keys in ``default_map`` raise a usage error.
++        self.strict_default_map: bool = bool(strict_default_map)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -1393,6 +1412,29 @@ class Command:
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        if (
++            ctx.strict_default_map
++            and not ctx.resilient_parsing
++            and ctx.default_map is not None
++        ):
++            known = {p.name for p in self.get_params(ctx)}
++            unknown = []
++            for key in ctx.default_map:
++                if key in known:
++                    continue
++                if isinstance(self, Group) and self.get_command(ctx, key) is not None:
++                    continue
++                unknown.append(key)
++            if unknown:
++                raise UsageError(
++                    ngettext(
++                        "Unknown key in default map: {keys}.",
++                        "Unknown keys in default map: {keys}.",
++                        len(unknown),
++                    ).format(keys=", ".join(repr(k) for k in unknown)),
++                    ctx=ctx,
++                )
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args

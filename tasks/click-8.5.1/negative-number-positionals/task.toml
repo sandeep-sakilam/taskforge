@@ -21,7 +21,9 @@ run_id = "click-8.5.1-r6"
 task_id = "negative-number-positionals"
 family = "option-argument-semantics"
 change_kind = "opt-in-behaviour"
-difficulty = "not yet calibrated"
+difficulty = "easy"
+solve_rate = "3/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
 feature_tests = 52
 regression_tests = 2434
 
