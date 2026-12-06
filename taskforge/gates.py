@@ -155,6 +155,8 @@ HARBOR_LOGS = (
     "grading.json",
     "pytest.log",
     "vitest.log",
+    "ctest.log",
+    "configure.log",
     "test-stdout.txt",
     "restore.log",
 )
@@ -247,6 +249,29 @@ def gate_fail_reason(ctx: RunContext, task_dir: Path) -> GateResult:
         label=f"g5:{task_dir.name}",
     )
     outcomes = {t: run.results.get(t, "missing") for t in f2p}
+    language = ctx.language
+    if not language.tests_load_at_base:
+        # A compiled test file cannot build before the feature exists. The right reason is
+        # that it does not compile because, and only because, the new names are missing.
+        from taskforge.capability_map import load_capability_map
+
+        known = language.public_names(load_capability_map(ctx.run_dir), profile.public_package)
+        problems = language.base_compile_problems(run.log, known)
+        compiled = not language.collection_error(run.log)
+        ran = [t for t in f2p if t in run.results]
+        ok = bool(f2p) and not compiled and not problems and not ran
+        detail = (
+            f"{len(f2p)} feature tests; the test file does not compile at base, and every "
+            "compiler error is about a name the feature adds"
+            if ok
+            else "not failing for the right reason at base: "
+            + ("the test file compiled; " if compiled else "")
+            + (f"tests ran: {ran[:5]}; " if ran else "")
+            + (f"errors not about a new name: {problems[:3]}" if problems else "")
+        )
+        return GateResult(
+            "G5", ok, detail, {"outcomes": outcomes, "compile_problems": problems[:20]}
+        )
     bad = {t: o for t, o in outcomes.items() if o != "failed"}
     errors = [t for t, o in run.results.items() if o == "error"]
     ok = bool(f2p) and not bad and not errors

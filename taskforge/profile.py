@@ -36,14 +36,38 @@ class EnvironmentSpec(_Strict):
     )
 
 
+class CtestSpec(_Strict):
+    """How a CMake/ctest repository builds and runs its tests (the ctest adapter): every test
+    case of every test executable becomes its own ctest test, so results are per test case."""
+
+    configure_command: str = Field(
+        description="Configures a fresh build tree (run by the task's test.sh before building, "
+        "so a tampered build tree cannot change what runs)."
+    )
+    build_command: str = Field(description="Builds the library and test executables.")
+    suites: dict[str, str] = Field(
+        min_length=1,
+        description="Repository test file -> the test executable it is built into (relative "
+        "to the work dir). Executables accept --list-tests and --test NAME.",
+    )
+    feature_compile: str = Field(
+        description="Compiles another test file into its own test executable: {file} is the "
+        "test file, {bin} the executable to write, {cfg} the folder holding the feature "
+        "header and main below."
+    )
+    feature_header: str = Field(description="Force-included into a feature test file.")
+    feature_main: str = Field(description="main() of a feature test executable.")
+
+
 class TestSpec(_Strict):
-    adapter: Literal["pytest", "vitest"]
+    adapter: Literal["pytest", "vitest", "ctest"]
     test_id_format: str
     suite_paths: list[str] = Field(min_length=1)
     feature_test_file: str
     restore_paths: list[str] = Field(min_length=1)
     pytest_ini: str | None = None
     vitest_config: str | None = None
+    ctest: CtestSpec | None = None
     baseline_runs: int = Field(default=3, ge=1, le=10)
     timeout_sec: int = Field(default=900, ge=60)
 
@@ -109,6 +133,16 @@ class Profile(_Strict):
         if self.language == "python":
             return "." + name.rsplit(".", 1)[-1]
         return name[name.index(".") :] if "." in name else ""
+
+    @property
+    def run_targets(self) -> list[str]:
+        """What a full run covers: the regression suite paths, plus the feature test file
+        when no suite path contains it (jsoncpp's suite is a single file)."""
+        targets = list(self.test.suite_paths)
+        feature = self.test.feature_test_file
+        if not any(feature == p or feature.startswith(p.rstrip("/") + "/") for p in targets):
+            targets.append(feature)
+        return targets
 
     @property
     def tasks_dirname(self) -> str:

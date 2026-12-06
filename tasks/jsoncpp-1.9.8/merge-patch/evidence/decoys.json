@@ -1,0 +1,58 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull"
+    ],
+    "failing_tests": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull"
+    ],
+    "patch": "--- a/src/lib_json/json_value.cpp\n+++ b/src/lib_json/json_value.cpp\n@@ -1322,7 +1322,8 @@\n // any part of 'target'; its members are moved into 'target'.\n static void applyMergePatchImpl(Value& target, Value&& patch) {\n   if (!patch.isObject()) {\n-    target = std::move(patch);\n+    if (!patch.isNull())\n+      target = std::move(patch);\n     return;\n   }\n   if (!target.isObject())\n",
+    "requirement": "R2",
+    "score": 0.9444,
+    "summary": "A null non-object patch is ignored, so the target keeps its value instead of becoming null."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_nullForMissingMemberIsNoop"
+    ],
+    "failing_tests": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_nestedNonObjectMemberBecomesObject",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_scalarTargetWithNullMemberPatch",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_nullForMissingMemberIsNoop",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_deepRecursiveMerge",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_fiftyLevelsNesting",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_mergeIntoExistingObjectWithNewChild",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_nestedNullsDroppedInNewObjects",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_emptyMemberName"
+    ],
+    "patch": "--- a/src/lib_json/json_value.cpp\n+++ b/src/lib_json/json_value.cpp\n@@ -1330,9 +1330,10 @@\n   for (Value::iterator it = patch.begin(); it != patch.end(); ++it) {\n     char const* keyEnd;\n     char const* key = it.memberName(&keyEnd);\n-    if (it->isNull())\n-      target.removeMember(key, keyEnd, nullptr);\n-    else\n+    if (it->isNull()) {\n+      if (!target.removeMember(key, keyEnd, nullptr))\n+        *target.demand(key, keyEnd) = Value();\n+    } else\n       applyMergePatchImpl(*target.demand(key, keyEnd), std::move(*it));\n   }\n }\n",
+    "requirement": "R4",
+    "score": 0.6944,
+    "summary": "A null patch member for a name missing from the target creates that member as null instead of being a no-op."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameKeptWhenPrefixRemoved",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameRemovedOnly"
+    ],
+    "failing_tests": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameKeptWhenPrefixRemoved",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameRemovedOnly"
+    ],
+    "patch": "--- a/src/lib_json/json_value.cpp\n+++ b/src/lib_json/json_value.cpp\n@@ -1330,6 +1330,7 @@\n   for (Value::iterator it = patch.begin(); it != patch.end(); ++it) {\n     char const* keyEnd;\n     char const* key = it.memberName(&keyEnd);\n+    keyEnd = key + strlen(key);\n     if (it->isNull())\n       target.removeMember(key, keyEnd, nullptr);\n     else\n",
+    "requirement": "R7",
+    "score": 0.9444,
+    "summary": "Member names are treated as C strings (truncated at the first NUL byte), so a patch member named \"k\\0x\" is matched against and removed as \"k\", and embedded-NUL names are mishandled."
+  }
+]

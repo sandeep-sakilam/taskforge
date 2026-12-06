@@ -252,7 +252,9 @@ def calibrate_task(
             "submitted": submitted,
         }
         if not solved:
-            verifier_log = _verifier_log(job, ("pytest.log", "vitest.log", "test-stdout.txt"))
+            verifier_log = _verifier_log(
+                job, ("pytest.log", "vitest.log", "ctest.log", "test-stdout.txt")
+            )
             verifier_log = verifier_log[-TRIAGE_LOG_CHARS:]
             (out / f"attempt{attempt}.log").write_text(verifier_log, encoding="utf-8")
             verdict = triage(ctx, client, task_dir, attempt, patch, graded, verifier_log)

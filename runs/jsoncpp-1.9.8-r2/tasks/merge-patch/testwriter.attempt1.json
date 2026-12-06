@@ -1,0 +1,50 @@
+{
+  "base_runs": [
+    {
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_probe": "failed"
+    },
+    {},
+    {
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_parseSanity": "failed"
+    },
+    {
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_arrayPatchReplacesObject": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_emptyArrayPatch": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_scalarPatchReplacesTarget": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_emptyObjectPatchOnEveryNonObject": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_nestedNonObjectMemberBecomesObject": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_nullTargetEmptyObjectPatch": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_scalarTargetWithNullMemberPatch": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_emptyObjectPatchLeavesObjectUnchanged": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_nullForMissingMemberIsNoop": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_nullRemovesExistingMemberOfAnyValue": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_untouchedMembersKeptIncludingNull": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_deepRecursiveMerge": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_fiftyLevelsNesting": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_mergeIntoExistingObjectWithNewChild": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_nestedNullsDroppedInNewObjects": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_arrayContentsCopiedExactly": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_arrayReplacedNotMerged": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_objectPatchOverArrayMember": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_topLevelArrayPatchKeepsNulls": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_doubleReplacesInt": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameKeptWhenPrefixRemoved": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameRemovedOnly": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_emptyMemberName": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_exactValueTypesPreserved": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R8_patchIsSubValueOfTarget": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R8_selfPatch": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R8_selfPatchNonObjectAndObjectCases": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R8_subValuePatchMergedIntoItself": "failed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R8_subValuePatchReplacingItsOwnHolder": "failed"
+    },
+    {}
+  ]
+}

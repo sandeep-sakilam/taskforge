@@ -1,0 +1,1389 @@
+{
+  "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "extension_points": {
+    "base_classes": {
+      "Exception": [
+        "LogicError",
+        "RuntimeError"
+      ],
+      "Factory": [
+        "CharReaderBuilder",
+        "StreamWriterBuilder"
+      ],
+      "ValueIteratorBase": [
+        "ValueConstIterator",
+        "ValueIterator"
+      ],
+      "Writer": [
+        "FastWriter",
+        "StyledWriter"
+      ]
+    },
+    "decorator_factories": [],
+    "overridable_methods": [
+      "CharReader::Factory.newCharReader",
+      "StreamWriter.write",
+      "StreamWriter::Factory.newStreamWriter",
+      "Writer.write"
+    ]
+  },
+  "modules": {
+    "include/json/allocator.h": {
+      "classes": {
+        "SecureAllocator": {
+          "bases": [],
+          "doc": "",
+          "fields": [],
+          "line": 17,
+          "methods": {
+            "SecureAllocator": {
+              "abstract": false,
+              "doc": "Boilerplate",
+              "signature": "SecureAllocator()"
+            },
+            "address": {
+              "abstract": false,
+              "doc": "",
+              "signature": "pointer address(reference x) const"
+            },
+            "allocate": {
+              "abstract": false,
+              "doc": "Allocate memory for N items using the standard allocator.",
+              "signature": "pointer allocate(size_type n)"
+            },
+            "construct": {
+              "abstract": false,
+              "doc": "",
+              "signature": "void construct(pointer p, Args&&... args)"
+            },
+            "deallocate": {
+              "abstract": false,
+              "doc": "Release memory which was allocated for N items at pointer P.",
+              "signature": "void deallocate(pointer p, size_type n)"
+            },
+            "destroy": {
+              "abstract": false,
+              "doc": "Destroy an item in-place at pointer P.",
+              "signature": "void destroy(pointer p)"
+            },
+            "max_size": {
+              "abstract": false,
+              "doc": "",
+              "signature": "size_type max_size() const"
+            }
+          }
+        },
+        "SecureAllocator::rebind": {
+          "bases": [],
+          "doc": "",
+          "fields": [],
+          "line": 81,
+          "methods": {}
+        }
+      },
+      "doc": "",
+      "exports": [
+        "SecureAllocator",
+        "const_pointer",
+        "const_reference",
+        "difference_type",
+        "other",
+        "pointer",
+        "rebind",
+        "reference",
+        "size_type",
+        "value_type"
+      ],
+      "functions": {},
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/allocator.h",
+      "private": false
+    },
+    "include/json/assertions.h": {
+      "classes": {},
+      "doc": "",
+      "exports": [],
+      "functions": {},
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/assertions.h",
+      "private": false
+    },
+    "include/json/config.h": {
+      "classes": {},
+      "doc": "",
+      "exports": [
+        "Allocator",
+        "IStream",
+        "IStringStream",
+        "Int",
+        "Int64",
+        "JSONCPP_ISTREAM",
+        "JSONCPP_ISTRINGSTREAM",
+        "JSONCPP_OSTREAM",
+        "JSONCPP_OSTRINGSTREAM",
+        "JSONCPP_STRING",
+        "LargestInt",
+        "LargestUInt",
+        "OStream",
+        "OStringStream",
+        "String",
+        "UInt",
+        "UInt64",
+        "version"
+      ],
+      "functions": {
+        "version": {
+          "decorator_factory": false,
+          "doc": "",
+          "line": 108,
+          "signature": "JSON_API const char* version()"
+        }
+      },
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/config.h",
+      "private": false
+    },
+    "include/json/forwards.h": {
+      "classes": {},
+      "doc": "",
+      "exports": [
+        "ArrayIndex"
+      ],
+      "functions": {},
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/forwards.h",
+      "private": false
+    },
+    "include/json/json.h": {
+      "classes": {},
+      "doc": "",
+      "exports": [],
+      "functions": {},
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/json.h",
+      "private": false
+    },
+    "include/json/json_features.h": {
+      "classes": {
+        "Features": {
+          "bases": [],
+          "doc": "Configuration passed to reader and writer.",
+          "fields": [],
+          "line": 22,
+          "methods": {
+            "Features": {
+              "abstract": false,
+              "doc": "Initialize the configuration like JsonConfig::allFeatures;",
+              "signature": "Features()"
+            },
+            "all": {
+              "abstract": false,
+              "doc": "A configuration that allows all features and assumes all strings",
+              "signature": "static Features all()"
+            },
+            "strictMode": {
+              "abstract": false,
+              "doc": "A configuration that is strictly compatible with the JSON",
+              "signature": "static Features strictMode()"
+            }
+          }
+        }
+      },
+      "doc": "",
+      "exports": [
+        "Features"
+      ],
+      "functions": {},
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/json_features.h",
+      "private": false
+    },
+    "include/json/reader.h": {
+      "classes": {
+        "CharReader": {
+          "bases": [],
+          "doc": "Reader",
+          "fields": [],
+          "line": 248,
+          "methods": {
+            "getStructuredErrors": {
+              "abstract": false,
+              "doc": "Returns a vector of structured errors encountered while parsing.",
+              "signature": "std::vector<StructuredError> getStructuredErrors() const"
+            },
+            "parse": {
+              "abstract": false,
+              "doc": "Read a Value from a <a HREF=\"http://www.json.org\">JSON</a>",
+              "signature": "virtual bool parse(char const* beginDoc, char const* endDoc, Value* root, String* errs)"
+            }
+          }
+        },
+        "CharReader::Factory": {
+          "bases": [],
+          "doc": "",
+          "fields": [],
+          "line": 281,
+          "methods": {
+            "newCharReader": {
+              "abstract": true,
+              "doc": "Allocate a CharReader via operator new().",
+              "signature": "virtual CharReader* newCharReader() const = 0"
+            }
+          }
+        },
+        "CharReader::StructuredError": {
+          "bases": [],
+          "doc": "",
+          "fields": [
+            "message"
+          ],
+          "line": 250,
+          "methods": {}
+        },
+        "CharReaderBuilder": {
+          "bases": [
+            "Factory"
+          ],
+          "doc": "CharReader",
+          "fields": [
+            "settings_"
+          ],
+          "line": 317,
+          "methods": {
+            "CharReaderBuilder": {
+              "abstract": false,
+              "doc": "",
+              "signature": "CharReaderBuilder()"
+            },
+            "ecma404Mode": {
+              "abstract": false,
+              "doc": "ECMA-404 mode.",
+              "signature": "static void ecma404Mode(Json::Value* settings)"
+            },
+            "newCharReader": {
+              "abstract": false,
+              "doc": "",
+              "signature": "CharReader* newCharReader() const override"
+            },
+            "setDefaults": {
+              "abstract": false,
+              "doc": "Called by ctor, but you can use this to reset settings_.",
+              "signature": "static void setDefaults(Json::Value* settings)"
+            },
+            "strictMode": {
+              "abstract": false,
+              "doc": "Same as old Features::strictMode().",
+              "signature": "static void strictMode(Json::Value* settings)"
+            },
+            "validate": {
+              "abstract": false,
+              "doc": "\\return true if 'settings' are legal and consistent;",
+              "signature": "bool validate(Json::Value* invalid) const"
+            }
+          }
+        },
+        "Reader": {
+          "bases": [],
+          "doc": "Unserialize a <a HREF=\"http://www.json.org\">JSON</a> document into a",
+          "fields": [],
+          "line": 37,
+          "methods": {
+            "Reader": {
+              "abstract": false,
+              "doc": "Constructs a Reader allowing all features for parsing.",
+              "signature": "Reader()"
+            },
+            "getFormatedErrorMessages": {
+              "abstract": false,
+              "doc": "Returns a user friendly string that list errors in the parsed",
+              "signature": "JSONCPP_DEPRECATED(\"Use getFormattedErrorMessages() instead.\") String getFormatedErrorMessages() const"
+            },
+            "getFormattedErrorMessages": {
+              "abstract": false,
+              "doc": "Returns a user friendly string that list errors in the parsed",
+              "signature": "String getFormattedErrorMessages() const"
+            },
+            "getStructuredErrors": {
+              "abstract": false,
+              "doc": "Returns a vector of structured errors encountered while parsing.",
+              "signature": "std::vector<StructuredError> getStructuredErrors() const"
+            },
+            "good": {
+              "abstract": false,
+              "doc": "Return whether there are any errors.",
+              "signature": "bool good() const"
+            },
+            "parse": {
+              "abstract": false,
+              "doc": "Read a Value from a <a HREF=\"http://www.json.org\">JSON</a>",
+              "signature": "bool parse(const std::string& document, Value& root, bool collectComments = true)"
+            },
+            "pushError": {
+              "abstract": false,
+              "doc": "Add a semantic error message.",
+              "signature": "bool pushError(const Value& value, const String& message)"
+            }
+          }
+        },
+        "Reader::StructuredError": {
+          "bases": [],
+          "doc": "An error tagged with where in the JSON text it was encountered.",
+          "fields": [
+            "message"
+          ],
+          "line": 47,
+          "methods": {}
+        }
+      },
+      "doc": "",
+      "exports": [
+        "Char",
+        "CharReader",
+        "CharReaderBuilder",
+        "Factory",
+        "Location",
+        "Reader",
+        "StructuredError",
+        "parseFromStream"
+      ],
+      "functions": {
+        "parseFromStream": {
+          "decorator_factory": false,
+          "doc": "Consume entire stream and use its begin/end.",
+          "line": 403,
+          "signature": "bool JSON_API parseFromStream(CharReader::Factory const&, IStream&, Value* root, String* errs)"
+        }
+      },
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/reader.h",
+      "private": false
+    },
+    "include/json/value.h": {
+      "classes": {
+        "ConstMemberProxy": {
+          "bases": [],
+          "doc": "Proxy struct to enable range-based for loops over const object",
+          "fields": [
+            "name",
+            "value"
+          ],
+          "line": 1058,
+          "methods": {}
+        },
+        "Exception": {
+          "bases": [
+            "exception"
+          ],
+          "doc": "Base class for all exceptions we throw.",
+          "fields": [],
+          "line": 81,
+          "methods": {
+            "Exception": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Exception(String msg)"
+            },
+            "what": {
+              "abstract": false,
+              "doc": "",
+              "signature": "char const* what() const noexcept override"
+            }
+          }
+        },
+        "LogicError": {
+          "bases": [
+            "Exception"
+          ],
+          "doc": "Exceptions thrown by JSON_ASSERT/JSON_FAIL macros.",
+          "fields": [],
+          "line": 108,
+          "methods": {
+            "LogicError": {
+              "abstract": false,
+              "doc": "",
+              "signature": "LogicError(String const& msg)"
+            }
+          }
+        },
+        "MemberProxy": {
+          "bases": [],
+          "doc": "Proxy struct to enable range-based for loops over object members.",
+          "fields": [
+            "name",
+            "value"
+          ],
+          "line": 1050,
+          "methods": {}
+        },
+        "Path": {
+          "bases": [],
+          "doc": "Experimental and untested: represents a \"path\" to access a node.",
+          "fields": [],
+          "line": 840,
+          "methods": {
+            "Path": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Path(const String& path, const PathArgument& a1 = PathArgument(), const PathArgument& a2 = PathArgument(), const PathArgument& a3 = PathArgument(), const PathArgument& a4 = PathArgument(), const PathA"
+            },
+            "make": {
+              "abstract": false,
+              "doc": "Creates the \"path\" to access the specified node and returns a reference on",
+              "signature": "Value& make(Value& root) const"
+            },
+            "resolve": {
+              "abstract": false,
+              "doc": "",
+              "signature": "const Value& resolve(const Value& root) const"
+            }
+          }
+        },
+        "PathArgument": {
+          "bases": [],
+          "doc": "Experimental and untested: represents an element of the \"path\" to",
+          "fields": [],
+          "line": 813,
+          "methods": {
+            "PathArgument": {
+              "abstract": false,
+              "doc": "",
+              "signature": "PathArgument()"
+            }
+          }
+        },
+        "RuntimeError": {
+          "bases": [
+            "Exception"
+          ],
+          "doc": "Exceptions which the user cannot easily avoid.",
+          "fields": [],
+          "line": 97,
+          "methods": {
+            "RuntimeError": {
+              "abstract": false,
+              "doc": "",
+              "signature": "RuntimeError(String const& msg)"
+            }
+          }
+        },
+        "StaticString": {
+          "bases": [],
+          "doc": "Lightweight wrapper to tag static string.",
+          "fields": [],
+          "line": 161,
+          "methods": {
+            "StaticString": {
+              "abstract": false,
+              "doc": "",
+              "signature": "explicit StaticString(const char* czstring) : c_str_(czstring)"
+            },
+            "c_str": {
+              "abstract": false,
+              "doc": "",
+              "signature": "const char* c_str() const"
+            }
+          }
+        },
+        "Value": {
+          "bases": [],
+          "doc": "Represents a <a HREF=\"http://www.json.org\">JSON</a> value.",
+          "fields": [
+            "null",
+            "nullRef",
+            "defaultRealPrecision"
+          ],
+          "line": 207,
+          "methods": {
+            "Value": {
+              "abstract": false,
+              "doc": "Create a default Value of the given type.",
+              "signature": "Value(ValueType type = nullValue)"
+            },
+            "append": {
+              "abstract": false,
+              "doc": "Append value to array at the end.",
+              "signature": "Value& append(const Value& value)"
+            },
+            "as": {
+              "abstract": false,
+              "doc": "",
+              "signature": "T as() const JSONCPP_TEMPLATE_DELETE"
+            },
+            "asBool": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool asBool() const"
+            },
+            "asCString": {
+              "abstract": false,
+              "doc": "",
+              "signature": "const char* asCString() const"
+            },
+            "asDouble": {
+              "abstract": false,
+              "doc": "",
+              "signature": "double asDouble() const"
+            },
+            "asFloat": {
+              "abstract": false,
+              "doc": "",
+              "signature": "float asFloat() const"
+            },
+            "asInt": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Int asInt() const"
+            },
+            "asInt64": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Int64 asInt64() const"
+            },
+            "asLargestInt": {
+              "abstract": false,
+              "doc": "",
+              "signature": "LargestInt asLargestInt() const"
+            },
+            "asLargestUInt": {
+              "abstract": false,
+              "doc": "",
+              "signature": "LargestUInt asLargestUInt() const"
+            },
+            "asString": {
+              "abstract": false,
+              "doc": "Allows you to understand the length of",
+              "signature": "String asString() const"
+            },
+            "asUInt": {
+              "abstract": false,
+              "doc": "",
+              "signature": "UInt asUInt() const"
+            },
+            "asUInt64": {
+              "abstract": false,
+              "doc": "",
+              "signature": "UInt64 asUInt64() const"
+            },
+            "back": {
+              "abstract": false,
+              "doc": "Returns a reference to the last element in the `Value`.",
+              "signature": "const Value& back() const"
+            },
+            "begin": {
+              "abstract": false,
+              "doc": "",
+              "signature": "const_iterator begin() const"
+            },
+            "clear": {
+              "abstract": false,
+              "doc": "Remove all object members and array elements.",
+              "signature": "void clear()"
+            },
+            "compare": {
+              "abstract": false,
+              "doc": "",
+              "signature": "int compare(const Value& other) const"
+            },
+            "copy": {
+              "abstract": false,
+              "doc": "copy everything.",
+              "signature": "void copy(const Value& other)"
+            },
+            "copyPayload": {
+              "abstract": false,
+              "doc": "copy values but leave comments and source offsets in place.",
+              "signature": "void copyPayload(const Value& other)"
+            },
+            "demand": {
+              "abstract": false,
+              "doc": "Most general and efficient version of object-mutators.",
+              "signature": "Value* demand(char const* begin, char const* end)"
+            },
+            "empty": {
+              "abstract": false,
+              "doc": "Return true if empty array, empty object, or null;",
+              "signature": "bool empty() const"
+            },
+            "end": {
+              "abstract": false,
+              "doc": "",
+              "signature": "const_iterator end() const"
+            },
+            "find": {
+              "abstract": false,
+              "doc": "Most general and efficient version of isMember()const, get()const,",
+              "signature": "Value const* find(char const* begin, char const* end) const"
+            },
+            "findArray": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findArray(const String& key) const"
+            },
+            "findBool": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findBool(const String& key) const"
+            },
+            "findDouble": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findDouble(const String& key) const"
+            },
+            "findInt": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findInt(const String& key) const"
+            },
+            "findInt64": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findInt64(const String& key) const"
+            },
+            "findIntegral": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findIntegral(const String& key) const"
+            },
+            "findNull": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findNull(const String& key) const"
+            },
+            "findNumeric": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findNumeric(const String& key) const"
+            },
+            "findObject": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findObject(const String& key) const"
+            },
+            "findString": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findString(const String& key) const"
+            },
+            "findUInt": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findUInt(const String& key) const"
+            },
+            "findUInt64": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findUInt64(const String& key) const"
+            },
+            "findValue": {
+              "abstract": false,
+              "doc": "",
+              "signature": "Value const* findValue(const String& key) const"
+            },
+            "front": {
+              "abstract": false,
+              "doc": "Returns a reference to the first element in the `Value`.",
+              "signature": "const Value& front() const"
+            },
+            "get": {
+              "abstract": false,
+              "doc": "@}",
+              "signature": "Value get(ArrayIndex index, const Value& defaultValue) const"
+            },
+            "getCStringLength": {
+              "abstract": false,
+              "doc": "Embedded zeroes could cause you trouble!",
+              "signature": "unsigned getCStringLength() const"
+            },
+            "getComment": {
+              "abstract": false,
+              "doc": "Include delimiters and embedded newlines.",
+              "signature": "String getComment(CommentPlacement placement) const"
+            },
+            "getMemberNames": {
+              "abstract": false,
+              "doc": "Return a list of the member names.",
+              "signature": "Members getMemberNames() const"
+            },
+            "getOffsetLimit": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ptrdiff_t getOffsetLimit() const"
+            },
+            "getOffsetStart": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ptrdiff_t getOffsetStart() const"
+            },
+            "getString": {
+              "abstract": false,
+              "doc": "Embedded zeroes are possible.",
+              "signature": "bool getString(char const** begin, char const** end) const"
+            },
+            "hasComment": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool hasComment(CommentPlacement placement) const"
+            },
+            "insert": {
+              "abstract": false,
+              "doc": "Insert value in array at specific index",
+              "signature": "bool insert(ArrayIndex index, const Value& newValue)"
+            },
+            "is": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool is() const JSONCPP_TEMPLATE_DELETE"
+            },
+            "isArray": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isArray() const"
+            },
+            "isBool": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isBool() const"
+            },
+            "isConvertibleTo": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isConvertibleTo(ValueType other) const"
+            },
+            "isDouble": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isDouble() const"
+            },
+            "isInt": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isInt() const"
+            },
+            "isInt64": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isInt64() const"
+            },
+            "isIntegral": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isIntegral() const"
+            },
+            "isMember": {
+              "abstract": false,
+              "doc": "Return true if the object has a member named key.",
+              "signature": "inline bool isMember(std::string_view key) const"
+            },
+            "isNull": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isNull() const"
+            },
+            "isNumeric": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isNumeric() const"
+            },
+            "isObject": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isObject() const"
+            },
+            "isString": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isString() const"
+            },
+            "isUInt": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isUInt() const"
+            },
+            "isUInt64": {
+              "abstract": false,
+              "doc": "",
+              "signature": "bool isUInt64() const"
+            },
+            "isValidIndex": {
+              "abstract": false,
+              "doc": "Return true if index < size().",
+              "signature": "bool isValidIndex(ArrayIndex index) const"
+            },
+            "members": {
+              "abstract": false,
+              "doc": "Returns a view of member pairs for range-based for loops.",
+              "signature": "ValueMembersView members()"
+            },
+            "nullSingleton": {
+              "abstract": false,
+              "doc": "null and nullRef are deprecated, use this instead.",
+              "signature": "static Value const& nullSingleton()"
+            },
+            "removeIndex": {
+              "abstract": false,
+              "doc": "Remove the indexed array element.",
+              "signature": "bool removeIndex(ArrayIndex index, Value* removed)"
+            },
+            "removeMember": {
+              "abstract": false,
+              "doc": "Remove and return the named member.",
+              "signature": "inline void removeMember(std::string_view key)"
+            },
+            "resize": {
+              "abstract": false,
+              "doc": "Resize the array to newSize elements.",
+              "signature": "void resize(ArrayIndex newSize)"
+            },
+            "setComment": {
+              "abstract": false,
+              "doc": "\\deprecated Always pass len.",
+              "signature": "JSONCPP_DEPRECATED(\"Use setComment(String const&) instead.\") void setComment(const char* comment, CommentPlacement placement)"
+            },
+            "setOffsetLimit": {
+              "abstract": false,
+              "doc": "",
+              "signature": "void setOffsetLimit(ptrdiff_t limit)"
+            },
+            "setOffsetStart": {
+              "abstract": false,
+              "doc": "Accessors for the [start, limit) range of bytes within the JSON text from",
+              "signature": "void setOffsetStart(ptrdiff_t start)"
+            },
+            "size": {
+              "abstract": false,
+              "doc": "Number of values in array or object",
+              "signature": "ArrayIndex size() const"
+            },
+            "swap": {
+              "abstract": false,
+              "doc": "Swap everything.",
+              "signature": "void swap(Value& other)"
+            },
+            "swapPayload": {
+              "abstract": false,
+              "doc": "Swap values but leave comments and source offsets in place.",
+              "signature": "void swapPayload(Value& other)"
+            },
+            "toStyledString": {
+              "abstract": false,
+              "doc": "",
+              "signature": "String toStyledString() const"
+            },
+            "type": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueType type() const"
+            }
+          }
+        },
+        "ValueConstIterator": {
+          "bases": [
+            "ValueIteratorBase"
+          ],
+          "doc": "const iterator for object and array value.",
+          "fields": [],
+          "line": 943,
+          "methods": {
+            "ValueConstIterator": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueConstIterator()"
+            }
+          }
+        },
+        "ValueConstMembersIterator": {
+          "bases": [],
+          "doc": "Iterator adapter for range-based for loops.",
+          "fields": [],
+          "line": 1099,
+          "methods": {
+            "ValueConstMembersIterator": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueConstMembersIterator() = default"
+            }
+          }
+        },
+        "ValueConstMembersView": {
+          "bases": [],
+          "doc": "Range-based for loop adapter for object members.",
+          "fields": [],
+          "line": 1150,
+          "methods": {
+            "ValueConstMembersView": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueConstMembersView(ValueConstIterator begin, ValueConstIterator end) : begin_(begin), end_(end)"
+            },
+            "begin": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueConstMembersIterator begin() const"
+            },
+            "end": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueConstMembersIterator end() const"
+            }
+          }
+        },
+        "ValueIterator": {
+          "bases": [
+            "ValueIteratorBase"
+          ],
+          "doc": "Iterator for object and array value.",
+          "fields": [],
+          "line": 994,
+          "methods": {
+            "ValueIterator": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueIterator()"
+            }
+          }
+        },
+        "ValueIteratorBase": {
+          "bases": [],
+          "doc": "base class for Value iterators.",
+          "fields": [],
+          "line": 869,
+          "methods": {
+            "ValueIteratorBase": {
+              "abstract": false,
+              "doc": "For some reason, BORLAND needs these at the end, rather",
+              "signature": "ValueIteratorBase()"
+            },
+            "index": {
+              "abstract": false,
+              "doc": "Return the index of the referenced Value, or -1 if it is not an",
+              "signature": "UInt index() const"
+            },
+            "key": {
+              "abstract": false,
+              "doc": "Return either the index or the member name of the referenced value as a",
+              "signature": "Value key() const"
+            },
+            "memberName": {
+              "abstract": false,
+              "doc": "Return the member name of the referenced Value. \"\" if it is not an",
+              "signature": "JSONCPP_DEPRECATED(\"Use `key = name();` instead.\") char const* memberName() const"
+            },
+            "name": {
+              "abstract": false,
+              "doc": "Return the member name of the referenced Value, or \"\" if it is not an",
+              "signature": "String name() const"
+            }
+          }
+        },
+        "ValueMembersIterator": {
+          "bases": [],
+          "doc": "Iterator adapter for range-based for loops.",
+          "fields": [],
+          "line": 1065,
+          "methods": {
+            "ValueMembersIterator": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueMembersIterator() = default"
+            }
+          }
+        },
+        "ValueMembersView": {
+          "bases": [],
+          "doc": "Range-based for loop adapter for object members.",
+          "fields": [],
+          "line": 1136,
+          "methods": {
+            "ValueMembersView": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueMembersView(ValueIterator begin, ValueIterator end) : begin_(begin), end_(end)"
+            },
+            "begin": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueMembersIterator begin() const"
+            },
+            "end": {
+              "abstract": false,
+              "doc": "",
+              "signature": "ValueMembersIterator end() const"
+            }
+          }
+        }
+      },
+      "doc": "",
+      "exports": [
+        "ArrayIndex",
+        "CommentPlacement",
+        "ConstMemberProxy",
+        "Exception",
+        "Int",
+        "Int64",
+        "LargestInt",
+        "LargestUInt",
+        "LogicError",
+        "MemberProxy",
+        "Members",
+        "ObjectValues",
+        "Path",
+        "PathArgument",
+        "PrecisionType",
+        "RuntimeError",
+        "SelfType",
+        "StaticString",
+        "UInt",
+        "UInt64",
+        "Value",
+        "ValueConstIterator",
+        "ValueConstMembersIterator",
+        "ValueConstMembersView",
+        "ValueIterator",
+        "ValueIteratorBase",
+        "ValueMembersIterator",
+        "ValueMembersView",
+        "ValueType",
+        "arrayValue",
+        "back",
+        "booleanValue",
+        "commentAfter",
+        "commentAfterOnSameLine",
+        "commentBefore",
+        "const_iterator",
+        "decimalPlaces",
+        "difference_type",
+        "front",
+        "intValue",
+        "iterator",
+        "iterator_category",
+        "members",
+        "nullValue",
+        "numberOfCommentPlacement",
+        "objectValue",
+        "pointer",
+        "realValue",
+        "reference",
+        "significantDigits",
+        "size_t",
+        "stringValue",
+        "swap",
+        "throwLogicError",
+        "throwRuntimeError",
+        "uintValue",
+        "value_type"
+      ],
+      "functions": {
+        "back": {
+          "decorator_factory": false,
+          "doc": "",
+          "line": 1179,
+          "signature": "inline const Value& Value::back() const"
+        },
+        "front": {
+          "decorator_factory": false,
+          "doc": "",
+          "line": 1175,
+          "signature": "inline const Value& Value::front() const"
+        },
+        "members": {
+          "decorator_factory": false,
+          "doc": "",
+          "line": 1166,
+          "signature": "inline ValueMembersView Value::members()"
+        },
+        "swap": {
+          "decorator_factory": false,
+          "doc": "",
+          "line": 1173,
+          "signature": "inline void swap(Value& a, Value& b)"
+        },
+        "throwLogicError": {
+          "decorator_factory": false,
+          "doc": "used internally",
+          "line": 117,
+          "signature": "JSONCPP_NORETURN void throwLogicError(String const& msg)"
+        },
+        "throwRuntimeError": {
+          "decorator_factory": false,
+          "doc": "used internally",
+          "line": 115,
+          "signature": "JSONCPP_NORETURN void throwRuntimeError(String const& msg)"
+        }
+      },
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/value.h",
+      "private": false
+    },
+    "include/json/version.h": {
+      "classes": {},
+      "doc": "",
+      "exports": [],
+      "functions": {},
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/version.h",
+      "private": false
+    },
+    "include/json/writer.h": {
+      "classes": {
+        "FastWriter": {
+          "bases": [
+            "Writer"
+          ],
+          "doc": "Outputs a Value in <a HREF=\"http://www.json.org\">JSON</a> format",
+          "fields": [],
+          "line": 171,
+          "methods": {
+            "FastWriter": {
+              "abstract": false,
+              "doc": "",
+              "signature": "FastWriter()"
+            },
+            "dropNullPlaceholders": {
+              "abstract": false,
+              "doc": "Drop the \"null\" string from the writer's output for nullValues.",
+              "signature": "void dropNullPlaceholders()"
+            },
+            "enableYAMLCompatibility": {
+              "abstract": false,
+              "doc": "",
+              "signature": "void enableYAMLCompatibility()"
+            },
+            "omitEndingLineFeed": {
+              "abstract": false,
+              "doc": "",
+              "signature": "void omitEndingLineFeed()"
+            },
+            "write": {
+              "abstract": false,
+              "doc": "overridden from Writer",
+              "signature": "String write(const Value& root) override"
+            }
+          }
+        },
+        "StreamWriter": {
+          "bases": [],
+          "doc": "Usage:",
+          "fields": [],
+          "line": 42,
+          "methods": {
+            "StreamWriter": {
+              "abstract": false,
+              "doc": "",
+              "signature": "StreamWriter()"
+            },
+            "write": {
+              "abstract": true,
+              "doc": "Write Value into document as configured in sub-class.",
+              "signature": "virtual int write(Value const& root, OStream* sout) = 0"
+            }
+          }
+        },
+        "StreamWriter::Factory": {
+          "bases": [],
+          "doc": "A simple abstract factory.",
+          "fields": [],
+          "line": 59,
+          "methods": {
+            "newStreamWriter": {
+              "abstract": true,
+              "doc": "Allocate a CharReader via operator new().",
+              "signature": "virtual StreamWriter* newStreamWriter() const = 0"
+            }
+          }
+        },
+        "StreamWriterBuilder": {
+          "bases": [
+            "Factory"
+          ],
+          "doc": "Build a StreamWriter implementation.",
+          "fields": [
+            "settings_"
+          ],
+          "line": 90,
+          "methods": {
+            "StreamWriterBuilder": {
+              "abstract": false,
+              "doc": "",
+              "signature": "StreamWriterBuilder()"
+            },
+            "newStreamWriter": {
+              "abstract": false,
+              "doc": "\\throw std::exception if something goes wrong (e.g. invalid settings)",
+              "signature": "StreamWriter* newStreamWriter() const override"
+            },
+            "setDefaults": {
+              "abstract": false,
+              "doc": "Called by ctor, but you can use this to reset settings_.",
+              "signature": "static void setDefaults(Json::Value* settings)"
+            },
+            "validate": {
+              "abstract": false,
+              "doc": "\\return true if 'settings' are legal and consistent;",
+              "signature": "bool validate(Json::Value* invalid) const"
+            }
+          }
+        },
+        "StyledStreamWriter": {
+          "bases": [],
+          "doc": "Writes a Value in <a HREF=\"http://www.json.org\">JSON</a> format in a",
+          "fields": [],
+          "line": 298,
+          "methods": {
+            "StyledStreamWriter": {
+              "abstract": false,
+              "doc": "\\param indentation Each level will be indented by this amount extra.",
+              "signature": "StyledStreamWriter(String indentation = \"\\t\")"
+            },
+            "write": {
+              "abstract": false,
+              "doc": "Serialize a Value in <a HREF=\"http://www.json.org\">JSON</a> format.",
+              "signature": "void write(OStream& out, const Value& root)"
+            }
+          }
+        },
+        "StyledWriter": {
+          "bases": [
+            "Writer"
+          ],
+          "doc": "Writes a Value in <a HREF=\"http://www.json.org\">JSON</a> format in a",
+          "fields": [],
+          "line": 230,
+          "methods": {
+            "StyledWriter": {
+              "abstract": false,
+              "doc": "",
+              "signature": "StyledWriter()"
+            },
+            "write": {
+              "abstract": false,
+              "doc": "overridden from Writer",
+              "signature": "String write(const Value& root) override"
+            }
+          }
+        },
+        "Writer": {
+          "bases": [],
+          "doc": "Abstract class for writers.",
+          "fields": [],
+          "line": 151,
+          "methods": {
+            "write": {
+              "abstract": true,
+              "doc": "",
+              "signature": "virtual String write(const Value& root) = 0"
+            }
+          }
+        }
+      },
+      "doc": "",
+      "exports": [
+        "Factory",
+        "FastWriter",
+        "StreamWriter",
+        "StreamWriterBuilder",
+        "StyledStreamWriter",
+        "StyledWriter",
+        "Writer",
+        "valueToQuotedString",
+        "valueToString",
+        "writeString"
+      ],
+      "functions": {
+        "valueToQuotedString": {
+          "decorator_factory": false,
+          "doc": "",
+          "line": 353,
+          "signature": "String JSON_API valueToQuotedString(const char* value)"
+        },
+        "valueToString": {
+          "decorator_factory": false,
+          "doc": "",
+          "line": 344,
+          "signature": "String JSON_API valueToString(Int value)"
+        },
+        "writeString": {
+          "decorator_factory": false,
+          "doc": "StreamWriter",
+          "line": 72,
+          "signature": "String JSON_API writeString(StreamWriter::Factory const& factory, Value const& root)"
+        }
+      },
+      "internal": {
+        "classes": {},
+        "functions": []
+      },
+      "path": "include/json/writer.h",
+      "private": false
+    }
+  },
+  "public_package": "Json",
+  "repo": "https://github.com/open-source-parsers/jsoncpp",
+  "style_notes": "- C++11 (the library must build with -std=c++11; no C++14/17 features in library code).\n  Formatting follows the repository's .clang-format (LLVM style): 2-space indent, 80\n  columns, `Type& name` pointer and reference alignment, braces on the same line.\n- Everything public is in namespace `Json`, declared in `include/json/*.h` (value.h:\n  `Json::Value`; reader.h: `Json::CharReader`, `Json::CharReaderBuilder`; writer.h:\n  `Json::StreamWriter`, `Json::StreamWriterBuilder`) and implemented in\n  `src/lib_json/json_value.cpp`, `json_reader.cpp` and `json_writer.cpp`. Classes are\n  exported with `JSON_API`. `Json::String` is `std::string`; sizes are `ArrayIndex`.\n- Methods use lowerCamelCase (`isMember`, `getMemberNames`); data members end with `_`.\n- Builders take their options as a `Json::Value settings_` of named keys; every key is\n  given a default in `setDefaults()`, checked by `validate()` and listed in the class\n  documentation. A new option is a new settings key.\n- Errors: `throwLogicError` / `throwRuntimeError` (`Json::LogicError`,\n  `Json::RuntimeError`) and the `JSON_ASSERT_MESSAGE` / `JSON_FAIL_MESSAGE` macros; the\n  reader records parse errors (`getFormattedErrorMessages`, `getStructuredErrors`).\n- The build lists the source files: put new code in the existing source and header files\n  (no new files). New public API is documented in Doxygen comments (`///` or `/** */`) in\n  the headers; there is no changelog file.\n- Tests use the repository's own JsonTest framework (src/test_lib_json/jsontest.h):\n  `JSONTEST_FIXTURE_LOCAL(Fixture, name) { ... }` with `JSONTEST_ASSERT_EQUAL(expected,\n  actual)`, `JSONTEST_ASSERT_STRING_EQUAL`, `JSONTEST_ASSERT(cond)` and\n  `JSONTEST_ASSERT_THROWS(expr)`.\n",
+  "tests": {
+    "source_to_tests": {
+      "include/json/config.h": [
+        "src/test_lib_json/main.cpp"
+      ],
+      "include/json/json.h": [
+        "src/test_lib_json/main.cpp"
+      ],
+      "include/json/json_features.h": [
+        "src/test_lib_json/main.cpp"
+      ],
+      "include/json/reader.h": [
+        "src/test_lib_json/main.cpp"
+      ],
+      "include/json/value.h": [
+        "src/test_lib_json/main.cpp"
+      ],
+      "include/json/writer.h": [
+        "src/test_lib_json/main.cpp"
+      ],
+      "src/lib_json/json_reader.cpp": [
+        "src/test_lib_json/main.cpp"
+      ],
+      "src/lib_json/json_value.cpp": [
+        "src/test_lib_json/main.cpp"
+      ],
+      "src/lib_json/json_writer.cpp": [
+        "src/test_lib_json/main.cpp"
+      ]
+    },
+    "test_to_sources": {
+      "src/test_lib_json/main.cpp": [
+        "include/json/json.h",
+        "include/json/value.h",
+        "src/lib_json/json_value.cpp",
+        "include/json/reader.h",
+        "src/lib_json/json_reader.cpp"
+      ]
+    }
+  }
+}

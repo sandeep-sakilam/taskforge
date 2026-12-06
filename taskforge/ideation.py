@@ -370,39 +370,48 @@ def run_ideation(ctx: RunContext, count: int = 16, k: int = 5) -> dict[str, Any]
     judgements: list[dict[str, Any]] = []
     judged: dict[frozenset[str], bool] = {}
     selected: list[str] | None = None
-    for _round in range(10):
-        selected = select_diverse(fps, k=k, vetoed=vetoed)
-        if selected is None:
-            break
-        new_veto = False
-        for a, b in itertools.combinations(selected, 2):
-            pair = frozenset((a, b))
-            if pair not in judged:
-                verdict = ctx.models.structured(
-                    "duplicate_judge",
-                    "You judge whether two generated coding tasks are meaningfully different.",
-                    render_prompt("duplicate_judge", a=card_text(by_id[a]), b=card_text(by_id[b])),
-                    DuplicateVerdict,
-                    tags={"stage": "selection"},
-                    max_tokens=4000,
-                )
-                judged[pair] = verdict.is_duplicate
-                judgements.append(
-                    {
-                        "a": a,
-                        "b": b,
-                        "is_duplicate": verdict.is_duplicate,
-                        "reasoning": verdict.reasoning,
-                    }
-                )
-            if judged[pair]:
-                vetoed.add(pair)
-                new_veto = True
-        if not new_veto:
+    # A repository whose code sits in few files (jsoncpp: value, reader, writer) may not
+    # have k candidates that pairwise touch different enough files; then the largest
+    # smaller set that meets every rule is selected (and recorded as such).
+    size = k
+    for size in range(k, 1, -1):
+        for _round in range(10):
+            selected = select_diverse(fps, k=size, min_kinds=min(4, size), vetoed=vetoed)
+            if selected is None:
+                break
+            new_veto = False
+            for a, b in itertools.combinations(selected, 2):
+                pair = frozenset((a, b))
+                if pair not in judged:
+                    verdict = ctx.models.structured(
+                        "duplicate_judge",
+                        "You judge whether two generated coding tasks are meaningfully different.",
+                        render_prompt(
+                            "duplicate_judge", a=card_text(by_id[a]), b=card_text(by_id[b])
+                        ),
+                        DuplicateVerdict,
+                        tags={"stage": "selection"},
+                        max_tokens=4000,
+                    )
+                    judged[pair] = verdict.is_duplicate
+                    judgements.append(
+                        {
+                            "a": a,
+                            "b": b,
+                            "is_duplicate": verdict.is_duplicate,
+                            "reasoning": verdict.reasoning,
+                        }
+                    )
+                if judged[pair]:
+                    vetoed.add(pair)
+                    new_veto = True
+            if not new_veto:
+                break
+        if selected is not None:
             break
     if selected is None:
         raise RuntimeError(
-            f"no set of {k} candidates satisfies the variation rules "
+            f"no set of 2 or more candidates satisfies the variation rules "
             f"({len(kept)} candidates survived filtering)"
         )
     reserves = rank_reserves(fps, selected)
@@ -417,6 +426,8 @@ def run_ideation(ctx: RunContext, count: int = 16, k: int = 5) -> dict[str, Any]
         "duplicate_judgements": judgements,
         "cards": {c.id: c.model_dump() for c in kept},
     }
+    if size < k:
+        record["selection_size"] = {"wanted": k, "selected": size}
     write_json(out_dir / "selection.json", record)
     return record
 

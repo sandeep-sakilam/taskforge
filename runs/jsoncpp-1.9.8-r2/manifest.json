@@ -1,0 +1,79 @@
+{
+  "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "base_image": "debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+  "base_ref": "1.9.8",
+  "calls": 161,
+  "cost_usd": 8.604157,
+  "finished_at": "2026-12-06T04:27:27+00:00",
+  "harbor_version": "0.25.0",
+  "images": {
+    "taskforge-env/jsoncpp:e120ea0851d544d7": "sha256:1ea5cddcd206abe523f5aa076ec31b2f555c1fea0dae09b2d24f60a4bbf827a3"
+  },
+  "input_tokens": 3937526,
+  "live_cost_usd": 5.598218,
+  "models": {
+    "decoy_writer": {
+      "effort": "medium",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "duplicate_judge": {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "filter": {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "ideation": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "implementer": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "independent_solver": {
+      "effort": "medium",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "reviewer": {
+      "effort": "medium",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "spec_writer": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "test_writer": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "triage": {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    }
+  },
+  "output_tokens": 244035,
+  "profile": "jsoncpp",
+  "profile_hash": "419d87fdc9b28724421721f4fb066bcd0691241fb3f813703cc6d157f7d2b5bd",
+  "repo": "https://github.com/open-source-parsers/jsoncpp",
+  "run_id": "jsoncpp-1.9.8-r2",
+  "seed": "none: candidate order and selection are deterministic; model outputs are recorded and replayed",
+  "started_at": "2026-12-06T03:42:30+00:00",
+  "taskforge_commit": "033957631dd94c240e6e3e9b572314d9eb88db9d",
+  "taskforge_version": "0.1.0",
+  "upstream": {
+    "branch": "master",
+    "commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+  }
+}

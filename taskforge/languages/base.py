@@ -23,6 +23,9 @@ class Language(ABC):
     fence: str = ""
     source_suffixes: tuple[str, ...] = ()
     test_template: str = ""
+    # Whether a hidden test file is expected to load before the feature exists. A compiled
+    # language cannot build a test file that uses names the feature adds.
+    tests_load_at_base: bool = True
 
     def is_source_file(self, path: str) -> bool:
         return path.endswith(self.source_suffixes)
@@ -56,6 +59,12 @@ class Language(ABC):
     ) -> list[str]:
         """Public names the tests use that neither exist at base nor appear in the
         instruction (G10)."""
+
+    def base_compile_problems(self, log: str, known: set[str]) -> list[str]:
+        """For a language whose tests do not load at base: the compiler errors in `log` that
+        are not about a name missing at base (empty when the file fails only because the
+        feature's new names do not exist yet)."""
+        return []
 
     @abstractmethod
     def collection_error(self, log: str) -> bool:
@@ -91,6 +100,27 @@ class Language(ABC):
         self, ctx: RunContext, files: dict[str, str], label: str
     ) -> dict[str, str | None]:
         """Per file: None if it still compiles, else the error."""
+
+    def compile_errors_with(
+        self, ctx: RunContext, files: dict[str, str], label: str, patched: dict[str, str]
+    ) -> dict[str, str | None]:
+        """`compile_errors` with the reference patch's version of every changed file
+        (`patched`) in place too. Only languages whose files are checked together (C++
+        headers) need it; the default ignores `patched`."""
+        return self.compile_errors(ctx, files, label)
+
+    def mutants_with(
+        self,
+        ctx: RunContext,
+        path: str,
+        source: str,
+        lines: set[int],
+        operators: list[str],
+        patched: dict[str, str],
+    ) -> list[Mutant]:
+        """`generate_mutants` with the reference patch's version of every changed file
+        (`patched`) in place for the compile check. The default ignores `patched`."""
+        return self.generate_mutants(ctx, path, source, lines, operators)
 
     @abstractmethod
     def lint_findings(self, ctx: RunContext, root: Path, paths: list[str], label: str) -> list[str]:

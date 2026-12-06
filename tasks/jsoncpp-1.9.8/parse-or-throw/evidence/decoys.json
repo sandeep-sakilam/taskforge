@@ -1,0 +1,75 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_detailErrorIncludesSeeLine",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_embeddedNulInStringMatchesReader",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_failureMatchesCharReaderOutput",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_missingMemberNameWhatAndErrors",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_probeFailurePassesTextAndErrors"
+    ],
+    "failing_tests": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_detailErrorIncludesSeeLine",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_embeddedNulInStringMatchesReader",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_failureMatchesCharReaderOutput",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_missingMemberNameWhatAndErrors",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_probeFailurePassesTextAndErrors",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_crlfLineCounting",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_lineAndColumnFollowNewlines",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_thirdLineColumn",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_individualSettingsHonoured",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_settingsReadOnEveryCall",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsExtra",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsScalarRoot",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_emptyDocumentThrows",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_strictEmptyAndLeadingNulMatchReader",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_whitespaceOnlyThrows",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_catchableAsBaseClasses"
+    ],
+    "patch": "--- a/src/lib_json/json_reader.cpp\n+++ b/src/lib_json/json_reader.cpp\n@@ -2033,7 +2033,7 @@\n   Value root;\n   String errs;\n   if (!reader->parse(begin, end, &root, &errs)) {\n-    throw JsonParseError(errs, reader->getStructuredErrors());\n+    throw JsonParseError(errs, std::vector<CharReader::StructuredError>());\n   }\n   return root;\n }\n",
+    "requirement": "R2",
+    "score": 0.4688,
+    "summary": "The decoy leaves structuredErrors() empty for a failed parse, so the formatted what() text is correct but the structured errors required by R2 are lost."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_individualSettingsHonoured",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_settingsReadOnEveryCall",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsExtra",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsScalarRoot"
+    ],
+    "failing_tests": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_individualSettingsHonoured",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_settingsReadOnEveryCall",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsExtra",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsScalarRoot",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_strictEmptyAndLeadingNulMatchReader",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_stackLimitPassesThrough"
+    ],
+    "patch": "--- a/src/lib_json/json_reader.cpp\n+++ b/src/lib_json/json_reader.cpp\n@@ -2027,7 +2027,10 @@\n \n Value parseStringOrThrow(CharReader::Factory const& factory,\n                          const String& document) {\n-  CharReaderPtr const reader(factory.newCharReader());\n+  CharReaderBuilder defaultFactory;\n+  CharReader::Factory const& used =\n+      dynamic_cast<CharReaderBuilder const*>(&factory) ? static_cast<CharReader::Factory const&>(defaultFactory) : factory;\n+  CharReaderPtr const reader(used.newCharReader());\n   char const* begin = document.data();\n   char const* end = begin + document.size();\n   Value root;\n",
+    "requirement": "R4",
+    "score": 0.7812,
+    "summary": "parseStringOrThrow ignores the factory's settings by using a default CharReaderBuilder, so strictMode is not honored."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_emptyMessageKeepsErrors"
+    ],
+    "failing_tests": [
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_emptyMessageKeepsErrors"
+    ],
+    "patch": "--- a/src/lib_json/json_reader.cpp\n+++ b/src/lib_json/json_reader.cpp\n@@ -2018,7 +2018,7 @@\n #if JSON_USE_EXCEPTION\n JsonParseError::JsonParseError(String const& msg,\n                                std::vector<CharReader::StructuredError> errors)\n-    : RuntimeError(msg), errors_(std::move(errors)) {}\n+    : RuntimeError(msg), errors_(msg.empty() ? std::vector<CharReader::StructuredError>() : std::move(errors)) {}\n \n std::vector<CharReader::StructuredError> const&\n JsonParseError::structuredErrors() const {\n",
+    "requirement": "R7",
+    "score": 0.9688,
+    "summary": "JsonParseError's constructor drops the structured errors when the message is empty, so a directly built exception with empty msg and non-empty errors loses its errors, while parseStringOrThrow still works."
+  }
+]

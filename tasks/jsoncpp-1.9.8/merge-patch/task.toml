@@ -1,0 +1,41 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "taskforge/jsoncpp-merge-patch"
+version = "1.0.0"
+description = "Value::applyMergePatch implementing RFC 7396 JSON Merge Patch"
+keywords = ["jsoncpp", "value-modification", "new-helper"]
+
+[[task.authors]]
+name = "TaskForge"
+
+[metadata]
+profile = "jsoncpp"
+repo = "https://github.com/open-source-parsers/jsoncpp"
+base_commit = "8519b8381f3c741ad1421f88237b1deda0b11412"
+base_tag = "1.9.8"
+license = "MIT"
+generator = "taskforge 0.1.0"
+run_id = "jsoncpp-1.9.8-r2"
+task_id = "merge-patch"
+family = "value-modification"
+change_kind = "new-helper"
+difficulty = "easy"
+solve_rate = "3/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
+feature_tests = 36
+regression_tests = 127
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096

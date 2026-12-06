@@ -1,0 +1,175 @@
+# Repository profile for open-source-parsers/jsoncpp (C++, CMake, ctest): the third
+# repository, in a third language. Same pipeline as click and zod; only this file differs
+# (plus the C++ language layer and the ctest adapter). Validated against profiles/schema.json.
+name: jsoncpp
+repo_url: https://github.com/open-source-parsers/jsoncpp
+base_ref: "1.9.8"
+base_commit: 8519b8381f3c741ad1421f88237b1deda0b11412
+upstream_branch: master
+# jsoncpp is dual Public Domain / MIT (see its LICENSE); MIT is the licence that applies
+# everywhere.
+license: MIT
+language: cpp
+
+environment:
+  base_image: debian:bookworm-slim
+  base_image_digest: sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+  # g++ 12 and CMake 3.25 (ctest --output-junit needs 3.21); python3 runs the grader.
+  system_packages: [g++, cmake, make, git, ca-certificates, python3]
+  workdir: /app
+  install_commands:
+    - &configure cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DJSONCPP_WITH_POST_BUILD_UNITTEST=OFF -DJSONCPP_WITH_PKGCONFIG_SUPPORT=OFF -DJSONCPP_WITH_CMAKE_PACKAGE=OFF -DBUILD_SHARED_LIBS=OFF -DBUILD_STATIC_LIBS=ON -DBUILD_OBJECT_LIBS=OFF -DJSONCPP_WITH_EXAMPLE=OFF > /dev/null
+    - cmake --build build -j"$(nproc)" > /dev/null
+  # The implementer's snippet tool: rebuild the library with the current changes, then
+  # compile the snippet (a whole program with main()) against it and run it.
+  snippet_command: (cmake --build build -j"$(nproc)" > /tmp/snippet-build.log 2>&1 || (tail -c 4000 /tmp/snippet-build.log; false)) && c++ -std=c++11 -Iinclude {file} build/lib/libjsoncpp.a -o /tmp/snippet && /tmp/snippet
+
+test:
+  adapter: ctest
+  test_id_format: "<test file path relative to the repository root>::<Fixture>/<test name>, one ctest test per JsonTest case"
+  suite_paths: [src/test_lib_json/main.cpp]
+  feature_test_file: src/test_lib_json/taskforge_feature.cpp
+  restore_paths:
+    - src/test_lib_json
+    - test
+    - CMakeLists.txt
+    - src/CMakeLists.txt
+    - src/lib_json/CMakeLists.txt
+    - include/CMakeLists.txt
+    - cmake
+  ctest:
+    # The task's test.sh starts from a fresh build tree.
+    configure_command: rm -rf build && cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DJSONCPP_WITH_POST_BUILD_UNITTEST=OFF -DJSONCPP_WITH_PKGCONFIG_SUPPORT=OFF -DJSONCPP_WITH_CMAKE_PACKAGE=OFF -DBUILD_SHARED_LIBS=OFF -DBUILD_STATIC_LIBS=ON -DBUILD_OBJECT_LIBS=OFF -DJSONCPP_WITH_EXAMPLE=OFF
+    build_command: cmake --build build -j"$(nproc)"
+    suites:
+      src/test_lib_json/main.cpp: build/bin/jsoncpp_test
+    feature_compile: c++ -std=c++11 -g -Iinclude -Isrc/test_lib_json -include {cfg}/taskforge_feature.h {file} src/test_lib_json/jsontest.cpp {cfg}/taskforge_main.cpp build/lib/libjsoncpp.a -o {bin}
+    # The repository's tests register with JSONTEST_FIXTURE_LOCAL into a list local to
+    # main.cpp; the feature test file is its own executable, so the macro registers into
+    # this list instead and taskforge_main.cpp runs it with the repository's JsonTest runner.
+    feature_header: |
+      // TaskForge: registration for the hidden feature tests (force-included).
+      #include "jsontest.h"
+      #include <deque>
+      std::deque<JsonTest::TestCaseFactory>& taskforge_tests();
+      #undef JSONTEST_FIXTURE_LOCAL
+      #define JSONTEST_FIXTURE_LOCAL(FixtureType, name)                              \
+        JSONTEST_FIXTURE_V2(FixtureType, name, taskforge_tests())
+    feature_main: |
+      // TaskForge: main() of the hidden feature test executable.
+      #include "jsontest.h"
+      #include <deque>
+      std::deque<JsonTest::TestCaseFactory>& taskforge_tests() {
+        static std::deque<JsonTest::TestCaseFactory> tests;
+        return tests;
+      }
+      int main(int argc, const char* argv[]) {
+        JsonTest::Runner runner;
+        for (auto& factory : taskforge_tests())
+          runner.add(factory);
+        return runner.runCommandLine(argc, argv);
+      }
+  baseline_runs: 3
+  timeout_sec: 900
+
+source_globs: ["src/lib_json/*.cpp", "src/lib_json/*.h", "src/lib_json/*.inl", "include/json/*.h"]
+docs_globs: ["doc/*.dox", "README.md"]
+forbidden_paths:
+  - "src/test_lib_json/**"
+  - "test/**"
+  - "CMakeLists.txt"
+  - "**/CMakeLists.txt"
+  - "cmake/**"
+  - "meson.build"
+  - "meson_options.txt"
+  - "**/BUILD.bazel"
+  - "BUILD.bazel"
+  - "MODULE.bazel"
+  - "include/json/version.h"
+  - "version.in"
+  - "example/**"
+  - "devtools/**"
+  - "*.py"
+  - ".github/**"
+package_dirs: [include/json]
+public_package: Json
+
+style_notes: |
+  - C++11 (the library must build with -std=c++11; no C++14/17 features in library code).
+    Formatting follows the repository's .clang-format (LLVM style): 2-space indent, 80
+    columns, `Type& name` pointer and reference alignment, braces on the same line.
+  - Everything public is in namespace `Json`, declared in `include/json/*.h` (value.h:
+    `Json::Value`; reader.h: `Json::CharReader`, `Json::CharReaderBuilder`; writer.h:
+    `Json::StreamWriter`, `Json::StreamWriterBuilder`) and implemented in
+    `src/lib_json/json_value.cpp`, `json_reader.cpp` and `json_writer.cpp`. Classes are
+    exported with `JSON_API`. `Json::String` is `std::string`; sizes are `ArrayIndex`.
+  - Methods use lowerCamelCase (`isMember`, `getMemberNames`); data members end with `_`.
+  - Builders take their options as a `Json::Value settings_` of named keys; every key is
+    given a default in `setDefaults()`, checked by `validate()` and listed in the class
+    documentation. A new option is a new settings key.
+  - Errors: `throwLogicError` / `throwRuntimeError` (`Json::LogicError`,
+    `Json::RuntimeError`) and the `JSON_ASSERT_MESSAGE` / `JSON_FAIL_MESSAGE` macros; the
+    reader records parse errors (`getFormattedErrorMessages`, `getStructuredErrors`).
+  - The build lists the source files: put new code in the existing source and header files
+    (no new files). New public API is documented in Doxygen comments (`///` or `/** */`) in
+    the headers; there is no changelog file.
+  - Tests use the repository's own JsonTest framework (src/test_lib_json/jsontest.h):
+    `JSONTEST_FIXTURE_LOCAL(Fixture, name) { ... }` with `JSONTEST_ASSERT_EQUAL(expected,
+    actual)`, `JSONTEST_ASSERT_STRING_EQUAL`, `JSONTEST_ASSERT(cond)` and
+    `JSONTEST_ASSERT_THROWS(expr)`.
+
+feature_families:
+  - id: value-access
+    name: Value access and queries
+    description: New ways to read, query or look up data in a Json::Value.
+  - id: value-modification
+    name: Value construction and modification
+    description: New ways to build, insert, remove or transform members and elements.
+  - id: type-conversion
+    name: Type checks and conversion
+    description: New type predicates, conversions or numeric range handling.
+  - id: reader-options
+    name: Parsing options
+    description: New CharReaderBuilder settings or parsing behaviours.
+  - id: writer-options
+    name: Writing options
+    description: New StreamWriterBuilder settings or output formatting behaviour.
+  - id: error-reporting
+    name: Parse errors and exceptions
+    description: New error information, messages or error handling for readers and values.
+  - id: paths-iteration
+    name: Paths and iteration
+    description: Json::Path queries, iterators and member views.
+  - id: comparison-comments
+    name: Comparison and comments
+    description: Equality, ordering and hashing of values, and comment handling.
+
+change_kinds:
+  - id: new-parameter
+    name: A new setting, option or parameter on an existing public API
+  - id: new-class
+    name: A new class or type
+  - id: new-helper
+    name: A new function or method
+  - id: opt-in-behaviour
+    name: An opt-in behaviour change behind a setting or flag
+  - id: component-interaction
+    name: A new interaction between two existing components
+
+mutation:
+  adapter: token
+  operators:
+    - compare-flip
+    - boolop-swap
+    - constant-change
+    - boundary-shift
+    - negate-condition
+    - delete-statement
+    - drop-raise
+    - return-none
+  max_mutants: 40
+  min_score: 0.8
+
+limits:
+  max_source_lines: 400
+  min_source_lines: 5

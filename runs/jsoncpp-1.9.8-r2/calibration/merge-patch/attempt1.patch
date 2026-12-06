@@ -1,0 +1,49 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..83d5cdd 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -373,6 +373,11 @@ public:
+ 
+   /// Swap everything.
+   void swap(Value& other);
++
++  /// \brief Apply an RFC 7396 JSON Merge Patch to this value, in place.
++  /// A non-object patch replaces this value; an object patch is merged
++  /// member by member (null members are removed). Arrays are replaced.
++  void applyMergePatch(const Value& patch);
+   /// Swap values but leave comments and source offsets in place.
+   void swapPayload(Value& other);
+ 
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..a47ae87 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1260,6 +1260,28 @@ Value Value::get(String const& key, Value const& defaultValue) const {
+   return get(key.data(), key.data() + key.length(), defaultValue);
+ }
+ 
++static void mergePatchImpl(Value& target, const Value& patch) {
++  if (!patch.isObject()) {
++    target = patch;
++    return;
++  }
++  if (!target.isObject())
++    target = Value(objectValue);
++  for (Value::const_iterator it = patch.begin(); it != patch.end(); ++it) {
++    String name = it.name();
++    if (it->isNull()) {
++      target.removeMember(name, nullptr);
++    } else {
++      mergePatchImpl(target[name], *it);
++    }
++  }
++}
++
++void Value::applyMergePatch(const Value& patch) {
++  Value copy(patch);
++  mergePatchImpl(*this, copy);
++}
++
+ bool Value::removeMember(const char* begin, const char* end, Value* removed) {
+   if (type() != objectValue) {
+     return false;

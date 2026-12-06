@@ -1,0 +1,63 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "FeatureTest/R1_basicExampleEqualsExpected",
+        "FeatureTest/R1_patchIsNotModified",
+        "FeatureTest/R1_rfcAppendixATable",
+        "FeatureTest/R1_rfcSection3Example"
+      ],
+      "R2": [
+        "FeatureTest/R2_arrayPatchReplacesObject",
+        "FeatureTest/R2_emptyArrayPatch",
+        "FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+        "FeatureTest/R2_nullPatchMakesTargetNull",
+        "FeatureTest/R2_scalarPatchReplacesTarget"
+      ],
+      "R3": [
+        "FeatureTest/R3_arrayTargetBecomesObject",
+        "FeatureTest/R3_emptyObjectPatchOnEveryNonObject",
+        "FeatureTest/R3_nestedNonObjectMemberBecomesObject",
+        "FeatureTest/R3_nullTargetEmptyObjectPatch",
+        "FeatureTest/R3_scalarTargetWithNullMemberPatch"
+      ],
+      "R4": [
+        "FeatureTest/R4_emptyObjectPatchLeavesObjectUnchanged",
+        "FeatureTest/R4_nullForMissingMemberIsNoop",
+        "FeatureTest/R4_nullRemovesExistingMemberOfAnyValue",
+        "FeatureTest/R4_untouchedMembersKeptIncludingNull"
+      ],
+      "R5": [
+        "FeatureTest/R5_deepRecursiveMerge",
+        "FeatureTest/R5_fiftyLevelsNesting",
+        "FeatureTest/R5_mergeIntoExistingObjectWithNewChild",
+        "FeatureTest/R5_nestedNullsDroppedInNewObjects"
+      ],
+      "R6": [
+        "FeatureTest/R6_arrayContentsCopiedExactly",
+        "FeatureTest/R6_arrayReplacedNotMerged",
+        "FeatureTest/R6_objectPatchOverArrayMember",
+        "FeatureTest/R6_topLevelArrayPatchKeepsNulls"
+      ],
+      "R7": [
+        "FeatureTest/R7_doubleReplacesInt",
+        "FeatureTest/R7_embeddedNulNameKeptWhenPrefixRemoved",
+        "FeatureTest/R7_embeddedNulNameRemovedOnly",
+        "FeatureTest/R7_emptyMemberName",
+        "FeatureTest/R7_exactValueTypesPreserved"
+      ],
+      "R8": [
+        "FeatureTest/R8_patchIsSubValueOfTarget",
+        "FeatureTest/R8_selfPatch",
+        "FeatureTest/R8_selfPatchNonObjectAndObjectCases",
+        "FeatureTest/R8_subValuePatchMergedIntoItself",
+        "FeatureTest/R8_subValuePatchReplacingItsOwnHolder"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}
