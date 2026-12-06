@@ -1,0 +1,56 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+      "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+      "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized"
+    ],
+    "patch": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -549,6 +549,9 @@\n         if not self.choice_help:\n             return None\n \n+        if normalized in self.choice_help:\n+            return self.choice_help[normalized] or None\n+\n         try:\n             if choice in self.choice_help:\n                 return self.choice_help[choice] or None\n@@ -556,7 +559,7 @@\n             # Unhashable choice values can't be mapping keys.\n             pass\n \n-        return self.choice_help.get(normalized) or None\n+        return None\n \n \n class DateTimeInfoDict(ParamTypeInfoDict):\n",
+    "requirement": "R2",
+    "score": 0.9355,
+    "summary": "The decoy checks the normalized string key first, so when both the original value and normalized string are keys the normalized entry wins instead of the original value."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+      "tests/test_taskforge_feature.py::test_full_powershell_complete",
+      "tests/test_taskforge_feature.py::test_full_zsh_complete",
+      "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+      "tests/test_taskforge_feature.py::test_full_powershell_complete",
+      "tests/test_taskforge_feature.py::test_full_zsh_complete",
+      "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape"
+    ],
+    "patch": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -537,8 +537,17 @@\n             incomplete = incomplete.lower()\n             matched = [(o, c) for o, c in pairs if c.lower().startswith(incomplete)]\n \n+        import os\n+\n+        no_help = os.environ.get(\"_CLI_COMPLETE\", \"\").startswith(\n+            (\"zsh\", \"powershell\")\n+        )\n+\n         return [\n-            CompletionItem(c, help=self._get_choice_help(o, c)) for o, c in matched\n+            CompletionItem(\n+                c, help=None if no_help else self._get_choice_help(o, c)\n+            )\n+            for o, c in matched\n         ]\n \n     def _get_choice_help(self, choice: t.Any, normalized: str) -> str | None:\n",
+    "requirement": "R4",
+    "score": 0.871,
+    "summary": "Choice.shell_complete drops the descriptions when the completion env var says zsh or powershell, so the full zsh/PowerShell output (R4) loses its help text, while direct calls and fish still work."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+      "tests/test_taskforge_feature.py::test_full_fish_complete",
+      "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+      "tests/test_taskforge_feature.py::test_full_fish_complete",
+      "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix"
+    ],
+    "patch": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -546,7 +546,12 @@\n         first by the original choice value, then by its normalized string.\n         Empty descriptions are treated as missing.\n         \"\"\"\n+        import os\n+\n         if not self.choice_help:\n+            return None\n+\n+        if os.environ.get(\"_CLI_COMPLETE\", \"\").endswith(\"fish_complete\"):\n             return None\n \n         try:\n",
+    "requirement": "R5",
+    "score": 0.9032,
+    "summary": "Choice drops the descriptions when the completion is run for fish (_CLI_COMPLETE=fish_complete), so fish output has no tab-separated help."
+  }
+]

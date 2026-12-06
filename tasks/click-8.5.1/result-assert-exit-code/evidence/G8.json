@@ -1,0 +1,261 @@
+{
+  "data": {
+    "generated": 12,
+    "killed": 12,
+    "mutants": [
+      {
+        "description": "0 -> 1",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chaining_from_invoke",
+          "tests/test_taskforge_feature.py::test_empty_output_message",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+          "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero",
+          "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi",
+          "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr",
+          "tests/test_taskforge_feature.py::test_result_unchanged_after_calls",
+          "tests/test_taskforge_feature.py::test_success_returns_self_default",
+          "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause"
+        ],
+        "id": "5f3bf53569",
+        "killed": true,
+        "line": 312,
+        "operator": "constant-change",
+        "original": "0",
+        "path": "src/click/testing.py",
+        "replacement": "1"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chaining_from_invoke",
+          "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes",
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause",
+          "tests/test_taskforge_feature.py::test_ctx_exit_no_cause",
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_empty_output_message",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+          "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes"
+        ],
+        "id": "6605362d54",
+        "killed": true,
+        "line": 329,
+        "operator": "compare-flip",
+        "original": "self.exit_code == expected",
+        "path": "src/click/testing.py",
+        "replacement": "self.exit_code != expected"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chaining_from_invoke",
+          "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes",
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause",
+          "tests/test_taskforge_feature.py::test_ctx_exit_no_cause",
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_empty_output_message",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+          "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes"
+        ],
+        "id": "e39a6a24fc",
+        "killed": true,
+        "line": 329,
+        "operator": "negate-condition",
+        "original": "self.exit_code == expected",
+        "path": "src/click/testing.py",
+        "replacement": "not (self.exit_code == expected)"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chaining_from_invoke",
+          "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes",
+          "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+          "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self",
+          "tests/test_taskforge_feature.py::test_result_unchanged_after_calls",
+          "tests/test_taskforge_feature.py::test_success_returns_self_default",
+          "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword"
+        ],
+        "id": "a3db2a2c48",
+        "killed": true,
+        "line": 330,
+        "operator": "return-none",
+        "original": "return self",
+        "path": "src/click/testing.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "'Expected exit code {expected},' -> 'XXExpected e'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause",
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_empty_output_message",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+          "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero",
+          "tests/test_taskforge_feature.py::test_mismatch_message_exact",
+          "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value",
+          "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi"
+        ],
+        "id": "23105f6177",
+        "killed": true,
+        "line": 332,
+        "operator": "constant-change",
+        "original": "\"Expected exit code {expected}, got {exit_code}.\\nOutput:\\n{output}\"",
+        "path": "src/click/testing.py",
+        "replacement": "'XXExpected exit code {expected}, got {exit_code}.\\nOutput:\\n{output}'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause",
+          "tests/test_taskforge_feature.py::test_ctx_exit_no_cause",
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_empty_output_message",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+          "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero",
+          "tests/test_taskforge_feature.py::test_mismatch_message_exact"
+        ],
+        "id": "bae7794869",
+        "killed": true,
+        "line": 332,
+        "operator": "delete-statement",
+        "original": "message = \"Expected exit code {expected}, got {exit_code}.\\nOutput:\\n{output}\"",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause",
+          "tests/test_taskforge_feature.py::test_ctx_exit_no_cause",
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_empty_output_message",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+          "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero",
+          "tests/test_taskforge_feature.py::test_mismatch_message_exact"
+        ],
+        "id": "fe739917fd",
+        "killed": true,
+        "line": 333,
+        "operator": "delete-statement",
+        "original": "error = AssertionError(\n            message.format(\n                expected=expected, exit_code=self.exit_code, output=self.output\n            )\n        )",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause",
+          "tests/test_taskforge_feature.py::test_ctx_exit_no_cause",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected",
+          "tests/test_taskforge_feature.py::test_mismatch_message_exact",
+          "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr",
+          "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause"
+        ],
+        "id": "e82447d2c3",
+        "killed": true,
+        "line": 339,
+        "operator": "boolop-swap",
+        "original": "self.exception is not None and not isinstance(self.exception, SystemExit)",
+        "path": "src/click/testing.py",
+        "replacement": "self.exception is not None or not isinstance(self.exception, SystemExit)"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes"
+        ],
+        "id": "c9207a3288",
+        "killed": true,
+        "line": 339,
+        "operator": "compare-flip",
+        "original": "self.exception is not None",
+        "path": "src/click/testing.py",
+        "replacement": "self.exception is None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause",
+          "tests/test_taskforge_feature.py::test_ctx_exit_no_cause",
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+          "tests/test_taskforge_feature.py::test_mismatch_message_exact",
+          "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr",
+          "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause"
+        ],
+        "id": "be84e4f126",
+        "killed": true,
+        "line": 339,
+        "operator": "negate-condition",
+        "original": "self.exception is not None and not isinstance(self.exception, SystemExit)",
+        "path": "src/click/testing.py",
+        "replacement": "not (self.exception is not None and (not isinstance(self.exception, SystemExit)))"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes"
+        ],
+        "id": "b808c423cf",
+        "killed": true,
+        "line": 340,
+        "operator": "drop-raise",
+        "original": "raise error from self.exception",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause",
+          "tests/test_taskforge_feature.py::test_ctx_exit_no_cause",
+          "tests/test_taskforge_feature.py::test_empty_output_message",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected",
+          "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero",
+          "tests/test_taskforge_feature.py::test_mismatch_message_exact",
+          "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value",
+          "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi",
+          "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr",
+          "tests/test_taskforge_feature.py::test_output_order_stderr_first"
+        ],
+        "id": "5659382996",
+        "killed": true,
+        "line": 342,
+        "operator": "drop-raise",
+        "original": "raise error",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 12
+  },
+  "detail": "mutation score 1.00 (12/12 killed, 12 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

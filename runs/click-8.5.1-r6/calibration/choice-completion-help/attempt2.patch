@@ -1,0 +1,111 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..928ff1b 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the `choice_help` parameter to {class}`Choice`. It maps choices to short
++  descriptions shown next to the values in zsh, fish and PowerShell completion.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..b671374 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -332,6 +332,7 @@ if t.TYPE_CHECKING:
+     class ChoiceInfoDict(ParamTypeInfoDict, t.Generic[_ValueT_co]):
+         choices: tuple[_ValueT_co, ...]
+         case_sensitive: bool
++        choice_help: t.NotRequired[dict[t.Any, str]]
+ else:
+ 
+     class ChoiceInfoDict(ParamTypeInfoDict):
+@@ -352,6 +353,12 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param choice_help: Maps choices to short descriptions, used only for
++        shell completion. Keys are original choice values or their
++        normalized strings; the original value wins.
++
++    .. versionadded:: 8.6
++        The ``choice_help`` parameter.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -372,18 +379,27 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
+ 
++    choice_help: dict[t.Any, str] | None
++
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        choice_help: cabc.Mapping[t.Any, str] | None = None,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.choice_help = dict(choice_help) if choice_help is not None else None
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+-        return {
++        info: t.Any = {
+             "choices": self.choices,
+             "case_sensitive": self.case_sensitive,
+             **super().to_info_dict(),
+         }
++        if self.choice_help is not None:
++            info["choice_help"] = self.choice_help
++        return info
+ 
+     def _normalized_mapping(
+         self, ctx: Context | None = None
+@@ -501,18 +517,36 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         :param param: The parameter that is requesting completion.
+         :param incomplete: Value being completed. May be empty.
+ 
++        .. versionchanged:: 8.6
++            Items carry the description from ``choice_help``.
++
+         .. versionadded:: 8.0
+         """
+         from click.shell_completion import CompletionItem
+ 
+-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]
++        pairs = [(choice, self.normalize_choice(choice, ctx)) for choice in self.choices]
+         if self.case_sensitive:
+-            matched = (c for c in str_choices if c.startswith(incomplete))
++            matched = [(o, c) for o, c in pairs if c.startswith(incomplete)]
+         else:
+             incomplete = incomplete.lower()
+-            matched = (c for c in str_choices if c.lower().startswith(incomplete))
++            matched = [(o, c) for o, c in pairs if c.lower().startswith(incomplete)]
+ 
+-        return [CompletionItem(c) for c in matched]
++        helps = self.choice_help
++        items = []
++        for original, normed in matched:
++            help_text = None
++            if helps:
++                try:
++                    if original in helps:
++                        help_text = helps[original]
++                    elif normed in helps:
++                        help_text = helps[normed]
++                except TypeError:
++                    if normed in helps:
++                        help_text = helps[normed]
++            items.append(CompletionItem(normed, help=help_text or None))
++
++        return items
+ 
+ 
+ class DateTimeInfoDict(ParamTypeInfoDict):

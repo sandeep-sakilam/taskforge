@@ -271,6 +271,23 @@ Two grounded candidates were dropped by the filter because they add no public na
 exception notes, #3022 `NO_COLOR`/`FORCE_COLOR`: real requests, but nothing a hidden test
 can reach by a new name).
 
+Fourth click run `click-8.5.1-r6` (grounded, `--avoid-prior` over the 48 candidates of r3-r5),
+asked for 7 tasks to bring click past 20. 9 of its 16 candidates cite an issue; 2 of the 7
+accepted tasks do:
+
+| Task | Family | Change kind | Inspired by |
+| --- | --- | --- | --- |
+| Descriptions for Choice values in shell completion | shell-completion | new-parameter | own idea |
+| Confirmation that requires typing an exact word | terminal-ui | new-helper | own idea |
+| LazyGroup that imports subcommands on first use | groups-dispatch | new-class | own idea |
+| `Result.assert_exit_code` with a diagnostic message | testing-utilities | new-helper | own idea |
+| Configurable styling of the `Error:` prefix | validation-errors | opt-in-behaviour | #944 |
+| Reject unknown keys in `default_map` | defaults-value-sources | opt-in-behaviour | own idea |
+| Treat negative numbers as positional values | option-argument-semantics | opt-in-behaviour | #2676 |
+
+Across r3-r6 the 21 click tasks cover all 10 families; no public name is shared between
+runs (`--avoid-prior` drops any reuse).
+
 ## 5. The validation gauntlet
 
 Every gate writes `evidence/G<n>.json` (pass or fail, a detail line and its data) and its logs
@@ -351,6 +368,17 @@ Results of the grounded click run (F21, details in `EVIDENCE_CLICK_R5.md`):
 Three tasks were accepted in round 1; three were sent back once (G13 twice, G10 once). One
 task (`value-validator-helper`) was rejected: after its repair round a decoy that returns a
 rebuilt tuple instead of the same object still passed the tests (G9).
+
+Results of the fourth click run (F22, details in `EVIDENCE_CLICK_R6.md`):
+
+- 7 tasks, all nop 0.0 and oracle 1.0, repeats identical;
+- mutation scores 0.82 to 1.0;
+- all 21 decoys caught, scoring 0.44 to 0.98;
+- 0 feature tests passing upstream.
+
+Six tasks were accepted in round 1; one was sent back once by G10. One task
+(`atomic-file-skip-unchanged`, #1378) was rejected by G8: its tests killed only 28 of 40
+mutants (0.70, threshold 0.8).
 
 ## 6. Reused components
 
@@ -434,8 +462,8 @@ Submitted run `click-8.5.1-r3` (from `runs/click-8.5.1-r3/manifest.json`):
 | Cost per accepted task | $1.50 to $2.84 for the calls tagged to each task ($2.12 on average); $2.21 including ideation and selection |
 | Wall time, whole run (5 accepted tasks) | 49 minutes |
 | Time per task (spec to accepted, including the gauntlet) | 2 to 14 minutes |
-| `make reproduce` on a fresh clone (no keys) | about 1 minute for 3 runs, 10 tasks and 30 calibration attempts |
-| `make validate` on a fresh clone | about 13 minutes for all 10 tasks (image builds plus 20 Harbor trials) |
+| `make reproduce` (no keys) | about 1.5 minutes for 6 runs, 25 tasks and 75 calibration attempts |
+| `make validate` | about 22 minutes for all 25 tasks (image builds plus 50 Harbor trials) |
 
 Difficulty calibration (F18), 21 attempts on the 7 tasks: $2.52 of model calls ($1.46 click,
 $1.06 zod), about $0.12 per attempt. The 9 attempts on the second click run's 3 tasks cost
@@ -452,32 +480,41 @@ started with `--avoid-prior`) compared with the first, from `taskforge stats`
 | zod-v4.5.4-r1 | 13 of 16 | 3 | 2 | 1 | $13.37 | $6.69 | 83 min | 1.0 |
 | jsoncpp-1.9.8-r2 | 16 of 16 | 2 | 2 | 1 | $8.60 | $4.30 | 45 min | 1.0 |
 | click-8.5.1-r5 (F21, grounded) | 14 of 16 | 7 | 6 | 3 | $12.84 | $2.14 | 78 min | 1.0 |
+| click-8.5.1-r6 (F22, grounded) | 13 of 16 | 8 | 7 | 6 | $14.46 | $2.07 | 112 min | 0.75 |
 
-The two click runs agree: the same filter yield (14 of 16, both dropping 2 candidates that add
-no public name), every attempted task accepted, and about $2 per accepted task. Repairs differ
-(r3: G10 in 3 rounds; r4: one G9 and one G13 round). The spec's 20+ click tasks were not
-produced: with about $10 of the $50 budget left for the jsoncpp profile and the remaining
-features, the second run was capped at 3 tasks. At the measured $2 to $2.20 per accepted
-click task, 20 tasks need about $45 of model calls.
+The two first click runs agree: the same filter yield (14 of 16, both dropping 2 candidates
+that add no public name), every attempted task accepted, and about $2 per accepted task.
+Repairs differ (r3: G10 in 3 rounds; r4: one G9 and one G13 round). With the budget raised
+for the finale, two grounded runs (r5, r6) took click from 8 to 21 tasks at the same price,
+$2.07 to $2.14 per accepted task, with 13 of 15 attempted tasks accepted (one rejected by
+G9, one by G8). Across the four click runs that is $44.17 of run cost for 21 tasks.
 
-The whole build, including development runs and calibration, stays within the budget
-($50 for the submission, raised to $95 for the finale features). The budget stop
-means a run can't exceed `TASKFORGE_BUDGET_USD`.
+**Budget accounting.** Model calls recorded in the run ledgers (every run and calibration in
+`runs/`, at list price, cached calls not counted again) come to $65.79. Development runs
+that were discarded before the ledgers existed cost a further $16.03, so the whole build
+spent about $81.82: within the budget ($50 for the submission, raised to $95 for the finale
+features). The budget stop means a run can't exceed `TASKFORGE_BUDGET_USD`.
 
 ## 10. Known limits
 
 - **Model non-determinism.**
   - Live runs can differ; byte-identical output is promised only in replay mode.
-  - Live yield across runs is measured in the scale run (F19): two click runs, both 100%
-    accepted, $1.95 and $2.21 per accepted task. Two runs is a small sample.
+  - Live yield across runs is measured on four click runs: 21 of 23 attempted tasks
+    accepted, $1.95 to $2.21 per accepted task (`STATS.md`). Four runs on one repository
+    is still a small sample.
 - **Mutation testing is a proxy.** Some surviving mutants are equivalent to the original. The
   threshold is 0.8, and survivors are listed in `G8.json`.
 - **Upstream absence is checked against one upstream commit** (recorded). A feature merged
   later, or sitting in an open pull request, is not covered.
 - **The shipped tasks are mostly easy for a mid-tier solver.**
-  - The independent solver (Claude Sonnet 5.5, medium effort) solved 53 of 54 attempts on
-    the 18 shipped tasks.
-  - Seventeen tasks are easy (3/3). `nushell-completion` is medium (2/3); its failed attempt was triaged as an agent error.
+  - The independent solver (Claude Sonnet 5.5, medium effort) solved 68 of 75 attempts on
+    the 25 shipped tasks.
+  - 22 tasks are easy (3/3). Two r6 tasks are very hard (0/3): `confirm-by-typing` (every
+    attempt got the EOF output order wrong) and `strict-default-map` (every attempt
+    reported the `help` option as an unknown key). All six failures were triaged as agent
+    errors against a stated requirement. The `strict-default-map` triage is not fully
+    consistent about when click adds the help option, so an instruction gap there is not
+    ruled out. `nushell-completion` is medium (2/3); its failed attempt was triaged as an agent error.
   - No failure was triaged as a spec gap, so the instructions are complete enough to solve.
   - Producing harder tasks (larger multi-file changes, families chosen for low solve rates) is future work that the calibration now makes measurable.
 - **Calibration uses TaskForge's own solver, not third-party agents.** Every model call must go through the model layer and its budget. Third-party Harbor agents can be run on any task with the reviewer's own keys (see the README).
@@ -488,8 +525,8 @@ means a run can't exceed `TASKFORGE_BUDGET_USD`.
   (`TASKFORGE_EXTRA_CA_FILE`, copied into the build context only for the build and never
   committed).
 
-- **Scale.** 18 tasks ship (14 click, 2 zod, 2 jsoncpp); the number of click tasks is set
-  by budget, at about $2.10 of model calls per accepted click task (see section 9).
+- **Scale.** 25 tasks ship (21 click from four runs, 2 zod, 2 jsoncpp), meeting the 20+
+  click goal. Each click task costs about $2.10 of model calls (see section 9).
 - **Issue grounding uses titles only.** The ideation prompt sees request titles and labels,
   not the discussion, so a task implements one reading of a request, not necessarily the
   one maintainers would choose. The committed click snapshot was read from the public issue

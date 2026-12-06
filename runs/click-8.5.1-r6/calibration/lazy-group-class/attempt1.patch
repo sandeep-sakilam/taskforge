@@ -1,0 +1,151 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..aeb34ed 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {class}`LazyGroup`, a {class}`Group` that imports subcommands from
++  `"module:attribute"` import strings on first use.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..0c03955 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -171,6 +171,11 @@ classes and functions.
+    :members:
+ ```
+ 
++```{eval-rst}
++.. autoclass:: LazyGroup
++   :members:
++```
++
+ ## Parameters
+ 
+ ```{eval-rst}
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..e8e6c50 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -12,6 +12,7 @@ from .core import Command as Command
+ from .core import CommandCollection as CommandCollection
+ from .core import Context as Context
+ from .core import Group as Group
++from .core import LazyGroup as LazyGroup
+ from .core import Option as Option
+ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..cc80d86 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2196,6 +2196,103 @@ class CommandCollection(Group):
+         return sorted(rv)
+ 
+ 
++def _check_lazy_path(name: t.Any, value: t.Any) -> None:
++    ok = False
++
++    if isinstance(value, str) and value.count(":") == 1:
++        module, _sep, attr = value.partition(":")
++        ok = bool(module) and bool(attr) and not module.startswith(".")
++
++    if not ok:
++        raise ValueError(
++            f"Lazy command {name!r} has an invalid import path {value!r};"
++            " expected 'module:attribute'."
++        )
++
++
++class LazyGroup(Group):
++    """A :class:`Group` whose subcommands can be given as import strings.
++    A lazy subcommand's module is imported only when the subcommand is
++    looked up, and the result is cached. Eager commands take precedence
++    over lazy entries with the same name.
++
++    :param name: The name of the group command.
++    :param lazy_subcommands: Maps subcommand names to ``"module:attribute"``
++        import strings. The attribute may be a dotted chain of names.
++    :param kwargs: Other arguments passed to :class:`Group`.
++
++    .. versionadded:: 8.6
++    """
++
++    lazy_subcommands: dict[str, str]
++
++    def __init__(
++        self,
++        name: str | None = None,
++        lazy_subcommands: cabc.Mapping[str, str] | None = None,
++        **kwargs: t.Any,
++    ) -> None:
++        super().__init__(name, **kwargs)
++        lazy = dict(lazy_subcommands) if lazy_subcommands else {}
++
++        for key, value in lazy.items():
++            _check_lazy_path(key, value)
++
++        #: Maps subcommand names to import strings.
++        self.lazy_subcommands = lazy
++        self._lazy_cache: dict[str, Command] = {}
++
++    def list_commands(self, ctx: Context) -> list[str]:
++        return sorted(set(self.commands) | set(self.lazy_subcommands))
++
++    def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
++        rv = super().get_command(ctx, cmd_name)
++
++        if rv is not None:
++            return rv
++
++        if cmd_name in self._lazy_cache:
++            return self._lazy_cache[cmd_name]
++
++        if cmd_name not in self.lazy_subcommands:
++            return None
++
++        path = self.lazy_subcommands[cmd_name]
++        _check_lazy_path(cmd_name, path)
++        module_name, _sep, attr_path = path.partition(":")
++
++        from importlib import import_module
++
++        obj: t.Any = import_module(module_name)
++
++        for attr in attr_path.split("."):
++            obj = getattr(obj, attr)
++
++        if not isinstance(obj, Command):
++            raise TypeError(
++                f"Lazy command {cmd_name!r} ({path!r}) did not resolve to a Command."
++            )
++
++        if self.chain:
++            _check_nested_chain(self, cmd_name, obj)
++
++        self._lazy_cache[cmd_name] = obj
++        return obj
++
++    def resolve_command(
++        self, ctx: Context, args: list[str]
++    ) -> tuple[str | None, Command | None, list[str]]:
++        try:
++            return super().resolve_command(ctx, args)
++        except NoSuchCommand as e:
++            raise NoSuchCommand(
++                e.command_name,
++                message=e.message,
++                possibilities=self.list_commands(ctx),
++                ctx=e.ctx,
++            ) from None
++
++
+ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     """Check if the value is iterable but not a string. Raises a type
+     error, or return an iterator over the value.

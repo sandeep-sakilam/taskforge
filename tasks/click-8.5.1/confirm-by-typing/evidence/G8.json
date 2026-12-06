@@ -1,0 +1,500 @@
+{
+  "data": {
+    "generated": 26,
+    "killed": 26,
+    "mutants": [
+      {
+        "description": "False -> True",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default",
+          "tests/test_taskforge_feature.py::test_case_sensitive_true_explicit",
+          "tests/test_taskforge_feature.py::test_empty_line_never_reprompts",
+          "tests/test_taskforge_feature.py::test_empty_text_mismatch",
+          "tests/test_taskforge_feature.py::test_empty_text_prompt_passed_to_prompt_func",
+          "tests/test_taskforge_feature.py::test_err_returns_value_and_mismatch",
+          "tests/test_taskforge_feature.py::test_expected_not_stripped",
+          "tests/test_taskforge_feature.py::test_mismatch_returns_false_no_message",
+          "tests/test_taskforge_feature.py::test_never_reprompts"
+        ],
+        "id": "4dbd3a3af4",
+        "killed": true,
+        "line": 351,
+        "operator": "constant-change",
+        "original": "False",
+        "path": "src/click/termui.py",
+        "replacement": "True"
+      },
+      {
+        "description": "True -> False",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default"
+        ],
+        "id": "bfdec289fe",
+        "killed": true,
+        "line": 352,
+        "operator": "constant-change",
+        "original": "True",
+        "path": "src/click/termui.py",
+        "replacement": "False"
+      },
+      {
+        "description": "False -> True",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_err_false_uses_stdout"
+        ],
+        "id": "89cef965fe",
+        "killed": true,
+        "line": 353,
+        "operator": "constant-change",
+        "original": "False",
+        "path": "src/click/termui.py",
+        "replacement": "True"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default"
+        ],
+        "id": "5e61307a69",
+        "killed": true,
+        "line": 382,
+        "operator": "negate-condition",
+        "original": "not expected.strip()",
+        "path": "src/click/termui.py",
+        "replacement": "not (not expected.strip())"
+      },
+      {
+        "description": "\"'expected' must not be empty.\" -> 'XX'expected''",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_expected_no_prompt_written",
+          "tests/test_taskforge_feature.py::test_empty_expected_raises_value_error[   ]",
+          "tests/test_taskforge_feature.py::test_empty_expected_raises_value_error[ ]",
+          "tests/test_taskforge_feature.py::test_empty_expected_raises_value_error[\\t\\n]",
+          "tests/test_taskforge_feature.py::test_empty_expected_raises_value_error[]",
+          "tests/test_taskforge_feature.py::test_empty_expected_with_options_still_raises"
+        ],
+        "id": "cdc644bdeb",
+        "killed": true,
+        "line": 383,
+        "operator": "constant-change",
+        "original": "\"'expected' must not be empty.\"",
+        "path": "src/click/termui.py",
+        "replacement": "\"XX'expected' must not be empty.\""
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_expected_no_prompt_written",
+          "tests/test_taskforge_feature.py::test_empty_expected_raises_value_error[   ]",
+          "tests/test_taskforge_feature.py::test_empty_expected_raises_value_error[ ]",
+          "tests/test_taskforge_feature.py::test_empty_expected_raises_value_error[\\t\\n]",
+          "tests/test_taskforge_feature.py::test_empty_expected_raises_value_error[]",
+          "tests/test_taskforge_feature.py::test_empty_expected_with_options_still_raises"
+        ],
+        "id": "0d9721982f",
+        "killed": true,
+        "line": 383,
+        "operator": "drop-raise",
+        "original": "raise ValueError(\"'expected' must not be empty.\")",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "\"Type '{expected}' to confirm: \" -> 'XXType '{exp'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default",
+          "tests/test_taskforge_feature.py::test_case_sensitive_true_explicit"
+        ],
+        "id": "240ed19337",
+        "killed": true,
+        "line": 385,
+        "operator": "constant-change",
+        "original": "\"Type '{expected}' to confirm: \"",
+        "path": "src/click/termui.py",
+        "replacement": "\"XXType '{expected}' to confirm: \""
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default"
+        ],
+        "id": "48e2bd62c9",
+        "killed": true,
+        "line": 385,
+        "operator": "delete-statement",
+        "original": "instruction = _(\"Type '{expected}' to confirm: \").format(expected=expected)",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default"
+        ],
+        "id": "b65b993de0",
+        "killed": true,
+        "line": 386,
+        "operator": "delete-statement",
+        "original": "prompt = f\"{text} {instruction}\" if text else instruction",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default",
+          "tests/test_taskforge_feature.py::test_case_sensitive_true_explicit"
+        ],
+        "id": "8d75020942",
+        "killed": true,
+        "line": 386,
+        "operator": "negate-condition",
+        "original": "text",
+        "path": "src/click/termui.py",
+        "replacement": "not (text)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default"
+        ],
+        "id": "f4d8d857ce",
+        "killed": true,
+        "line": 389,
+        "operator": "delete-statement",
+        "original": "value = _readline_prompt(visible_prompt_func, prompt, err).strip()",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_eof_aborts_with_abort_flag",
+          "tests/test_taskforge_feature.py::test_eof_aborts_without_abort_flag",
+          "tests/test_taskforge_feature.py::test_interrupt_raises_abort[False-EOFError]",
+          "tests/test_taskforge_feature.py::test_interrupt_raises_abort[False-KeyboardInterrupt]",
+          "tests/test_taskforge_feature.py::test_interrupt_raises_abort[True-EOFError]",
+          "tests/test_taskforge_feature.py::test_interrupt_raises_abort[True-KeyboardInterrupt]"
+        ],
+        "id": "bc95faf12b",
+        "killed": true,
+        "line": 392,
+        "operator": "delete-statement",
+        "original": "stream = sys.stderr if err else sys.stdout",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_eof_aborts_with_abort_flag",
+          "tests/test_taskforge_feature.py::test_eof_aborts_without_abort_flag"
+        ],
+        "id": "1938836b2a",
+        "killed": true,
+        "line": 392,
+        "operator": "negate-condition",
+        "original": "err",
+        "path": "src/click/termui.py",
+        "replacement": "not (err)"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_eof_aborts_with_abort_flag",
+          "tests/test_taskforge_feature.py::test_eof_aborts_without_abort_flag"
+        ],
+        "id": "136daeaa4c",
+        "killed": true,
+        "line": 394,
+        "operator": "compare-flip",
+        "original": "stream is not None",
+        "path": "src/click/termui.py",
+        "replacement": "stream is None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_eof_aborts_with_abort_flag",
+          "tests/test_taskforge_feature.py::test_eof_aborts_without_abort_flag"
+        ],
+        "id": "53462c1a36",
+        "killed": true,
+        "line": 394,
+        "operator": "negate-condition",
+        "original": "stream is not None",
+        "path": "src/click/termui.py",
+        "replacement": "not (stream is not None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_eof_aborts_with_abort_flag",
+          "tests/test_taskforge_feature.py::test_eof_aborts_without_abort_flag"
+        ],
+        "id": "5c1c379207",
+        "killed": true,
+        "line": 395,
+        "operator": "delete-statement",
+        "original": "stream.flush()",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_eof_aborts_with_abort_flag",
+          "tests/test_taskforge_feature.py::test_eof_aborts_without_abort_flag",
+          "tests/test_taskforge_feature.py::test_interrupt_raises_abort[False-EOFError]",
+          "tests/test_taskforge_feature.py::test_interrupt_raises_abort[False-KeyboardInterrupt]",
+          "tests/test_taskforge_feature.py::test_interrupt_raises_abort[True-EOFError]",
+          "tests/test_taskforge_feature.py::test_interrupt_raises_abort[True-KeyboardInterrupt]"
+        ],
+        "id": "dc93c9ebb5",
+        "killed": true,
+        "line": 397,
+        "operator": "drop-raise",
+        "original": "raise Abort() from None",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default",
+          "tests/test_taskforge_feature.py::test_case_sensitive_true_explicit"
+        ],
+        "id": "523d76334e",
+        "killed": true,
+        "line": 399,
+        "operator": "negate-condition",
+        "original": "case_sensitive",
+        "path": "src/click/termui.py",
+        "replacement": "not (case_sensitive)"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default",
+          "tests/test_taskforge_feature.py::test_case_sensitive_true_explicit",
+          "tests/test_taskforge_feature.py::test_confirm_unchanged_alongside",
+          "tests/test_taskforge_feature.py::test_empty_line_never_reprompts"
+        ],
+        "id": "88e87a3a07",
+        "killed": true,
+        "line": 400,
+        "operator": "compare-flip",
+        "original": "value == expected",
+        "path": "src/click/termui.py",
+        "replacement": "value != expected"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default",
+          "tests/test_taskforge_feature.py::test_case_sensitive_true_explicit",
+          "tests/test_taskforge_feature.py::test_confirm_unchanged_alongside",
+          "tests/test_taskforge_feature.py::test_empty_line_never_reprompts"
+        ],
+        "id": "eb567a4e78",
+        "killed": true,
+        "line": 400,
+        "operator": "delete-statement",
+        "original": "rv = value == expected",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+        ],
+        "id": "aff6be4e6c",
+        "killed": true,
+        "line": 402,
+        "operator": "compare-flip",
+        "original": "value.casefold() == expected.casefold()",
+        "path": "src/click/termui.py",
+        "replacement": "value.casefold() != expected.casefold()"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+        ],
+        "id": "e49bd4b922",
+        "killed": true,
+        "line": 402,
+        "operator": "delete-statement",
+        "original": "rv = value.casefold() == expected.casefold()",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default",
+          "tests/test_taskforge_feature.py::test_case_sensitive_true_explicit",
+          "tests/test_taskforge_feature.py::test_empty_line_never_reprompts",
+          "tests/test_taskforge_feature.py::test_empty_text_mismatch",
+          "tests/test_taskforge_feature.py::test_empty_text_prompt_passed_to_prompt_func",
+          "tests/test_taskforge_feature.py::test_err_returns_value_and_mismatch",
+          "tests/test_taskforge_feature.py::test_expected_not_stripped"
+        ],
+        "id": "609ba5069b",
+        "killed": true,
+        "line": 404,
+        "operator": "boolop-swap",
+        "original": "abort and not rv",
+        "path": "src/click/termui.py",
+        "replacement": "abort or not rv"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default"
+        ],
+        "id": "f6e8744474",
+        "killed": true,
+        "line": 404,
+        "operator": "negate-condition",
+        "original": "abort and not rv",
+        "path": "src/click/termui.py",
+        "replacement": "not (abort and (not rv))"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_empty_line",
+          "tests/test_taskforge_feature.py::test_abort_on_mismatch"
+        ],
+        "id": "4d2acf817a",
+        "killed": true,
+        "line": 405,
+        "operator": "drop-raise",
+        "original": "raise Abort()",
+        "path": "src/click/termui.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_abort_case_mismatch_and_direct_raise",
+          "tests/test_taskforge_feature.py::test_abort_on_match_returns_true",
+          "tests/test_taskforge_feature.py::test_accessible_from_termui_and_full_prompt_passed",
+          "tests/test_taskforge_feature.py::test_ansi_stripped_from_prompt_without_color",
+          "tests/test_taskforge_feature.py::test_case_insensitive_matches",
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_by_default",
+          "tests/test_taskforge_feature.py::test_case_sensitive_true_explicit",
+          "tests/test_taskforge_feature.py::test_confirm_unchanged_alongside"
+        ],
+        "id": "6971c957d4",
+        "killed": true,
+        "line": 407,
+        "operator": "return-none",
+        "original": "return rv",
+        "path": "src/click/termui.py",
+        "replacement": "return None"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 26
+  },
+  "detail": "mutation score 1.00 (26/26 killed, 26 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

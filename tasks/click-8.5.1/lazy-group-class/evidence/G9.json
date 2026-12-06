@@ -1,0 +1,53 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand_with_args"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand_with_args"
+        ],
+        "requirement": "R2",
+        "score": 0.9608,
+        "summary": "On a successful lazy lookup the group eagerly resolves every other lazy entry too, so a broken unrelated lazy entry makes invoking a good command fail."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr"
+        ],
+        "requirement": "R3",
+        "score": 0.9804,
+        "summary": "Resolved lazy commands are never stored in the cache, so every lookup re-imports and re-resolves the target instead of returning the cached object."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import"
+        ],
+        "requirement": "R7",
+        "score": 0.9608,
+        "summary": "Did-you-mean suggestions for unknown commands come only from eager names, so lazy names like 'deploy' are never suggested."
+      }
+    ]
+  },
+  "detail": "R2: score 0.9608, tagged failures 2; R3: score 0.9804, tagged failures 1; R7: score 0.9608, tagged failures 2",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

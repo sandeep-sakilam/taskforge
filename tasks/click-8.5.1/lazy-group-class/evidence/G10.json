@@ -1,0 +1,78 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_empty_or_none_behaves_like_group",
+        "test_list_commands_only_lazy_direct_construction",
+        "test_list_commands_sorted_union_without_import",
+        "test_list_commands_with_eager_commands_kwarg",
+        "test_mapping_copied_and_attribute_mutable",
+        "test_non_dict_mapping_accepted",
+        "test_shell_completion_includes_lazy"
+      ],
+      "R2": [
+        "test_chain_mode_invokes_lazy_commands",
+        "test_dotted_attribute_chain",
+        "test_help_example_after_invoke",
+        "test_invoke_eager_subcommand_does_not_import_lazy",
+        "test_invoke_lazy_subcommand",
+        "test_invoke_lazy_subcommand_with_args",
+        "test_invoke_without_command_and_no_args_is_help",
+        "test_mapping_key_used_when_name_differs",
+        "test_non_dict_mapping_accepted",
+        "test_token_normalize_func_applies_to_lazy"
+      ],
+      "R3": [
+        "test_chain_mode_lazy_group_raises_runtime_error",
+        "test_dotted_attribute_chain",
+        "test_get_command_cache_skips_import_and_getattr",
+        "test_get_command_cached_identity",
+        "test_get_command_unknown_returns_none",
+        "test_mapping_copied_and_attribute_mutable",
+        "test_missing_attribute_propagates_and_is_not_cached",
+        "test_missing_module_propagates_and_is_not_cached"
+      ],
+      "R4": [
+        "test_non_command_target_on_invoke_raises",
+        "test_non_command_target_raises_type_error",
+        "test_plain_function_target_raises_type_error"
+      ],
+      "R5": [
+        "test_invalid_import_path_among_valid_entries",
+        "test_invalid_import_path_no_colon",
+        "test_invalid_import_path_variants",
+        "test_invalid_import_path_via_decorator",
+        "test_malformed_value_added_later_raises_on_lookup",
+        "test_valid_dotted_module_and_attribute_accepted"
+      ],
+      "R6": [
+        "test_empty_or_none_behaves_like_group",
+        "test_help_example_after_invoke",
+        "test_help_lists_eager_and_lazy",
+        "test_help_lists_lazy_under_mapping_key",
+        "test_hidden_lazy_command_excluded_from_help_and_completion",
+        "test_invoke_without_command_and_no_args_is_help",
+        "test_mapping_key_used_when_name_differs",
+        "test_shell_completion_includes_lazy",
+        "test_to_info_dict_includes_lazy"
+      ],
+      "R7": [
+        "test_did_you_mean_eager_names_and_plain_group_unchanged",
+        "test_did_you_mean_includes_lazy_names",
+        "test_did_you_mean_without_import",
+        "test_empty_or_none_behaves_like_group"
+      ],
+      "R8": [
+        "test_decorators_register_eager_and_group_class_type",
+        "test_eager_added_later_takes_precedence",
+        "test_eager_precedence_help_and_invoke",
+        "test_eager_takes_precedence_over_lazy"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

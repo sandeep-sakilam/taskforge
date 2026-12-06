@@ -1,0 +1,60 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+        ],
+        "requirement": "R4",
+        "score": 0.9744,
+        "summary": "Parameters with expose_value=False (e.g. version option) are no longer treated as known default_map keys, so they are wrongly reported as unknown."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_nested_error_context_is_subcommand",
+          "tests/test_taskforge_feature.py::test_nested_map_checked_in_subcommand_context"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_inherited_true_through_middle_group",
+          "tests/test_taskforge_feature.py::test_nested_error_context_is_subcommand",
+          "tests/test_taskforge_feature.py::test_nested_map_checked_in_subcommand_context",
+          "tests/test_taskforge_feature.py::test_subcommand_only_strict",
+          "tests/test_taskforge_feature.py::test_version_and_subcommand_help_unaffected"
+        ],
+        "requirement": "R5",
+        "score": 0.8462,
+        "summary": "The unknown-key check only runs on root contexts, so nested default maps for subcommands are never checked in the subcommand's own context."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_context_inheritance",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group",
+          "tests/test_taskforge_feature.py::test_subcommand_explicit_false_overrides_parent"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_context_inheritance",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group",
+          "tests/test_taskforge_feature.py::test_subcommand_explicit_false_overrides_parent"
+        ],
+        "requirement": "R6",
+        "score": 0.9231,
+        "summary": "Explicit strict_default_map=False no longer overrides a parent's True: the setting is OR-ed with the parent's value, so a child cannot opt out."
+      }
+    ]
+  },
+  "detail": "R4: score 0.9744, tagged failures 1; R5: score 0.8462, tagged failures 3; R6: score 0.9231, tagged failures 3",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

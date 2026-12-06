@@ -1,0 +1,60 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bare_dash_and_double_dash",
+          "tests/test_taskforge_feature.py::test_extra_args",
+          "tests/test_taskforge_feature.py::test_group_add_both_negative",
+          "tests/test_taskforge_feature.py::test_group_add_negative_second",
+          "tests/test_taskforge_feature.py::test_numeric_flag_option_and_positional",
+          "tests/test_taskforge_feature.py::test_optional_value_option_not_consuming_negative",
+          "tests/test_taskforge_feature.py::test_scale_with_variadic_floats"
+        ],
+        "requirement": "R1",
+        "score": 0.8654,
+        "summary": "Negative numbers are only treated as positional when they are the first token; a negative number after another positional (e.g. [\"add\", \"3\", \"-5\"]) is still parsed as an option."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-.5--.]",
+          "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-5.--5]"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-.5--.]",
+          "tests/test_taskforge_feature.py::test_non_matching_tokens_use_option_parsing[-5.--5]"
+        ],
+        "requirement": "R3",
+        "score": 0.9615,
+        "summary": "The decoy's regex accepts a trailing dot or a leading dot (e.g. -5. and -.5) as negative numbers, so those tokens become positional instead of going through option parsing."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+          "tests/test_taskforge_feature.py::test_subcommand_opts_out"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_context_explicit_override_of_parent",
+          "tests/test_taskforge_feature.py::test_subcommand_opts_out"
+        ],
+        "requirement": "R6",
+        "score": 0.9615,
+        "summary": "The decoy treats an explicit False on a child context as 'unset' and inherits the parent's True, so a subcommand cannot opt back out."
+      }
+    ]
+  },
+  "detail": "R1: score 0.8654, tagged failures 2; R3: score 0.9615, tagged failures 2; R6: score 0.9615, tagged failures 2",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

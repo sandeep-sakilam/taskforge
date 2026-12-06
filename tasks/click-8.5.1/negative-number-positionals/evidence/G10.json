@@ -1,0 +1,63 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_group_add_both_negative",
+        "test_group_add_double_dash_still_works",
+        "test_group_add_negative_first",
+        "test_group_add_negative_second"
+      ],
+      "R2": [
+        "test_default_unchanged_and_explicit_false",
+        "test_explicit_false_on_command",
+        "test_explicit_none_setting_is_default"
+      ],
+      "R3": [
+        "test_bare_dash_and_double_dash",
+        "test_float_argument_and_scientific_rejected",
+        "test_group_add_both_negative",
+        "test_matching_tokens_are_positional",
+        "test_non_ascii_digits_do_not_match",
+        "test_non_matching_tokens_use_option_parsing"
+      ],
+      "R4": [
+        "test_group_numeric_option_still_option",
+        "test_numeric_flag_option_and_positional",
+        "test_numeric_multichar_option_prefix_is_string_comparison",
+        "test_numeric_option_alias",
+        "test_numeric_option_prefix_of_float_token",
+        "test_numeric_secondary_name",
+        "test_parent_numeric_option_does_not_affect_subcommand"
+      ],
+      "R5": [
+        "test_extra_args",
+        "test_ignore_unknown_options_with_setting",
+        "test_no_interspersed_args",
+        "test_optional_value_option_not_consuming_negative",
+        "test_scale_with_variadic_floats",
+        "test_type_validation_after_parsing"
+      ],
+      "R6": [
+        "test_context_attribute_defaults_and_inheritance",
+        "test_context_explicit_override_of_parent",
+        "test_context_param_is_keyword_after_show_default",
+        "test_explicit_none_setting_is_default",
+        "test_parent_numeric_option_does_not_affect_subcommand",
+        "test_subcommand_context_inherits_value",
+        "test_subcommand_opts_in_under_default_group",
+        "test_subcommand_opts_out",
+        "test_to_info_dict_unchanged"
+      ],
+      "R7": [
+        "test_group_negative_command_name_resolves",
+        "test_group_negative_number_as_command_name",
+        "test_group_numeric_option_still_option"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

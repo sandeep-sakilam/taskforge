@@ -1,0 +1,72 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_compat_positional_args_and_signature",
+        "test_default_output_unchanged_direct_show_with_color_ctx",
+        "test_default_output_unchanged_runner_default_color",
+        "test_default_output_unchanged_with_color",
+        "test_no_args_is_help_unchanged"
+      ],
+      "R2": [
+        "test_default_output_unchanged_direct_show_with_color_ctx",
+        "test_empty_mapping_on_root_no_codes",
+        "test_only_label_is_styled",
+        "test_red_label_exact_output",
+        "test_red_label_via_context_kwarg_and_direct_show",
+        "test_standalone_mode_false_then_show"
+      ],
+      "R3": [
+        "test_context_color_false_overrides_runner_color",
+        "test_context_color_true_overrides_runner_default",
+        "test_direct_show_color_none_non_tty_and_color_false",
+        "test_group_color_true_inherited_with_style",
+        "test_runner_default_color_strips_styling"
+      ],
+      "R4": [
+        "test_label_equals_click_style",
+        "test_mapping_proxy_value_accepted",
+        "test_style_order_follows_click_style"
+      ],
+      "R5": [
+        "test_child_invalid_setting_raises",
+        "test_context_attribute_inheritance",
+        "test_empty_mapping_on_root_no_codes",
+        "test_group_color_true_inherited_with_style",
+        "test_group_error_inherits_into_deep_nesting",
+        "test_subcommand_empty_mapping_disables",
+        "test_subcommand_inherits_setting",
+        "test_subcommand_own_setting_wins",
+        "test_subcommand_setting_not_merged"
+      ],
+      "R6": [
+        "test_all_usage_error_subclasses_styled",
+        "test_bad_option_usage_raised_exact",
+        "test_click_exception_not_styled",
+        "test_no_args_is_help_unchanged",
+        "test_plain_usage_error_in_callback",
+        "test_standalone_mode_false_then_show"
+      ],
+      "R7": [
+        "test_all_allowed_keys_accepted",
+        "test_child_invalid_setting_raises",
+        "test_compat_positional_args_and_signature",
+        "test_invalid_color_raises_value_error",
+        "test_invalid_key_raises_type_error",
+        "test_invalid_setting_via_context_settings_raises_at_construction",
+        "test_mapping_proxy_value_accepted",
+        "test_non_mapping_raises_type_error"
+      ],
+      "R8": [
+        "test_all_usage_error_subclasses_styled",
+        "test_no_ctx_usage_error_not_styled",
+        "test_no_ctx_usage_error_with_runner_color"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

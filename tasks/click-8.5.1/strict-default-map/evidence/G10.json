@@ -1,0 +1,68 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_default_off_ignores_unknown_key",
+        "test_default_off_with_main_and_group",
+        "test_explicit_false_and_none_resolve_to_bool",
+        "test_to_info_dict_unchanged"
+      ],
+      "R2": [
+        "test_strict_known_key_is_used",
+        "test_strict_single_unknown_key_output",
+        "test_strict_standalone_false_raises_usage_error",
+        "test_strict_via_main_kwargs",
+        "test_strict_via_make_context"
+      ],
+      "R3": [
+        "test_non_string_key_uses_repr",
+        "test_plural_message_in_map_order",
+        "test_plural_order_follows_map_not_sorted",
+        "test_unknown_key_with_none_value_reported"
+      ],
+      "R4": [
+        "test_chained_group_subcommands",
+        "test_command_collection_sources_are_known",
+        "test_group_accepts_params_and_subcommand_names",
+        "test_help_version_and_unexposed_params_are_known",
+        "test_hidden_command_and_uninvoked_subcommand_are_known",
+        "test_keys_compared_exactly_with_param_name",
+        "test_lazy_group_get_command_is_used",
+        "test_plain_command_does_not_know_command_names",
+        "test_strict_known_key_is_used",
+        "test_token_normalize_func_not_applied"
+      ],
+      "R5": [
+        "test_chained_group_subcommands",
+        "test_empty_map_never_errors",
+        "test_nested_error_context_is_subcommand",
+        "test_nested_map_checked_in_subcommand_context",
+        "test_no_nested_map_means_no_check"
+      ],
+      "R6": [
+        "test_context_inheritance",
+        "test_explicit_false_and_none_resolve_to_bool",
+        "test_inherited_false_through_middle_group",
+        "test_inherited_true_through_middle_group",
+        "test_subcommand_explicit_false_overrides_parent",
+        "test_subcommand_only_strict"
+      ],
+      "R7": [
+        "test_bad_parameter_takes_precedence",
+        "test_empty_map_never_errors",
+        "test_extra_argument_error_takes_precedence",
+        "test_group_without_subcommand_checks_own_map",
+        "test_help_unaffected_by_unknown_keys",
+        "test_missing_required_option_takes_precedence",
+        "test_no_args_is_help_comes_first",
+        "test_resilient_parsing_skips_check",
+        "test_version_and_subcommand_help_unaffected"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

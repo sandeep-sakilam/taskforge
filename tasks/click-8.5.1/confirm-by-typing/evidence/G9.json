@@ -1,0 +1,57 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_expected_not_stripped",
+          "tests/test_taskforge_feature.py::test_surrounding_whitespace_stripped",
+          "tests/test_taskforge_feature.py::test_tab_whitespace_stripped"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_still_rejects_other_word_and_strips",
+          "tests/test_taskforge_feature.py::test_expected_not_stripped",
+          "tests/test_taskforge_feature.py::test_surrounding_whitespace_stripped",
+          "tests/test_taskforge_feature.py::test_tab_whitespace_stripped"
+        ],
+        "requirement": "R2",
+        "score": 0.9091,
+        "summary": "Only trailing whitespace is stripped from the input (rstrip instead of strip), so input with leading whitespace such as '  mydb  ' wrongly returns False."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+        ],
+        "requirement": "R3",
+        "score": 0.9773,
+        "summary": "Case-insensitive mode compares with str.lower() instead of str.casefold(), so 'STRASSE' no longer matches 'straße'."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_err_returns_value_and_mismatch",
+          "tests/test_taskforge_feature.py::test_err_sends_prompt_to_stderr"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_err_returns_value_and_mismatch",
+          "tests/test_taskforge_feature.py::test_err_sends_prompt_to_stderr"
+        ],
+        "requirement": "R6",
+        "score": 0.9545,
+        "summary": "The err flag is not passed to the prompt reader, so the prompt and echoed input always go to stdout even with err=True."
+      }
+    ]
+  },
+  "detail": "R2: score 0.9091, tagged failures 4; R3: score 0.9773, tagged failures 1; R6: score 0.9545, tagged failures 2",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

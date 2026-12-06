@@ -1,0 +1,61 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized"
+        ],
+        "requirement": "R2",
+        "score": 0.9355,
+        "summary": "The decoy checks the normalized string key first, so when both the original value and normalized string are keys the normalized entry wins instead of the original value."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_full_powershell_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_full_powershell_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape"
+        ],
+        "requirement": "R4",
+        "score": 0.871,
+        "summary": "Choice.shell_complete drops the descriptions when the completion env var says zsh or powershell, so the full zsh/PowerShell output (R4) loses its help text, while direct calls and fish still work."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix"
+        ],
+        "requirement": "R5",
+        "score": 0.9032,
+        "summary": "Choice drops the descriptions when the completion is run for fish (_CLI_COMPLETE=fish_complete), so fish output has no tab-separated help."
+      }
+    ]
+  },
+  "detail": "R2: score 0.9355, tagged failures 2; R4: score 0.871, tagged failures 4; R5: score 0.9032, tagged failures 3",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

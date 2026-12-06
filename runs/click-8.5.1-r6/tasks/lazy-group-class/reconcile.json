@@ -1,0 +1,11 @@
+{
+  "agreed": true,
+  "rounds": [
+    {
+      "failing_feature_tests": [],
+      "failing_regression_tests": [],
+      "result": "agreed",
+      "round": 1
+    }
+  ]
+}

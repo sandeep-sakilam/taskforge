@@ -1,0 +1,16 @@
+{
+  "accepted": [
+    "choice-completion-help",
+    "confirm-by-typing",
+    "lazy-group-class",
+    "result-assert-exit-code",
+    "styled-error-prefix",
+    "strict-default-map",
+    "negative-number-positionals"
+  ],
+  "candidates": 16,
+  "count": 7,
+  "rejected": [
+    "atomic-file-skip-unchanged"
+  ]
+}

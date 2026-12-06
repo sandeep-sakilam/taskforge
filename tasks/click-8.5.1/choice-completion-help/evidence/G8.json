@@ -1,0 +1,426 @@
+{
+  "data": {
+    "generated": 21,
+    "killed": 21,
+    "mutants": [
+      {
+        "description": "True -> False",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match",
+          "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help"
+        ],
+        "id": "624120aec3",
+        "killed": true,
+        "line": 390,
+        "operator": "constant-change",
+        "original": "True",
+        "path": "src/click/types.py",
+        "replacement": "False"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix"
+        ],
+        "id": "87c41fa49c",
+        "killed": true,
+        "line": 395,
+        "operator": "compare-flip",
+        "original": "choice_help is not None",
+        "path": "src/click/types.py",
+        "replacement": "choice_help is None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help",
+          "tests/test_taskforge_feature.py::test_empty_string_description_is_none",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match",
+          "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help"
+        ],
+        "id": "a372fe7f9a",
+        "killed": true,
+        "line": 395,
+        "operator": "delete-statement",
+        "original": "self.choice_help = dict(choice_help) if choice_help is not None else None",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix"
+        ],
+        "id": "15f6724d12",
+        "killed": true,
+        "line": 395,
+        "operator": "negate-condition",
+        "original": "choice_help is not None",
+        "path": "src/click/types.py",
+        "replacement": "not (choice_help is not None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help"
+        ],
+        "id": "2ad4d93ccc",
+        "killed": true,
+        "line": 398,
+        "operator": "delete-statement",
+        "original": "info_dict: ChoiceInfoDict[_ValueT_co] = {\n            \"choices\": self.choices,\n            \"case_sensitive\": self.case_sensitive,\n            **super().to_info_dict(),\n        }",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help"
+        ],
+        "id": "bd75fe01c2",
+        "killed": true,
+        "line": 404,
+        "operator": "compare-flip",
+        "original": "self.choice_help is not None",
+        "path": "src/click/types.py",
+        "replacement": "self.choice_help is None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help"
+        ],
+        "id": "f87ad85a85",
+        "killed": true,
+        "line": 404,
+        "operator": "negate-condition",
+        "original": "self.choice_help is not None",
+        "path": "src/click/types.py",
+        "replacement": "not (self.choice_help is not None)"
+      },
+      {
+        "description": "'choice_help' -> 'XXchoice_hel'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help"
+        ],
+        "id": "bb127a162f",
+        "killed": true,
+        "line": 405,
+        "operator": "constant-change",
+        "original": "\"choice_help\"",
+        "path": "src/click/types.py",
+        "replacement": "'XXchoice_help'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help"
+        ],
+        "id": "e863507383",
+        "killed": true,
+        "line": 405,
+        "operator": "delete-statement",
+        "original": "info_dict[\"choice_help\"] = self.choice_help",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help",
+          "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help"
+        ],
+        "id": "3b4b5e1c0a",
+        "killed": true,
+        "line": 407,
+        "operator": "return-none",
+        "original": "return info_dict",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help",
+          "tests/test_taskforge_feature.py::test_empty_string_description_is_none",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match",
+          "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help"
+        ],
+        "id": "2bcf14a11a",
+        "killed": true,
+        "line": 532,
+        "operator": "delete-statement",
+        "original": "pairs = [(o, self.normalize_choice(o, ctx)) for o in self.choices]",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help",
+          "tests/test_taskforge_feature.py::test_empty_string_description_is_none",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match",
+          "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix"
+        ],
+        "id": "4d8a9545bd",
+        "killed": true,
+        "line": 535,
+        "operator": "delete-statement",
+        "original": "matched = [(o, c) for o, c in pairs if c.startswith(incomplete)]",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_key_neither_original_nor_normalized_does_not_match",
+          "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key",
+          "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized",
+          "tests/test_taskforge_feature.py::test_positional_third_parameter_and_existing_signature"
+        ],
+        "id": "ff25e83929",
+        "killed": true,
+        "line": 538,
+        "operator": "delete-statement",
+        "original": "matched = [(o, c) for o, c in pairs if c.lower().startswith(incomplete)]",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help",
+          "tests/test_taskforge_feature.py::test_empty_string_description_is_none",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match",
+          "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help"
+        ],
+        "id": "c53c418c26",
+        "killed": true,
+        "line": 540,
+        "operator": "return-none",
+        "original": "return [\n            CompletionItem(c, help=self._get_choice_help(o, c)) for o, c in matched\n        ]",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix",
+          "tests/test_taskforge_feature.py::test_full_powershell_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete"
+        ],
+        "id": "91f2b60b69",
+        "killed": true,
+        "line": 549,
+        "operator": "negate-condition",
+        "original": "not self.choice_help",
+        "path": "src/click/types.py",
+        "replacement": "not (not self.choice_help)"
+      },
+      {
+        "description": "In -> NotIn",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match",
+          "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_powershell_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete"
+        ],
+        "id": "8dbb913155",
+        "killed": true,
+        "line": 553,
+        "operator": "compare-flip",
+        "original": "choice in self.choice_help",
+        "path": "src/click/types.py",
+        "replacement": "choice not in self.choice_help"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match",
+          "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_powershell_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete"
+        ],
+        "id": "e00d53ce32",
+        "killed": true,
+        "line": 553,
+        "operator": "negate-condition",
+        "original": "choice in self.choice_help",
+        "path": "src/click/types.py",
+        "replacement": "not (choice in self.choice_help)"
+      },
+      {
+        "description": "Or -> And",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_empty_string_description_is_none",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix",
+          "tests/test_taskforge_feature.py::test_full_powershell_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete"
+        ],
+        "id": "93f5fc14d9",
+        "killed": true,
+        "line": 554,
+        "operator": "boolop-swap",
+        "original": "self.choice_help[choice] or None",
+        "path": "src/click/types.py",
+        "replacement": "self.choice_help[choice] and None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name",
+          "tests/test_taskforge_feature.py::test_full_fish_complete",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix",
+          "tests/test_taskforge_feature.py::test_full_powershell_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape"
+        ],
+        "id": "9cf96ec99d",
+        "killed": true,
+        "line": 554,
+        "operator": "return-none",
+        "original": "return self.choice_help[choice] or None",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "Or -> And",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key",
+          "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func",
+          "tests/test_taskforge_feature.py::test_non_string_choices",
+          "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized"
+        ],
+        "id": "2d2f165da3",
+        "killed": true,
+        "line": 559,
+        "operator": "boolop-swap",
+        "original": "self.choice_help.get(normalized) or None",
+        "path": "src/click/types.py",
+        "replacement": "self.choice_help.get(normalized) and None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys",
+          "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key",
+          "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func",
+          "tests/test_taskforge_feature.py::test_non_string_choices",
+          "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized"
+        ],
+        "id": "a3f75479a5",
+        "killed": true,
+        "line": 559,
+        "operator": "return-none",
+        "original": "return self.choice_help.get(normalized) or None",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 21
+  },
+  "detail": "mutation score 1.00 (21/21 killed, 21 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

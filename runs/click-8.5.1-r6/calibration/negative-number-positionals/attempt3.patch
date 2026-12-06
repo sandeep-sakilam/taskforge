@@ -1,0 +1,123 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..66e942e 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the `allow_negative_numbers` context setting, which treats tokens that look
++  like negative numbers as positional values unless a declared option name is a
++  prefix of the token. It is inherited by child contexts. {issue}`2676`
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a4b27c3 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -289,6 +289,14 @@ class Context:
+         The ``show_default`` parameter is overridden by
+         ``Command.show_default``, instead of the other way around.
+ 
++    :param allow_negative_numbers: Treat tokens that look like negative
++        numbers as positional values, unless a declared option name is a
++        prefix of the token. Defaults to the value from the parent context,
++        or ``False`` for a root context.
++
++    .. versionchanged:: 8.6
++        Added the ``allow_negative_numbers`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``show_default`` parameter defaults to the value from the
+         parent context.
+@@ -360,6 +368,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        allow_negative_numbers: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +516,14 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if allow_negative_numbers is None:
++            allow_negative_numbers = (
++                parent.allow_negative_numbers if parent is not None else False
++            )
++
++        #: Treat tokens that look like negative numbers as positional values.
++        self.allow_negative_numbers: bool = bool(allow_negative_numbers)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..b0f03a0 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -25,6 +25,7 @@ Copyright 2002-2006 Python Software Foundation. All rights reserved.
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ import typing as t
+ from collections import deque
+ from gettext import gettext as _
+@@ -47,6 +48,8 @@ if t.TYPE_CHECKING:
+ 
+ V = t.TypeVar("V")
+ 
++_negative_number_re = re.compile(r"-[0-9]+(?:\.[0-9]+)?")
++
+ 
+ def _unpack_args(
+     args: cabc.Sequence[str], nargs_spec: cabc.Sequence[int]
+@@ -260,6 +263,10 @@ class _OptionParser:
+         self._short_opt: dict[str, _Option] = {}
+         self._long_opt: dict[str, _Option] = {}
+         self._opt_prefixes = {"-", "--"}
++        self._opt_names: set[str] = set()
++        self.allow_negative_numbers: bool = (
++            ctx.allow_negative_numbers if ctx is not None else False
++        )
+         self._args: list[_Argument] = []
+ 
+     def add_option(
+@@ -282,6 +289,7 @@ class _OptionParser:
+         opts = [_normalize_opt(opt, self.ctx) for opt in opts]
+         option = _Option(obj, opts, dest, action=action, nargs=nargs, const=const)
+         self._opt_prefixes.update(option.prefixes)
++        self._opt_names.update(opts)
+         for opt in option._short_opts:
+             self._short_opt[opt] = option
+         for opt in option._long_opts:
+@@ -324,6 +332,11 @@ class _OptionParser:
+         state.largs = args
+         state.rargs = []
+ 
++    def _is_negative_number(self, arg: str) -> bool:
++        if not self.allow_negative_numbers or not _negative_number_re.fullmatch(arg):
++            return False
++        return not any(arg.startswith(name) for name in self._opt_names)
++
+     def _process_args_for_options(self, state: _ParsingState) -> None:
+         while state.rargs:
+             arg = state.rargs.pop(0)
+@@ -332,7 +345,11 @@ class _OptionParser:
+             # prefixes are valid.
+             if arg == "--":
+                 return
+-            elif arg[:1] in self._opt_prefixes and arglen > 1:
++            elif (
++                arg[:1] in self._opt_prefixes
++                and arglen > 1
++                and not self._is_negative_number(arg)
++            ):
+                 self._process_opts(arg, state)
+             elif self.allow_interspersed_args:
+                 state.largs.append(arg)

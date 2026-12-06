@@ -1,0 +1,68 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_chaining_from_invoke",
+          "tests/test_taskforge_feature.py::test_result_unchanged_after_calls",
+          "tests/test_taskforge_feature.py::test_success_returns_self_default",
+          "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chaining_from_invoke",
+          "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes",
+          "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+          "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self",
+          "tests/test_taskforge_feature.py::test_result_unchanged_after_calls",
+          "tests/test_taskforge_feature.py::test_success_returns_self_default",
+          "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword"
+        ],
+        "requirement": "R1",
+        "score": 0.6522,
+        "summary": "On a match the method returns None instead of the Result, so chaining and the `is r` identity check fail, while failure messages and causes remain correct."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_custom_exception_chained",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes"
+        ],
+        "requirement": "R4",
+        "score": 0.8261,
+        "summary": "The decoy never chains the caught exception as __cause__, so AssertionError.__cause__ is always None even for non-SystemExit exceptions."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+          "tests/test_taskforge_feature.py::test_result_unchanged_after_calls"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes",
+          "tests/test_taskforge_feature.py::test_result_unchanged_after_calls"
+        ],
+        "requirement": "R6",
+        "score": 0.8696,
+        "summary": "The decoy also fails when a non-SystemExit exception was recorded even if the exit code matches, so assert_exit_code(1) on a ValueError command raises instead of passing."
+      }
+    ]
+  },
+  "detail": "R1: score 0.6522, tagged failures 4; R4: score 0.8261, tagged failures 3; R6: score 0.8696, tagged failures 3",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

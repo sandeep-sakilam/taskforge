@@ -1,0 +1,26 @@
+{
+  "data": {
+    "difficulty": "very hard",
+    "k": 3,
+    "rewards": [
+      0.9545454545454546,
+      0.9545454545454546,
+      0.9545454545454546
+    ],
+    "solve_rate": 0.0,
+    "solved": 0,
+    "solver": {
+      "agent": "taskforge-solver",
+      "effort": "medium",
+      "model": "claude-sonnet-5-5"
+    },
+    "task_id": "confirm-by-typing",
+    "triage": {
+      "agent_error": 3
+    }
+  },
+  "detail": "0/3 independent attempts solved it (claude-sonnet-5-5, medium effort): very hard; failures: 3 agent_error",
+  "gate": "G14",
+  "passed": false,
+  "required": false
+}

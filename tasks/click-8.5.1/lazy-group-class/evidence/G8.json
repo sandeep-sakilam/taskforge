@@ -1,0 +1,833 @@
+{
+  "data": {
+    "generated": 46,
+    "killed": 40,
+    "mutants": [
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_invalid_import_path_among_valid_entries",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[42-42]",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[None-None]",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[a:b:c-'a:b:c']"
+        ],
+        "id": "290a0e4344",
+        "killed": true,
+        "line": 2208,
+        "operator": "boolop-swap",
+        "original": "isinstance(import_path, str) and import_path.count(\":\") == 1",
+        "path": "src/click/core.py",
+        "replacement": "isinstance(import_path, str) or import_path.count(':') == 1"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "3b1839dfbf",
+        "killed": true,
+        "line": 2208,
+        "operator": "compare-flip",
+        "original": "import_path.count(\":\") == 1",
+        "path": "src/click/core.py",
+        "replacement": "import_path.count(':') != 1"
+      },
+      {
+        "description": "':' -> 'XX:'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "dbad32cd80",
+        "killed": true,
+        "line": 2208,
+        "operator": "constant-change",
+        "original": "\":\"",
+        "path": "src/click/core.py",
+        "replacement": "'XX:'"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "e2ffef2eb9",
+        "killed": true,
+        "line": 2208,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/core.py",
+        "replacement": "2"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "f6dc439cdd",
+        "killed": true,
+        "line": 2208,
+        "operator": "negate-condition",
+        "original": "isinstance(import_path, str) and import_path.count(\":\") == 1",
+        "path": "src/click/core.py",
+        "replacement": "not (isinstance(import_path, str) and import_path.count(':') == 1)"
+      },
+      {
+        "description": "':' -> 'XX:'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "44ff1bc422",
+        "killed": true,
+        "line": 2209,
+        "operator": "constant-change",
+        "original": "\":\"",
+        "path": "src/click/core.py",
+        "replacement": "'XX:'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "94467b05e9",
+        "killed": true,
+        "line": 2209,
+        "operator": "delete-statement",
+        "original": "module_name, _, attr_path = import_path.partition(\":\")",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'.' -> 'XX.'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[..pkg.mod:cmd-'..pkg.mod:cmd']",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[.rel:cmd-'.rel:cmd']"
+        ],
+        "id": "b2ebb05c3c",
+        "killed": true,
+        "line": 2211,
+        "operator": "constant-change",
+        "original": "\".\"",
+        "path": "src/click/core.py",
+        "replacement": "'XX.'"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "21c5df371d",
+        "killed": true,
+        "line": 2211,
+        "operator": "negate-condition",
+        "original": "module_name and attr_path and not module_name.startswith(\".\")",
+        "path": "src/click/core.py",
+        "replacement": "not (module_name and attr_path and (not module_name.startswith('.')))"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "461bda42a3",
+        "killed": true,
+        "line": 2212,
+        "operator": "return-none",
+        "original": "return module_name, attr_path",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_invalid_import_path_among_valid_entries",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_no_colon",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[-'']",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[..pkg.mod:cmd-'..pkg.mod:cmd']",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[.rel:cmd-'.rel:cmd']",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[42-42]",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[:-':']",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[:attr-':attr']",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[None-None]",
+          "tests/test_taskforge_feature.py::test_invalid_import_path_variants[a:b:c-'a:b:c']"
+        ],
+        "id": "73ba6abb58",
+        "killed": true,
+        "line": 2214,
+        "operator": "drop-raise",
+        "original": "raise ValueError(\n        f\"Lazy command {name!r} has an invalid import path {import_path!r};\"\n        \" expected 'module:attribute'.\"\n    )",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "f571cd33a6",
+        "killed": true,
+        "line": 2259,
+        "operator": "delete-statement",
+        "original": "super().__init__(name, **kwargs)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_empty_or_none_behaves_like_group",
+          "tests/test_taskforge_feature.py::test_malformed_value_added_later_raises_on_lookup",
+          "tests/test_taskforge_feature.py::test_mapping_copied_and_attribute_mutable",
+          "tests/test_taskforge_feature.py::test_non_dict_mapping_accepted"
+        ],
+        "id": "69e185bc48",
+        "killed": true,
+        "line": 2260,
+        "operator": "delete-statement",
+        "original": "lazy_subcommands = dict(lazy_subcommands) if lazy_subcommands else {}",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_empty_or_none_behaves_like_group",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke"
+        ],
+        "id": "590359d3f9",
+        "killed": true,
+        "line": 2260,
+        "operator": "negate-condition",
+        "original": "lazy_subcommands",
+        "path": "src/click/core.py",
+        "replacement": "not (lazy_subcommands)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "de09b57fbc",
+        "killed": true,
+        "line": 2266,
+        "operator": "delete-statement",
+        "original": "self.lazy_subcommands = lazy_subcommands",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "abf1c3bb0e",
+        "killed": true,
+        "line": 2267,
+        "operator": "delete-statement",
+        "original": "self._lazy_cache: dict[str, Command] = {}",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy",
+          "tests/test_taskforge_feature.py::test_empty_or_none_behaves_like_group",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy"
+        ],
+        "id": "c0a81e0b9c",
+        "killed": true,
+        "line": 2273,
+        "operator": "delete-statement",
+        "original": "rv = set(super().list_commands(ctx))",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_list_commands_only_lazy_direct_construction",
+          "tests/test_taskforge_feature.py::test_list_commands_sorted_union_without_import",
+          "tests/test_taskforge_feature.py::test_list_commands_with_eager_commands_kwarg"
+        ],
+        "id": "146275ec9f",
+        "killed": true,
+        "line": 2274,
+        "operator": "delete-statement",
+        "original": "rv.update(self.lazy_subcommands)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy",
+          "tests/test_taskforge_feature.py::test_empty_or_none_behaves_like_group",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy"
+        ],
+        "id": "bb2b4912a3",
+        "killed": true,
+        "line": 2275,
+        "operator": "return-none",
+        "original": "return sorted(rv)",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "ffcd24fd7c",
+        "killed": true,
+        "line": 2287,
+        "operator": "delete-statement",
+        "original": "rv = super().get_command(ctx, cmd_name)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "NotIn -> In",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_empty_or_none_behaves_like_group",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_get_command_unknown_returns_none"
+        ],
+        "id": "856efa5a11",
+        "killed": true,
+        "line": 2289,
+        "operator": "compare-flip",
+        "original": "cmd_name not in self.lazy_subcommands",
+        "path": "src/click/core.py",
+        "replacement": "cmd_name in self.lazy_subcommands"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy"
+        ],
+        "id": "b66c87638f",
+        "killed": true,
+        "line": 2289,
+        "operator": "compare-flip",
+        "original": "rv is not None",
+        "path": "src/click/core.py",
+        "replacement": "rv is None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy"
+        ],
+        "id": "dadcd317a4",
+        "killed": true,
+        "line": 2289,
+        "operator": "negate-condition",
+        "original": "rv is not None or cmd_name not in self.lazy_subcommands",
+        "path": "src/click/core.py",
+        "replacement": "not (rv is not None or cmd_name not in self.lazy_subcommands)"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_eager_takes_precedence_over_lazy",
+          "tests/test_taskforge_feature.py::test_empty_or_none_behaves_like_group",
+          "tests/test_taskforge_feature.py::test_get_command_unknown_returns_none",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key"
+        ],
+        "id": "5b2e53226d",
+        "killed": true,
+        "line": 2290,
+        "operator": "return-none",
+        "original": "return rv",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "aceacbf99e",
+        "killed": true,
+        "line": 2292,
+        "operator": "delete-statement",
+        "original": "cached = self._lazy_cache.get(cmd_name)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "49d8eb2a33",
+        "killed": true,
+        "line": 2294,
+        "operator": "compare-flip",
+        "original": "cached is not None",
+        "path": "src/click/core.py",
+        "replacement": "cached is None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "3390e6f041",
+        "killed": true,
+        "line": 2294,
+        "operator": "negate-condition",
+        "original": "cached is not None",
+        "path": "src/click/core.py",
+        "replacement": "not (cached is not None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "1d2a2ea56b",
+        "killed": true,
+        "line": 2297,
+        "operator": "delete-statement",
+        "original": "rv = self._load_lazy_command(cmd_name)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error"
+        ],
+        "id": "6d81321280",
+        "killed": true,
+        "line": 2299,
+        "operator": "negate-condition",
+        "original": "self.chain",
+        "path": "src/click/core.py",
+        "replacement": "not (self.chain)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error"
+        ],
+        "id": "67a39a74ac",
+        "killed": true,
+        "line": 2300,
+        "operator": "delete-statement",
+        "original": "_check_nested_chain(self, cmd_name, rv)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr"
+        ],
+        "id": "0a2977c931",
+        "killed": true,
+        "line": 2302,
+        "operator": "delete-statement",
+        "original": "self._lazy_cache[cmd_name] = rv",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand_with_args"
+        ],
+        "id": "493d1a950b",
+        "killed": true,
+        "line": 2303,
+        "operator": "return-none",
+        "original": "return rv",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "cf8d88399c",
+        "killed": true,
+        "line": 2309,
+        "operator": "delete-statement",
+        "original": "import_path = self.lazy_subcommands[cmd_name]",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "d2d7d06469",
+        "killed": true,
+        "line": 2310,
+        "operator": "delete-statement",
+        "original": "module_name, attr_path = _split_lazy_import_path(cmd_name, import_path)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'.' -> 'XX.'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain"
+        ],
+        "id": "887bf610d8",
+        "killed": true,
+        "line": 2316,
+        "operator": "constant-change",
+        "original": "\".\"",
+        "path": "src/click/core.py",
+        "replacement": "'XX.'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "8d683f4ab1",
+        "killed": true,
+        "line": 2317,
+        "operator": "delete-statement",
+        "original": "obj = getattr(obj, attr)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "795e68866b",
+        "killed": true,
+        "line": 2319,
+        "operator": "negate-condition",
+        "original": "not isinstance(obj, Command)",
+        "path": "src/click/core.py",
+        "replacement": "not (not isinstance(obj, Command))"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_non_command_target_on_invoke_raises",
+          "tests/test_taskforge_feature.py::test_non_command_target_raises_type_error",
+          "tests/test_taskforge_feature.py::test_plain_function_target_raises_type_error"
+        ],
+        "id": "a0ac09ade3",
+        "killed": true,
+        "line": 2320,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\n                f\"Lazy command {cmd_name!r} ({import_path!r}) did not resolve\"\n                \" to a Command.\"\n            )",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_chain_mode_lazy_group_raises_runtime_error",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_get_command_cache_skips_import_and_getattr",
+          "tests/test_taskforge_feature.py::test_get_command_cached_identity",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke",
+          "tests/test_taskforge_feature.py::test_help_lists_eager_and_lazy",
+          "tests/test_taskforge_feature.py::test_help_lists_lazy_under_mapping_key",
+          "tests/test_taskforge_feature.py::test_hidden_lazy_command_excluded_from_help_and_completion",
+          "tests/test_taskforge_feature.py::test_invoke_lazy_subcommand"
+        ],
+        "id": "2ebd23006a",
+        "killed": true,
+        "line": 2325,
+        "operator": "return-none",
+        "original": "return obj",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_mode_invokes_lazy_commands",
+          "tests/test_taskforge_feature.py::test_decorators_register_eager_and_group_class_type",
+          "tests/test_taskforge_feature.py::test_did_you_mean_eager_names_and_plain_group_unchanged",
+          "tests/test_taskforge_feature.py::test_did_you_mean_includes_lazy_names",
+          "tests/test_taskforge_feature.py::test_did_you_mean_without_import",
+          "tests/test_taskforge_feature.py::test_dotted_attribute_chain",
+          "tests/test_taskforge_feature.py::test_eager_added_later_takes_precedence",
+          "tests/test_taskforge_feature.py::test_eager_precedence_help_and_invoke",
+          "tests/test_taskforge_feature.py::test_empty_or_none_behaves_like_group",
+          "tests/test_taskforge_feature.py::test_help_example_after_invoke"
+        ],
+        "id": "0d18dc85f4",
+        "killed": true,
+        "line": 2331,
+        "operator": "return-none",
+        "original": "return super().resolve_command(ctx, args)",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 40
+  },
+  "detail": "mutation score 1.00 (40/40 killed, 46 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

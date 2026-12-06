@@ -1,0 +1,66 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_accessible_from_termui_and_full_prompt_passed",
+        "test_ansi_stripped_from_prompt_without_color",
+        "test_confirm_unchanged_alongside",
+        "test_match_returns_true_exact_prompt",
+        "test_prompt_shows_expected_literally_with_quote",
+        "test_prompt_shows_expected_with_backslash_literally"
+      ],
+      "R2": [
+        "test_case_insensitive_still_rejects_other_word_and_strips",
+        "test_confirm_unchanged_alongside",
+        "test_empty_line_never_reprompts",
+        "test_empty_text_mismatch",
+        "test_err_returns_value_and_mismatch",
+        "test_expected_not_stripped",
+        "test_mismatch_returns_false_no_message",
+        "test_never_reprompts",
+        "test_other_inputs_return_false",
+        "test_surrounding_whitespace_stripped",
+        "test_tab_whitespace_stripped"
+      ],
+      "R3": [
+        "test_abort_case_mismatch_and_direct_raise",
+        "test_case_insensitive_matches",
+        "test_case_insensitive_still_rejects_other_word_and_strips",
+        "test_case_insensitive_uses_casefold",
+        "test_case_sensitive_by_default",
+        "test_case_sensitive_true_explicit"
+      ],
+      "R4": [
+        "test_abort_case_mismatch_and_direct_raise",
+        "test_abort_on_empty_line",
+        "test_abort_on_match_returns_true",
+        "test_abort_on_mismatch"
+      ],
+      "R5": [
+        "test_eof_aborts_with_abort_flag",
+        "test_eof_aborts_without_abort_flag",
+        "test_interrupt_raises_abort"
+      ],
+      "R6": [
+        "test_err_false_uses_stdout",
+        "test_err_returns_value_and_mismatch",
+        "test_err_sends_prompt_to_stderr"
+      ],
+      "R7": [
+        "test_empty_text_mismatch",
+        "test_empty_text_prompt",
+        "test_empty_text_prompt_passed_to_prompt_func"
+      ],
+      "R8": [
+        "test_empty_expected_no_prompt_written",
+        "test_empty_expected_raises_value_error",
+        "test_empty_expected_with_options_still_raises"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

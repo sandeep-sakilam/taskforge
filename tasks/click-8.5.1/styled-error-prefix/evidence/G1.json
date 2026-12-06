@@ -1,0 +1,10 @@
+{
+  "data": {
+    "head": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "image": "taskforge-env/click:21c39c456db6999f"
+  },
+  "detail": "HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "gate": "G1",
+  "passed": true,
+  "required": true
+}

@@ -1,0 +1,782 @@
+{
+  "data": {
+    "generated": 40,
+    "killed": 37,
+    "mutants": [
+      {
+        "description": "Is -> IsNot",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_context_inheritance",
+          "tests/test_taskforge_feature.py::test_explicit_false_and_none_resolve_to_bool",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+        ],
+        "id": "8355ff04d9",
+        "killed": true,
+        "line": 521,
+        "operator": "compare-flip",
+        "original": "strict_default_map is None",
+        "path": "src/click/core.py",
+        "replacement": "strict_default_map is not None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_context_inheritance",
+          "tests/test_taskforge_feature.py::test_explicit_false_and_none_resolve_to_bool",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+        ],
+        "id": "957afb3110",
+        "killed": true,
+        "line": 521,
+        "operator": "negate-condition",
+        "original": "strict_default_map is None",
+        "path": "src/click/core.py",
+        "replacement": "not (strict_default_map is None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_context_inheritance",
+          "tests/test_taskforge_feature.py::test_inherited_true_through_middle_group",
+          "tests/test_taskforge_feature.py::test_nested_error_context_is_subcommand",
+          "tests/test_taskforge_feature.py::test_nested_map_checked_in_subcommand_context",
+          "tests/test_taskforge_feature.py::test_version_and_subcommand_help_unaffected"
+        ],
+        "id": "86fff82c2b",
+        "killed": true,
+        "line": 522,
+        "operator": "delete-statement",
+        "original": "strict_default_map = (\n                parent.strict_default_map if parent is not None else False\n            )",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_context_inheritance",
+          "tests/test_taskforge_feature.py::test_default_off_ignores_unknown_key",
+          "tests/test_taskforge_feature.py::test_default_off_with_main_and_group",
+          "tests/test_taskforge_feature.py::test_explicit_false_and_none_resolve_to_bool",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_inherited_true_through_middle_group",
+          "tests/test_taskforge_feature.py::test_nested_error_context_is_subcommand",
+          "tests/test_taskforge_feature.py::test_nested_map_checked_in_subcommand_context",
+          "tests/test_taskforge_feature.py::test_no_args_is_help_comes_first"
+        ],
+        "id": "52e8f304dc",
+        "killed": true,
+        "line": 523,
+        "operator": "compare-flip",
+        "original": "parent is not None",
+        "path": "src/click/core.py",
+        "replacement": "parent is None"
+      },
+      {
+        "description": "False -> True",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_context_inheritance",
+          "tests/test_taskforge_feature.py::test_default_off_ignores_unknown_key",
+          "tests/test_taskforge_feature.py::test_default_off_with_main_and_group",
+          "tests/test_taskforge_feature.py::test_explicit_false_and_none_resolve_to_bool",
+          "tests/test_taskforge_feature.py::test_subcommand_only_strict"
+        ],
+        "id": "4ce299eec3",
+        "killed": true,
+        "line": 523,
+        "operator": "constant-change",
+        "original": "False",
+        "path": "src/click/core.py",
+        "replacement": "True"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_context_inheritance",
+          "tests/test_taskforge_feature.py::test_default_off_ignores_unknown_key",
+          "tests/test_taskforge_feature.py::test_default_off_with_main_and_group",
+          "tests/test_taskforge_feature.py::test_explicit_false_and_none_resolve_to_bool",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_inherited_true_through_middle_group",
+          "tests/test_taskforge_feature.py::test_nested_error_context_is_subcommand",
+          "tests/test_taskforge_feature.py::test_nested_map_checked_in_subcommand_context",
+          "tests/test_taskforge_feature.py::test_no_args_is_help_comes_first"
+        ],
+        "id": "25cb0e75d7",
+        "killed": true,
+        "line": 523,
+        "operator": "negate-condition",
+        "original": "parent is not None",
+        "path": "src/click/core.py",
+        "replacement": "not (parent is not None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_context_inheritance",
+          "tests/test_taskforge_feature.py::test_default_off_ignores_unknown_key",
+          "tests/test_taskforge_feature.py::test_default_off_with_main_and_group",
+          "tests/test_taskforge_feature.py::test_empty_map_never_errors",
+          "tests/test_taskforge_feature.py::test_explicit_false_and_none_resolve_to_bool",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names"
+        ],
+        "id": "0fb66e19b6",
+        "killed": true,
+        "line": 530,
+        "operator": "delete-statement",
+        "original": "self.strict_default_map = bool(strict_default_map)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_default_off_ignores_unknown_key",
+          "tests/test_taskforge_feature.py::test_default_off_with_main_and_group",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group",
+          "tests/test_taskforge_feature.py::test_resilient_parsing_skips_check",
+          "tests/test_taskforge_feature.py::test_subcommand_explicit_false_overrides_parent",
+          "tests/test_taskforge_feature.py::test_subcommand_only_strict"
+        ],
+        "id": "76fb03f711",
+        "killed": true,
+        "line": 1419,
+        "operator": "boolop-swap",
+        "original": "ctx.strict_default_map\n            and not ctx.resilient_parsing\n            and ctx.default_map is not None",
+        "path": "src/click/core.py",
+        "replacement": "ctx.strict_default_map or not ctx.resilient_parsing or ctx.default_map is not None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_default_off_ignores_unknown_key",
+          "tests/test_taskforge_feature.py::test_default_off_with_main_and_group",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+        ],
+        "id": "9570f4b68b",
+        "killed": true,
+        "line": 1419,
+        "operator": "negate-condition",
+        "original": "ctx.strict_default_map\n            and not ctx.resilient_parsing\n            and ctx.default_map is not None",
+        "path": "src/click/core.py",
+        "replacement": "not (ctx.strict_default_map and (not ctx.resilient_parsing) and (ctx.default_map is not None))"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "14fb89df8d",
+        "killed": true,
+        "line": 1421,
+        "operator": "compare-flip",
+        "original": "ctx.default_map is not None",
+        "path": "src/click/core.py",
+        "replacement": "ctx.default_map is None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "8dea5de170",
+        "killed": true,
+        "line": 1423,
+        "operator": "delete-statement",
+        "original": "self._check_default_map_keys(ctx)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_empty_map_never_errors",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known"
+        ],
+        "id": "2f788c44d3",
+        "killed": true,
+        "line": 1435,
+        "operator": "delete-statement",
+        "original": "params = self.get_params(ctx)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "f79c67854d",
+        "killed": true,
+        "line": 1437,
+        "operator": "compare-flip",
+        "original": "param.name == key",
+        "path": "src/click/core.py",
+        "replacement": "param.name != key"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "ec195a8786",
+        "killed": true,
+        "line": 1437,
+        "operator": "negate-condition",
+        "original": "any(param.name == key for param in params)",
+        "path": "src/click/core.py",
+        "replacement": "not (any((param.name == key for param in params)))"
+      },
+      {
+        "description": "True -> False",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_keys_compared_exactly_with_param_name",
+          "tests/test_taskforge_feature.py::test_lazy_group_get_command_is_used",
+          "tests/test_taskforge_feature.py::test_no_nested_map_means_no_check",
+          "tests/test_taskforge_feature.py::test_plural_message_in_map_order"
+        ],
+        "id": "94c9223ffe",
+        "killed": true,
+        "line": 1438,
+        "operator": "constant-change",
+        "original": "True",
+        "path": "src/click/core.py",
+        "replacement": "False"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_keys_compared_exactly_with_param_name",
+          "tests/test_taskforge_feature.py::test_lazy_group_get_command_is_used",
+          "tests/test_taskforge_feature.py::test_no_nested_map_means_no_check",
+          "tests/test_taskforge_feature.py::test_plural_message_in_map_order"
+        ],
+        "id": "acdef26ff2",
+        "killed": true,
+        "line": 1438,
+        "operator": "return-none",
+        "original": "return True",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "a6c581a090",
+        "killed": true,
+        "line": 1440,
+        "operator": "compare-flip",
+        "original": "key == \"help\"",
+        "path": "src/click/core.py",
+        "replacement": "key != 'help'"
+      },
+      {
+        "description": "'help' -> 'XXhelp'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+        ],
+        "id": "b869e286b4",
+        "killed": true,
+        "line": 1440,
+        "operator": "constant-change",
+        "original": "\"help\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXhelp'"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "d929ae18f7",
+        "killed": true,
+        "line": 1440,
+        "operator": "negate-condition",
+        "original": "key == \"help\"",
+        "path": "src/click/core.py",
+        "replacement": "not (key == 'help')"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+        ],
+        "id": "878483f57d",
+        "killed": true,
+        "line": 1441,
+        "operator": "delete-statement",
+        "original": "help_option = self.get_help_option(ctx)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [],
+        "id": "2c33734628",
+        "killed": false,
+        "line": 1442,
+        "operator": "boolop-swap",
+        "original": "help_option is not None and any(\n                param is help_option for param in params\n            )",
+        "path": "src/click/core.py",
+        "replacement": "help_option is not None or any((param is help_option for param in params))"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+        ],
+        "id": "0a562e6738",
+        "killed": true,
+        "line": 1442,
+        "operator": "compare-flip",
+        "original": "help_option is not None",
+        "path": "src/click/core.py",
+        "replacement": "help_option is None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known"
+        ],
+        "id": "4cfa0593ff",
+        "killed": true,
+        "line": 1442,
+        "operator": "return-none",
+        "original": "return help_option is not None and any(\n                param is help_option for param in params\n            )",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "Is -> IsNot",
+        "failing_tests": [],
+        "id": "d6fed89628",
+        "killed": false,
+        "line": 1443,
+        "operator": "compare-flip",
+        "original": "param is help_option",
+        "path": "src/click/core.py",
+        "replacement": "param is not help_option"
+      },
+      {
+        "description": "False -> True",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "54c3aeb1db",
+        "killed": true,
+        "line": 1446,
+        "operator": "constant-change",
+        "original": "False",
+        "path": "src/click/core.py",
+        "replacement": "True"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [],
+        "id": "34c11b3932",
+        "killed": false,
+        "line": 1446,
+        "operator": "return-none",
+        "original": "return False",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "Is -> IsNot",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "251f5e12e9",
+        "killed": true,
+        "line": 1453,
+        "operator": "compare-flip",
+        "original": "ctx.default_map is None",
+        "path": "src/click/core.py",
+        "replacement": "ctx.default_map is not None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "a24906ff30",
+        "killed": true,
+        "line": 1453,
+        "operator": "negate-condition",
+        "original": "ctx.default_map is None",
+        "path": "src/click/core.py",
+        "replacement": "not (ctx.default_map is None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_empty_map_never_errors",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known"
+        ],
+        "id": "640be29629",
+        "killed": true,
+        "line": 1456,
+        "operator": "delete-statement",
+        "original": "unknown = [\n            key\n            for key in ctx.default_map\n            if not self._is_known_default_map_key(ctx, key)\n        ]",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_empty_map_never_errors",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known"
+        ],
+        "id": "7ce4ffbf72",
+        "killed": true,
+        "line": 1462,
+        "operator": "negate-condition",
+        "original": "unknown",
+        "path": "src/click/core.py",
+        "replacement": "not (unknown)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "de878c556c",
+        "killed": true,
+        "line": 1463,
+        "operator": "delete-statement",
+        "original": "ctx.fail(\n                ngettext(\n                    \"Unknown key in default map: {keys}.\",\n                    \"Unknown keys in default map: {keys}.\",\n                    len(unknown),\n                ).format(keys=\", \".join(map(repr, unknown)))\n            )",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'Unknown key in default map: {k' -> 'XXUnknown ke'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_parameter_takes_precedence",
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_extra_argument_error_takes_precedence",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_help_unaffected_by_unknown_keys",
+          "tests/test_taskforge_feature.py::test_help_version_and_unexposed_params_are_known",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group"
+        ],
+        "id": "fa91718275",
+        "killed": true,
+        "line": 1465,
+        "operator": "constant-change",
+        "original": "\"Unknown key in default map: {keys}.\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXUnknown key in default map: {keys}.'"
+      },
+      {
+        "description": "'Unknown keys in default map: {' -> 'XXUnknown ke'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_non_string_key_uses_repr",
+          "tests/test_taskforge_feature.py::test_plain_command_does_not_know_command_names",
+          "tests/test_taskforge_feature.py::test_plural_message_in_map_order",
+          "tests/test_taskforge_feature.py::test_plural_order_follows_map_not_sorted"
+        ],
+        "id": "2834f8da98",
+        "killed": true,
+        "line": 1466,
+        "operator": "constant-change",
+        "original": "\"Unknown keys in default map: {keys}.\"",
+        "path": "src/click/core.py",
+        "replacement": "'XXUnknown keys in default map: {keys}.'"
+      },
+      {
+        "description": "', ' -> 'XX, '",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_non_string_key_uses_repr",
+          "tests/test_taskforge_feature.py::test_plain_command_does_not_know_command_names",
+          "tests/test_taskforge_feature.py::test_plural_message_in_map_order",
+          "tests/test_taskforge_feature.py::test_plural_order_follows_map_not_sorted"
+        ],
+        "id": "7d6dbc066d",
+        "killed": true,
+        "line": 1468,
+        "operator": "constant-change",
+        "original": "\", \"",
+        "path": "src/click/core.py",
+        "replacement": "'XX, '"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group",
+          "tests/test_taskforge_feature.py::test_lazy_group_get_command_is_used",
+          "tests/test_taskforge_feature.py::test_no_nested_map_means_no_check",
+          "tests/test_taskforge_feature.py::test_subcommand_explicit_false_overrides_parent"
+        ],
+        "id": "72ff78ffe6",
+        "killed": true,
+        "line": 2092,
+        "operator": "negate-condition",
+        "original": "super()._is_known_default_map_key(ctx, key)",
+        "path": "src/click/core.py",
+        "replacement": "not (super()._is_known_default_map_key(ctx, key))"
+      },
+      {
+        "description": "True -> False",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_no_nested_map_means_no_check"
+        ],
+        "id": "648ab032e4",
+        "killed": true,
+        "line": 2093,
+        "operator": "constant-change",
+        "original": "True",
+        "path": "src/click/core.py",
+        "replacement": "False"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_no_nested_map_means_no_check"
+        ],
+        "id": "902406d816",
+        "killed": true,
+        "line": 2093,
+        "operator": "return-none",
+        "original": "return True",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group",
+          "tests/test_taskforge_feature.py::test_lazy_group_get_command_is_used",
+          "tests/test_taskforge_feature.py::test_subcommand_explicit_false_overrides_parent"
+        ],
+        "id": "7e46dfcf67",
+        "killed": true,
+        "line": 2095,
+        "operator": "boolop-swap",
+        "original": "isinstance(key, str) and self.get_command(ctx, key) is not None",
+        "path": "src/click/core.py",
+        "replacement": "isinstance(key, str) or self.get_command(ctx, key) is not None"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_empty_map_never_errors",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group",
+          "tests/test_taskforge_feature.py::test_inherited_true_through_middle_group",
+          "tests/test_taskforge_feature.py::test_lazy_group_get_command_is_used",
+          "tests/test_taskforge_feature.py::test_nested_error_context_is_subcommand"
+        ],
+        "id": "83be98907b",
+        "killed": true,
+        "line": 2095,
+        "operator": "compare-flip",
+        "original": "self.get_command(ctx, key) is not None",
+        "path": "src/click/core.py",
+        "replacement": "self.get_command(ctx, key) is None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chained_group_subcommands",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_are_known",
+          "tests/test_taskforge_feature.py::test_empty_map_never_errors",
+          "tests/test_taskforge_feature.py::test_group_accepts_params_and_subcommand_names",
+          "tests/test_taskforge_feature.py::test_group_without_subcommand_checks_own_map",
+          "tests/test_taskforge_feature.py::test_hidden_command_and_uninvoked_subcommand_are_known",
+          "tests/test_taskforge_feature.py::test_inherited_false_through_middle_group",
+          "tests/test_taskforge_feature.py::test_inherited_true_through_middle_group",
+          "tests/test_taskforge_feature.py::test_lazy_group_get_command_is_used",
+          "tests/test_taskforge_feature.py::test_nested_error_context_is_subcommand"
+        ],
+        "id": "b7259aca1a",
+        "killed": true,
+        "line": 2095,
+        "operator": "return-none",
+        "original": "return isinstance(key, str) and self.get_command(ctx, key) is not None",
+        "path": "src/click/core.py",
+        "replacement": "return None"
+      }
+    ],
+    "score": 0.925,
+    "threshold": 0.8,
+    "total": 40
+  },
+  "detail": "mutation score 0.93 (37/40 killed, 40 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/core.py:1442 boolop-swap: `help_option is not None and any(\n                param is help_option for param ` -> `help_option is not None or any((param is help_option for param in params))` still passes every test\n- src/click/core.py:1443 compare-flip: `param is help_option` -> `param is not help_option` still passes every test\n- src/click/core.py:1446 return-none: `return False` -> `return None` still passes every test",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}
