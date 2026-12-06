@@ -21,7 +21,9 @@ run_id = "jsoncpp-1.9.8-r2"
 task_id = "merge-patch"
 family = "value-modification"
 change_kind = "new-helper"
-difficulty = "not yet calibrated"
+difficulty = "easy"
+solve_rate = "3/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
 feature_tests = 36
 regression_tests = 127
 

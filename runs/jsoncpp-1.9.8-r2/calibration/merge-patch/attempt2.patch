@@ -1,0 +1,51 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..e007604 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -659,6 +659,13 @@ public:
+   /// \post if type() was nullValue, it remains nullValue
+   Members getMemberNames() const;
+ 
++  /// \brief Apply an RFC 7396 JSON Merge Patch to this value, in place.
++  /// A non-object patch replaces this value. An object patch turns a
++  /// non-object into an empty object, then null members remove names and
++  /// other members are merged recursively. Arrays are replaced whole.
++  /// \p patch may alias this value or a part of it.
++  void applyMergePatch(const Value& patch);
++
+   /// \deprecated Always pass len.
+   JSONCPP_DEPRECATED("Use setComment(String const&) instead.")
+   void setComment(const char* comment, CommentPlacement placement) {
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..db758c3 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1318,6 +1318,28 @@ bool Value::removeIndex(ArrayIndex index, Value* removed) {
+   return true;
+ }
+ 
++static void mergePatchImpl(Value& target, const Value& patch) {
++  if (!patch.isObject()) {
++    target = patch;
++    return;
++  }
++  if (!target.isObject())
++    target = Value(objectValue);
++  for (Value::const_iterator it = patch.begin(); it != patch.end(); ++it) {
++    const String name = it.name();
++    if (it->isNull()) {
++      target.removeMember(name.data(), name.data() + name.size(), nullptr);
++    } else {
++      mergePatchImpl(target[name], *it);
++    }
++  }
++}
++
++void Value::applyMergePatch(const Value& patch) {
++  const Value copy(patch);
++  mergePatchImpl(*this, copy);
++}
++
+ bool Value::isMember(char const* begin, char const* end) const {
+   Value const* value = find(begin, end);
+   return nullptr != value;

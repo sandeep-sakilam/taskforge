@@ -1,0 +1,52 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..7ccb4d4 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -652,6 +652,13 @@ public:
+   /// Same as isMember(String const& key)const
+   bool isMember(const char* begin, const char* end) const;
+ 
++  /// \brief Apply an RFC 7396 JSON Merge Patch to this value, in place.
++  ///
++  /// A non-object patch replaces *this. Otherwise *this becomes an object if
++  /// needed and each patch member is merged recursively; null members remove.
++  /// Arrays and scalars are replaced whole. \a patch may alias *this.
++  void applyMergePatch(const Value& patch);
++
+   /// \brief Return a list of the member names.
+   ///
+   /// If null, return an empty list.
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..f518ab4 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1345,6 +1345,29 @@ Value::Members Value::getMemberNames() const {
+   return members;
+ }
+ 
++static void mergePatchImpl(Value& target, const Value& patch) {
++  if (!patch.isObject()) {
++    target = patch;
++    return;
++  }
++  if (!target.isObject())
++    target = Value(objectValue);
++  const Value::Members names = patch.getMemberNames();
++  for (const String& name : names) {
++    const Value& sub = patch[name];
++    if (sub.isNull()) {
++      target.removeMember(name.data(), name.data() + name.size(), nullptr);
++    } else {
++      mergePatchImpl(target[name], sub);
++    }
++  }
++}
++
++void Value::applyMergePatch(const Value& patch) {
++  const Value copy(patch);
++  mergePatchImpl(*this, copy);
++}
++
+ static bool IsIntegral(double d) {
+   double integral_part;
+   return modf(d, &integral_part) == 0.0;

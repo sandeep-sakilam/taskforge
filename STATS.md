@@ -8,6 +8,7 @@ whether or not it was served from the cache, so runs compare on equal terms.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | click-8.5.1-r3 | 0 | 16 | 14 | 5 | 5 | 1 | 2 | 1.6 | $11.03 | $2.21 | 49 min | 0.933 |
 | click-8.5.1-r4 | 16 | 16 | 14 | 3 | 3 | 1 | 1 | 1.667 | $5.84 | $1.95 | 67 min | 1 |
+| jsoncpp-1.9.8-r2 | 0 | 16 | 16 | 2 | 2 | 1 | 1 | 1.5 | $8.60 | $4.30 | 45 min | 1 |
 | zod-v4.5.4-r1 | 0 | 16 | 13 | 3 | 2 | 0.667 | 1 | 1 | $13.37 | $6.69 | 83 min | 1 |
 
 ## Gate failures (any repair round)
@@ -16,12 +17,14 @@ whether or not it was served from the cache, so runs compare on equal terms.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | click-8.5.1-r3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | click-8.5.1-r4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| jsoncpp-1.9.8-r2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | zod-v4.5.4-r1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
 ## Filter drops and rejected tasks
 
 - **click-8.5.1-r3**: filter dropped: adds no new public name (nothing to observe) (2).
 - **click-8.5.1-r4**: filter dropped: adds no new public name (nothing to observe) (2).
+- **jsoncpp-1.9.8-r2**: filter dropped: none.
 - **zod-v4.5.4-r1**: filter dropped: adds no new public name (nothing to observe) (2), already exists upstream (1).
   - rejected `json-schema-sort-object-keys`: json-schema-sort-object-keys: implementation and tests still disagree after 3 rounds
 
@@ -30,4 +33,5 @@ whether or not it was served from the cache, so runs compare on equal terms.
 | Profile | Runs | Attempted | Accepted | Accept rate | Cost | Cost / accepted |
 |---|---|---|---|---|---|---|
 | click | 2 | 8 | 8 | 1 | $16.87 | $2.11 |
+| jsoncpp | 1 | 2 | 2 | 1 | $8.60 | $4.30 |
 | zod | 1 | 3 | 2 | 0.667 | $13.37 | $6.69 |

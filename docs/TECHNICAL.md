@@ -123,7 +123,8 @@ The full list, with dates and reasons, is in `DECISIONS.md`. The main ones:
   One commit of `taskforge/` produces both repositories' tasks: `make reproduce` regenerates
   the 5 click tasks and the 2 zod tasks byte for byte from it, and only the profile differs.
 
-  jsoncpp (F20) added the C++ layer and a ctest adapter, with no change to the gates:
+  jsoncpp (F20) added the C++ layer and a ctest adapter; the gates stay the same, with one
+  C++ form of G5:
   - jsoncpp's test executable runs all of its cases in one process. The ctest adapter's
     fixed runner lists each executable's cases and registers each as its own ctest test
     (`<test file>::<Fixture>/<name>`), so fail-to-pass and pass-to-pass are per test case.
@@ -135,11 +136,17 @@ The full list, with dates and reasons, is in `DECISIONS.md`. The main ones:
     changes. Requirement ids lead the test name (`R1_R3_...`).
   - C++ tests cannot compile before the feature exists. A test file that fails to compile
     reports every feature test as failed, and the test writer is told this is expected.
+    Fail-to-pass then comes from the test file's own cases, and G5 checks the compiler
+    instead: every GCC error at base must name an identifier that does not exist at base
+    (parse errors that only follow such an error, as after `catch (const Json::New& e)`,
+    are allowed). A test broken for any other reason fails G5.
   - The task's `test.sh` restores the test sources and CMake files and configures a fresh
     build tree before building, so a tampered build tree (such as a replaced test binary)
     cannot fake a pass.
   - Mutants (the token mutator shared with TypeScript, returning `{}` for `return-none`) and
-    decoys are compiled with `-fsyntax-only` before they count. G13's lint is the GCC warning
+    decoys are compiled with `-fsyntax-only` before they count, with the reference patch's
+    version of every changed file in place (a source file needs the patch's new header
+    declarations). G13's lint is the GCC warning
     flags from jsoncpp's own CMakeLists.txt.
 - **No hand edits.** Generated tasks are never edited by hand. `MANUAL_FIXES.md` exists to
   disclose any hand edit; for the submitted run it lists none.
@@ -289,6 +296,22 @@ candidate was rejected because its implementation and tests still disagreed afte
 Upstream zod `main` has moved to another package manager, so G12 ran the feature tests on
 upstream's source files over the base dependencies (recorded in `upstream.json`).
 
+Results of the jsoncpp run (C++, details in `EVIDENCE_JSONCPP.md`):
+
+- 2 tasks (`Value::applyMergePatch`, RFC 7396; `Json::JsonParseError` with
+  `parseStringOrThrow`), both nop 0.0 and oracle 1.0, repeats identical;
+- mutation scores 1.0 (9/9 and 8/8);
+- all 6 decoys caught, scoring 0.47 to 0.97;
+- 0 feature tests passing upstream `master`.
+
+Each task was sent back once by G9 (a decoy the tests missed) and accepted in round 2.
+jsoncpp's ideas cluster in three areas (values, reader, writer), so only 3 candidates met
+the variation rules together; selection falls back to the largest set that does (recorded
+as `selection_size` in the ideation record), and the run asked for 2 tasks. Two earlier
+attempts exposed C++ plumbing bugs (the hidden test file not built during reconciliation,
+compile checks without the patch's headers); they were fixed in the pipeline and the first
+attempt's run was discarded (see `DECISIONS.md`).
+
 ## 6. Reused components
 
 | Component | Use |
@@ -387,6 +410,7 @@ started with `--avoid-prior`) compared with the first, from `taskforge stats`
 | click-8.5.1-r3 | 14 of 16 | 5 | 5 | 2 | $11.03 | $2.21 | 49 min | 0.93 |
 | click-8.5.1-r4 | 14 of 16 | 3 | 3 | 1 | $5.84 | $1.95 | 67 min | 1.0 |
 | zod-v4.5.4-r1 | 13 of 16 | 3 | 2 | 1 | $13.37 | $6.69 | 83 min | 1.0 |
+| jsoncpp-1.9.8-r2 | 16 of 16 | 2 | 2 | 1 | $8.60 | $4.30 | 45 min | 1.0 |
 
 The two click runs agree: the same filter yield (14 of 16, both dropping 2 candidates that add
 no public name), every attempted task accepted, and about $2 per accepted task. Repairs differ
@@ -395,7 +419,8 @@ produced: with about $10 of the $50 budget left for the jsoncpp profile and the 
 features, the second run was capped at 3 tasks. At the measured $2 to $2.20 per accepted
 click task, 20 tasks need about $45 of model calls.
 
-The whole build, including development runs and calibration, stayed under the $50 budget. The budget stop
+The whole build, including development runs and calibration, stays within the budget
+($50 for the submission, raised to $95 for the finale features). The budget stop
 means a run can't exceed `TASKFORGE_BUDGET_USD`.
 
 ## 10. Known limits
@@ -421,7 +446,7 @@ means a run can't exceed `TASKFORGE_BUDGET_USD`.
   (`TASKFORGE_EXTRA_CA_FILE`, copied into the build context only for the build and never
   committed).
 
-- **Scale.** 10 tasks ship (8 click, 2 zod), not the 20+ click tasks of the scale-run
+- **Scale.** 12 tasks ship (8 click, 2 zod, 2 jsoncpp), not the 20+ click tasks of the scale-run
   goal; the budget decided it (see section 9 and `DECISIONS.md`).
 - **Variation is enforced within a run, not across runs.** A later run avoids earlier runs'
   ids and public names, but not their files or families, and the duplicate judge compares

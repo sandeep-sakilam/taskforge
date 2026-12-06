@@ -1,6 +1,6 @@
 # Progress
 
-Current: F20 (next)
+Current: F21 (next)
 
 ## Functionality backlog
 
@@ -28,7 +28,7 @@ Finale (F18–F22):
 
 - [x] F18 Difficulty calibration (`feat/f18-calibration`)
 - [x] F19 Scale run (`feat/f19-scale-run`): second click run (3 tasks, budget-capped; 20+ not met), `taskforge stats`, `STATS.md`
-- [ ] F20 jsoncpp profile (`feat/f20-jsoncpp-profile`)
+- [x] F20 jsoncpp profile (`feat/f20-jsoncpp-profile`): C++ layer, ctest adapter, 2 jsoncpp tasks
 - [ ] F21 Issue-grounded ideation (`feat/f21-issue-grounding`)
 - [ ] F22 Finale polish (`feat/f22-finale`)
 

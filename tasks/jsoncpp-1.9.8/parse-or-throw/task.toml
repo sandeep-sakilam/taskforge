@@ -21,7 +21,9 @@ run_id = "jsoncpp-1.9.8-r2"
 task_id = "parse-or-throw"
 family = "error-reporting"
 change_kind = "new-class"
-difficulty = "not yet calibrated"
+difficulty = "easy"
+solve_rate = "3/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
 feature_tests = 32
 regression_tests = 127
 
