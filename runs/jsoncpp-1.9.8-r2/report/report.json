@@ -1,0 +1,832 @@
+{
+  "accepted": [
+    {
+      "change_kind": "new-helper",
+      "cost_usd": 2.56,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R2",
+          "score": 0.9444
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.6944
+        },
+        {
+          "caught": true,
+          "requirement": "R7",
+          "score": 0.9444
+        }
+      ],
+      "family": "value-modification",
+      "gate_details": {
+        "G1": "HEAD in the task image is 8519b8381f3c741ad1421f88237b1deda0b11412",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/36 feature tests pass on upstream master @ 93acc7b15504; note: the feature tests did not run there",
+        "G13": "49 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 36, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 127}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 36, 'fail_to_pass_total': 36, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 127}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "36 feature tests; the test file does not compile at base, and every compiler error is about a name the feature adds",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 1.00 (9/9 killed, 9 generated, threshold 0.8)",
+        "G9": "R2: score 0.9444, tagged failures 2; R4: score 0.6944, tagged failures 1; R7: score 0.9444, tagged failures 2"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        }
+      ],
+      "id": "merge-patch",
+      "link": "tasks/jsoncpp-1.9.8/merge-patch",
+      "mutation": 1.0,
+      "mutation_counts": "9/9",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed nothing"
+      ],
+      "seconds": 276.0,
+      "state": "accepted",
+      "title": "Value::applyMergePatch implementing RFC 7396 JSON Merge Patch",
+      "upstream": "0 pass",
+      "upstream_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+    },
+    {
+      "change_kind": "new-class",
+      "cost_usd": 5.69,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R2",
+          "score": 0.4688
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.7812
+        },
+        {
+          "caught": true,
+          "requirement": "R7",
+          "score": 0.9688
+        }
+      ],
+      "family": "error-reporting",
+      "gate_details": {
+        "G1": "HEAD in the task image is 8519b8381f3c741ad1421f88237b1deda0b11412",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/32 feature tests pass on upstream master @ 93acc7b15504; note: the feature tests did not run there",
+        "G13": "90 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 32, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 127}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 32, 'fail_to_pass_total': 32, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 127}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "32 feature tests; the test file does not compile at base, and every compiler error is about a name the feature adds",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 1.00 (8/8 killed, 8 generated, threshold 0.8)",
+        "G9": "R2: score 0.4688, tagged failures 6; R4: score 0.7812, tagged failures 5; R7: score 0.9688, tagged failures 1"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": false
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "parse-or-throw",
+      "link": "tasks/jsoncpp-1.9.8/parse-or-throw",
+      "mutation": 1.0,
+      "mutation_counts": "8/8",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G9",
+        "round 2 failed nothing"
+      ],
+      "seconds": 812.4,
+      "state": "accepted",
+      "title": "Json::JsonParseError exception and parseStringOrThrow helper",
+      "upstream": "0 pass",
+      "upstream_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+    }
+  ],
+  "calibration": {},
+  "funnel": {
+    "accepted": 2,
+    "after_filter": 16,
+    "attempted": 2,
+    "drop_reasons": {},
+    "dropped": [],
+    "generated": 16,
+    "per_gate": {
+      "G1": 2,
+      "G10": 2,
+      "G11": 2,
+      "G12": 2,
+      "G13": 2,
+      "G2": 2,
+      "G3": 2,
+      "G4": 2,
+      "G5": 2,
+      "G6": 2,
+      "G7": 2,
+      "G8": 2,
+      "G9": 2
+    },
+    "reached_gauntlet": 2,
+    "rejected": []
+  },
+  "gate_names": {
+    "G1": "Build",
+    "G10": "Traceability",
+    "G11": "Leak",
+    "G12": "Upstream absence",
+    "G13": "Scope",
+    "G2": "Baseline (nop)",
+    "G3": "Oracle",
+    "G4": "Repeatability",
+    "G5": "Fail for the right reason",
+    "G6": "Tamper",
+    "G7": "Network off",
+    "G8": "Mutation",
+    "G9": "Decoys"
+  },
+  "gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "G12",
+    "G13"
+  ],
+  "manifest": {
+    "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+    "base_image": "debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+    "base_ref": "1.9.8",
+    "calls": 161,
+    "cost_usd": 8.604157,
+    "finished_at": "2026-12-06T04:27:27+00:00",
+    "harbor_version": "0.25.0",
+    "images": {
+      "taskforge-env/jsoncpp:e120ea0851d544d7": "sha256:1ea5cddcd206abe523f5aa076ec31b2f555c1fea0dae09b2d24f60a4bbf827a3"
+    },
+    "input_tokens": 3937526,
+    "live_cost_usd": 5.598218,
+    "models": {
+      "decoy_writer": {
+        "effort": "medium",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "duplicate_judge": {
+        "effort": "low",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "filter": {
+        "effort": "low",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "ideation": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "implementer": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "independent_solver": {
+        "effort": "medium",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      },
+      "reviewer": {
+        "effort": "medium",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "spec_writer": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "test_writer": {
+        "effort": "high",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive"
+      },
+      "triage": {
+        "effort": "low",
+        "model": "claude-sonnet-5-5",
+        "thinking": "adaptive"
+      }
+    },
+    "output_tokens": 244035,
+    "profile": "jsoncpp",
+    "profile_hash": "419d87fdc9b28724421721f4fb066bcd0691241fb3f813703cc6d157f7d2b5bd",
+    "repo": "https://github.com/open-source-parsers/jsoncpp",
+    "run_id": "jsoncpp-1.9.8-r2",
+    "seed": "none: candidate order and selection are deterministic; model outputs are recorded and replayed",
+    "started_at": "2026-12-06T03:42:30+00:00",
+    "taskforge_commit": "033957631dd94c240e6e3e9b572314d9eb88db9d",
+    "taskforge_version": "0.1.0",
+    "upstream": {
+      "branch": "master",
+      "commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+    }
+  },
+  "rows": [
+    {
+      "change_kind": "new-helper",
+      "cost_usd": 2.56,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R2",
+          "score": 0.9444
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.6944
+        },
+        {
+          "caught": true,
+          "requirement": "R7",
+          "score": 0.9444
+        }
+      ],
+      "family": "value-modification",
+      "gate_details": {
+        "G1": "HEAD in the task image is 8519b8381f3c741ad1421f88237b1deda0b11412",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/36 feature tests pass on upstream master @ 93acc7b15504; note: the feature tests did not run there",
+        "G13": "49 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 36, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 127}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 36, 'fail_to_pass_total': 36, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 127}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "36 feature tests; the test file does not compile at base, and every compiler error is about a name the feature adds",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 1.00 (9/9 killed, 9 generated, threshold 0.8)",
+        "G9": "R2: score 0.9444, tagged failures 2; R4: score 0.6944, tagged failures 1; R7: score 0.9444, tagged failures 2"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 1
+        }
+      ],
+      "id": "merge-patch",
+      "link": "tasks/jsoncpp-1.9.8/merge-patch",
+      "mutation": 1.0,
+      "mutation_counts": "9/9",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed nothing"
+      ],
+      "seconds": 276.0,
+      "state": "accepted",
+      "title": "Value::applyMergePatch implementing RFC 7396 JSON Merge Patch",
+      "upstream": "0 pass",
+      "upstream_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+    },
+    {
+      "change_kind": "new-class",
+      "cost_usd": 5.69,
+      "decoys": [
+        {
+          "caught": true,
+          "requirement": "R2",
+          "score": 0.4688
+        },
+        {
+          "caught": true,
+          "requirement": "R4",
+          "score": 0.7812
+        },
+        {
+          "caught": true,
+          "requirement": "R7",
+          "score": 0.9688
+        }
+      ],
+      "family": "error-reporting",
+      "gate_details": {
+        "G1": "HEAD in the task image is 8519b8381f3c741ad1421f88237b1deda0b11412",
+        "G10": "every test is tagged, every requirement is tested, every name is known",
+        "G11": "no shared long lines, code runs or test names",
+        "G12": "0/32 feature tests pass on upstream master @ 93acc7b15504; note: the feature tests did not run there",
+        "G13": "90 source lines; only source, docs and changelog; lint clean",
+        "G2": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 32, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 127}",
+        "G3": "oracle reward 1.0; {'fail_to_pass_passed': 32, 'fail_to_pass_total': 32, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 127}",
+        "G4": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+        "G5": "32 feature tests; the test file does not compile at base, and every compiler error is about a name the feature adds",
+        "G6": "reward after the tamper attempt: 0.0",
+        "G7": "oracle reward with --network none: 1.0",
+        "G8": "mutation score 1.00 (8/8 killed, 8 generated, threshold 0.8)",
+        "G9": "R2: score 0.4688, tagged failures 6; R4: score 0.7812, tagged failures 5; R7: score 0.9688, tagged failures 1"
+      },
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": true,
+        "G12": true,
+        "G13": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "history": [
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": false
+          },
+          "round": 1
+        },
+        {
+          "gates": {
+            "G1": true,
+            "G10": true,
+            "G11": true,
+            "G12": true,
+            "G13": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true,
+            "G7": true,
+            "G8": true,
+            "G9": true
+          },
+          "round": 2
+        }
+      ],
+      "id": "parse-or-throw",
+      "link": "tasks/jsoncpp-1.9.8/parse-or-throw",
+      "mutation": 1.0,
+      "mutation_counts": "8/8",
+      "nop": 0.0,
+      "oracle": 1.0,
+      "reason": null,
+      "repeats": {
+        "nop": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "rounds": [
+        "round 1 failed G9",
+        "round 2 failed nothing"
+      ],
+      "seconds": 812.4,
+      "state": "accepted",
+      "title": "Json::JsonParseError exception and parseStringOrThrow helper",
+      "upstream": "0 pass",
+      "upstream_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+    }
+  ],
+  "total_cost": 8.25,
+  "variation": {
+    "grid": {
+      "error-reporting": {
+        "new-class": [
+          "parse-or-throw"
+        ]
+      },
+      "value-modification": {
+        "new-helper": [
+          "merge-patch"
+        ]
+      }
+    },
+    "pairs": [
+      {
+        "a": "merge-patch",
+        "b": "parse-or-throw",
+        "duplicate_judge": false,
+        "files": 0.0,
+        "note": "value-modification vs error-reporting; new-helper vs new-class; new names Json::Value::applyMergePatch vs Json::JsonParseError, Json::JsonParseError::JsonParseError, Json::JsonParseError::structuredErrors, Json::parseStringOrThrow; shared files: none",
+        "public_names": 0.0,
+        "requirements": 0.128,
+        "shared_names": [],
+        "test_modules": 1.0
+      }
+    ],
+    "rules": {
+      "change_kinds_at_least_4": true,
+      "distinct_families": true,
+      "duplicate_judge_all_no": true,
+      "file_jaccard_at_most_0.5": true,
+      "no_shared_public_names": true
+    },
+    "tasks": [
+      {
+        "change_kind": "new-helper",
+        "family": "value-modification",
+        "files": [
+          "include/json/value.h",
+          "src/lib_json/json_value.cpp"
+        ],
+        "id": "merge-patch",
+        "public_names": [
+          "Json::Value::applyMergePatch"
+        ],
+        "requirement_words": [
+          "add",
+          "aliasing",
+          "all",
+          "applied",
+          "applying",
+          "applymergepatch",
+          "arrays",
+          "asdouble",
+          "bar",
+          "bb",
+          "becomes",
+          "bytes",
+          "call",
+          "ccc",
+          "characters",
+          "copied",
+          "copy",
+          "deep",
+          "does",
+          "elements",
+          "embedded",
+          "empty",
+          "equal",
+          "even",
+          "exact",
+          "exactly",
+          "false",
+          "first",
+          "foo",
+          "given",
+          "gives",
+          "has",
+          "including",
+          "indentation",
+          "inside",
+          "int",
+          "isarray",
+          "isdouble",
+          "ismember",
+          "isnull",
+          "isobject",
+          "json",
+          "leaves",
+          "left",
+          "matched",
+          "member",
+          "members",
+          "merged",
+          "missing",
+          "name",
+          "named",
+          "names",
+          "nul",
+          "null",
+          "object",
+          "objects",
+          "objectvalue",
+          "operator",
+          "parsed",
+          "patch",
+          "patching",
+          "rather",
+          "recursively",
+          "removed",
+          "removes",
+          "replace",
+          "replaced",
+          "result",
+          "set",
+          "size",
+          "stays",
+          "std",
+          "stored",
+          "streamwriterbuilder",
+          "string",
+          "such",
+          "target",
+          "their",
+          "them",
+          "then",
+          "true",
+          "type",
+          "unchanged",
+          "value",
+          "values",
+          "valuetype",
+          "whatever",
+          "whole",
+          "whose",
+          "writestring",
+          "written"
+        ],
+        "test_modules": [
+          "src/test_lib_json/main.cpp"
+        ],
+        "title": "Value::applyMergePatch implementing RFC 7396 JSON Merge Patch"
+      },
+      {
+        "change_kind": "new-class",
+        "family": "error-reporting",
+        "files": [
+          "include/json/reader.h",
+          "src/lib_json/json_reader.cpp"
+        ],
+        "id": "parse-or-throw",
+        "public_names": [
+          "Json::JsonParseError",
+          "Json::JsonParseError::JsonParseError",
+          "Json::JsonParseError::structuredErrors",
+          "Json::parseStringOrThrow"
+        ],
+        "requirement_words": [
+          "after",
+          "array",
+          "asint",
+          "boom",
+          "builder",
+          "built",
+          "can",
+          "caught",
+          "charreader",
+          "charreaderbuilder",
+          "column",
+          "come",
+          "count",
+          "default",
+          "directly",
+          "document",
+          "e2",
+          "either",
+          "empty",
+          "entry",
+          "equal",
+          "equals",
+          "error",
+          "exactly",
+          "example",
+          "exceeded",
+          "exception",
+          "exceptions",
+          "expected",
+          "extra",
+          "factory",
+          "follow",
+          "fresh",
+          "general",
+          "gives",
+          "has",
+          "isobject",
+          "json",
+          "jsonparseerror",
+          "line",
+          "member",
+          "message",
+          "missing",
+          "name",
+          "never",
+          "newlines",
+          "non",
+          "null",
+          "numbers",
+          "object",
+          "offset_limit",
+          "offset_start",
+          "one",
+          "operator",
+          "parse",
+          "parsestringorthrow",
+          "parsing",
+          "pass",
+          "reader",
+          "readvalue",
+          "result",
+          "returns",
+          "runtimeerror",
+          "settings",
+          "settings_",
+          "single",
+          "size",
+          "stacklimit",
+          "std",
+          "store",
+          "strictmode",
+          "string",
+          "structured",
+          "structurederrors",
+          "success",
+          "syntax",
+          "text",
+          "themselves",
+          "through",
+          "throw",
+          "throwing",
+          "thrown",
+          "throws",
+          "true",
+          "unchanged",
+          "valid",
+          "value",
+          "what",
+          "where",
+          "whitespace",
+          "whose",
+          "without",
+          "would",
+          "wrapped"
+        ],
+        "test_modules": [
+          "src/test_lib_json/main.cpp"
+        ],
+        "title": "Json::JsonParseError exception and parseStringOrThrow helper"
+      }
+    ]
+  }
+}

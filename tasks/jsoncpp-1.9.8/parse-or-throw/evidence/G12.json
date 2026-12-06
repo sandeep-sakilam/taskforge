@@ -1,0 +1,15 @@
+{
+  "data": {
+    "flag": false,
+    "passing": [],
+    "share": 0.0,
+    "upstream": {
+      "branch": "master",
+      "commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+    }
+  },
+  "detail": "0/32 feature tests pass on upstream master @ 93acc7b15504; note: the feature tests did not run there",
+  "gate": "G12",
+  "passed": true,
+  "required": true
+}

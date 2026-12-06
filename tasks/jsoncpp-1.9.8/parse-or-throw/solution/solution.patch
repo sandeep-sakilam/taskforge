@@ -1,0 +1,140 @@
+diff --git a/doc/jsoncpp.dox b/doc/jsoncpp.dox
+index f340591..17d6baf 100644
+--- a/doc/jsoncpp.dox
++++ b/doc/jsoncpp.dox
+@@ -107,6 +107,23 @@ std::string errs;
+ bool ok = Json::parseFromStream(rbuilder, std::cin, &root, &errs);
+ \endcode
+ 
++If you prefer exceptions, `Json::parseStringOrThrow()` parses a whole
++string with a reader made by any factory, and throws `Json::JsonParseError`
++(a `Json::RuntimeError`) on failure. The exception carries both the
++formatted error text and the structured errors with their byte offsets.
++\code
++Json::CharReaderBuilder rbuilder;
++Json::CharReaderBuilder::strictMode(&rbuilder.settings_);
++try {
++  Json::Value root = Json::parseStringOrThrow(rbuilder, document);
++} catch (const Json::JsonParseError& e) {
++  std::cerr << e.what();
++  for (const auto& err : e.structuredErrors())
++    std::cerr << err.offset_start << "-" << err.offset_limit << ": "
++              << err.message << "\n";
++}
++\endcode
++
+ Yes, compile-time configuration-checking would be helpful,
+ but `Json::Value` lets you
+ write and read the builder configuration, which is better! In other words,
+diff --git a/include/json/reader.h b/include/json/reader.h
+index 7aa2271..2c34157 100644
+--- a/include/json/reader.h
++++ b/include/json/reader.h
+@@ -403,6 +403,72 @@ public:
+ bool JSON_API parseFromStream(CharReader::Factory const&, IStream&, Value* root,
+                               String* errs);
+ 
++#if JSON_USE_EXCEPTION
++/** \brief Exception thrown when a JSON document fails to parse.
++ *
++ * Carries both the formatted error text (returned by what()) and the
++ * structured errors reported by the CharReader, with their exact byte
++ * offsets.
++ *
++ * \remark derived from Json::RuntimeError (hence also from Json::Exception
++ * and std::exception)
++ * \see parseStringOrThrow()
++ */
++class JSON_API JsonParseError : public RuntimeError {
++public:
++  /** \param msg    Text returned by what(); may be empty.
++   *  \param errors Structured errors, stored unchanged and in order; may be
++   *                empty.
++   */
++  JsonParseError(String const& msg,
++                 std::vector<CharReader::StructuredError> errors);
++
++  /** \brief Returns the structured errors given at construction, unchanged
++   * and in order.
++   */
++  std::vector<CharReader::StructuredError> const& structuredErrors() const;
++
++private:
++  std::vector<CharReader::StructuredError> errors_;
++};
++
++/** \brief Parse a whole string, throwing on error.
++ *
++ * Creates one CharReader with `factory.newCharReader()` and parses the whole
++ * byte range of \p document (including any bytes after an embedded NUL)
++ * into a fresh null Value. The reader is always released, even when an
++ * exception is thrown.
++ *
++ * Usage:
++ *   \code
++ *   Json::CharReaderBuilder builder;
++ *   try {
++ *     Json::Value root = Json::parseStringOrThrow(builder, "{\"a\": 1}");
++ *   } catch (const Json::JsonParseError& e) {
++ *     std::cerr << e.what();
++ *     for (const auto& err : e.structuredErrors())
++ *       std::cerr << err.offset_start << "-" << err.offset_limit << ": "
++ *                 << err.message << "\n";
++ *   }
++ *   \endcode
++ *
++ * \param factory  Factory used to create the CharReader (e.g. a
++ *                 CharReaderBuilder); its settings apply. validate() is not
++ *                 called.
++ * \param document UTF-8 encoded JSON document.
++ * \return The parsed Value.
++ * \throw Json::JsonParseError if the document fails to parse. what() is the
++ *        formatted error text written by CharReader::parse() and
++ *        structuredErrors() is the result of
++ *        CharReader::getStructuredErrors() right after that parse.
++ * \throw std::exception Exceptions thrown by the factory or by the reader
++ *        itself (e.g. Json::RuntimeError when stackLimit is exceeded) are
++ *        propagated unchanged.
++ */
++Value JSON_API parseStringOrThrow(CharReader::Factory const& factory,
++                                  const String& document);
++#endif // JSON_USE_EXCEPTION
++
+ /** \brief Read from 'sin' into 'root'.
+  *
+  * Always keep comments from the input JSON.
+diff --git a/src/lib_json/json_reader.cpp b/src/lib_json/json_reader.cpp
+index 39ebcc6..84bd5fd 100644
+--- a/src/lib_json/json_reader.cpp
++++ b/src/lib_json/json_reader.cpp
+@@ -2015,6 +2015,30 @@ bool parseFromStream(CharReader::Factory const& fact, IStream& sin, Value* root,
+   return reader->parse(begin, end, root, errs);
+ }
+ 
++#if JSON_USE_EXCEPTION
++JsonParseError::JsonParseError(String const& msg,
++                               std::vector<CharReader::StructuredError> errors)
++    : RuntimeError(msg), errors_(std::move(errors)) {}
++
++std::vector<CharReader::StructuredError> const&
++JsonParseError::structuredErrors() const {
++  return errors_;
++}
++
++Value parseStringOrThrow(CharReader::Factory const& factory,
++                         const String& document) {
++  CharReaderPtr const reader(factory.newCharReader());
++  char const* begin = document.data();
++  char const* end = begin + document.size();
++  Value root;
++  String errs;
++  if (!reader->parse(begin, end, &root, &errs)) {
++    throw JsonParseError(errs, reader->getStructuredErrors());
++  }
++  return root;
++}
++#endif // JSON_USE_EXCEPTION
++
+ IStream& operator>>(IStream& sin, Value& root) {
+   CharReaderBuilder b;
+   String errs;

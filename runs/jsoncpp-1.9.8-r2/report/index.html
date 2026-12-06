@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TaskForge report: jsoncpp-1.9.8-r2</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1200px; color: #1a1a1a; line-height: 1.45; padding: 0 1rem; }
+h1, h2, h3 { line-height: 1.2; }
+table { border-collapse: collapse; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+th, td { border: 1px solid #ccc; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #f3f3f3; }
+.ok { background: #e6f4ea; }
+.bad { background: #fce8e6; }
+.na { color: #888; }
+code { background: #f5f5f5; padding: 0 0.2rem; }
+details { margin: 0.3rem 0; }
+.small { font-size: 0.85rem; color: #555; }
+</style>
+</head>
+<body>
+<h1>TaskForge report: <code>jsoncpp-1.9.8-r2</code></h1>
+<p>https://github.com/open-source-parsers/jsoncpp at <code>1.9.8</code> (<code>8519b8381f3c741ad1421f88237b1deda0b11412</code>).
+2 tasks accepted. Model cost of this run: $8.60.
+Upstream checked: master @ <code>93acc7b155048f1a66c43235cc205519f1e7a6ea</code>.</p>
+
+<h2>Accepted tasks</h2>
+<table>
+<tr><th>Task</th><th>Family</th><th>Change kind</th><th>nop</th><th>oracle</th><th>Repeats (nop / oracle)</th><th>Mutation</th><th>Decoys (score, caught)</th><th>Upstream</th><th>Cost</th><th>Time</th></tr>
+<tr>
+<td><a href="../../../tasks/jsoncpp-1.9.8/merge-patch">Value::applyMergePatch implementing RFC 7396 JSON Merge Patch</a><br><span class="small">merge-patch</span></td>
+<td>value-modification</td><td>new-helper</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>1.0 (9/9)</td>
+<td>R2: 0.9444 caught<br>R4: 0.6944 caught<br>R7: 0.9444 caught<br></td>
+<td>0 pass</td>
+<td>$2.56</td><td>276.0 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/jsoncpp-1.9.8/parse-or-throw">Json::JsonParseError exception and parseStringOrThrow helper</a><br><span class="small">parse-or-throw</span></td>
+<td>error-reporting</td><td>new-class</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>1.0 (8/8)</td>
+<td>R2: 0.4688 caught<br>R4: 0.7812 caught<br>R7: 0.9688 caught<br></td>
+<td>0 pass</td>
+<td>$5.69</td><td>812.4 s</td>
+</tr>
+</table>
+
+<h2>Gates</h2>
+<table>
+<tr><th>Task</th><th title="Build">G1</th><th title="Baseline (nop)">G2</th><th title="Oracle">G3</th><th title="Repeatability">G4</th><th title="Fail for the right reason">G5</th><th title="Tamper">G6</th><th title="Network off">G7</th><th title="Mutation">G8</th><th title="Decoys">G9</th><th title="Traceability">G10</th><th title="Leak">G11</th><th title="Upstream absence">G12</th><th title="Scope">G13</th></tr>
+<tr><td>merge-patch <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is 8519b8381f3c741ad1421f88237b1deda0b11412">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 36, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 127}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 36, &#39;fail_to_pass_total&#39;: 36, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 127}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="36 feature tests; the test file does not compile at base, and every compiler error is about a name the feature adds">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 1.00 (9/9 killed, 9 generated, threshold 0.8)">pass</td>
+<td class="ok" title="R2: score 0.9444, tagged failures 2; R4: score 0.6944, tagged failures 1; R7: score 0.9444, tagged failures 2">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/36 feature tests pass on upstream master @ 93acc7b15504; note: the feature tests did not run there">pass</td>
+<td class="ok" title="49 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>parse-or-throw <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is 8519b8381f3c741ad1421f88237b1deda0b11412">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 32, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 127}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 32, &#39;fail_to_pass_total&#39;: 32, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 127}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="32 feature tests; the test file does not compile at base, and every compiler error is about a name the feature adds">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 1.00 (8/8 killed, 8 generated, threshold 0.8)">pass</td>
+<td class="ok" title="R2: score 0.4688, tagged failures 6; R4: score 0.7812, tagged failures 5; R7: score 0.9688, tagged failures 1">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/32 feature tests pass on upstream master @ 93acc7b15504; note: the feature tests did not run there">pass</td>
+<td class="ok" title="90 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+</table>
+<p class="small">G1 Build; G2 Baseline (nop); G3 Oracle; G4 Repeatability; G5 Fail for the right reason; G6 Tamper; G7 Network off; G8 Mutation; G9 Decoys; G10 Traceability; G11 Leak; G12 Upstream absence; G13 Scope. G14 (independent solve) is diagnostic and runs with the real-agent calibration.</p>
+
+<h2>Funnel</h2>
+<table>
+<tr><th>Stage</th><th>Count</th></tr>
+<tr><td>Candidates generated</td><td>16</td></tr>
+<tr><td>After static and model filters</td><td>16</td></tr>
+<tr><td>Built (spec, implementation, hidden tests)</td><td>2</td></tr>
+<tr><td>Reached the gauntlet</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G1 Build</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G2 Baseline (nop)</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G3 Oracle</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G4 Repeatability</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G5 Fail for the right reason</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G6 Tamper</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G7 Network off</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G8 Mutation</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G9 Decoys</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G10 Traceability</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G11 Leak</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G12 Upstream absence</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;passed G13 Scope</td><td>2</td></tr>
+<tr><td><b>Accepted</b></td><td><b>2</b></td></tr>
+</table>
+<h3>Why candidates were dropped</h3>
+<ul>
+</ul>
+
+<h2>Variation</h2>
+<h3>Family and change-kind grid</h3>
+<table>
+<tr><th>Family</th><th>Change kind: tasks</th></tr>
+<tr><td>value-modification</td><td>new-helper: merge-patch<br></td></tr>
+<tr><td>error-reporting</td><td>new-class: parse-or-throw<br></td></tr>
+</table>
+<h3>Rules</h3>
+<ul>
+<li class="ok">distinct_families: yes</li>
+<li class="ok">change_kinds_at_least_4: yes</li>
+<li class="ok">file_jaccard_at_most_0.5: yes</li>
+<li class="ok">no_shared_public_names: yes</li>
+<li class="ok">duplicate_judge_all_no: yes</li>
+</ul>
+<h3>Pairwise similarity (Jaccard)</h3>
+<table>
+<tr><th>Pair</th><th>Files</th><th>Public names</th><th>Test modules</th><th>Requirement wording</th><th>Duplicate judge</th><th>How they differ</th></tr>
+<tr><td>merge-patch / parse-or-throw</td><td>0.0</td><td>0.0</td><td>1.0</td><td>0.128</td>
+<td>no</td><td class="small">value-modification vs error-reporting; new-helper vs new-class; new names Json::Value::applyMergePatch vs Json::JsonParseError, Json::JsonParseError::JsonParseError, Json::JsonParseError::structuredErrors, Json::parseStringOrThrow; shared files: none</td></tr>
+</table>
+
+<h2>Gate details</h2>
+<details><summary>merge-patch (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is 8519b8381f3c741ad1421f88237b1deda0b11412</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 36, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 127}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 36, &#39;fail_to_pass_total&#39;: 36, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 127}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">36 feature tests; the test file does not compile at base, and every compiler error is about a name the feature adds</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 1.00 (9/9 killed, 9 generated, threshold 0.8)</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R2: score 0.9444, tagged failures 2; R4: score 0.6944, tagged failures 1; R7: score 0.9444, tagged failures 2</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/36 feature tests pass on upstream master @ 93acc7b15504; note: the feature tests did not run there</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">49 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>parse-or-throw (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is 8519b8381f3c741ad1421f88237b1deda0b11412</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 32, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 127}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 32, &#39;fail_to_pass_total&#39;: 32, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 127}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">32 feature tests; the test file does not compile at base, and every compiler error is about a name the feature adds</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 1.00 (8/8 killed, 8 generated, threshold 0.8)</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R2: score 0.4688, tagged failures 6; R4: score 0.7812, tagged failures 5; R7: score 0.9688, tagged failures 1</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/32 feature tests pass on upstream master @ 93acc7b15504; note: the feature tests did not run there</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">90 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+
+<h2>Manifest</h2>
+<table>
+<tr><td>base_commit</td><td><code>8519b8381f3c741ad1421f88237b1deda0b11412</code></td></tr>
+<tr><td>base_image</td><td><code>debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e</code></td></tr>
+<tr><td>base_ref</td><td><code>1.9.8</code></td></tr>
+<tr><td>calls</td><td><code>161</code></td></tr>
+<tr><td>cost_usd</td><td><code>8.604157</code></td></tr>
+<tr><td>finished_at</td><td><code>2026-12-06T04:27:27+00:00</code></td></tr>
+<tr><td>harbor_version</td><td><code>0.25.0</code></td></tr>
+<tr><td>images</td><td><code>{&#39;taskforge-env/jsoncpp:e120ea0851d544d7&#39;: &#39;sha256:1ea5cddcd206abe523f5aa076ec31b2f555c1fea0dae09b2d24f60a4bbf827a3&#39;}</code></td></tr>
+<tr><td>input_tokens</td><td><code>3937526</code></td></tr>
+<tr><td>live_cost_usd</td><td><code>5.598218</code></td></tr>
+<tr><td>models</td><td><code>{&#39;decoy_writer&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;duplicate_judge&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;filter&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;ideation&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;implementer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;independent_solver&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;reviewer&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;spec_writer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;test_writer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;triage&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}}</code></td></tr>
+<tr><td>output_tokens</td><td><code>244035</code></td></tr>
+<tr><td>profile</td><td><code>jsoncpp</code></td></tr>
+<tr><td>profile_hash</td><td><code>419d87fdc9b28724421721f4fb066bcd0691241fb3f813703cc6d157f7d2b5bd</code></td></tr>
+<tr><td>repo</td><td><code>https://github.com/open-source-parsers/jsoncpp</code></td></tr>
+<tr><td>run_id</td><td><code>jsoncpp-1.9.8-r2</code></td></tr>
+<tr><td>seed</td><td><code>none: candidate order and selection are deterministic; model outputs are recorded and replayed</code></td></tr>
+<tr><td>started_at</td><td><code>2026-12-06T03:42:30+00:00</code></td></tr>
+<tr><td>taskforge_commit</td><td><code>033957631dd94c240e6e3e9b572314d9eb88db9d</code></td></tr>
+<tr><td>taskforge_version</td><td><code>0.1.0</code></td></tr>
+<tr><td>upstream</td><td><code>{&#39;branch&#39;: &#39;master&#39;, &#39;commit&#39;: &#39;93acc7b155048f1a66c43235cc205519f1e7a6ea&#39;}</code></td></tr>
+</table>
+</body>
+</html>

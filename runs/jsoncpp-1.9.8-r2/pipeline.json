@@ -1,0 +1,9 @@
+{
+  "accepted": [
+    "merge-patch",
+    "parse-or-throw"
+  ],
+  "candidates": 16,
+  "count": 2,
+  "rejected": []
+}

@@ -1,0 +1,71 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..3eefe50 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -636,6 +636,30 @@ public:
+    */
+   bool removeIndex(ArrayIndex index, Value* removed);
+ 
++  /** \brief Apply a JSON Merge Patch (RFC 7396) to this value, in place.
++   *
++   * Follows the MergePatch algorithm of RFC 7396, section 2:
++   * - If \p patch is not an object, this value is replaced by a copy of
++   *   \p patch.
++   * - Otherwise, if this value is not an object, it first becomes an empty
++   *   object. Then, for each member (name, value) of \p patch:
++   *   - a null value removes the member \c name, if it exists;
++   *   - any other value is applied recursively, by the same rules, to the
++   *     member \c name of this value (created as null if absent).
++   *
++   * Arrays and scalars are always replaced as a whole, never merged.
++   * Member names are matched on their full byte content (embedded nulls are
++   * allowed). No exception is thrown for any combination of value types.
++   *
++   * The result is the same as if \p patch were deep-copied before being
++   * applied, so \p patch may be this value itself or a value nested inside it.
++   * Comments and offsets of the result are unspecified.
++   *
++   * \param patch the merge patch to apply; it is never modified (except as a
++   *        consequence of modifying this value, when it aliases it).
++   */
++  void applyMergePatch(const Value& patch);
++
+ #ifdef JSONCPP_HAS_STRING_VIEW
+   /// Return true if the object has a member named key.
+   /// \param key may contain embedded nulls.
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..db2d1c0 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1318,6 +1318,31 @@ bool Value::removeIndex(ArrayIndex index, Value* removed) {
+   return true;
+ }
+ 
++// Applies 'patch' to 'target' (RFC 7396, section 2). 'patch' must not alias
++// any part of 'target'; its members are moved into 'target'.
++static void applyMergePatchImpl(Value& target, Value&& patch) {
++  if (!patch.isObject()) {
++    target = std::move(patch);
++    return;
++  }
++  if (!target.isObject())
++    target = Value(objectValue);
++  for (Value::iterator it = patch.begin(); it != patch.end(); ++it) {
++    char const* keyEnd;
++    char const* key = it.memberName(&keyEnd);
++    if (it->isNull())
++      target.removeMember(key, keyEnd, nullptr);
++    else
++      applyMergePatchImpl(*target.demand(key, keyEnd), std::move(*it));
++  }
++}
++
++void Value::applyMergePatch(const Value& patch) {
++  // Work on a copy of the patch, so that 'patch' may be '*this' or a value
++  // nested inside '*this'.
++  applyMergePatchImpl(*this, Value(patch));
++}
++
+ bool Value::isMember(char const* begin, char const* end) const {
+   Value const* value = find(begin, end);
+   return nullptr != value;

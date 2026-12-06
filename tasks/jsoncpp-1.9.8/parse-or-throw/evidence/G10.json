@@ -1,0 +1,58 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "FeatureTest/R1_commentsAttachedLikeCharReader",
+        "FeatureTest/R1_embeddedNulInCommentsParsesWholeRange",
+        "FeatureTest/R1_parsesObjectExample",
+        "FeatureTest/R1_resultEqualsCharReaderParse",
+        "FeatureTest/R1_trailingContentDefaultSucceeds",
+        "FeatureTest/R1_wholeRangePassedAndReaderReleased"
+      ],
+      "R2": [
+        "FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+        "FeatureTest/R2_detailErrorIncludesSeeLine",
+        "FeatureTest/R2_embeddedNulInStringMatchesReader",
+        "FeatureTest/R2_failureMatchesCharReaderOutput",
+        "FeatureTest/R2_missingMemberNameWhatAndErrors",
+        "FeatureTest/R2_probeFailurePassesTextAndErrors",
+        "FeatureTest/R2_probeFailureWithEmptyTextStillThrows"
+      ],
+      "R3": [
+        "FeatureTest/R3_crlfLineCounting",
+        "FeatureTest/R3_lineAndColumnFollowNewlines",
+        "FeatureTest/R3_thirdLineColumn"
+      ],
+      "R4": [
+        "FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+        "FeatureTest/R4_individualSettingsHonoured",
+        "FeatureTest/R4_settingsReadOnEveryCall",
+        "FeatureTest/R4_strictModeRejectsExtra",
+        "FeatureTest/R4_strictModeRejectsScalarRoot"
+      ],
+      "R5": [
+        "FeatureTest/R5_emptyDocumentThrows",
+        "FeatureTest/R5_strictEmptyAndLeadingNulMatchReader",
+        "FeatureTest/R5_whitespaceOnlyThrows"
+      ],
+      "R6": [
+        "FeatureTest/R6_catchableAsBaseClasses",
+        "FeatureTest/R6_factoryExceptionPassesThrough",
+        "FeatureTest/R6_readerExceptionPassesThroughReleased",
+        "FeatureTest/R6_stackLimitPassesThrough",
+        "FeatureTest/R6_streamOperatorStaysPlainRuntimeError"
+      ],
+      "R7": [
+        "FeatureTest/R7_copyAndThrowPreserveData",
+        "FeatureTest/R7_directConstruction",
+        "FeatureTest/R7_emptyMessageAndErrors",
+        "FeatureTest/R7_emptyMessageKeepsErrors"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

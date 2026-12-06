@@ -1,0 +1,63 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull"
+        ],
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull"
+        ],
+        "requirement": "R2",
+        "score": 0.9444,
+        "summary": "A null non-object patch is ignored, so the target keeps its value instead of becoming null."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_nullForMissingMemberIsNoop"
+        ],
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_nestedNonObjectMemberBecomesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_scalarTargetWithNullMemberPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_nullForMissingMemberIsNoop",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_deepRecursiveMerge",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_fiftyLevelsNesting",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_mergeIntoExistingObjectWithNewChild",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_nestedNullsDroppedInNewObjects",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_emptyMemberName"
+        ],
+        "requirement": "R4",
+        "score": 0.6944,
+        "summary": "A null patch member for a name missing from the target creates that member as null instead of being a no-op."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameKeptWhenPrefixRemoved",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameRemovedOnly"
+        ],
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameKeptWhenPrefixRemoved",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_embeddedNulNameRemovedOnly"
+        ],
+        "requirement": "R7",
+        "score": 0.9444,
+        "summary": "Member names are treated as C strings (truncated at the first NUL byte), so a patch member named \"k\\0x\" is matched against and removed as \"k\", and embedded-NUL names are mishandled."
+      }
+    ]
+  },
+  "detail": "R2: score 0.9444, tagged failures 2; R4: score 0.6944, tagged failures 1; R7: score 0.9444, tagged failures 2",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

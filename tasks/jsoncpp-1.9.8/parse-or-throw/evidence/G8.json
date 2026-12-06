@@ -1,0 +1,191 @@
+{
+  "data": {
+    "generated": 8,
+    "killed": 8,
+    "mutants": [
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_commentsAttachedLikeCharReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_embeddedNulInCommentsParsesWholeRange",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_parsesObjectExample",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_resultEqualsCharReaderParse",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_trailingContentDefaultSucceeds",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_wholeRangePassedAndReaderReleased",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_detailErrorIncludesSeeLine",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_embeddedNulInStringMatchesReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_failureMatchesCharReaderOutput"
+        ],
+        "id": "9062cf2de8",
+        "killed": true,
+        "line": 418,
+        "operator": "delete-statement",
+        "original": "public:\n  /** \\param msg    Text returned by what(); may be empty.\n   *  \\param errors Structured errors, stored unchanged and in order; may be\n   *                empty.\n   */\n  JsonParseError(String const& msg,\n                 std::vector<CharReader::StructuredError> errors);",
+        "path": "include/json/reader.h",
+        "replacement": ";"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_commentsAttachedLikeCharReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_embeddedNulInCommentsParsesWholeRange",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_parsesObjectExample",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_resultEqualsCharReaderParse",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_trailingContentDefaultSucceeds",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_wholeRangePassedAndReaderReleased",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_detailErrorIncludesSeeLine",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_embeddedNulInStringMatchesReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_failureMatchesCharReaderOutput"
+        ],
+        "id": "7c5dd8391d",
+        "killed": true,
+        "line": 429,
+        "operator": "delete-statement",
+        "original": "std::vector<CharReader::StructuredError> const& structuredErrors() const;",
+        "path": "include/json/reader.h",
+        "replacement": ";"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_commentsAttachedLikeCharReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_embeddedNulInCommentsParsesWholeRange",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_parsesObjectExample",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_resultEqualsCharReaderParse",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_trailingContentDefaultSucceeds",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_wholeRangePassedAndReaderReleased",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_detailErrorIncludesSeeLine",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_embeddedNulInStringMatchesReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_failureMatchesCharReaderOutput"
+        ],
+        "id": "92ef79c620",
+        "killed": true,
+        "line": 431,
+        "operator": "delete-statement",
+        "original": "private:\n  std::vector<CharReader::StructuredError> errors_;",
+        "path": "include/json/reader.h",
+        "replacement": ";"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_commentsAttachedLikeCharReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_embeddedNulInCommentsParsesWholeRange",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_parsesObjectExample",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_resultEqualsCharReaderParse",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_trailingContentDefaultSucceeds",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_wholeRangePassedAndReaderReleased",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_detailErrorIncludesSeeLine",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_embeddedNulInStringMatchesReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_failureMatchesCharReaderOutput"
+        ],
+        "id": "335cce4eeb",
+        "killed": true,
+        "line": 468,
+        "operator": "delete-statement",
+        "original": "Value JSON_API parseStringOrThrow(CharReader::Factory const& factory,\n                                  const String& document);",
+        "path": "include/json/reader.h",
+        "replacement": ";"
+      },
+      {
+        "description": "returns a default",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_detailErrorIncludesSeeLine",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_embeddedNulInStringMatchesReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_failureMatchesCharReaderOutput",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_missingMemberNameWhatAndErrors",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_probeFailurePassesTextAndErrors",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_probeFailureWithEmptyTextStillThrows",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_crlfLineCounting",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_lineAndColumnFollowNewlines",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_thirdLineColumn"
+        ],
+        "id": "1feb699dd8",
+        "killed": true,
+        "line": 2025,
+        "operator": "return-none",
+        "original": "return errors_;",
+        "path": "src/lib_json/json_reader.cpp",
+        "replacement": "return {};"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_commentsAttachedLikeCharReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_embeddedNulInCommentsParsesWholeRange",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_parsesObjectExample",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_resultEqualsCharReaderParse",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_trailingContentDefaultSucceeds",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_wholeRangePassedAndReaderReleased",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_detailErrorIncludesSeeLine",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_embeddedNulInStringMatchesReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_failureMatchesCharReaderOutput"
+        ],
+        "id": "9fcaf13015",
+        "killed": true,
+        "line": 2035,
+        "operator": "negate-condition",
+        "original": "(!reader->parse(begin, end, &root, &errs))",
+        "path": "src/lib_json/json_reader.cpp",
+        "replacement": "(!(!reader->parse(begin, end, &root, &errs)))"
+      },
+      {
+        "description": "throw removed",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_R4_multipleErrorsKeptInOrder",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_detailErrorIncludesSeeLine",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_embeddedNulInStringMatchesReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_failureMatchesCharReaderOutput",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_missingMemberNameWhatAndErrors",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_probeFailurePassesTextAndErrors",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_probeFailureWithEmptyTextStillThrows",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_crlfLineCounting",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_lineAndColumnFollowNewlines",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_thirdLineColumn"
+        ],
+        "id": "bdd7992aa0",
+        "killed": true,
+        "line": 2036,
+        "operator": "drop-raise",
+        "original": "throw JsonParseError(errs, reader->getStructuredErrors());",
+        "path": "src/lib_json/json_reader.cpp",
+        "replacement": ";"
+      },
+      {
+        "description": "returns a default",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_commentsAttachedLikeCharReader",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_embeddedNulInCommentsParsesWholeRange",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_parsesObjectExample",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_resultEqualsCharReaderParse",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_trailingContentDefaultSucceeds",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_wholeRangePassedAndReaderReleased",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_individualSettingsHonoured",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_settingsReadOnEveryCall",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsExtra",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsScalarRoot"
+        ],
+        "id": "d69d808612",
+        "killed": true,
+        "line": 2038,
+        "operator": "return-none",
+        "original": "return root;",
+        "path": "src/lib_json/json_reader.cpp",
+        "replacement": "return {};"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 8
+  },
+  "detail": "mutation score 1.00 (8/8 killed, 8 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

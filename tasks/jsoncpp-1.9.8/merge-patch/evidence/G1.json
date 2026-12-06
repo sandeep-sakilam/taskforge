@@ -1,0 +1,10 @@
+{
+  "data": {
+    "head": "8519b8381f3c741ad1421f88237b1deda0b11412",
+    "image": "taskforge-env/jsoncpp:e120ea0851d544d7"
+  },
+  "detail": "HEAD in the task image is 8519b8381f3c741ad1421f88237b1deda0b11412",
+  "gate": "G1",
+  "passed": true,
+  "required": true
+}

@@ -1,0 +1,213 @@
+{
+  "data": {
+    "generated": 9,
+    "killed": 9,
+    "mutants": [
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_arrayPatchReplacesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_emptyArrayPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_scalarPatchReplacesTarget",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject"
+        ],
+        "id": "d49e82ab49",
+        "killed": true,
+        "line": 661,
+        "operator": "delete-statement",
+        "original": "void applyMergePatch(const Value& patch);",
+        "path": "include/json/value.h",
+        "replacement": ";"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_arrayPatchReplacesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_emptyArrayPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_scalarPatchReplacesTarget",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject"
+        ],
+        "id": "5ce14fa1f9",
+        "killed": true,
+        "line": 1323,
+        "operator": "delete-statement",
+        "original": "static void applyMergePatchImpl(Value& target, Value&& patch) {\n  if (!patch.isObject()) {\n    target = std::move(patch);\n    return;\n  }\n  if (!target.isObject())\n    target = Value(objectValue);\n  for (Value::iterator it = patch.begin(); it != patch.end(); ++it) {\n    char const* keyEnd;\n    char const* key = it.memberName(&keyEnd);\n    if (it->isNull())\n      target.removeMember(key, keyEnd, nullptr);\n    else\n      applyMergePatchImpl(*target.demand(key, keyEnd), std::move(*it));\n  }\n}\n\nvoid Value::applyMergePatch(const Value& patch) {\n  // Work on a copy of the patch, so that 'patch' may be '*this' or a value\n  // nested inside '*this'.\n  applyMergePatchImpl(*this, Value(patch));\n}\n\nbool Value::isMember(char const* begin, char const* end) const {\n  Value const* value = find(begin, end);\n  return nullptr != value;\n}\nbool Value::isMember(char const* key) const {\n  return isMember(key, key + strlen(key));\n}\nbool Value::isMember(String const& key) const {\n  return isMember(key.data(), key.data() + key.length());\n}\n\nValue::Members Value::getMemberNames() const {\n  JSON_ASSERT_MESSAGE(\n      type() == nullValue || type() == objectValue,\n      \"in Json::Value::getMemberNames(), value must be objectValue\");\n  if (type() == nullValue)\n    return Value::Members();\n  Members members;\n  members.reserve(value_.map_->size());\n  ObjectValues::const_iterator it = value_.map_->begin();\n  ObjectValues::const_iterator itEnd = value_.map_->end();\n  for (; it != itEnd; ++it) {\n    members.push_back(String((*it).first.data(), (*it).first.length()));\n  }\n  return members;\n}\n\nstatic bool IsIntegral(double d) {\n  double integral_part;\n  return modf(d, &integral_part) == 0.0;\n}\n\nbool Value::isNull() const { return type() == nullValue; }\n\nbool Value::isBool() const { return type() == booleanValue; }\n\nbool Value::isInt() const {\n  switch (type()) {\n  case intValue:\n#if defined(JSON_HAS_INT64)\n    return value_.int_ >= minInt && value_.int_ <= maxInt;\n#else\n    return true;\n#endif\n  case uintValue:\n    return value_.uint_ <= UInt(maxInt);\n  case realValue:\n    return value_.real_ >= minInt && value_.real_ <= maxInt &&\n           IsIntegral(value_.real_);\n  default:\n    break;\n  }\n  return false;\n}\n\nbool Value::isUInt() const {\n  switch (type()) {\n  case intValue:\n#if defined(JSON_HAS_INT64)\n    return value_.int_ >= 0 && LargestUInt(value_.int_) <= LargestUInt(maxUInt);\n#else\n    return value_.int_ >= 0;\n#endif\n  case uintValue:\n#if defined(JSON_HAS_INT64)\n    return value_.uint_ <= maxUInt;\n#else\n    return true;\n#endif\n  case realValue:\n    return value_.real_ >= 0 && value_.real_ <= maxUInt &&\n           IsIntegral(value_.real_);\n  default:\n    break;\n  }\n  return false;\n}\n\nbool Value::isInt64() const {\n#if defined(JSON_HAS_INT64)\n  switch (type()) {\n  case intValue:\n    return true;\n  case uintValue:\n    return value_.uint_ <= UInt64(maxInt64);\n  case realValue:\n    // Note that maxInt64 (= 2^63 - 1) is not exactly representable as a\n    // double, so double(maxInt64) will be rounded up to 2^63. Therefore we\n    // require the value to be strictly less than the limit.\n    // minInt64 is -2^63 which can be represented as a double, but since double\n    // values in its proximity are also rounded to -2^63, we require the value\n    // to be strictly greater than the limit to avoid returning 'true' for\n    // values that are not in the range\n    return value_.real_ > double(minInt64) && value_.real_ < double(maxInt64) &&\n           IsIntegral(value_.real_);\n  default:\n    break;\n  }\n#endif // JSON_HAS_INT64\n  return false;\n}\n\nbool Value::isUInt64() const {\n#if defined(JSON_HAS_INT64)\n  switch (type()) {\n  case intValue:\n    return value_.int_ >= 0;\n  case uintValue:\n    return true;\n  case realValue:\n    // Note that maxUInt64 (= 2^64 - 1) is not exactly representable as a\n    // double, so double(maxUInt64) will be rounded up to 2^64. Therefore we\n    // require the value to be strictly less than the limit.\n    return value_.real_ >= 0 && value_.real_ < maxUInt64AsDouble &&\n           IsIntegral(value_.real_);\n  default:\n    break;\n  }\n#endif // JSON_HAS_INT64\n  return false;\n}\n\nbool Value::isIntegral() const {\n  switch (type()) {\n  case intValue:\n  case uintValue:\n    return true;\n  case realValue:\n#if defined(JSON_HAS_INT64)\n    // Note that maxUInt64 (= 2^64 - 1) is not exactly representable as a\n    // double, so double(maxUInt64) will be rounded up to 2^64. Therefore we\n    // require the value to be strictly less than the limit.\n    // minInt64 is -2^63 which can be represented as a double, but since double\n    // values in its proximity are also rounded to -2^63, we require the value\n    // to be strictly greater than the limit to avoid returning 'true' for\n    // values that are not in the range\n    return value_.real_ > double(minInt64) &&\n           value_.real_ < maxUInt64AsDouble && IsIntegral(value_.real_);\n#else\n    return value_.real_ >= minInt && value_.real_ <= maxUInt &&\n           IsIntegral(value_.real_);\n#endif // JSON_HAS_INT64\n  default:\n    break;\n  }\n  return false;\n}\n\nbool Value::isDouble() const {\n  return type() == intValue || type() == uintValue || type() == realValue;\n}\n\nbool Value::isNumeric() const { return isDouble(); }\n\nbool Value::isString() const { return type() == stringValue; }\n\nbool Value::isArray() const { return type() == arrayValue; }\n\nbool Value::isObject() const { return type() == objectValue; }\n\nValue::Comments::Comments(const Comments& that)\n    : ptr_{cloneUnique(that.ptr_)} {}\n\nValue::Comments::Comments(Comments&& that) noexcept\n    : ptr_{std::move(that.ptr_)} {}\n\nValue::Comments& Value::Comments::operator=(const Comments& that) {\n  ptr_ = cloneUnique(that.ptr_);\n  return *this;\n}\n\nValue::Comments& Value::Comments::operator=(Comments&& that) noexcept {\n  ptr_ = std::move(that.ptr_);\n  return *this;\n}\n\nbool Value::Comments::has(CommentPlacement slot) const {\n  return ptr_ && !(*ptr_)[slot].empty();\n}\n\nString Value::Comments::get(CommentPlacement slot) const {\n  if (!ptr_)\n    return {};\n  return (*ptr_)[slot];\n}\n\nvoid Value::Comments::set(CommentPlacement slot, String comment) {\n  if (slot >= CommentPlacement::numberOfCommentPlacement)\n    return;\n  if (!ptr_)\n    ptr_ = std::unique_ptr<Array>(new Array());\n  (*ptr_)[slot] = std::move(comment);\n}\n\nvoid Value::setComment(String comment, CommentPlacement placement) {\n  if (!comment.empty() && (comment.back() == '\\n')) {\n    // Always discard trailing newline, to aid indentation.\n    comment.pop_back();\n  }\n  JSON_ASSERT_MESSAGE(\n      comment.empty() || comment[0] == '/',\n      \"in Json::Value::setComment(): Comments must start with /\");\n  comments_.set(placement, std::move(comment));\n}\n\nbool Value::hasComment(CommentPlacement placement) const {\n  return comments_.has(placement);\n}\n\nString Value::getComment(CommentPlacement placement) const {\n  return comments_.get(placement);\n}\n\nvoid Value::setOffsetStart(ptrdiff_t start) { start_ = start; }\n\nvoid Value::setOffsetLimit(ptrdiff_t limit) { limit_ = limit; }\n\nptrdiff_t Value::getOffsetStart() const { return start_; }\n\nptrdiff_t Value::getOffsetLimit() const { return limit_; }\n\nString Value::toStyledString() const {\n  StreamWriterBuilder builder;\n\n  String out = this->hasComment(commentBefore) ? \"\\n\" : \"\";\n  out += Json::writeString(builder, *this);\n  out += '\\n';\n\n  return out;\n}\n\nValue::const_iterator Value::begin() const {\n  switch (type()) {\n  case arrayValue:\n  case objectValue:\n    if (value_.map_)\n      return const_iterator(value_.map_->begin());\n    break;\n  default:\n    break;\n  }\n  return {};\n}\n\nValue::const_iterator Value::end() const {\n  switch (type()) {\n  case arrayValue:\n  case objectValue:\n    if (value_.map_)\n      return const_iterator(value_.map_->end());\n    break;\n  default:\n    break;\n  }\n  return {};\n}\n\nValue::iterator Value::begin() {\n  switch (type()) {\n  case arrayValue:\n  case objectValue:\n    if (value_.map_)\n      return iterator(value_.map_->begin());\n    break;\n  default:\n    break;\n  }\n  return iterator();\n}\n\nValue::iterator Value::end() {\n  switch (type()) {\n  case arrayValue:\n  case objectValue:\n    if (value_.map_)\n      return iterator(value_.map_->end());\n    break;\n  default:\n    break;\n  }\n  return iterator();\n}\n\n// class PathArgument\n// //////////////////////////////////////////////////////////////////\n\nPathArgument::PathArgument() = default;",
+        "path": "src/lib_json/json_value.cpp",
+        "replacement": ";"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_arrayPatchReplacesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_emptyArrayPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_scalarPatchReplacesTarget",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject"
+        ],
+        "id": "d5fb6705e0",
+        "killed": true,
+        "line": 1324,
+        "operator": "negate-condition",
+        "original": "(!patch.isObject())",
+        "path": "src/lib_json/json_value.cpp",
+        "replacement": "(!(!patch.isObject()))"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_arrayPatchReplacesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_emptyArrayPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_scalarPatchReplacesTarget",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject"
+        ],
+        "id": "0fa0f2a743",
+        "killed": true,
+        "line": 1325,
+        "operator": "delete-statement",
+        "original": "target = std::move(patch);",
+        "path": "src/lib_json/json_value.cpp",
+        "replacement": ";"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_emptyObjectPatchOnEveryNonObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_nestedNonObjectMemberBecomesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_nullTargetEmptyObjectPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_scalarTargetWithNullMemberPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_emptyObjectPatchLeavesObjectUnchanged"
+        ],
+        "id": "e36bfb9191",
+        "killed": true,
+        "line": 1328,
+        "operator": "negate-condition",
+        "original": "(!target.isObject())",
+        "path": "src/lib_json/json_value.cpp",
+        "replacement": "(!(!target.isObject()))"
+      },
+      {
+        "description": "!= -> ==",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_emptyObjectPatchOnEveryNonObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_nestedNonObjectMemberBecomesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_nullTargetEmptyObjectPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_emptyObjectPatchLeavesObjectUnchanged",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_nullForMissingMemberIsNoop"
+        ],
+        "id": "057c73e2f1",
+        "killed": true,
+        "line": 1330,
+        "operator": "compare-flip",
+        "original": "!=",
+        "path": "src/lib_json/json_value.cpp",
+        "replacement": "=="
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_nestedNonObjectMemberBecomesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_scalarTargetWithNullMemberPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_nullForMissingMemberIsNoop",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_nullRemovesExistingMemberOfAnyValue",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_untouchedMembersKeptIncludingNull"
+        ],
+        "id": "76b422d01f",
+        "killed": true,
+        "line": 1333,
+        "operator": "negate-condition",
+        "original": "(it->isNull())",
+        "path": "src/lib_json/json_value.cpp",
+        "replacement": "(!(it->isNull()))"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_arrayPatchReplacesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_emptyArrayPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_scalarPatchReplacesTarget",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject"
+        ],
+        "id": "f60ba499bd",
+        "killed": true,
+        "line": 1340,
+        "operator": "delete-statement",
+        "original": "void Value::applyMergePatch(const Value& patch) {\n  // Work on a copy of the patch, so that 'patch' may be '*this' or a value\n  // nested inside '*this'.\n  applyMergePatchImpl(*this, Value(patch));\n}\n\nbool Value::isMember(char const* begin, char const* end) const {\n  Value const* value = find(begin, end);\n  return nullptr != value;\n}\nbool Value::isMember(char const* key) const {\n  return isMember(key, key + strlen(key));\n}\nbool Value::isMember(String const& key) const {\n  return isMember(key.data(), key.data() + key.length());\n}\n\nValue::Members Value::getMemberNames() const {\n  JSON_ASSERT_MESSAGE(\n      type() == nullValue || type() == objectValue,\n      \"in Json::Value::getMemberNames(), value must be objectValue\");\n  if (type() == nullValue)\n    return Value::Members();\n  Members members;\n  members.reserve(value_.map_->size());\n  ObjectValues::const_iterator it = value_.map_->begin();\n  ObjectValues::const_iterator itEnd = value_.map_->end();\n  for (; it != itEnd; ++it) {\n    members.push_back(String((*it).first.data(), (*it).first.length()));\n  }\n  return members;\n}\n\nstatic bool IsIntegral(double d) {\n  double integral_part;\n  return modf(d, &integral_part) == 0.0;\n}\n\nbool Value::isNull() const { return type() == nullValue; }\n\nbool Value::isBool() const { return type() == booleanValue; }\n\nbool Value::isInt() const {\n  switch (type()) {\n  case intValue:\n#if defined(JSON_HAS_INT64)\n    return value_.int_ >= minInt && value_.int_ <= maxInt;\n#else\n    return true;\n#endif\n  case uintValue:\n    return value_.uint_ <= UInt(maxInt);\n  case realValue:\n    return value_.real_ >= minInt && value_.real_ <= maxInt &&\n           IsIntegral(value_.real_);\n  default:\n    break;\n  }\n  return false;\n}\n\nbool Value::isUInt() const {\n  switch (type()) {\n  case intValue:\n#if defined(JSON_HAS_INT64)\n    return value_.int_ >= 0 && LargestUInt(value_.int_) <= LargestUInt(maxUInt);\n#else\n    return value_.int_ >= 0;\n#endif\n  case uintValue:\n#if defined(JSON_HAS_INT64)\n    return value_.uint_ <= maxUInt;\n#else\n    return true;\n#endif\n  case realValue:\n    return value_.real_ >= 0 && value_.real_ <= maxUInt &&\n           IsIntegral(value_.real_);\n  default:\n    break;\n  }\n  return false;\n}\n\nbool Value::isInt64() const {\n#if defined(JSON_HAS_INT64)\n  switch (type()) {\n  case intValue:\n    return true;\n  case uintValue:\n    return value_.uint_ <= UInt64(maxInt64);\n  case realValue:\n    // Note that maxInt64 (= 2^63 - 1) is not exactly representable as a\n    // double, so double(maxInt64) will be rounded up to 2^63. Therefore we\n    // require the value to be strictly less than the limit.\n    // minInt64 is -2^63 which can be represented as a double, but since double\n    // values in its proximity are also rounded to -2^63, we require the value\n    // to be strictly greater than the limit to avoid returning 'true' for\n    // values that are not in the range\n    return value_.real_ > double(minInt64) && value_.real_ < double(maxInt64) &&\n           IsIntegral(value_.real_);\n  default:\n    break;\n  }\n#endif // JSON_HAS_INT64\n  return false;\n}\n\nbool Value::isUInt64() const {\n#if defined(JSON_HAS_INT64)\n  switch (type()) {\n  case intValue:\n    return value_.int_ >= 0;\n  case uintValue:\n    return true;\n  case realValue:\n    // Note that maxUInt64 (= 2^64 - 1) is not exactly representable as a\n    // double, so double(maxUInt64) will be rounded up to 2^64. Therefore we\n    // require the value to be strictly less than the limit.\n    return value_.real_ >= 0 && value_.real_ < maxUInt64AsDouble &&\n           IsIntegral(value_.real_);\n  default:\n    break;\n  }\n#endif // JSON_HAS_INT64\n  return false;\n}\n\nbool Value::isIntegral() const {\n  switch (type()) {\n  case intValue:\n  case uintValue:\n    return true;\n  case realValue:\n#if defined(JSON_HAS_INT64)\n    // Note that maxUInt64 (= 2^64 - 1) is not exactly representable as a\n    // double, so double(maxUInt64) will be rounded up to 2^64. Therefore we\n    // require the value to be strictly less than the limit.\n    // minInt64 is -2^63 which can be represented as a double, but since double\n    // values in its proximity are also rounded to -2^63, we require the value\n    // to be strictly greater than the limit to avoid returning 'true' for\n    // values that are not in the range\n    return value_.real_ > double(minInt64) &&\n           value_.real_ < maxUInt64AsDouble && IsIntegral(value_.real_);\n#else\n    return value_.real_ >= minInt && value_.real_ <= maxUInt &&\n           IsIntegral(value_.real_);\n#endif // JSON_HAS_INT64\n  default:\n    break;\n  }\n  return false;\n}\n\nbool Value::isDouble() const {\n  return type() == intValue || type() == uintValue || type() == realValue;\n}\n\nbool Value::isNumeric() const { return isDouble(); }\n\nbool Value::isString() const { return type() == stringValue; }\n\nbool Value::isArray() const { return type() == arrayValue; }\n\nbool Value::isObject() const { return type() == objectValue; }\n\nValue::Comments::Comments(const Comments& that)\n    : ptr_{cloneUnique(that.ptr_)} {}\n\nValue::Comments::Comments(Comments&& that) noexcept\n    : ptr_{std::move(that.ptr_)} {}\n\nValue::Comments& Value::Comments::operator=(const Comments& that) {\n  ptr_ = cloneUnique(that.ptr_);\n  return *this;\n}\n\nValue::Comments& Value::Comments::operator=(Comments&& that) noexcept {\n  ptr_ = std::move(that.ptr_);\n  return *this;\n}\n\nbool Value::Comments::has(CommentPlacement slot) const {\n  return ptr_ && !(*ptr_)[slot].empty();\n}\n\nString Value::Comments::get(CommentPlacement slot) const {\n  if (!ptr_)\n    return {};\n  return (*ptr_)[slot];\n}\n\nvoid Value::Comments::set(CommentPlacement slot, String comment) {\n  if (slot >= CommentPlacement::numberOfCommentPlacement)\n    return;\n  if (!ptr_)\n    ptr_ = std::unique_ptr<Array>(new Array());\n  (*ptr_)[slot] = std::move(comment);\n}\n\nvoid Value::setComment(String comment, CommentPlacement placement) {\n  if (!comment.empty() && (comment.back() == '\\n')) {\n    // Always discard trailing newline, to aid indentation.\n    comment.pop_back();\n  }\n  JSON_ASSERT_MESSAGE(\n      comment.empty() || comment[0] == '/',\n      \"in Json::Value::setComment(): Comments must start with /\");\n  comments_.set(placement, std::move(comment));\n}\n\nbool Value::hasComment(CommentPlacement placement) const {\n  return comments_.has(placement);\n}\n\nString Value::getComment(CommentPlacement placement) const {\n  return comments_.get(placement);\n}\n\nvoid Value::setOffsetStart(ptrdiff_t start) { start_ = start; }\n\nvoid Value::setOffsetLimit(ptrdiff_t limit) { limit_ = limit; }\n\nptrdiff_t Value::getOffsetStart() const { return start_; }\n\nptrdiff_t Value::getOffsetLimit() const { return limit_; }\n\nString Value::toStyledString() const {\n  StreamWriterBuilder builder;\n\n  String out = this->hasComment(commentBefore) ? \"\\n\" : \"\";\n  out += Json::writeString(builder, *this);\n  out += '\\n';\n\n  return out;\n}\n\nValue::const_iterator Value::begin() const {\n  switch (type()) {\n  case arrayValue:\n  case objectValue:\n    if (value_.map_)\n      return const_iterator(value_.map_->begin());\n    break;\n  default:\n    break;\n  }\n  return {};\n}\n\nValue::const_iterator Value::end() const {\n  switch (type()) {\n  case arrayValue:\n  case objectValue:\n    if (value_.map_)\n      return const_iterator(value_.map_->end());\n    break;\n  default:\n    break;\n  }\n  return {};\n}\n\nValue::iterator Value::begin() {\n  switch (type()) {\n  case arrayValue:\n  case objectValue:\n    if (value_.map_)\n      return iterator(value_.map_->begin());\n    break;\n  default:\n    break;\n  }\n  return iterator();\n}\n\nValue::iterator Value::end() {\n  switch (type()) {\n  case arrayValue:\n  case objectValue:\n    if (value_.map_)\n      return iterator(value_.map_->end());\n    break;\n  default:\n    break;\n  }\n  return iterator();\n}\n\n// class PathArgument\n// //////////////////////////////////////////////////////////////////\n\nPathArgument::PathArgument() = default;",
+        "path": "src/lib_json/json_value.cpp",
+        "replacement": ";"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_basicExampleEqualsExpected",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_patchIsNotModified",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcAppendixATable",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_rfcSection3Example",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_arrayPatchReplacesObject",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_emptyArrayPatch",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nonObjectPatchOnEveryTargetType",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_nullPatchMakesTargetNull",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_scalarPatchReplacesTarget",
+          "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_arrayTargetBecomesObject"
+        ],
+        "id": "5b1045daad",
+        "killed": true,
+        "line": 1343,
+        "operator": "delete-statement",
+        "original": "applyMergePatchImpl(*this, Value(patch));",
+        "path": "src/lib_json/json_value.cpp",
+        "replacement": ";"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 9
+  },
+  "detail": "mutation score 1.00 (9/9 killed, 9 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

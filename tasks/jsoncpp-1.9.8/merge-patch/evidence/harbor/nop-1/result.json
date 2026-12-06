@@ -1,0 +1,120 @@
+{
+    "id": "7c3ebc14-5ac6-4299-bc5a-86549b5831d5",
+    "task_name": "taskforge/jsoncpp-merge-patch",
+    "trial_name": "merge-patch__6bXNsSy",
+    "trial_uri": "file:///home/user/taskforge/jobs/gauntlet/jsoncpp-1.9.8-r2/merge-patch/nop-1/2026-12-06__03-53-13/merge-patch__6bXNsSy",
+    "task_id": {
+        "path": "/home/user/taskforge/runs/jsoncpp-1.9.8-r2/packages/merge-patch"
+    },
+    "source": null,
+    "task_checksum": "691597b96921eefc6f87e307658e98200dd4df1ad94d07789bc2266a64b9289a",
+    "config": {
+        "task": {
+            "path": "/home/user/taskforge/runs/jsoncpp-1.9.8-r2/packages/merge-patch",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "merge-patch__6bXNsSy",
+        "trials_dir": "/home/user/taskforge/jobs/gauntlet/jsoncpp-1.9.8-r2/merge-patch/nop-1/2026-12-06__03-53-13",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "1b1e6c17-8a11-442f-8132-d5ec6df8e008",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-06T03:53:13.836798Z",
+    "finished_at": "2026-12-06T03:53:33.828103Z",
+    "environment_setup": {
+        "started_at": "2026-12-06T03:53:13.878888Z",
+        "finished_at": "2026-12-06T03:53:15.534613Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-06T03:53:15.534678Z",
+        "finished_at": "2026-12-06T03:53:15.534748Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-06T03:53:15.534840Z",
+        "finished_at": "2026-12-06T03:53:15.535451Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-06T03:53:15.834054Z",
+        "finished_at": "2026-12-06T03:53:23.331182Z"
+    },
+    "step_results": null
+}
