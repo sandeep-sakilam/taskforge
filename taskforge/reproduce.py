@@ -133,6 +133,7 @@ def replay_run(
         settings = load_settings(root=scratch, backend="replay")
         ctx = RunContext.create(profile_path, run_id, settings, "replay")
         ctx.recorded_evidence = task_dirs[0].parent
+        ctx.recorded_run = committed
         try:
             summary = run_pipeline(
                 ctx,

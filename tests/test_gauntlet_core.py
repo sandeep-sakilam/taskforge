@@ -1,6 +1,13 @@
 from pathlib import Path
 
-from taskforge.gates import GateResult, load_gate, per_test, save_gate
+from taskforge.gates import (
+    GateResult,
+    _load_harbor_record,
+    load_gate,
+    per_test,
+    save_gate,
+    save_harbor_record,
+)
 from taskforge.models.client import strict_schema
 from taskforge.pipeline import gate_feedback, next_card
 from taskforge.reconcile import Verdict, failing_source
@@ -59,3 +66,24 @@ def test_upstream_presence_rejects_outright() -> None:
     assert side == "reject"
     side, _ = gate_feedback([GateResult("G13", False, "lint")])
     assert side == "implementation"
+
+
+def test_harbor_record_keeps_g2_to_g4_for_unpublished_tasks(tmp_path: Path) -> None:
+    path = tmp_path / "harbor.json"
+    results = [GateResult(g, True, f"{g} ok") for g in ("G1", "G2", "G3", "G4")]
+    save_harbor_record(path, results)
+    loaded = _load_harbor_record(path, "G3")
+    assert loaded is not None and loaded.passed and loaded.detail == "G3 ok"
+    assert _load_harbor_record(path, "G1") is None
+    assert _load_harbor_record(tmp_path / "none.json", "G2") is None
+    assert _load_harbor_record(None, "G2") is None
+
+
+def test_committed_gauntlet_rejections_have_a_harbor_record() -> None:
+    import json
+
+    root = Path(__file__).resolve().parents[1]
+    for status_file in root.glob("runs/*/tasks/*/status.json"):
+        status = json.loads(status_file.read_text(encoding="utf-8"))
+        if status["state"] == "rejected" and status.get("history"):
+            assert (status_file.parent / "harbor.json").is_file(), status_file

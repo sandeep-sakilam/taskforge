@@ -119,8 +119,13 @@ def build_task(ctx: RunContext, card: Candidate, log: Log) -> Path:
     return dest
 
 
+# Latest Harbor results (G2-G4) of a task, kept with its committed run record.
+HARBOR_RECORD = "harbor.json"
+
+
 def run_gates(ctx: RunContext, task_dir: Path, task_id: str, harbor: bool) -> list[GateResult]:
-    results = run_core_gates(ctx, task_dir, harbor=harbor)
+    record = spec_dir(ctx.recorded_run or ctx.run_dir, task_id) / HARBOR_RECORD
+    results = run_core_gates(ctx, task_dir, harbor=harbor, harbor_record=record)
     for stage in EXTRA_GATES:
         results += stage(ctx, task_dir, task_id)
     return results
