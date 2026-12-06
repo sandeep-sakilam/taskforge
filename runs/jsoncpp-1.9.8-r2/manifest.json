@@ -2,15 +2,15 @@
   "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
   "base_image": "debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
   "base_ref": "1.9.8",
-  "calls": 52,
-  "cost_usd": 2.667546,
-  "finished_at": "2026-12-06T03:48:18+00:00",
+  "calls": 67,
+  "cost_usd": 3.042914,
+  "finished_at": "2026-12-06T03:53:13+00:00",
   "harbor_version": "0.25.0",
   "images": {
     "taskforge-env/jsoncpp:e120ea0851d544d7": "sha256:1ea5cddcd206abe523f5aa076ec31b2f555c1fea0dae09b2d24f60a4bbf827a3"
   },
-  "input_tokens": 907306,
-  "live_cost_usd": 0.290304,
+  "input_tokens": 1074063,
+  "live_cost_usd": 0.440668,
   "models": {
     "decoy_writer": {
       "effort": "medium",
@@ -63,14 +63,14 @@
       "thinking": "adaptive"
     }
   },
-  "output_tokens": 78926,
+  "output_tokens": 84402,
   "profile": "jsoncpp",
   "profile_hash": "419d87fdc9b28724421721f4fb066bcd0691241fb3f813703cc6d157f7d2b5bd",
   "repo": "https://github.com/open-source-parsers/jsoncpp",
   "run_id": "jsoncpp-1.9.8-r2",
   "seed": "none: candidate order and selection are deterministic; model outputs are recorded and replayed",
   "started_at": "2026-12-06T03:42:30+00:00",
-  "taskforge_commit": "417802376840ffa1e8932d1dc8e49df84f7db144",
+  "taskforge_commit": "01a8a3a1fedcdac051ffac9e5e947f3156cb5119",
   "taskforge_version": "0.1.0",
   "upstream": {
     "branch": "master",
