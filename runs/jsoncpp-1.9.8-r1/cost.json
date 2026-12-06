@@ -1,0 +1,25 @@
+{
+  "budget_usd": 49.6,
+  "by_role": {
+    "ideation": 0.345276
+  },
+  "cached_calls": 0,
+  "calls": 1,
+  "entries": [
+    {
+      "cache_creation_input_tokens": 7412,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.345276,
+      "input_tokens": 4,
+      "model": "claude-opus-5-5",
+      "output_tokens": 15410,
+      "role": "ideation",
+      "tag_stage": "ideation"
+    }
+  ],
+  "input_tokens": 7416,
+  "live_usd": 0.345276,
+  "output_tokens": 15410,
+  "recorded_usd": 0.345276
+}
