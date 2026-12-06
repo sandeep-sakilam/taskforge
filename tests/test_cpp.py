@@ -153,6 +153,8 @@ def test_unknown_names() -> None:
     assert CPP.unknown_names(TESTS, known, "Adds `Value::countDeep()`.", "Json") == []
     assert CPP.unknown_names(TESTS, known, "nothing", "Json") == [".countDeep"]
     assert CPP.unknown_names("Json::Fancy x;", known, "", "Json") == ["Json::Fancy"]
+    helper = "struct Spy { bool seen = false; };\nvoid f(Spy& s) { s.seen = true; s.other(); }"
+    assert CPP.unknown_names(helper, known, "", "Json") == [".other"]
 
 
 def test_cpp_mutations_return_a_default_and_skip_char_literals() -> None:
@@ -237,6 +239,12 @@ def test_base_compile_problems_accept_only_errors_about_new_names() -> None:
     assert CPP.base_compile_problems("all good", known) == ["no compiler error in the log"]
     syntax = "src/t.cpp:4:2: error: expected ';' before '}' token\n"
     assert CPP.base_compile_problems(syntax, known) != []
+    cascade = (
+        "src/t.cpp:6:18: error: 'ParseError' in namespace 'Json' does not name a type\n"
+        "src/t.cpp:6:32: error: expected ')' before 'const'\n"
+        "src/t.cpp:6:33: error: expected '{' before 'const'\n"
+    )
+    assert CPP.base_compile_problems(cascade, known) == []
 
 
 def test_fail_to_pass_comes_from_the_test_file_when_it_cannot_compile_at_base(

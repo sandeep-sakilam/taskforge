@@ -54,7 +54,10 @@ KEYWORDS = {
 STD_MEMBERS = {
     "size", "length", "empty", "c_str", "data", "str", "find", "substr", "begin", "end",
     "push_back", "front", "back", "first", "second", "get", "reset", "count", "at", "clear",
-    "insert", "erase", "compare", "what", "release", "rdbuf", "good", "fail", "eof",
+    "insert", "erase", "compare", "what", "release", "rdbuf", "good", "fail", "eof", "assign",
+    "append", "rfind", "replace", "resize", "reserve", "swap", "pop_back", "emplace_back",
+    "cbegin", "cend", "rbegin", "rend", "seekg", "tellg", "put", "write", "read", "load",
+    "store",
 }  # fmt: skip
 INCLUDE = re.compile(r'^\s*#\s*include\s*([<"])([^>"]+)[>"]', re.M)
 ALLOWED_QUOTED_INCLUDES = {"jsontest.h"}
@@ -665,9 +668,18 @@ class CppLanguage(Language):
     ) -> list[str]:
         """Qualified names under the package namespace (`Json::X`, `Json::X::Y`) and member
         names (`.name`, `->name`) the tests use that exist neither at base nor in the
-        instruction."""
+        instruction. A name the test file declares itself (a field of a helper struct, a
+        local variable) appears bare somewhere in it, not only after `.`, `->` or `::`."""
         toks = code_tokens(tests)
         unknown: set[str] = set()
+        local = {
+            t.text
+            for i, t in enumerate(toks)
+            if t.kind == "ident" and not (i and toks[i - 1].text in (".", "->", "::"))
+        }
+
+        def member_ok(name: str) -> bool:
+            return name in local or ok(name)
 
         def ok(name: str) -> bool:
             return (
@@ -694,7 +706,7 @@ class CppLanguage(Language):
                 and not (i and toks[i - 1].kind == "num")
             ):
                 name = toks[i + 1].text
-                if not ok(name):
+                if not member_ok(name):
                     unknown.add(f"{tok.text}{name}")
         return sorted(unknown)
 
@@ -706,6 +718,8 @@ class CppLanguage(Language):
         errors = [ln for ln in log.splitlines() if ": error: " in ln]
         if not errors:
             return ["no compiler error in the log"]
+        cascade: list[str] = []
+        new_name = False
         for line in errors:
             message = line.split(": error: ", 1)[1]
             quoted = re.findall("[\u2018'`]([^\u2019'`]+)[\u2019'`]", message)
@@ -715,8 +729,17 @@ class CppLanguage(Language):
                 for part in re.findall(r"[A-Za-z_]\w*", q.split("(")[0])
                 if part not in KEYWORDS
             }
-            if not names or names <= known:
+            if not names and message.startswith("expected "):
+                # A parse error that follows an unknown type (`catch (const Json::New& e)`):
+                # GCC cannot parse the rest of the declaration. Allowed only after an error
+                # about a new name; a real syntax error also fails the oracle run (G3).
+                cascade.append(message[:200])
+            elif not names or names <= known:
                 problems.append(message[:200])
+            else:
+                new_name = True
+        if cascade and not new_name:
+            problems += cascade
         return problems
 
     def collection_error(self, log: str) -> bool:

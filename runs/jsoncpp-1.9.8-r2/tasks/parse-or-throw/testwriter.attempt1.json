@@ -1,0 +1,35 @@
+{
+  "base_runs": [
+    {},
+    {
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_commentsStayAttached": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_defaultBuilderParsesObject": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_embeddedNulBehavesLikeCharReader": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_resultEqualsCharReaderParse": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_usesOneReaderFromFactoryAndReleasesIt": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_errorsMatchCharReaderOutput": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_missingMemberNameExact": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_multipleErrorsFullText": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R2_readerErrorsPassedThroughInOrder": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_lineAndColumnFollowNewlines": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R3_multiLineMatchesCharReader": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_defaultBuilderAcceptsScalarRoot": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_individualSettingsApply": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsExtraContent": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R4_strictModeRejectsScalarRoot": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_emptyDocumentThrows": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_emptyDocumentThrowsInAllModes": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R5_whitespaceOnlyDocumentThrows": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_catchableAsBaseClasses": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_factoryExceptionPassesThrough": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_operatorStreamStillThrowsPlainRuntime": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_readerExceptionsPassThroughAndRelease": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R6_stackLimitExceptionNotWrapped": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_directConstruction": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_emptyMessageAndErrors": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_keepsOrderAndIsCopyable": "passed",
+      "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R7_throwAndCatch": "passed"
+    },
+    {}
+  ]
+}
