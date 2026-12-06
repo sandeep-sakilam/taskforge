@@ -24,6 +24,7 @@ jobs/
 
 # Optional extra CA certificates dropped into task environments for local builds behind a TLS proxy
 tasks/**/environment/*.crt
+*.crt
 
 # OS / editors
 .DS_Store
