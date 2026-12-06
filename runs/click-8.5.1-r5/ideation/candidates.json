@@ -1,0 +1,512 @@
+[
+  {
+    "assertion_kinds": [
+      "output_text",
+      "parameter_interaction"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 35,
+    "family": "help-usage",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "multiple-option-ellipsis",
+    "inspired_by": 3652,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "show_multiple_ellipsis"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "setting",
+        "name": "show_multiple_ellipsis",
+        "signature": "Context(..., show_multiple_ellipsis: bool | None = None)"
+      }
+    ],
+    "title": "Append an ellipsis to the metavar of options that accept multiple uses",
+    "user_story": "As a CLI author, I want options declared with multiple=True to show '...' after their metavar in help, so users can see that the option may be repeated.",
+    "why_maintainers_accept": "Users have asked for this repeatedly (#3652, #2778). Making it an opt-in context setting that child contexts inherit keeps existing help screens unchanged while giving a conventional way to mark repeatable options, e.g. '-t, --tag TEXT...'."
+  },
+  {
+    "assertion_kinds": [
+      "output_text",
+      "parameter_interaction"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 25,
+    "family": "help-usage",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "epilog-without-indent",
+    "inspired_by": 2881,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "indent_epilog"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "indent_epilog",
+        "signature": "Command(..., indent_epilog: bool = True)"
+      }
+    ],
+    "title": "Render a command epilog without indentation",
+    "user_story": "As a CLI author, I want my epilog (links, footnotes, copyright) to start at column zero instead of being indented like the help body.",
+    "why_maintainers_accept": "This is a small, explicit opt-out that directly answers #2881. The default output stays the same, and to_info_dict can report the new flag."
+  },
+  {
+    "assertion_kinds": [
+      "exception",
+      "output_text",
+      "return_value"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 30,
+    "family": "parameter-types",
+    "files_likely_touched": [
+      "src/click/types.py"
+    ],
+    "id": "path-must-not-exist",
+    "inspired_by": 1428,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "must_not_exist"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "must_not_exist",
+        "signature": "Path(..., must_not_exist: bool = False)"
+      }
+    ],
+    "title": "Path type that rejects paths that already exist",
+    "user_story": "As a CLI author writing an 'init' or 'export' command, I want click.Path to fail when the target already exists, so I don't overwrite user data.",
+    "why_maintainers_accept": "It covers the counterpart of exists=True that #1428 asks for. The error message follows the existing Path wording, e.g. \"File 'out.txt' already exists.\". Combining it with exists=True raises a ValueError at construction, and to_info_dict reports the flag."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "output_text"
+    ],
+    "change_kind": "new-class",
+    "expected_source_lines": 80,
+    "family": "parameter-types",
+    "files_likely_touched": [
+      "src/click/types.py",
+      "src/click/__init__.py"
+    ],
+    "id": "lazy-choice-type",
+    "inspired_by": 928,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "LazyChoice"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "class",
+        "name": "LazyChoice",
+        "signature": "class LazyChoice(Choice[str]): def __init__(self, choices_factory: t.Callable[[Context | None], cabc.Iterable[str]], case_sensitive: bool = True) -> None"
+      }
+    ],
+    "title": "Choice type whose choices are computed at use time",
+    "user_story": "As a CLI author, I want an option whose valid choices come from a function called with the current context (e.g. configured profiles), evaluated only when needed for conversion, help or completion.",
+    "why_maintainers_accept": "Dynamic choices (#928) are a long-standing request. Subclassing Choice reuses all of its conversion, error message and completion logic. The factory is not called at import or decoration time."
+  },
+  {
+    "assertion_kinds": [
+      "output_text"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 25,
+    "family": "validation-errors",
+    "files_likely_touched": [
+      "src/click/exceptions.py"
+    ],
+    "id": "exception-notes-in-errors",
+    "inspired_by": 2740,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": false,
+        "kind": "method",
+        "name": "show",
+        "signature": "ClickException.show(self, file: t.IO[t.Any] | None = None) -> None"
+      }
+    ],
+    "title": "Show exception notes when a ClickException is displayed",
+    "user_story": "As a CLI author, I want notes added with exc.add_note() on a ClickException to be printed below the 'Error:' line, so I can attach hints without subclassing.",
+    "why_maintainers_accept": "PEP 678 notes are the standard Python way to add context to an exception (#2740). show() prints each note on its own line after the message for ClickException and UsageError. Exceptions without notes print exactly what they print today."
+  },
+  {
+    "assertion_kinds": [
+      "exception",
+      "output_text",
+      "return_value"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 40,
+    "family": "validation-errors",
+    "files_likely_touched": [
+      "src/click/decorators.py",
+      "src/click/__init__.py"
+    ],
+    "id": "value-validator-helper",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "value_validator"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "function",
+        "name": "value_validator",
+        "signature": "def value_validator(check: t.Callable[[t.Any], bool], message: str) -> t.Callable[[Context, Parameter, t.Any], t.Any]"
+      }
+    ],
+    "title": "Helper to build a validating parameter callback from a predicate",
+    "user_story": "As a CLI author, I want to write callback=click.value_validator(lambda v: v % 2 == 0, 'must be even') instead of a hand-written callback that raises BadParameter.",
+    "why_maintainers_accept": "This removes common boilerplate and produces standard BadParameter errors, e.g. \"Invalid value for '--n': must be even\". The check is skipped for None values and applied to each item of multiple or nargs values. The value is returned unchanged."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "parameter_interaction"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 90,
+    "family": "context-lifecycle",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "context-reconstruct-args",
+    "inspired_by": 1279,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "reconstruct_args"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "method",
+        "name": "reconstruct_args",
+        "signature": "Context.reconstruct_args(self, include_defaults: bool = False) -> list[str]"
+      }
+    ],
+    "title": "Rebuild a normalized command line from a context's parameters",
+    "user_story": "As a CLI author who re-executes or logs commands, I want ctx.reconstruct_args() to return a normalized argument list that yields the same parameter values when parsed again.",
+    "why_maintainers_accept": "It answers #1279 by combining parameter sources with the parsed params. Options come first in declaration order, spelled with their longest name; flags use their on or off spelling and multiple options are repeated. Arguments follow. Values that came from defaults are left out unless include_defaults=True."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "parameter_interaction"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 35,
+    "family": "defaults-value-sources",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "envvar-list-separator",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "envvar_list_separator"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "envvar_list_separator",
+        "signature": "Option(..., envvar_list_separator: str | None = None)"
+      }
+    ],
+    "title": "Custom separator for list values read from environment variables",
+    "user_story": "As a CLI author, I want a multiple option's environment variable to be split on ',' (e.g. TAGS=a,b,c) instead of on whitespace.",
+    "why_maintainers_accept": "Comma-separated environment variables are very common, and today users must subclass the type to override split_envvar_value. The option applies only to environment values of options with multiple=True or nargs != 1. Items are stripped and empty items dropped. to_info_dict reports the setting."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 15,
+    "family": "defaults-value-sources",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "context-parameter-sources-map",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "get_parameter_sources"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "method",
+        "name": "get_parameter_sources",
+        "signature": "Context.get_parameter_sources(self) -> dict[str, ParameterSource]"
+      }
+    ],
+    "title": "Get the sources of all parameters at once",
+    "user_story": "As a CLI author, I want ctx.get_parameter_sources() to return a mapping from each parameter name to its ParameterSource, so I can log or check where every value came from.",
+    "why_maintainers_accept": "It complements get_parameter_source. The result is a copy in parameter processing order, so callers cannot change the context's internal state."
+  },
+  {
+    "assertion_kinds": [
+      "output_text",
+      "return_value"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 20,
+    "family": "groups-dispatch",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "group-registration-order",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "sort_commands"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "sort_commands",
+        "signature": "Group(..., sort_commands: bool = True)"
+      }
+    ],
+    "title": "List subcommands in registration order instead of alphabetically",
+    "user_story": "As a CLI author, I want my group's help to list subcommands in the order I defined them (e.g. init, build, deploy) rather than sorted alphabetically.",
+    "why_maintainers_accept": "This is a frequent request that is currently solved by overriding list_commands. With sort_commands=False, list_commands keeps insertion order, and help and completion follow it. The default is unchanged."
+  },
+  {
+    "assertion_kinds": [
+      "exception",
+      "side_effect"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 20,
+    "family": "groups-dispatch",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "add-command-no-replace",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "replace_existing"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "replace_existing",
+        "signature": "Group.add_command(self, cmd: Command, name: str | None = None, replace_existing: bool = True) -> None"
+      }
+    ],
+    "title": "Refuse to silently replace an already registered subcommand",
+    "user_story": "As a plugin-based CLI author, I want group.add_command(cmd, replace_existing=False) to raise an error when the name is already taken, instead of silently dropping the earlier command.",
+    "why_maintainers_accept": "Name collisions between plugins are hard to debug. The new parameter raises ValueError(\"A command named 'sync' is already registered.\") and leaves the original command in place. The default behaviour is unchanged."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 35,
+    "family": "shell-completion",
+    "files_likely_touched": [
+      "src/click/shell_completion.py"
+    ],
+    "id": "static-completer-helper",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "static_completer"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click.shell_completion",
+        "is_new": true,
+        "kind": "function",
+        "name": "static_completer",
+        "signature": "def static_completer(values: cabc.Mapping[str, str | None] | cabc.Iterable[str], case_sensitive: bool = True) -> t.Callable[[Context, Parameter, str], list[CompletionItem]]"
+      }
+    ],
+    "title": "Helper to build a completion callback from a static list or mapping",
+    "user_story": "As a CLI author, I want shell_complete=static_completer({'eu': 'Europe', 'us': 'United States'}) to complete free-form option values with help text, without restricting values the way Choice does.",
+    "why_maintainers_accept": "Completion hints for unrestricted values are common and currently need a hand-written callback. The helper filters by prefix, keeps the given order and attaches help from the mapping."
+  },
+  {
+    "assertion_kinds": [
+      "output_text",
+      "return_value"
+    ],
+    "change_kind": "new-class",
+    "expected_source_lines": 80,
+    "family": "shell-completion",
+    "files_likely_touched": [
+      "src/click/shell_completion.py"
+    ],
+    "id": "elvish-completion",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "ElvishComplete"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click.shell_completion",
+        "is_new": true,
+        "kind": "class",
+        "name": "ElvishComplete",
+        "signature": "class ElvishComplete(ShellComplete): name = 'elvish'"
+      }
+    ],
+    "title": "Elvish shell completion support",
+    "user_story": "As an Elvish user, I want _FOO_COMPLETE=elvish_source foo to generate a completion script, the same way bash, zsh, fish and PowerShell work today.",
+    "why_maintainers_accept": "It follows the pattern used for the recent PowerShell addition and only uses the existing ShellComplete extension points. It is registered under 'elvish' and its source script and format_completion output are deterministic."
+  },
+  {
+    "assertion_kinds": [
+      "side_effect"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 25,
+    "family": "testing-utilities",
+    "files_likely_touched": [
+      "src/click/testing.py"
+    ],
+    "id": "isolated-filesystem-initial-files",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "initial_files"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click.testing",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "initial_files",
+        "signature": "CliRunner.isolated_filesystem(self, temp_dir: str | os.PathLike[str] | None = None, initial_files: cabc.Mapping[str, str | bytes] | None = None) -> cabc.Generator[str]"
+      }
+    ],
+    "title": "Seed the isolated filesystem with files",
+    "user_story": "As a test author, I want runner.isolated_filesystem(initial_files={'cfg/app.toml': '...'}) to create input files for me, instead of writing them by hand in every test.",
+    "why_maintainers_accept": "This removes repeated test setup. str contents are written as text with the runner charset and bytes as binary. Parent directories are created. Absolute paths and paths escaping the directory raise ValueError."
+  },
+  {
+    "assertion_kinds": [
+      "side_effect",
+      "parameter_interaction"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 25,
+    "family": "testing-utilities",
+    "files_likely_touched": [
+      "src/click/testing.py"
+    ],
+    "id": "runner-clear-environ",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "clear_environ"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click.testing",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "clear_environ",
+        "signature": "CliRunner(..., clear_environ: bool = False)"
+      }
+    ],
+    "title": "Run CliRunner invocations with an empty environment",
+    "user_story": "As a test author, I want CliRunner(clear_environ=True) so that variables from the developer's shell (e.g. MYAPP_DEBUG) cannot leak into envvar-backed options during tests.",
+    "why_maintainers_accept": "It makes tests hermetic with one flag. During isolation, os.environ holds only the runner's and invoke's env overrides, and the original environment is restored afterwards. The default is off."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "output_text"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 25,
+    "family": "terminal-ui",
+    "files_likely_touched": [
+      "src/click/globals.py",
+      "src/click/utils.py"
+    ],
+    "id": "no-color-force-color-env",
+    "inspired_by": 3022,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [],
+    "public_api": [
+      {
+        "importable_from": "click.globals",
+        "is_new": false,
+        "kind": "function",
+        "name": "resolve_color_default",
+        "signature": "def resolve_color_default(color: bool | None = None) -> bool | None"
+      }
+    ],
+    "title": "Respect NO_COLOR and FORCE_COLOR environment variables",
+    "user_story": "As a CLI user, I want NO_COLOR=1 to disable and FORCE_COLOR=1 to enable ANSI styling in any Click app, following the community conventions.",
+    "why_maintainers_accept": "This is a widely adopted convention requested in #3022. An explicit color argument and the context's color setting still take precedence. A non-empty NO_COLOR returns False, and otherwise a non-empty FORCE_COLOR returns True. echo() and secho() then strip or keep styles accordingly."
+  }
+]
