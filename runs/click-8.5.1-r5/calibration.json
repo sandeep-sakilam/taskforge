@@ -1,0 +1,131 @@
+{
+  "k": 3,
+  "tasks": {
+    "add-command-no-replace": {
+      "difficulty": "easy",
+      "k": 3,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "solve_rate": 1.0,
+      "solved": 3,
+      "solver": {
+        "agent": "taskforge-solver",
+        "effort": "medium",
+        "model": "claude-sonnet-5-5"
+      },
+      "task_id": "add-command-no-replace",
+      "triage": {}
+    },
+    "context-reconstruct-args": {
+      "difficulty": "easy",
+      "k": 3,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "solve_rate": 1.0,
+      "solved": 3,
+      "solver": {
+        "agent": "taskforge-solver",
+        "effort": "medium",
+        "model": "claude-sonnet-5-5"
+      },
+      "task_id": "context-reconstruct-args",
+      "triage": {}
+    },
+    "isolated-filesystem-initial-files": {
+      "difficulty": "easy",
+      "k": 3,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "solve_rate": 1.0,
+      "solved": 3,
+      "solver": {
+        "agent": "taskforge-solver",
+        "effort": "medium",
+        "model": "claude-sonnet-5-5"
+      },
+      "task_id": "isolated-filesystem-initial-files",
+      "triage": {}
+    },
+    "lazy-choice-type": {
+      "difficulty": "easy",
+      "k": 3,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "solve_rate": 1.0,
+      "solved": 3,
+      "solver": {
+        "agent": "taskforge-solver",
+        "effort": "medium",
+        "model": "claude-sonnet-5-5"
+      },
+      "task_id": "lazy-choice-type",
+      "triage": {}
+    },
+    "multiple-option-ellipsis": {
+      "difficulty": "easy",
+      "k": 3,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "solve_rate": 1.0,
+      "solved": 3,
+      "solver": {
+        "agent": "taskforge-solver",
+        "effort": "medium",
+        "model": "claude-sonnet-5-5"
+      },
+      "task_id": "multiple-option-ellipsis",
+      "triage": {}
+    },
+    "static-completer-helper": {
+      "difficulty": "easy",
+      "k": 3,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "solve_rate": 1.0,
+      "solved": 3,
+      "solver": {
+        "agent": "taskforge-solver",
+        "effort": "medium",
+        "model": "claude-sonnet-5-5"
+      },
+      "task_id": "static-completer-helper",
+      "triage": {}
+    },
+    "value-validator-helper": {
+      "difficulty": "easy",
+      "k": 3,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "solve_rate": 1.0,
+      "solved": 3,
+      "solver": {
+        "agent": "taskforge-solver",
+        "effort": "medium",
+        "model": "claude-sonnet-5-5"
+      },
+      "task_id": "value-validator-helper",
+      "triage": {}
+    }
+  }
+}

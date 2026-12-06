@@ -1,0 +1,113 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..42b8dcd 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add `Context.reconstruct_args()`, which rebuilds a normalized command line from
++  the context's parsed parameters. {issue}`1279`
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..2c24965 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -956,6 +956,93 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def reconstruct_args(self, include_defaults: bool = False) -> list[str]:
++        """Build a normalized command line from this context's parsed
++        parameters. Parsing it again with the same command gives the same
++        parameter values.
++
++        Options come first in declaration order, spelled with their longest
++        name, followed by the arguments. Values from the default or the
++        default map are left out unless ``include_defaults`` is true.
++
++        :param include_defaults: Also include default-sourced values.
++
++        .. versionadded:: 8.6
++        """
++        include_defaults = bool(include_defaults)
++        always = (
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++            ParameterSource.PROMPT,
++        )
++
++        def render(v: t.Any) -> str:
++            if isinstance(v, bool):
++                return "true" if v else "false"
++            return str(v)
++
++        def wanted(name: str) -> bool:
++            return include_defaults or self.get_parameter_source(name) in always
++
++        opt_tokens: list[str] = []
++        done: set[str] = set()
++        args_info: list[tuple[list[str], bool]] = []
++
++        for param in self.command.params:
++            name = param.name
++            if name is None or name not in self.params:
++                continue
++            value = self.params[name]
++            if value is None:
++                continue
++
++            if isinstance(param, Option):
++                if name in done or not wanted(name):
++                    continue
++                toks: list[str] = []
++                if param.count:
++                    if param.opts and isinstance(value, int) and value > 0:
++                        toks = [max(param.opts, key=len)] * value
++                elif param.is_flag:
++                    if value == param.flag_activation_value:
++                        if param.opts:
++                            toks = [max(param.opts, key=len)]
++                    elif param.is_bool_flag and param.secondary_opts:
++                        toks = [max(param.secondary_opts, key=len)]
++                elif param.opts:
++                    flag = max(param.opts, key=len)
++                    if param.multiple:
++                        for v in value:
++                            toks.append(flag)
++                            if isinstance(v, (tuple, list)):
++                                toks.extend(render(x) for x in v)
++                            else:
++                                toks.append(render(v))
++                    else:
++                        toks.append(flag)
++                        if isinstance(value, (tuple, list)):
++                            toks.extend(render(x) for x in value)
++                        else:
++                            toks.append(render(value))
++                if toks:
++                    opt_tokens.extend(toks)
++                    done.add(name)
++            elif isinstance(param, Argument):
++                if isinstance(value, (tuple, list)):
++                    atoks = [render(x) for x in value]
++                else:
++                    atoks = [render(value)]
++                args_info.append((atoks, self.get_parameter_source(name) in always))
++
++        if not include_defaults:
++            while args_info and not args_info[-1][1]:
++                args_info.pop()
++
++        arg_tokens = [tok for atoks, _ in args_info for tok in atoks]
++        if any(tok.startswith("-") and len(tok) > 1 for tok in arg_tokens):
++            arg_tokens.insert(0, "--")
++        return opt_tokens + arg_tokens
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in

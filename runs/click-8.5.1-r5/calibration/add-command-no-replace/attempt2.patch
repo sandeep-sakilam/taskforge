@@ -1,0 +1,32 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ccaf624 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1800,13 +1800,26 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    def add_command(
++        self,
++        cmd: Command,
++        name: str | None = None,
++        replace_existing: bool = True,
++    ) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
++
++        :param replace_existing: If false, raise :exc:`ValueError` when a
++            command is already registered under the name.
++
++        .. versionchanged:: 8.6
++            Added the ``replace_existing`` parameter.
+         """
+         name = name or cmd.name
+         if name is None:
+             raise TypeError("Command has no name.")
++        if not replace_existing and name in self.commands:
++            raise ValueError(f"A command named {name!r} is already registered.")
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
+ 

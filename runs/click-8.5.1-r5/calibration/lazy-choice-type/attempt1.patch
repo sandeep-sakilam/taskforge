@@ -1,0 +1,138 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..85b7d64 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {class}`LazyChoice`, a {class}`Choice` of strings whose choices come from a
++  factory called with the current context each time they are needed. {issue}`928`
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..e669cf4 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -244,6 +244,11 @@ classes and functions.
+    :members:
+ ```
+ 
++```{eval-rst}
++.. autoclass:: LazyChoice
++   :members:
++```
++
+ ```{eval-rst}
+ .. autoclass:: IntRange
+ ```
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..b2a88b5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import LazyChoice as LazyChoice
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..c58f9bd 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -378,6 +378,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
+ 
++    def _get_choices(self, ctx: Context | None) -> tuple[_ValueT_co, ...]:
++        return self.choices
++
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+             "choices": self.choices,
+@@ -400,7 +403,7 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+                 choice=choice,
+                 ctx=ctx,
+             )
+-            for choice in self.choices
++            for choice in self._get_choices(ctx)
+         }
+ 
+     def normalize_choice(self, choice: object, ctx: Context | None) -> str:
+@@ -426,7 +429,8 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
+         if param.param_type_name == "option" and not param.show_choices:  # type: ignore[attr-defined]
+             choice_metavars = [
+-                convert_type(type(choice)).name.upper() for choice in self.choices
++                convert_type(type(choice)).name.upper()
++                for choice in self._get_choices(ctx)
+             ]
+             choices_str = "|".join([*dict.fromkeys(choice_metavars)])
+         else:
+@@ -486,7 +490,7 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+-            len(self.choices),
++            len(self._get_choices(ctx)),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
+     def __repr__(self) -> str:
+@@ -505,7 +509,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         """
+         from click.shell_completion import CompletionItem
+ 
+-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]
++        str_choices = [
++            self.normalize_choice(choice, ctx) for choice in self._get_choices(ctx)
++        ]
+         if self.case_sensitive:
+             matched = (c for c in str_choices if c.startswith(incomplete))
+         else:
+@@ -515,6 +521,41 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return [CompletionItem(c) for c in matched]
+ 
+ 
++class LazyChoice(Choice[str]):
++    """A :class:`Choice` of strings computed when they are needed.
++
++    ``choices_factory`` is called with the current :class:`Context` (or
++    ``None``) each time the choices are needed. It is never called at
++    construction time and results are not cached.
++
++    :param choices_factory: Callable returning an iterable of strings.
++    :param case_sensitive: Set to false to make choices case
++        insensitive. Defaults to true.
++
++    .. versionadded:: 8.6
++    """
++
++    def __init__(
++        self,
++        choices_factory: t.Callable[[Context | None], cabc.Iterable[str]],
++        case_sensitive: bool = True,
++    ) -> None:
++        self.choices_factory = choices_factory
++        self.case_sensitive = case_sensitive
++
++    @property  # type: ignore[override]
++    def choices(self) -> tuple[str, ...]:
++        from .globals import get_current_context
++
++        return self._get_choices(get_current_context(silent=True))
++
++    def _get_choices(self, ctx: Context | None) -> tuple[str, ...]:
++        return tuple(self.choices_factory(ctx))
++
++    def __repr__(self) -> str:
++        return f"LazyChoice({self.choices_factory!r})"
++
++
+ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 

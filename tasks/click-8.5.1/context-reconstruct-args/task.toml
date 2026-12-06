@@ -21,7 +21,9 @@ run_id = "click-8.5.1-r5"
 task_id = "context-reconstruct-args"
 family = "context-lifecycle"
 change_kind = "component-interaction"
-difficulty = "not yet calibrated"
+difficulty = "easy"
+solve_rate = "3/3"
+calibrated_with = "taskforge-solver (claude-sonnet-5-5, medium effort)"
 feature_tests = 40
 regression_tests = 2434
 

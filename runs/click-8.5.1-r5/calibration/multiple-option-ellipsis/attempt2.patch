@@ -1,0 +1,57 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ed6f4f9 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -289,6 +289,13 @@ class Context:
+         The ``show_default`` parameter is overridden by
+         ``Command.show_default``, instead of the other way around.
+ 
++    :param show_multiple_ellipsis: Append ``...`` to the metavar of
++        options with ``multiple=True`` in help. If not set, inherited
++        from the parent context.
++
++    .. versionchanged:: 8.6
++        Added the ``show_multiple_ellipsis`` parameter.
++
+     .. versionchanged:: 8.0
+         The ``show_default`` parameter defaults to the value from the
+         parent context.
+@@ -360,6 +367,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        show_multiple_ellipsis: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +515,12 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if show_multiple_ellipsis is None and parent is not None:
++            show_multiple_ellipsis = parent.show_multiple_ellipsis
++
++        #: Append ``...`` to the metavar of ``multiple`` options in help.
++        self.show_multiple_ellipsis: bool | None = show_multiple_ellipsis
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -3384,7 +3398,16 @@ class Option(Parameter):
+                 any_prefix_is_slash = True
+ 
+             if not self.is_flag and not self.count:
+-                rv += f" {self.make_metavar(ctx=ctx)}"
++                metavar = self.make_metavar(ctx=ctx)
++
++                if (
++                    self.multiple
++                    and ctx.show_multiple_ellipsis
++                    and not metavar.endswith("...")
++                ):
++                    metavar += "..."
++
++                rv += f" {metavar}"
+ 
+             return rv
+ 
