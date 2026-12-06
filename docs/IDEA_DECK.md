@@ -44,8 +44,11 @@ Sandeep only has to do a final check, and fill in the team name.
   - `make reproduce` regenerates the tasks byte for byte with no key;
   - `make validate` runs the organisers' Harbor commands.
 - One pipeline, any repository: everything repository-specific lives in a profile file.
-  - click (Python, pytest) is the pilot;
-  - zod (TypeScript, vitest) proves reuse.
+  - click (Python, pytest) is the pilot: 21 tasks from four independent runs;
+  - zod (TypeScript, vitest) and jsoncpp (C++, CMake and ctest) prove reuse across
+    languages.
+- Grounded in real demand: ideation can start from the project's open feature requests, and
+  each task records the issue it implements.
 
 ## Slide 4: How it differs and its USP
 
@@ -58,7 +61,10 @@ Sandeep only has to do a final check, and fill in the team name.
   LiveCodeBench it keeps tasks fresh.
 - **Measured variation.** Five families, at least four change kinds, file and name similarity
   limits, and a duplicate judge for every pair.
-- **Fully reproducible.** A fresh clone with no `.env` regenerates and validates every task.
+- **Measured difficulty.** An independent solver attempts every task three times from the
+  instruction alone; failures are triaged as agent error or spec gap.
+- **Fully reproducible.** A fresh clone with no `.env` regenerates and validates all 25
+  tasks.
 
 ## Slide 5: Features
 
@@ -69,14 +75,18 @@ Sandeep only has to do a final check, and fill in the team name.
   dependencies, nothing existing) and diversity selection with reserves.
 - Blind implementer and test writer, plus reconciliation (up to 3 rounds).
 - Gauntlet G1–G13; a failing task goes back to the stage that caused it, once.
-- HTML report and `EVIDENCE.md`: funnel, per-gate results, similarity matrix, cost.
+- Difficulty calibration (G14): solve rate and a difficulty label in every `task.toml`.
+- Issue grounding (`--issues` / `--fetch-issues`) and `--avoid-prior`, so repeated runs on one
+  release keep finding new features.
+- HTML report and `EVIDENCE.md`: funnel, per-gate results, similarity matrix, issue links,
+  cost; `taskforge stats` compares yield and cost across runs.
 - Budget stop, record and replay cache, run manifest.
 
 ## Slide 6: Process flow
 
 - 1 Intake: pinned commit, image, 3× baseline, flaky filter.
 - 2 Capability map.
-- 3 Ideation: 16 candidates.
+- 3 Ideation: 16 candidates (optionally from open feature requests, avoiding earlier runs).
 - 4 Filtering.
 - 5 Diversity selection: 5 tasks plus reserves.
 - 6 Feature spec, then `instruction.md`.
@@ -86,6 +96,7 @@ Sandeep only has to do a final check, and fill in the team name.
 - 10 Harbor packaging.
 - 11 Gauntlet G1–G13: pass, back once, or reject.
 - 12 Report and publish.
+- 13 Difficulty calibration: 3 independent solver attempts per task.
 
 ## Slide 7: Wireframe of the report
 
@@ -124,19 +135,19 @@ Sandeep only has to do a final check, and fill in the team name.
 - Python 3.12, click, pydantic, Jinja2, PyYAML, jsonschema, unidiff.
 - Anthropic API:
   - Claude Opus 5.5 for ideation, spec, implementer, test writer and reviewer;
-  - Claude Sonnet 5.5 for decoys, the duplicate judge and the filter.
+  - Claude Sonnet 5.5 for decoys, the duplicate judge, the filter and the independent solver.
 - Docker, Harbor 0.25, git.
-- pytest, coverage.py, ruff; vitest and pnpm for zod.
+- pytest, coverage.py, ruff; vitest and pnpm for zod; CMake, GCC and ctest for jsoncpp.
 - Quality: uv, ruff, mypy strict, pytest, GitHub Actions.
 - Built with Claude Code (AI coding assistant), as declared in `docs/TECHNICAL.md`.
 
 ## Slide 10: Cost
 
-- Submitted click run:
-  - 262 model calls, 5.3 M input and 0.29 M output tokens;
-  - $11.03 of recorded model calls ($7.73 live in that run);
-  - about $2.20 per accepted task;
-  - 49 minutes wall time.
+- Four click runs: 21 accepted tasks for $44.17 of model calls, $1.95 to $2.21 per task
+  (about $2.10 on average); 21 of 23 attempted tasks accepted.
+- zod: $6.69 per task; jsoncpp (C++): $4.30 per task.
+- Difficulty calibration: about $0.08 per solver attempt.
+- Whole build, development runs included: about $82 of model calls, within the $95 budget.
 - Replay and validation cost nothing in model fees: `make reproduce` needs no key, and
   `make validate` needs Docker only.
 - A hard budget stop (`TASKFORGE_BUDGET_USD`) means a run can never overspend.
@@ -144,10 +155,12 @@ Sandeep only has to do a final check, and fill in the team name.
 ## Slide 11: Deliverables
 
 - A public GitHub repository with the pipeline, its tests and CI, and a judge quickstart.
-- 5 click task packages for Harbor 0.25, pinned to `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`,
-  each with nop 0.0 and oracle 1.0.
-- Validation evidence: per-gate JSON and logs in each task, `EVIDENCE.md`, and the HTML report.
+- 25 task packages for Harbor 0.25, each with nop 0.0 and oracle 1.0:
+  - 21 click (Python), pinned to `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`;
+  - 2 zod (TypeScript) and 2 jsoncpp (C++).
+- Validation evidence: per-gate JSON and logs in each task, an evidence file and HTML report
+  per run, and `STATS.md` across runs.
 - `docs/TECHNICAL.md`, which declares every tool and model.
-- The zod profile and tasks (reusability).
+- Three repository profiles (click, zod, jsoncpp) and a committed issue snapshot.
 - Demo video (5 minutes).
 - This deck.
