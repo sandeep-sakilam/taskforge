@@ -1,0 +1,76 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_image": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "base_ref": "8.5.1",
+  "calls": null,
+  "cost_usd": null,
+  "finished_at": "2026-12-06T06:51:39+00:00",
+  "harbor_version": "0.25.0",
+  "images": {
+    "taskforge-env/click:21c39c456db6999f": "sha256:684b6c5b86183b4103fb168bd320bdb1f98a9d5bdd51c12f56d123850d72d498"
+  },
+  "input_tokens": null,
+  "live_cost_usd": null,
+  "models": {
+    "decoy_writer": {
+      "effort": "medium",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "duplicate_judge": {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "filter": {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "ideation": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "implementer": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "independent_solver": {
+      "effort": "medium",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    },
+    "reviewer": {
+      "effort": "medium",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "spec_writer": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "test_writer": {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "thinking": "adaptive"
+    },
+    "triage": {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "thinking": "adaptive"
+    }
+  },
+  "output_tokens": null,
+  "profile": "click",
+  "profile_hash": "4671c191f13ff245f3d8ee2b140fad68f34ee32fab25e77ec4a075caa40b4fcd",
+  "repo": "https://github.com/pallets/click",
+  "run_id": "click-8.5.1-r6",
+  "seed": "none: candidate order and selection are deterministic; model outputs are recorded and replayed",
+  "started_at": "2026-12-06T06:51:39+00:00",
+  "taskforge_commit": "d18f82d3376b08ae6687978ed9bfe13663422a07",
+  "taskforge_version": "0.1.0",
+  "upstream": {}
+}

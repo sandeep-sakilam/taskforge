@@ -1,0 +1,375 @@
+[
+  {
+    "id": "option-requires-options",
+    "new_public_names": [
+      "requires_options"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Option dependencies via requires_options"
+  },
+  {
+    "id": "mutually-exclusive-decorator",
+    "new_public_names": [
+      "mutually_exclusive"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "mutually_exclusive decorator for options"
+  },
+  {
+    "id": "bytesize-type",
+    "new_public_names": [
+      "ByteSize"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "ByteSize parameter type"
+  },
+  {
+    "id": "path-allowed-suffixes",
+    "new_public_names": [
+      "allowed_suffixes"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Restrict Path values to allowed file suffixes"
+  },
+  {
+    "id": "report-all-missing",
+    "new_public_names": [
+      "report_all_missing"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Report all missing required parameters at once"
+  },
+  {
+    "id": "choice-did-you-mean",
+    "new_public_names": [],
+    "run": "click-8.5.1-r3",
+    "title": "Choice suggests the closest valid value"
+  },
+  {
+    "id": "option-help-section",
+    "new_public_names": [
+      "help_section"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Group options under custom help headings"
+  },
+  {
+    "id": "close-callback-receives-exception",
+    "new_public_names": [
+      "receive_exception"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "call_on_close callbacks can receive the exception"
+  },
+  {
+    "id": "auto-envvar-arguments",
+    "new_public_names": [
+      "auto_envvar_arguments"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "auto_envvar_prefix also covers arguments"
+  },
+  {
+    "id": "command-alias-names",
+    "new_public_names": [
+      "alias_names"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Built-in command aliases"
+  },
+  {
+    "id": "group-prefix-matching",
+    "new_public_names": [
+      "allow_command_prefix"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Unique-prefix subcommand matching"
+  },
+  {
+    "id": "bool-value-completion",
+    "new_public_names": [],
+    "run": "click-8.5.1-r3",
+    "title": "Shell completion for boolean option values"
+  },
+  {
+    "id": "nushell-completion",
+    "new_public_names": [
+      "NushellComplete"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Nushell completion support"
+  },
+  {
+    "id": "result-prompts-shown",
+    "new_public_names": [
+      "prompts_shown"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "CliRunner records the prompts shown to the user"
+  },
+  {
+    "id": "prompt-menu-helper",
+    "new_public_names": [
+      "prompt_menu"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Numbered menu selection prompt"
+  },
+  {
+    "id": "prompt-attempt-limit",
+    "new_public_names": [
+      "attempt_limit"
+    ],
+    "run": "click-8.5.1-r3",
+    "title": "Limit retries in prompt()"
+  },
+  {
+    "id": "option-max-occurrences",
+    "new_public_names": [
+      "max_occurrences"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Limit how many times a multiple option may be given"
+  },
+  {
+    "id": "option-value-separator",
+    "new_public_names": [
+      "value_separator"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Split each value of a multiple option on a separator"
+  },
+  {
+    "id": "duration-type",
+    "new_public_names": [
+      "Duration"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Duration parameter type returning timedelta"
+  },
+  {
+    "id": "key-value-pair-type",
+    "new_public_names": [
+      "KeyValuePair"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "KEY=VALUE parameter type"
+  },
+  {
+    "id": "show-usage-on-error-setting",
+    "new_public_names": [
+      "show_usage_on_error"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Context setting to omit the usage line from usage errors"
+  },
+  {
+    "id": "command-usage-examples",
+    "new_public_names": [
+      "usage_examples",
+      "format_usage_examples"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Examples section in command help"
+  },
+  {
+    "id": "sort-help-options-setting",
+    "new_public_names": [
+      "sort_help_options"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Alphabetically sorted options in help"
+  },
+  {
+    "id": "context-call-on-success",
+    "new_public_names": [
+      "call_on_success"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Callbacks that run only when a context exits without error"
+  },
+  {
+    "id": "parameter-envvar-name",
+    "new_public_names": [
+      "get_parameter_envvar"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Report which environment variable supplied a value"
+  },
+  {
+    "id": "option-default-from-param",
+    "new_public_names": [
+      "default_from_param"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Default an option to another parameter's value"
+  },
+  {
+    "id": "group-default-subcommand",
+    "new_public_names": [
+      "default_subcommand"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Default subcommand for a group"
+  },
+  {
+    "id": "intrange-completion",
+    "new_public_names": [],
+    "run": "click-8.5.1-r4",
+    "title": "Shell completion of small closed IntRange values"
+  },
+  {
+    "id": "tuple-positional-completion",
+    "new_public_names": [],
+    "run": "click-8.5.1-r4",
+    "title": "Per-position completion for Tuple-typed options"
+  },
+  {
+    "id": "result-reraise-exception",
+    "new_public_names": [
+      "reraise_exception"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Re-raise the exception captured by CliRunner"
+  },
+  {
+    "id": "runner-stdin-isatty",
+    "new_public_names": [
+      "stdin_isatty"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Make CliRunner's stdin report as a terminal"
+  },
+  {
+    "id": "style-terminal-hyperlink",
+    "new_public_names": [
+      "link_url"
+    ],
+    "run": "click-8.5.1-r4",
+    "title": "Terminal hyperlinks in style() and secho()"
+  },
+  {
+    "id": "multiple-option-ellipsis",
+    "new_public_names": [
+      "show_multiple_ellipsis"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Append an ellipsis to the metavar of options that accept multiple uses"
+  },
+  {
+    "id": "epilog-without-indent",
+    "new_public_names": [
+      "indent_epilog"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Render a command epilog without indentation"
+  },
+  {
+    "id": "path-must-not-exist",
+    "new_public_names": [
+      "must_not_exist"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Path type that rejects paths that already exist"
+  },
+  {
+    "id": "lazy-choice-type",
+    "new_public_names": [
+      "LazyChoice"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Choice type whose choices are computed at use time"
+  },
+  {
+    "id": "exception-notes-in-errors",
+    "new_public_names": [],
+    "run": "click-8.5.1-r5",
+    "title": "Show exception notes when a ClickException is displayed"
+  },
+  {
+    "id": "value-validator-helper",
+    "new_public_names": [
+      "value_validator"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Helper to build a validating parameter callback from a predicate"
+  },
+  {
+    "id": "context-reconstruct-args",
+    "new_public_names": [
+      "reconstruct_args"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Rebuild a normalized command line from a context's parameters"
+  },
+  {
+    "id": "envvar-list-separator",
+    "new_public_names": [
+      "envvar_list_separator"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Custom separator for list values read from environment variables"
+  },
+  {
+    "id": "context-parameter-sources-map",
+    "new_public_names": [
+      "get_parameter_sources"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Get the sources of all parameters at once"
+  },
+  {
+    "id": "group-registration-order",
+    "new_public_names": [
+      "sort_commands"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "List subcommands in registration order instead of alphabetically"
+  },
+  {
+    "id": "add-command-no-replace",
+    "new_public_names": [
+      "replace_existing"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Refuse to silently replace an already registered subcommand"
+  },
+  {
+    "id": "static-completer-helper",
+    "new_public_names": [
+      "static_completer"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Helper to build a completion callback from a static list or mapping"
+  },
+  {
+    "id": "elvish-completion",
+    "new_public_names": [
+      "ElvishComplete"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Elvish shell completion support"
+  },
+  {
+    "id": "isolated-filesystem-initial-files",
+    "new_public_names": [
+      "initial_files"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Seed the isolated filesystem with files"
+  },
+  {
+    "id": "runner-clear-environ",
+    "new_public_names": [
+      "clear_environ"
+    ],
+    "run": "click-8.5.1-r5",
+    "title": "Run CliRunner invocations with an empty environment"
+  },
+  {
+    "id": "no-color-force-color-env",
+    "new_public_names": [],
+    "run": "click-8.5.1-r5",
+    "title": "Respect NO_COLOR and FORCE_COLOR environment variables"
+  }
+]

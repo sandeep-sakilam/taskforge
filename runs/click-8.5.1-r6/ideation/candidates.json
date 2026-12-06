@@ -1,0 +1,543 @@
+[
+  {
+    "assertion_kinds": [
+      "return_value",
+      "output_text",
+      "exception"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 60,
+    "family": "option-argument-semantics",
+    "files_likely_touched": [
+      "src/click/core.py",
+      "src/click/parser.py"
+    ],
+    "id": "negative-number-positionals",
+    "inspired_by": 2676,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "allow_negative_numbers"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "setting",
+        "name": "allow_negative_numbers",
+        "signature": "Context.__init__(..., allow_negative_numbers: bool | None = None)"
+      }
+    ],
+    "title": "Treat negative numbers as positional values",
+    "user_story": "As a CLI author whose command takes numeric arguments, I want `calc add -5 3` to pass `-5` as an argument instead of failing with 'No such option: -5', without making users type `--` first.",
+    "why_maintainers_accept": "Long-standing request (#2676) that argparse already handles. It is opt-in through a context setting, inherited like the other parsing settings, and it leaves default parsing unchanged. A token matching `-<digits>[.<digits>]` is treated as a positional value only when no declared option has that prefix, so it never shadows a real option such as `-1`."
+  },
+  {
+    "assertion_kinds": [
+      "exception",
+      "output_text",
+      "return_value"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 50,
+    "family": "option-argument-semantics",
+    "files_likely_touched": [
+      "src/click/core.py",
+      "src/click/parser.py"
+    ],
+    "id": "option-forbid-attached-short-value",
+    "inspired_by": 742,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "allow_attached_value"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "allow_attached_value",
+        "signature": "Option.__init__(..., allow_attached_value: bool = True, **attrs)"
+      }
+    ],
+    "title": "Forbid attached values on short options",
+    "user_story": "As a CLI author, I want `-ofoo` rejected for my `-o` option so that typos like `-oops` cannot silently become `-o ops`, while `-o foo` keeps working.",
+    "why_maintainers_accept": "Addresses #742 per option without touching default parsing. With `allow_attached_value=False`, writing `-ofoo` raises BadOptionUsage with the message `Option '-o' requires its value as a separate argument.` The flag is reported in `to_info_dict`."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "output_text"
+    ],
+    "change_kind": "new-class",
+    "expected_source_lines": 45,
+    "family": "parameter-types",
+    "files_likely_touched": [
+      "src/click/types.py",
+      "src/click/__init__.py"
+    ],
+    "id": "regex-pattern-type",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "RegexPattern"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "class",
+        "name": "RegexPattern",
+        "signature": "class RegexPattern(ParamType[re.Pattern[str]]): def __init__(self, flags: int = 0) -> None"
+      }
+    ],
+    "title": "RegexPattern parameter type returning compiled patterns",
+    "user_story": "As a CLI author accepting a `--filter` regex, I want Click to compile it and report invalid patterns as a normal usage error instead of a traceback from `re.error`.",
+    "why_maintainers_accept": "A small, self-contained stdlib-backed type, following the pattern of UUID and DateTime. Already-compiled patterns pass through unchanged. An invalid pattern fails with `'(' is not a valid regular expression: missing ), unterminated subpattern at position 0.` `to_info_dict` reports `flags`."
+  },
+  {
+    "assertion_kinds": [
+      "side_effect",
+      "exception",
+      "return_value"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 70,
+    "family": "parameter-types",
+    "files_likely_touched": [
+      "src/click/types.py",
+      "src/click/utils.py",
+      "src/click/_compat.py"
+    ],
+    "id": "atomic-file-skip-unchanged",
+    "inspired_by": 1378,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "skip_unchanged"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "skip_unchanged",
+        "signature": "File.__init__(self, mode: str = 'r', encoding: str | None = None, errors: str | None = 'strict', lazy: bool | None = None, atomic: bool = False, skip_unchanged: bool = False) -> None"
+      },
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "skip_unchanged",
+        "signature": "open_file(filename, mode='r', encoding=None, errors='strict', lazy=False, atomic=False, skip_unchanged: bool = False) -> t.IO[t.Any]"
+      }
+    ],
+    "title": "Atomic File writes that leave unchanged files untouched",
+    "user_story": "As the author of a code generator CLI, I want `File('w', atomic=True, skip_unchanged=True)` to leave the target file untouched when the new content is identical, so build tools do not see a modified mtime.",
+    "why_maintainers_accept": "Implements #1378 on top of the existing `_AtomicFile`. When the file closes, the temporary content is compared with the target. If they are identical, the temp file is discarded and the original keeps its inode and mtime. Passing `skip_unchanged=True` without `atomic=True` raises `ValueError('skip_unchanged requires atomic=True.')`."
+  },
+  {
+    "assertion_kinds": [
+      "output_text"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 40,
+    "family": "validation-errors",
+    "files_likely_touched": [
+      "src/click/exceptions.py",
+      "src/click/core.py"
+    ],
+    "id": "styled-error-prefix",
+    "inspired_by": 944,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "error_prefix_style"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "setting",
+        "name": "error_prefix_style",
+        "signature": "Context.__init__(..., error_prefix_style: cabc.Mapping[str, t.Any] | None = None)"
+      }
+    ],
+    "title": "Configurable styling of the 'Error:' prefix",
+    "user_story": "As a CLI author, I want usage errors to show a red, bold `Error:` prefix when color is enabled, so errors stand out in terminal output.",
+    "why_maintainers_accept": "Covers #944 without changing default output. The setting is a mapping of `style()` keyword arguments and is inherited by child contexts. `UsageError.show` applies it only to the translated `Error:` label, and only when color resolves to enabled. For example, `{'fg': 'red'}` produces `\\x1b[31mError:\\x1b[0m` with `CliRunner.invoke(color=True)`, and plain text otherwise."
+  },
+  {
+    "assertion_kinds": [
+      "output_text",
+      "exception"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 45,
+    "family": "validation-errors",
+    "files_likely_touched": [
+      "src/click/exceptions.py",
+      "src/click/core.py"
+    ],
+    "id": "no-such-option-parent-hint",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": false,
+        "kind": "class",
+        "name": "NoSuchOption",
+        "signature": "NoSuchOption(option_name: str, message: str | None = None, possibilities: cabc.Iterable[str] | None = None, ctx: Context | None = None)"
+      }
+    ],
+    "title": "Hint when an option belongs to a parent command",
+    "user_story": "As a user who typed `cli sub --verbose` where `--verbose` is defined on `cli`, I want the error to tell me to move the option before `sub` instead of only saying it does not exist.",
+    "why_maintainers_accept": "Connects NoSuchOption with the parent context chain, which is a common source of user confusion in nested groups. When there are no close-match possibilities and an ancestor command declares the option, the message becomes `No such option: --verbose. The option belongs to 'cli'; place it before 'sub'.` Other errors are unchanged."
+  },
+  {
+    "assertion_kinds": [
+      "output_text",
+      "return_value"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 20,
+    "family": "help-usage",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "option-hide-range-in-help",
+    "inspired_by": 2679,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "show_range"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "show_range",
+        "signature": "Option.__init__(..., show_range: bool = True, **attrs)"
+      }
+    ],
+    "title": "Hide the accepted range of IntRange/FloatRange options in help",
+    "user_story": "As a CLI author whose option uses `IntRange(0, 2**31)`, I want to hide the noisy `[0<=x<=2147483648]` text from `--help` while keeping the validation.",
+    "why_maintainers_accept": "Directly answers #2679 and mirrors the existing `show_choices` and `show_envvar` switches. With `show_range=False`, `get_help_extra` omits the `range` key and the help line shows no range. Validation and error messages are unchanged, and `to_info_dict` reports the flag."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "component-interaction",
+    "expected_source_lines": 20,
+    "family": "help-usage",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "info-dict-usage",
+    "inspired_by": 2992,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": false,
+        "kind": "method",
+        "name": "to_info_dict",
+        "signature": "Command.to_info_dict(self, ctx: Context) -> dict[str, t.Any]"
+      }
+    ],
+    "title": "Include the usage line in Command.to_info_dict",
+    "user_story": "As the author of a documentation generator built on `to_info_dict`, I want each command's formatted usage line in the dict so I do not need to rebuild contexts and call `get_usage` myself.",
+    "why_maintainers_accept": "Small change requested in #2992 that links usage formatting with info-dict export. Each command dict gains a `usage` key equal to `self.get_usage(ctx)`, for example `Usage: cli sub [OPTIONS] NAME`. Nested commands in a Group's dict use their own sub-context, so their usage shows the full command path."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 25,
+    "family": "context-lifecycle",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "context-find-param-value",
+    "inspired_by": 2783,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "find_param_value"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "method",
+        "name": "find_param_value",
+        "signature": "Context.find_param_value(self, name: str, default: t.Any = None) -> t.Any"
+      }
+    ],
+    "title": "Look up a parameter value from the nearest context",
+    "user_story": "As a CLI author, I want a subcommand to read the parent group's `--profile` value with `ctx.find_param_value('profile')` instead of walking `ctx.parent` by hand or copying values into `ctx.obj`.",
+    "why_maintainers_accept": "A small helper alongside `find_object` and `find_root` that addresses the shared-parameters pain in #2783. It checks `self.params`, then each parent in turn, and returns the first value found, or `default` when no context has that name. A child's own value shadows the parent's."
+  },
+  {
+    "assertion_kinds": [
+      "exception",
+      "output_text"
+    ],
+    "change_kind": "opt-in-behaviour",
+    "expected_source_lines": 45,
+    "family": "defaults-value-sources",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "strict-default-map",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "strict_default_map"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "setting",
+        "name": "strict_default_map",
+        "signature": "Context.__init__(..., strict_default_map: bool | None = None)"
+      }
+    ],
+    "title": "Reject unknown keys in default_map",
+    "user_story": "As a CLI author loading `default_map` from a config file, I want typos like `prot = 8080` to raise an error instead of being silently ignored.",
+    "why_maintainers_accept": "An opt-in, inherited setting that makes config-file mistakes visible. After a command parses its arguments, any default_map key that is neither a parameter name nor, for a Group, a subcommand name raises UsageError. The message is `Unknown key in default map: 'prot'.`, or `Unknown keys in default map: 'a', 'b'.` via ngettext."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "exception",
+      "output_text"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 70,
+    "family": "groups-dispatch",
+    "files_likely_touched": [
+      "src/click/core.py"
+    ],
+    "id": "chain-separator-token",
+    "inspired_by": 1269,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "chain_separator"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "chain_separator",
+        "signature": "Group.__init__(..., chain: bool = False, chain_separator: str | None = None, ...)"
+      }
+    ],
+    "title": "Explicit separator token between chained subcommands",
+    "user_story": "As the author of a chained CLI whose subcommands take variadic arguments, I want `cli build a b + deploy x` to split the commands at `+` so `build` does not swallow `deploy` as an argument.",
+    "why_maintainers_accept": "Solves the ambiguity in #1269 explicitly and opt-in. When set, the remaining arguments are split at each separator token and each segment is resolved and parsed as one subcommand. An empty segment raises UsageError `Missing command after '+'.` Passing `chain_separator` without `chain=True` raises TypeError."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "side_effect",
+      "exception"
+    ],
+    "change_kind": "new-class",
+    "expected_source_lines": 60,
+    "family": "groups-dispatch",
+    "files_likely_touched": [
+      "src/click/core.py",
+      "src/click/__init__.py"
+    ],
+    "id": "lazy-group-class",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "LazyGroup",
+      "lazy_subcommands"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "class",
+        "name": "LazyGroup",
+        "signature": "class LazyGroup(Group): def __init__(self, name: str | None = None, lazy_subcommands: cabc.Mapping[str, str] | None = None, **kwargs: t.Any) -> None"
+      },
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "lazy_subcommands",
+        "signature": "LazyGroup(lazy_subcommands: cabc.Mapping[str, str] | None = None)"
+      }
+    ],
+    "title": "LazyGroup that imports subcommands on first use",
+    "user_story": "As the author of a large CLI, I want to register subcommands as `'pkg.cmds.deploy:deploy'` import strings so `cli --help` and startup do not import every module.",
+    "why_maintainers_accept": "Turns the lazy-loading pattern already shown in Click's documentation into a supported class. `list_commands` merges eager and lazy names in sorted order, and `get_command` imports `module:attr` only when asked. An import target that is not a Command raises `TypeError(\"Lazy command 'x' ('mod:attr') did not resolve to a Command.\")`."
+  },
+  {
+    "assertion_kinds": [
+      "return_value"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 35,
+    "family": "shell-completion",
+    "files_likely_touched": [
+      "src/click/types.py"
+    ],
+    "id": "choice-completion-help",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "choice_help"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "choice_help",
+        "signature": "Choice.__init__(self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True, choice_help: cabc.Mapping[t.Any, str] | None = None) -> None"
+      }
+    ],
+    "title": "Descriptions for Choice values in shell completion",
+    "user_story": "As a CLI author, I want `Choice(['fast', 'safe'], choice_help={'fast': 'Skip checks'})` so zsh, fish and PowerShell show a description next to each completed value.",
+    "why_maintainers_accept": "CompletionItem already supports help text, but Choice never fills it in. Keys may be choice values or their normalized string form. `Choice.shell_complete` returns `CompletionItem('fast', help='Skip checks')`, `help=None` for undescribed values, and `to_info_dict` includes the mapping."
+  },
+  {
+    "assertion_kinds": [
+      "output_text"
+    ],
+    "change_kind": "new-parameter",
+    "expected_source_lines": 35,
+    "family": "testing-utilities",
+    "files_likely_touched": [
+      "src/click/testing.py"
+    ],
+    "id": "runner-terminal-columns",
+    "inspired_by": 1997,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "terminal_columns"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click.testing",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "terminal_columns",
+        "signature": "CliRunner.__init__(self, charset: str = 'utf-8', env=None, echo_stdin: bool = False, catch_exceptions: bool = True, capture: CaptureMode = 'sys', terminal_columns: int | None = None) -> None"
+      },
+      {
+        "importable_from": "click.testing",
+        "is_new": true,
+        "kind": "parameter",
+        "name": "terminal_columns",
+        "signature": "CliRunner.invoke(..., terminal_columns: int | None = None, **extra) -> Result"
+      }
+    ],
+    "title": "Fixed terminal width for CliRunner invocations",
+    "user_story": "As a CLI author testing help output, I want `CliRunner(terminal_columns=60)` so wrapped help text is identical on CI and on my wide local terminal.",
+    "why_maintainers_accept": "Fixes the testing pain from #1997 inside `isolation()` by patching `shutil.get_terminal_size` and `COLUMNS` for the duration of the call. The `invoke` argument overrides the runner-level value. Help produced through the HelpFormatter then wraps at the given width, so the output is exact and repeatable."
+  },
+  {
+    "assertion_kinds": [
+      "exception",
+      "return_value"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 30,
+    "family": "testing-utilities",
+    "files_likely_touched": [
+      "src/click/testing.py"
+    ],
+    "id": "result-assert-exit-code",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "assert_exit_code"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click.testing",
+        "is_new": true,
+        "kind": "method",
+        "name": "assert_exit_code",
+        "signature": "Result.assert_exit_code(self, expected: int = 0) -> Result"
+      }
+    ],
+    "title": "Result.assert_exit_code with a diagnostic failure message",
+    "user_story": "As a test author, I want `runner.invoke(cli).assert_exit_code(0)` to fail with the captured output and the original exception, instead of a bare `assert 1 == 0`.",
+    "why_maintainers_accept": "A small ergonomic helper that standardises a pattern users copy into every test suite. On a match it returns `self` so calls can be chained. On a mismatch it raises `AssertionError` with the text `Expected exit code 0, got 1.\\nOutput:\\n<output>`. If the run raised a non-SystemExit exception, that exception is chained as `__cause__`."
+  },
+  {
+    "assertion_kinds": [
+      "return_value",
+      "output_text",
+      "exception"
+    ],
+    "change_kind": "new-helper",
+    "expected_source_lines": 40,
+    "family": "terminal-ui",
+    "files_likely_touched": [
+      "src/click/termui.py",
+      "src/click/__init__.py"
+    ],
+    "id": "confirm-by-typing",
+    "inspired_by": null,
+    "is_bug_fix": false,
+    "needs_network_or_credentials": false,
+    "needs_new_dependency": false,
+    "new_public_names": [
+      "confirm_by_typing"
+    ],
+    "public_api": [
+      {
+        "importable_from": "click",
+        "is_new": true,
+        "kind": "function",
+        "name": "confirm_by_typing",
+        "signature": "def confirm_by_typing(text: str, expected: str, abort: bool = False, case_sensitive: bool = True, err: bool = False) -> bool"
+      }
+    ],
+    "title": "Confirmation that requires typing an exact word",
+    "user_story": "As the author of a destructive `drop-database` command, I want to require the user to type the database name before continuing, as GitHub does, rather than a single `y`.",
+    "why_maintainers_accept": "A small termui helper built on the existing prompt machinery for the common destructive-action pattern. It shows the prompt `{text} Type 'mydb' to confirm: ` and returns True only when the input matches `expected`. Otherwise it returns False, or raises Abort when `abort=True`. The behaviour is deterministic under CliRunner input."
+  }
+]
