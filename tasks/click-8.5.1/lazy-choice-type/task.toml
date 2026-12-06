@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "taskforge/click-lazy-choice-type"
+version = "1.0.0"
+description = "Choice type whose choices are computed at use time"
+keywords = ["click", "parameter-types", "new-class"]
+
+[[task.authors]]
+name = "TaskForge"
+
+[metadata]
+profile = "click"
+repo = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+license = "BSD-3-Clause"
+generator = "taskforge 0.1.0"
+run_id = "click-8.5.1-r5"
+task_id = "lazy-choice-type"
+family = "parameter-types"
+change_kind = "new-class"
+difficulty = "not yet calibrated"
+feature_tests = 33
+regression_tests = 2434
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096

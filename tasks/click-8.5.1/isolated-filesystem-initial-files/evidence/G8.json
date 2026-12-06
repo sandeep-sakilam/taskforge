@@ -1,0 +1,732 @@
+{
+  "data": {
+    "generated": 59,
+    "killed": 33,
+    "mutants": [
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_checked_before_escape",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_absolute_rejected_without_temp_dir",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bad_value_rejected",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_check_order_key_value_absolute"
+        ],
+        "id": "c858ee02de",
+        "killed": true,
+        "line": 241,
+        "operator": "negate-condition",
+        "original": "not initial_files",
+        "path": "src/click/testing.py",
+        "replacement": "not (not initial_files)"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_mapping_with_temp_dir_kept",
+          "tests/test_taskforge_feature.py::test_none_or_empty_creates_nothing[None]",
+          "tests/test_taskforge_feature.py::test_none_or_empty_creates_nothing[files1]"
+        ],
+        "id": "255aef3e35",
+        "killed": true,
+        "line": 242,
+        "operator": "return-none",
+        "original": "return []",
+        "path": "src/click/testing.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_backslash_handling"
+        ],
+        "id": "b42dc809f8",
+        "killed": true,
+        "line": 244,
+        "operator": "compare-flip",
+        "original": "sys.platform == \"win32\"",
+        "path": "src/click/testing.py",
+        "replacement": "sys.platform != 'win32'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_checked_before_escape",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_absolute_rejected_without_temp_dir",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bad_value_rejected",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_check_order_key_value_absolute"
+        ],
+        "id": "61e26d0e53",
+        "killed": true,
+        "line": 244,
+        "operator": "delete-statement",
+        "original": "win = sys.platform == \"win32\"",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'/' -> 'XX/'",
+        "failing_tests": [],
+        "id": "5a8725c3c6",
+        "killed": false,
+        "line": 245,
+        "operator": "constant-change",
+        "original": "\"/\"",
+        "path": "src/click/testing.py",
+        "replacement": "'XX/'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_checked_before_escape",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_absolute_rejected_without_temp_dir",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_check_order_key_value_absolute",
+          "tests/test_taskforge_feature.py::test_collapsed_escape_rejected"
+        ],
+        "id": "914b0cbabb",
+        "killed": true,
+        "line": 245,
+        "operator": "delete-statement",
+        "original": "seps = \"/\\\\\" if win else \"/\"",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [],
+        "id": "98b7f20b48",
+        "killed": false,
+        "line": 245,
+        "operator": "negate-condition",
+        "original": "win",
+        "path": "src/click/testing.py",
+        "replacement": "not (win)"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_checked_before_escape",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_absolute_rejected_without_temp_dir",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bad_value_rejected",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_check_order_key_value_absolute"
+        ],
+        "id": "98cce0e514",
+        "killed": true,
+        "line": 249,
+        "operator": "negate-condition",
+        "original": "not isinstance(key, str)",
+        "path": "src/click/testing.py",
+        "replacement": "not (not isinstance(key, str))"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_check_order_key_value_absolute",
+          "tests/test_taskforge_feature.py::test_non_str_key_rejected"
+        ],
+        "id": "ab6cc38860",
+        "killed": true,
+        "line": 250,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\n                f\"initial_files keys must be str, not {type(key).__name__!r}.\"\n            )",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_bad_value_rejected",
+          "tests/test_taskforge_feature.py::test_check_order_key_value_absolute",
+          "tests/test_taskforge_feature.py::test_none_and_bytearray_values_rejected"
+        ],
+        "id": "21dfab1393",
+        "killed": true,
+        "line": 255,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\n                \"initial_files values must be str or bytes, not\"\n                f\" {type(value).__name__!r}.\"\n            )",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [],
+        "id": "d05aa464e9",
+        "killed": false,
+        "line": 261,
+        "operator": "boolop-swap",
+        "original": "win and os.path.splitdrive(key)[0]",
+        "path": "src/click/testing.py",
+        "replacement": "win or os.path.splitdrive(key)[0]"
+      },
+      {
+        "description": "0 -> 1",
+        "failing_tests": [],
+        "id": "f6e6190229",
+        "killed": false,
+        "line": 261,
+        "operator": "constant-change",
+        "original": "0",
+        "path": "src/click/testing.py",
+        "replacement": "1"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_checked_before_escape",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_absolute_rejected_without_temp_dir",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_check_order_key_value_absolute",
+          "tests/test_taskforge_feature.py::test_collapsed_escape_rejected"
+        ],
+        "id": "8696e7f30d",
+        "killed": true,
+        "line": 261,
+        "operator": "negate-condition",
+        "original": "key.startswith(tuple(seps)) or (win and os.path.splitdrive(key)[0])",
+        "path": "src/click/testing.py",
+        "replacement": "not (key.startswith(tuple(seps)) or (win and os.path.splitdrive(key)[0]))"
+      },
+      {
+        "description": "'/' -> 'XX/'",
+        "failing_tests": [],
+        "id": "25f67638c1",
+        "killed": false,
+        "line": 267,
+        "operator": "constant-change",
+        "original": "\"/\"",
+        "path": "src/click/testing.py",
+        "replacement": "'XX/'"
+      },
+      {
+        "description": "'\\\\' -> 'XX\\'",
+        "failing_tests": [],
+        "id": "38ce1ed6dd",
+        "killed": false,
+        "line": 267,
+        "operator": "constant-change",
+        "original": "\"\\\\\"",
+        "path": "src/click/testing.py",
+        "replacement": "'XX\\\\'"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_backslash_handling"
+        ],
+        "id": "8b25109e94",
+        "killed": true,
+        "line": 267,
+        "operator": "negate-condition",
+        "original": "win",
+        "path": "src/click/testing.py",
+        "replacement": "not (win)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_escape_rejected",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_emitted_before_error"
+        ],
+        "id": "9a8cae282f",
+        "killed": true,
+        "line": 268,
+        "operator": "delete-statement",
+        "original": "parts: list[str] = []",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "In -> NotIn",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_escape_rejected",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_still_emitted_with_initial_files"
+        ],
+        "id": "0d1fb7f271",
+        "killed": true,
+        "line": 271,
+        "operator": "compare-flip",
+        "original": "part in (\"\", \".\")",
+        "path": "src/click/testing.py",
+        "replacement": "part not in ('', '.')"
+      },
+      {
+        "description": "'.' -> 'XX.'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[.]",
+          "tests/test_taskforge_feature.py::test_same_file_conflict"
+        ],
+        "id": "09181cb757",
+        "killed": true,
+        "line": 271,
+        "operator": "constant-change",
+        "original": "\".\"",
+        "path": "src/click/testing.py",
+        "replacement": "'XX.'"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_still_emitted_with_initial_files",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised"
+        ],
+        "id": "2aee4fd8ef",
+        "killed": true,
+        "line": 274,
+        "operator": "compare-flip",
+        "original": "part == \"..\"",
+        "path": "src/click/testing.py",
+        "replacement": "part != '..'"
+      },
+      {
+        "description": "'..' -> 'XX..'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_collapsed_escape_rejected",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_emitted_before_error",
+          "tests/test_taskforge_feature.py::test_dotdot_rejected",
+          "tests/test_taskforge_feature.py::test_escape_checked_before_not_a_file",
+          "tests/test_taskforge_feature.py::test_escaping_path_rejected",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[a/..]",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[a/b/../..]",
+          "tests/test_taskforge_feature.py::test_normalised_duplicate_conflict"
+        ],
+        "id": "eafa7f6fff",
+        "killed": true,
+        "line": 274,
+        "operator": "constant-change",
+        "original": "\"..\"",
+        "path": "src/click/testing.py",
+        "replacement": "'XX..'"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_still_emitted_with_initial_files",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised"
+        ],
+        "id": "180420302a",
+        "killed": true,
+        "line": 274,
+        "operator": "negate-condition",
+        "original": "part == \"..\"",
+        "path": "src/click/testing.py",
+        "replacement": "not (part == '..')"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_collapsed_escape_rejected",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_emitted_before_error",
+          "tests/test_taskforge_feature.py::test_dotdot_rejected",
+          "tests/test_taskforge_feature.py::test_escape_checked_before_not_a_file",
+          "tests/test_taskforge_feature.py::test_escaping_path_rejected"
+        ],
+        "id": "1873d42d5c",
+        "killed": true,
+        "line": 276,
+        "operator": "drop-raise",
+        "original": "raise ValueError(\n                        f\"initial_files path {key!r} escapes the isolated directory.\"\n                    )",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_collapsed_escape_rejected",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[a/..]",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[a/b/../..]",
+          "tests/test_taskforge_feature.py::test_normalised_duplicate_conflict"
+        ],
+        "id": "1aba201aa3",
+        "killed": true,
+        "line": 280,
+        "operator": "delete-statement",
+        "original": "parts.pop()",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Or -> And",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_key_rejected",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[.]",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[a/..]",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[a/b/../..]",
+          "tests/test_taskforge_feature.py::test_not_a_file_checked_before_conflict",
+          "tests/test_taskforge_feature.py::test_trailing_separator_rejected"
+        ],
+        "id": "7e6b470a61",
+        "killed": true,
+        "line": 284,
+        "operator": "boolop-swap",
+        "original": "not parts or normalized.endswith(\"/\")",
+        "path": "src/click/testing.py",
+        "replacement": "not parts and normalized.endswith('/')"
+      },
+      {
+        "description": "'/' -> 'XX/'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_not_a_file_checked_before_conflict",
+          "tests/test_taskforge_feature.py::test_trailing_separator_rejected"
+        ],
+        "id": "2323ccf51f",
+        "killed": true,
+        "line": 284,
+        "operator": "constant-change",
+        "original": "\"/\"",
+        "path": "src/click/testing.py",
+        "replacement": "'XX/'"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_empty_key_rejected",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[./]",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[.]",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[a/..]",
+          "tests/test_taskforge_feature.py::test_key_collapsing_to_directory_rejected[a/b/../..]",
+          "tests/test_taskforge_feature.py::test_not_a_file_checked_before_conflict",
+          "tests/test_taskforge_feature.py::test_trailing_separator_rejected"
+        ],
+        "id": "bb91fe353a",
+        "killed": true,
+        "line": 285,
+        "operator": "drop-raise",
+        "original": "raise ValueError(f\"initial_files path {key!r} does not name a file.\")",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_bytes_key_rejected",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_still_emitted_with_initial_files",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised"
+        ],
+        "id": "c8b69e7ce9",
+        "killed": true,
+        "line": 287,
+        "operator": "delete-statement",
+        "original": "path = tuple(parts)",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Eq -> NotEq",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_grandparent_conflict",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified",
+          "tests/test_taskforge_feature.py::test_name_prefixes_do_not_conflict",
+          "tests/test_taskforge_feature.py::test_normalised_duplicate_conflict",
+          "tests/test_taskforge_feature.py::test_parent_conflict_rejected"
+        ],
+        "id": "c799b72097",
+        "killed": true,
+        "line": 292,
+        "operator": "compare-flip",
+        "original": "path[:n] == other_path[:n]",
+        "path": "src/click/testing.py",
+        "replacement": "path[:n] != other_path[:n]"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_grandparent_conflict",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified",
+          "tests/test_taskforge_feature.py::test_name_prefixes_do_not_conflict",
+          "tests/test_taskforge_feature.py::test_normalised_duplicate_conflict",
+          "tests/test_taskforge_feature.py::test_parent_conflict_rejected"
+        ],
+        "id": "c2894c5d60",
+        "killed": true,
+        "line": 292,
+        "operator": "negate-condition",
+        "original": "path[:n] == other_path[:n]",
+        "path": "src/click/testing.py",
+        "replacement": "not (path[:n] == other_path[:n])"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_still_emitted_with_initial_files",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_grandparent_conflict",
+          "tests/test_taskforge_feature.py::test_initial_files_is_second_positional_parameter"
+        ],
+        "id": "3fbde3bcb4",
+        "killed": true,
+        "line": 297,
+        "operator": "delete-statement",
+        "original": "checked.append((key, path, value))",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_still_emitted_with_initial_files",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_initial_files_is_second_positional_parameter",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified"
+        ],
+        "id": "5f9413e051",
+        "killed": true,
+        "line": 299,
+        "operator": "return-none",
+        "original": "return [(path, value) for _, path, value in checked]",
+        "path": "src/click/testing.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_still_emitted_with_initial_files",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_initial_files_is_second_positional_parameter",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified"
+        ],
+        "id": "2318b96857",
+        "killed": true,
+        "line": 874,
+        "operator": "delete-statement",
+        "original": "path = os.path.join(dt, *parts)",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_still_emitted_with_initial_files",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_initial_files_is_second_positional_parameter",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified"
+        ],
+        "id": "750a01ea45",
+        "killed": true,
+        "line": 876,
+        "operator": "negate-condition",
+        "original": "isinstance(value, str)",
+        "path": "src/click/testing.py",
+        "replacement": "not (isinstance(value, str))"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified",
+          "tests/test_taskforge_feature.py::test_seeded_files_kept_with_temp_dir",
+          "tests/test_taskforge_feature.py::test_seeded_files_readable_by_command"
+        ],
+        "id": "32fd456a9b",
+        "killed": true,
+        "line": 879,
+        "operator": "delete-statement",
+        "original": "data = value",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "Gt -> GtE",
+        "failing_tests": [],
+        "id": "ffeefc9d16",
+        "killed": false,
+        "line": 881,
+        "operator": "boundary-shift",
+        "original": "len(parts) > 1",
+        "path": "src/click/testing.py",
+        "replacement": "len(parts) >= 1"
+      },
+      {
+        "description": "1 -> 2",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified",
+          "tests/test_taskforge_feature.py::test_name_prefixes_do_not_conflict",
+          "tests/test_taskforge_feature.py::test_nested_file_created_with_parents",
+          "tests/test_taskforge_feature.py::test_seeded_files_kept_with_temp_dir",
+          "tests/test_taskforge_feature.py::test_seeded_files_readable_by_command",
+          "tests/test_taskforge_feature.py::test_seeded_files_removed_without_temp_dir"
+        ],
+        "id": "4caaf80573",
+        "killed": true,
+        "line": 881,
+        "operator": "constant-change",
+        "original": "1",
+        "path": "src/click/testing.py",
+        "replacement": "2"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified",
+          "tests/test_taskforge_feature.py::test_name_prefixes_do_not_conflict",
+          "tests/test_taskforge_feature.py::test_nested_file_created_with_parents",
+          "tests/test_taskforge_feature.py::test_seeded_files_kept_with_temp_dir",
+          "tests/test_taskforge_feature.py::test_seeded_files_readable_by_command",
+          "tests/test_taskforge_feature.py::test_seeded_files_removed_without_temp_dir"
+        ],
+        "id": "11aa796590",
+        "killed": true,
+        "line": 881,
+        "operator": "negate-condition",
+        "original": "len(parts) > 1",
+        "path": "src/click/testing.py",
+        "replacement": "not (len(parts) > 1)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified",
+          "tests/test_taskforge_feature.py::test_name_prefixes_do_not_conflict",
+          "tests/test_taskforge_feature.py::test_nested_file_created_with_parents",
+          "tests/test_taskforge_feature.py::test_seeded_files_kept_with_temp_dir",
+          "tests/test_taskforge_feature.py::test_seeded_files_readable_by_command",
+          "tests/test_taskforge_feature.py::test_seeded_files_removed_without_temp_dir"
+        ],
+        "id": "926cd20ede",
+        "killed": true,
+        "line": 882,
+        "operator": "delete-statement",
+        "original": "os.makedirs(os.path.dirname(path), exist_ok=True)",
+        "path": "src/click/testing.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'wb' -> 'XXwb'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_backslash_handling",
+          "tests/test_taskforge_feature.py::test_charset_latin1_and_bytes_and_empty",
+          "tests/test_taskforge_feature.py::test_charset_utf16_exact_encoding",
+          "tests/test_taskforge_feature.py::test_collapsed_inside_path_accepted",
+          "tests/test_taskforge_feature.py::test_deeply_nested_file_creates_every_parent",
+          "tests/test_taskforge_feature.py::test_default_charset_is_utf8",
+          "tests/test_taskforge_feature.py::test_deprecation_warning_still_emitted_with_initial_files",
+          "tests/test_taskforge_feature.py::test_dot_and_double_slash_are_normalised",
+          "tests/test_taskforge_feature.py::test_initial_files_is_second_positional_parameter",
+          "tests/test_taskforge_feature.py::test_mapping_proxy_accepted_and_not_modified"
+        ],
+        "id": "a0910b2bd4",
+        "killed": true,
+        "line": 884,
+        "operator": "constant-change",
+        "original": "\"wb\"",
+        "path": "src/click/testing.py",
+        "replacement": "'XXwb'"
+      }
+    ],
+    "score": 0.825,
+    "threshold": 0.8,
+    "total": 40
+  },
+  "detail": "mutation score 0.82 (33/40 killed, 59 generated, threshold 0.8)\nSurviving mutants (add tests that tell these apart from the spec):\n- src/click/testing.py:245 constant-change: `\"/\"` -> `'XX/'` still passes every test\n- src/click/testing.py:245 negate-condition: `win` -> `not (win)` still passes every test\n- src/click/testing.py:261 boolop-swap: `win and os.path.splitdrive(key)[0]` -> `win or os.path.splitdrive(key)[0]` still passes every test\n- src/click/testing.py:261 constant-change: `0` -> `1` still passes every test\n- src/click/testing.py:267 constant-change: `\"/\"` -> `'XX/'` still passes every test\n- src/click/testing.py:267 constant-change: `\"\\\\\"` -> `'XX\\\\'` still passes every test\n- src/click/testing.py:881 boundary-shift: `len(parts) > 1` -> `len(parts) >= 1` still passes every test",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

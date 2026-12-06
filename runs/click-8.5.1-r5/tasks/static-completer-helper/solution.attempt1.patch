@@ -1,0 +1,164 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..1fbfb8a 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {func}`shell_completion.static_completer`, which builds a `shell_complete`
++  callback from a static list of values or a mapping of values to help text.
++  It suggests values without restricting what the parameter accepts.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..336ad1f 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -346,6 +346,10 @@ customizing Click's shell completion system.
+ 
+ ```
+ 
++```{eval-rst}
++.. autofunction:: static_completer
++```
++
+ (testing)=
+ 
+ ## Testing
+diff --git a/docs/shell-completion.md b/docs/shell-completion.md
+index 2cc3c84..64fbe5b 100644
+--- a/docs/shell-completion.md
++++ b/docs/shell-completion.md
+@@ -188,6 +188,30 @@ def cli(name):
+     click.echo(f"Value: {os.environ[name]}")
+ ```
+ 
++### Static Suggestions
++
++When a parameter accepts free-form values but has a well-known set of common values, use {func}`static_completer` to
++build the `shell_complete` function from a list of values, or from a mapping of values to help text. It suggests the
++values that start with the incomplete text, in the order given. Unlike {class}`~click.Choice`, it does not restrict
++which values the parameter accepts.
++
++```python
++from click.shell_completion import static_completer
++
++@click.command()
++@click.option(
++    "--region",
++    shell_complete=static_completer(
++        {"eu": "Europe", "us": "United States", "us-west": None}
++    ),
++)
++def cli(region):
++    click.echo(region)
++```
++
++Shells that show descriptions, such as zsh, fish, and PowerShell, display the help text next to each value. Pass
++`case_sensitive=False` to match the incomplete text regardless of case.
++
+ ## Adding Support for a Shell
+ 
+ Support can be added for shells that do not come built in. Be sure to check PyPI to see if there's already a package
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..c5fe432 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -101,6 +101,93 @@ class CompletionItem(t.Generic[_ValueT_co]):
+         return self._info.get(name)
+ 
+ 
++def static_completer(
++    values: cabc.Mapping[str, str | None] | cabc.Iterable[str],
++    case_sensitive: bool = True,
++) -> t.Callable[[Context, Parameter, str], list[CompletionItem[str]]]:
++    """Build a completion callback from a static list of values or a
++    mapping from value to help text. Pass the result as the
++    ``shell_complete`` argument of an :class:`~click.Option` or
++    :class:`~click.Argument`.
++
++    The callback suggests each value that starts with the incomplete
++    text, in the order the values were given. Unlike
++    :class:`~click.Choice`, it does not restrict which values the
++    parameter accepts, and the parameter's type is not changed.
++
++    .. code-block:: python
++
++        @click.option(
++            "--region",
++            shell_complete=static_completer(
++                {"eu": "Europe", "us": "United States"}
++            ),
++        )
++
++    :param values: An iterable of strings, or a mapping from each value
++        to its help text (a string or ``None``). The values are copied
++        when this function is called, and duplicates are removed,
++        keeping the first occurrence.
++    :param case_sensitive: If ``False``, compare the
++        :meth:`str.casefold` of the value and the incomplete text. The
++        suggested values keep their original spelling.
++    :raises TypeError: If ``values`` is a single string, if a value is
++        not a string, or if a help text is neither a string nor
++        ``None``.
++
++    .. versionadded:: 8.6
++    """
++    if isinstance(values, (str, bytes)):
++        raise TypeError(
++            "static_completer() expects a mapping or an iterable of strings,"
++            " not a single string."
++        )
++
++    pairs: cabc.Iterable[tuple[t.Any, t.Any]]
++
++    if isinstance(values, cabc.Mapping):
++        pairs = values.items()
++    else:
++        pairs = ((value, None) for value in values)
++
++    entries: dict[str, str | None] = {}
++
++    for value, help in pairs:
++        if not isinstance(value, str):
++            raise TypeError(
++                "static_completer() values must be strings,"
++                f" got {type(value).__name__}."
++            )
++
++        if help is not None and not isinstance(help, str):
++            raise TypeError(
++                "static_completer() help text must be a string or None,"
++                f" got {type(help).__name__}."
++            )
++
++        if value not in entries:
++            entries[value] = help
++
++    if case_sensitive:
++        items = [(value, value, help) for value, help in entries.items()]
++    else:
++        items = [(value.casefold(), value, help) for value, help in entries.items()]
++
++    def complete(
++        ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem[str]]:
++        if not case_sensitive:
++            incomplete = incomplete.casefold()
++
++        return [
++            CompletionItem(value, help=help)
++            for key, value, help in items
++            if key.startswith(incomplete)
++        ]
++
++    return complete
++
++
+ # Only Bash >= 4.4 has the nosort option.
+ _SOURCE_BASH = """\
+ %(complete_func)s() {

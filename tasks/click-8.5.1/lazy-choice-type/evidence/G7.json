@@ -1,0 +1,46 @@
+{
+  "data": {
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_case_insensitive_conversion_returns_original": "passed",
+        "tests/test_taskforge_feature.py::test_case_insensitive_shell_complete": "passed",
+        "tests/test_taskforge_feature.py::test_case_sensitive_default_rejects_other_case": "passed",
+        "tests/test_taskforge_feature.py::test_choices_property_outside_and_inside_context": "passed",
+        "tests/test_taskforge_feature.py::test_choices_property_read_only": "passed",
+        "tests/test_taskforge_feature.py::test_choices_reevaluated_on_every_invocation": "passed",
+        "tests/test_taskforge_feature.py::test_convert_without_context": "passed",
+        "tests/test_taskforge_feature.py::test_convert_without_context_invalid": "passed",
+        "tests/test_taskforge_feature.py::test_default_converted_at_runtime": "passed",
+        "tests/test_taskforge_feature.py::test_default_not_validated_at_decoration_time": "passed",
+        "tests/test_taskforge_feature.py::test_duplicates_return_first_matching_original": "passed",
+        "tests/test_taskforge_feature.py::test_empty_factory_result_rejects_everything": "passed",
+        "tests/test_taskforge_feature.py::test_factory_exception_propagates": "passed",
+        "tests/test_taskforge_feature.py::test_factory_not_called_at_construction_decoration_or_absent_option": "passed",
+        "tests/test_taskforge_feature.py::test_factory_not_called_when_option_absent_with_profiles": "passed",
+        "tests/test_taskforge_feature.py::test_generator_factory_works_repeatedly": "passed",
+        "tests/test_taskforge_feature.py::test_get_metavar_and_missing_message_use_given_ctx": "passed",
+        "tests/test_taskforge_feature.py::test_help_shows_choices": "passed",
+        "tests/test_taskforge_feature.py::test_invalid_choice_message_uses_given_ctx": "passed",
+        "tests/test_taskforge_feature.py::test_invalid_value_error_message": "passed",
+        "tests/test_taskforge_feature.py::test_invalid_value_single_choice_message": "passed",
+        "tests/test_taskforge_feature.py::test_prompt_reprompts_on_invalid_value": "passed",
+        "tests/test_taskforge_feature.py::test_prompt_shows_lazy_choices": "passed",
+        "tests/test_taskforge_feature.py::test_public_api_and_subclassing": "passed",
+        "tests/test_taskforge_feature.py::test_repr_does_not_call_factory": "passed",
+        "tests/test_taskforge_feature.py::test_required_argument_usage_line": "passed",
+        "tests/test_taskforge_feature.py::test_required_option_missing_message": "passed",
+        "tests/test_taskforge_feature.py::test_shell_complete_case_sensitive_default": "passed",
+        "tests/test_taskforge_feature.py::test_shell_complete_empty_incomplete": "passed",
+        "tests/test_taskforge_feature.py::test_shell_complete_prefix": "passed",
+        "tests/test_taskforge_feature.py::test_to_info_dict": "passed",
+        "tests/test_taskforge_feature.py::test_token_normalize_func_applied": "passed",
+        "tests/test_taskforge_feature.py::test_valid_conversion_from_ctx_obj": "passed"
+      },
+      "pass_to_pass_failed": []
+    }
+  },
+  "detail": "oracle reward with --network none: 1.0",
+  "gate": "G7",
+  "passed": true,
+  "required": true
+}

@@ -1,0 +1,56 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_mapping_empty_incomplete_returns_all_in_order",
+          "tests/test_taskforge_feature.py::test_mapping_full_value_and_help_edge_cases",
+          "tests/test_taskforge_feature.py::test_mapping_prefix_with_help"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_mapping_empty_incomplete_returns_all_in_order",
+          "tests/test_taskforge_feature.py::test_mapping_full_value_and_help_edge_cases",
+          "tests/test_taskforge_feature.py::test_mapping_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_option_get_completions"
+        ],
+        "requirement": "R1",
+        "score": 0.8276,
+        "summary": "Mapping help text is dropped for entries whose help is None being replaced by empty string, so items for 'us-west' carry help '' instead of None."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+        ],
+        "requirement": "R3",
+        "score": 0.9655,
+        "summary": "Case-insensitive matching uses str.lower() instead of str.casefold(), so 'Straße' no longer matches 'STRASS'."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct"
+        ],
+        "requirement": "R6",
+        "score": 0.9655,
+        "summary": "Deduplicates case-insensitively when case_sensitive=False, so values differing only in case (e.g. 'Alpha' and 'ALPHA') are collapsed instead of both being kept."
+      }
+    ]
+  },
+  "detail": "R1: score 0.8276, tagged failures 4; R3: score 0.9655, tagged failures 1; R6: score 0.9655, tagged failures 1",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

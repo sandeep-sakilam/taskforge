@@ -1,0 +1,54 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_ctx_and_param_not_inspected",
+        "test_docstring_versionadded_and_not_top_level",
+        "test_mapping_empty_incomplete_returns_all_in_order",
+        "test_mapping_full_value_and_help_edge_cases",
+        "test_mapping_prefix_with_help"
+      ],
+      "R2": [
+        "test_generator_consumed_once",
+        "test_list_prefix_matching",
+        "test_tuple_and_set_like_iterables",
+        "test_values_copied_at_call_time",
+        "test_values_with_special_characters_unchanged"
+      ],
+      "R3": [
+        "test_case_insensitive_keeps_spelling",
+        "test_case_insensitive_mapping_keeps_help",
+        "test_case_insensitive_uses_casefold",
+        "test_case_sensitive_default"
+      ],
+      "R4": [
+        "test_argument_with_static_completer",
+        "test_option_accepts_any_value",
+        "test_option_get_completions",
+        "test_parameter_type_unchanged"
+      ],
+      "R5": [
+        "test_fish_end_to_end",
+        "test_zsh_end_to_end",
+        "test_zsh_end_to_end_all_values"
+      ],
+      "R6": [
+        "test_case_variants_are_distinct",
+        "test_deduplicate_keeps_first",
+        "test_empty_string_value",
+        "test_empty_values"
+      ],
+      "R7": [
+        "test_errors_raised_at_creation_not_completion",
+        "test_non_string_help_rejected",
+        "test_non_string_values_rejected",
+        "test_single_string_rejected"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

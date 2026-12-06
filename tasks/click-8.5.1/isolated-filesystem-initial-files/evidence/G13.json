@@ -1,0 +1,11 @@
+{
+  "data": {
+    "lint": [],
+    "problems": [],
+    "source_lines": 103
+  },
+  "detail": "103 source lines; only source, docs and changelog; lint clean",
+  "gate": "G13",
+  "passed": true,
+  "required": true
+}

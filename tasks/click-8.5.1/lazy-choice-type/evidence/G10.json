@@ -1,0 +1,61 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_default_not_validated_at_decoration_time",
+        "test_factory_not_called_at_construction_decoration_or_absent_option",
+        "test_factory_not_called_when_option_absent_with_profiles"
+      ],
+      "R2": [
+        "test_choices_reevaluated_on_every_invocation",
+        "test_default_converted_at_runtime",
+        "test_generator_factory_works_repeatedly",
+        "test_valid_conversion_from_ctx_obj"
+      ],
+      "R3": [
+        "test_empty_factory_result_rejects_everything",
+        "test_factory_exception_propagates",
+        "test_generator_factory_works_repeatedly",
+        "test_invalid_value_error_message",
+        "test_invalid_value_single_choice_message"
+      ],
+      "R4": [
+        "test_get_metavar_and_missing_message_use_given_ctx",
+        "test_help_shows_choices",
+        "test_required_argument_usage_line",
+        "test_required_option_missing_message"
+      ],
+      "R5": [
+        "test_shell_complete_case_sensitive_default",
+        "test_shell_complete_empty_incomplete",
+        "test_shell_complete_prefix"
+      ],
+      "R6": [
+        "test_case_insensitive_conversion_returns_original",
+        "test_case_insensitive_shell_complete",
+        "test_case_sensitive_default_rejects_other_case",
+        "test_duplicates_return_first_matching_original",
+        "test_token_normalize_func_applied"
+      ],
+      "R7": [
+        "test_choices_property_outside_and_inside_context",
+        "test_choices_property_read_only",
+        "test_convert_without_context",
+        "test_convert_without_context_invalid",
+        "test_invalid_choice_message_uses_given_ctx",
+        "test_public_api_and_subclassing",
+        "test_to_info_dict"
+      ],
+      "R8": [
+        "test_prompt_reprompts_on_invalid_value",
+        "test_prompt_shows_lazy_choices",
+        "test_repr_does_not_call_factory"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

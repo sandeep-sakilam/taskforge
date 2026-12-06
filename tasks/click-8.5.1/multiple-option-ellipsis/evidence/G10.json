@@ -1,0 +1,57 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_arguments_and_usage_unaffected",
+        "test_context_settings_help_output_exact",
+        "test_context_settings_only_multiple_option_gets_ellipsis",
+        "test_context_settings_parsing_unchanged",
+        "test_error_messages_unaffected"
+      ],
+      "R2": [
+        "test_default_no_setting_unchanged",
+        "test_help_spec_and_record_unchanged_when_not_true",
+        "test_setting_false_unchanged",
+        "test_setting_none_unchanged"
+      ],
+      "R3": [
+        "test_child_explicit_false_beats_parent_true",
+        "test_context_attribute_explicit_values_root",
+        "test_context_attribute_inheritance",
+        "test_group_setting_inherited_by_subcommand_help",
+        "test_middle_group_opt_in_only_affects_descendants"
+      ],
+      "R4": [
+        "test_help_record_with_extras",
+        "test_help_spec_and_record_unchanged_when_not_true",
+        "test_hidden_option_spec_has_ellipsis",
+        "test_make_metavar_unchanged",
+        "test_option_help_record_and_spec"
+      ],
+      "R5": [
+        "test_choice_metavar",
+        "test_explicit_metavar",
+        "test_int_metavar_in_help_output",
+        "test_path_metavar"
+      ],
+      "R6": [
+        "test_explicit_metavar_with_ellipsis_not_doubled",
+        "test_nargs_help_output",
+        "test_nargs_no_double_ellipsis"
+      ],
+      "R7": [
+        "test_arguments_and_usage_unaffected",
+        "test_bool_flag_secondary_unchanged",
+        "test_context_settings_only_multiple_option_gets_ellipsis",
+        "test_count_option_unchanged",
+        "test_flag_multiple_unchanged",
+        "test_non_multiple_option_unchanged"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

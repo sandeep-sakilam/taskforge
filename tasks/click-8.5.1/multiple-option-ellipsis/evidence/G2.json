@@ -1,0 +1,51 @@
+{
+  "data": {
+    "counts": {
+      "fail_to_pass_passed": 0,
+      "fail_to_pass_total": 29,
+      "pass_to_pass_failed_count": 0,
+      "pass_to_pass_total": 2434
+    },
+    "exception": null,
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected": "failed",
+        "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true": "failed",
+        "tests/test_taskforge_feature.py::test_choice_metavar": "failed",
+        "tests/test_taskforge_feature.py::test_context_attribute_explicit_values_root": "failed",
+        "tests/test_taskforge_feature.py::test_context_attribute_inheritance": "failed",
+        "tests/test_taskforge_feature.py::test_context_settings_help_output_exact": "failed",
+        "tests/test_taskforge_feature.py::test_context_settings_only_multiple_option_gets_ellipsis": "failed",
+        "tests/test_taskforge_feature.py::test_context_settings_parsing_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_count_option_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_default_no_setting_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_error_messages_unaffected": "failed",
+        "tests/test_taskforge_feature.py::test_explicit_metavar": "failed",
+        "tests/test_taskforge_feature.py::test_explicit_metavar_with_ellipsis_not_doubled": "failed",
+        "tests/test_taskforge_feature.py::test_flag_multiple_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_group_setting_inherited_by_subcommand_help": "failed",
+        "tests/test_taskforge_feature.py::test_help_record_with_extras": "failed",
+        "tests/test_taskforge_feature.py::test_help_spec_and_record_unchanged_when_not_true": "failed",
+        "tests/test_taskforge_feature.py::test_hidden_option_spec_has_ellipsis": "failed",
+        "tests/test_taskforge_feature.py::test_int_metavar_in_help_output": "failed",
+        "tests/test_taskforge_feature.py::test_make_metavar_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_middle_group_opt_in_only_affects_descendants": "failed",
+        "tests/test_taskforge_feature.py::test_nargs_help_output": "failed",
+        "tests/test_taskforge_feature.py::test_nargs_no_double_ellipsis": "failed",
+        "tests/test_taskforge_feature.py::test_non_multiple_option_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_option_help_record_and_spec": "failed",
+        "tests/test_taskforge_feature.py::test_path_metavar": "failed",
+        "tests/test_taskforge_feature.py::test_setting_false_unchanged": "failed",
+        "tests/test_taskforge_feature.py::test_setting_none_unchanged": "failed"
+      },
+      "pass_to_pass_failed": []
+    },
+    "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r5/multiple-option-ellipsis/nop-1",
+    "reward": 0.0
+  },
+  "detail": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 29, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+  "gate": "G2",
+  "passed": true,
+  "required": true
+}

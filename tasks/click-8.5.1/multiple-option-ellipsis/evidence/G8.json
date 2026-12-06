@@ -1,0 +1,282 @@
+{
+  "data": {
+    "generated": 13,
+    "killed": 13,
+    "mutants": [
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected",
+          "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged",
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_attribute_explicit_values_root",
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_default_no_setting_unchanged",
+          "tests/test_taskforge_feature.py::test_error_messages_unaffected",
+          "tests/test_taskforge_feature.py::test_explicit_metavar",
+          "tests/test_taskforge_feature.py::test_help_record_with_extras"
+        ],
+        "id": "12e4aec128",
+        "killed": true,
+        "line": 519,
+        "operator": "boolop-swap",
+        "original": "show_multiple_ellipsis is None and parent is not None",
+        "path": "src/click/core.py",
+        "replacement": "show_multiple_ellipsis is None or parent is not None"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected",
+          "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged",
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_attribute_explicit_values_root",
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_default_no_setting_unchanged",
+          "tests/test_taskforge_feature.py::test_error_messages_unaffected",
+          "tests/test_taskforge_feature.py::test_explicit_metavar",
+          "tests/test_taskforge_feature.py::test_group_setting_inherited_by_subcommand_help"
+        ],
+        "id": "eaae67298a",
+        "killed": true,
+        "line": 519,
+        "operator": "compare-flip",
+        "original": "parent is not None",
+        "path": "src/click/core.py",
+        "replacement": "parent is None"
+      },
+      {
+        "description": "Is -> IsNot",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_group_setting_inherited_by_subcommand_help",
+          "tests/test_taskforge_feature.py::test_middle_group_opt_in_only_affects_descendants"
+        ],
+        "id": "ee250830bd",
+        "killed": true,
+        "line": 519,
+        "operator": "compare-flip",
+        "original": "show_multiple_ellipsis is None",
+        "path": "src/click/core.py",
+        "replacement": "show_multiple_ellipsis is not None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected",
+          "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged",
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_attribute_explicit_values_root",
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_context_settings_help_output_exact",
+          "tests/test_taskforge_feature.py::test_context_settings_only_multiple_option_gets_ellipsis",
+          "tests/test_taskforge_feature.py::test_context_settings_parsing_unchanged",
+          "tests/test_taskforge_feature.py::test_count_option_unchanged"
+        ],
+        "id": "7269a12a26",
+        "killed": true,
+        "line": 519,
+        "operator": "negate-condition",
+        "original": "show_multiple_ellipsis is None and parent is not None",
+        "path": "src/click/core.py",
+        "replacement": "not (show_multiple_ellipsis is None and parent is not None)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_group_setting_inherited_by_subcommand_help",
+          "tests/test_taskforge_feature.py::test_middle_group_opt_in_only_affects_descendants"
+        ],
+        "id": "3e23850765",
+        "killed": true,
+        "line": 520,
+        "operator": "delete-statement",
+        "original": "show_multiple_ellipsis = parent.show_multiple_ellipsis",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected",
+          "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged",
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_attribute_explicit_values_root",
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_context_settings_help_output_exact",
+          "tests/test_taskforge_feature.py::test_context_settings_only_multiple_option_gets_ellipsis",
+          "tests/test_taskforge_feature.py::test_context_settings_parsing_unchanged",
+          "tests/test_taskforge_feature.py::test_count_option_unchanged"
+        ],
+        "id": "55c780ac0a",
+        "killed": true,
+        "line": 526,
+        "operator": "delete-statement",
+        "original": "self.show_multiple_ellipsis = show_multiple_ellipsis",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected",
+          "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged",
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_settings_help_output_exact",
+          "tests/test_taskforge_feature.py::test_context_settings_only_multiple_option_gets_ellipsis",
+          "tests/test_taskforge_feature.py::test_context_settings_parsing_unchanged",
+          "tests/test_taskforge_feature.py::test_count_option_unchanged",
+          "tests/test_taskforge_feature.py::test_default_no_setting_unchanged",
+          "tests/test_taskforge_feature.py::test_error_messages_unaffected"
+        ],
+        "id": "c2f6cd07be",
+        "killed": true,
+        "line": 3409,
+        "operator": "delete-statement",
+        "original": "metavar = self.make_metavar(ctx=ctx)",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_settings_help_output_exact",
+          "tests/test_taskforge_feature.py::test_context_settings_only_multiple_option_gets_ellipsis",
+          "tests/test_taskforge_feature.py::test_default_no_setting_unchanged",
+          "tests/test_taskforge_feature.py::test_explicit_metavar",
+          "tests/test_taskforge_feature.py::test_explicit_metavar_with_ellipsis_not_doubled",
+          "tests/test_taskforge_feature.py::test_help_record_with_extras",
+          "tests/test_taskforge_feature.py::test_help_spec_and_record_unchanged_when_not_true",
+          "tests/test_taskforge_feature.py::test_middle_group_opt_in_only_affects_descendants"
+        ],
+        "id": "3d06aa58da",
+        "killed": true,
+        "line": 3412,
+        "operator": "boolop-swap",
+        "original": "self.multiple\n                    and ctx.show_multiple_ellipsis\n                    and not metavar.endswith(\"...\")",
+        "path": "src/click/core.py",
+        "replacement": "self.multiple or ctx.show_multiple_ellipsis or (not metavar.endswith('...'))"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected",
+          "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged",
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_settings_help_output_exact",
+          "tests/test_taskforge_feature.py::test_context_settings_only_multiple_option_gets_ellipsis",
+          "tests/test_taskforge_feature.py::test_context_settings_parsing_unchanged",
+          "tests/test_taskforge_feature.py::test_count_option_unchanged",
+          "tests/test_taskforge_feature.py::test_default_no_setting_unchanged",
+          "tests/test_taskforge_feature.py::test_error_messages_unaffected"
+        ],
+        "id": "993d745cfa",
+        "killed": true,
+        "line": 3412,
+        "operator": "negate-condition",
+        "original": "self.multiple\n                    and ctx.show_multiple_ellipsis\n                    and not metavar.endswith(\"...\")",
+        "path": "src/click/core.py",
+        "replacement": "not (self.multiple and ctx.show_multiple_ellipsis and (not metavar.endswith('...')))"
+      },
+      {
+        "description": "'...' -> 'XX...'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_explicit_metavar_with_ellipsis_not_doubled",
+          "tests/test_taskforge_feature.py::test_nargs_help_output",
+          "tests/test_taskforge_feature.py::test_nargs_no_double_ellipsis"
+        ],
+        "id": "6282e9f6b8",
+        "killed": true,
+        "line": 3414,
+        "operator": "constant-change",
+        "original": "\"...\"",
+        "path": "src/click/core.py",
+        "replacement": "'XX...'"
+      },
+      {
+        "description": "'...' -> 'XX...'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected",
+          "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged",
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_settings_help_output_exact",
+          "tests/test_taskforge_feature.py::test_context_settings_only_multiple_option_gets_ellipsis",
+          "tests/test_taskforge_feature.py::test_context_settings_parsing_unchanged",
+          "tests/test_taskforge_feature.py::test_count_option_unchanged",
+          "tests/test_taskforge_feature.py::test_default_no_setting_unchanged",
+          "tests/test_taskforge_feature.py::test_error_messages_unaffected"
+        ],
+        "id": "103a469e6a",
+        "killed": true,
+        "line": 3416,
+        "operator": "constant-change",
+        "original": "\"...\"",
+        "path": "src/click/core.py",
+        "replacement": "'XX...'"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected",
+          "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged",
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_settings_help_output_exact",
+          "tests/test_taskforge_feature.py::test_context_settings_only_multiple_option_gets_ellipsis",
+          "tests/test_taskforge_feature.py::test_context_settings_parsing_unchanged",
+          "tests/test_taskforge_feature.py::test_count_option_unchanged",
+          "tests/test_taskforge_feature.py::test_default_no_setting_unchanged",
+          "tests/test_taskforge_feature.py::test_error_messages_unaffected"
+        ],
+        "id": "0397b173b9",
+        "killed": true,
+        "line": 3416,
+        "operator": "delete-statement",
+        "original": "metavar += \"...\"",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_arguments_and_usage_unaffected",
+          "tests/test_taskforge_feature.py::test_bool_flag_secondary_unchanged",
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_choice_metavar",
+          "tests/test_taskforge_feature.py::test_context_settings_help_output_exact",
+          "tests/test_taskforge_feature.py::test_context_settings_only_multiple_option_gets_ellipsis",
+          "tests/test_taskforge_feature.py::test_context_settings_parsing_unchanged",
+          "tests/test_taskforge_feature.py::test_count_option_unchanged",
+          "tests/test_taskforge_feature.py::test_default_no_setting_unchanged",
+          "tests/test_taskforge_feature.py::test_error_messages_unaffected"
+        ],
+        "id": "7a106f6a96",
+        "killed": true,
+        "line": 3418,
+        "operator": "delete-statement",
+        "original": "rv += f\" {metavar}\"",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 13
+  },
+  "detail": "mutation score 1.00 (13/13 killed, 13 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

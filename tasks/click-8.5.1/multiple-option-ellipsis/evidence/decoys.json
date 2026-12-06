@@ -1,0 +1,53 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_help_spec_and_record_unchanged_when_not_true",
+      "tests/test_taskforge_feature.py::test_setting_false_unchanged"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+      "tests/test_taskforge_feature.py::test_help_spec_and_record_unchanged_when_not_true",
+      "tests/test_taskforge_feature.py::test_setting_false_unchanged"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3410,7 +3410,7 @@\n \n                 if (\n                     self.multiple\n-                    and ctx.show_multiple_ellipsis\n+                    and ctx.show_multiple_ellipsis is not None\n                     and not metavar.endswith(\"...\")\n                 ):\n                     metavar += \"...\"\n",
+    "requirement": "R2",
+    "score": 0.8966,
+    "summary": "Treats an explicit False the same as unset by checking `is not None`-style logic wrongly: the ellipsis is added whenever the setting is not None, so an explicit False wrongly shows the ellipsis."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+      "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+      "tests/test_taskforge_feature.py::test_group_setting_inherited_by_subcommand_help",
+      "tests/test_taskforge_feature.py::test_middle_group_opt_in_only_affects_descendants"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+      "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+      "tests/test_taskforge_feature.py::test_group_setting_inherited_by_subcommand_help",
+      "tests/test_taskforge_feature.py::test_middle_group_opt_in_only_affects_descendants"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -516,9 +516,6 @@\n         #: Show option default values when formatting help text.\n         self.show_default = show_default\n \n-        if show_multiple_ellipsis is None and parent is not None:\n-            show_multiple_ellipsis = parent.show_multiple_ellipsis\n-\n         #: Append ``...`` to the metavar of options with ``multiple=True``\n         #: when formatting help text.\n         #:\n",
+    "requirement": "R3",
+    "score": 0.8621,
+    "summary": "The setting is not inherited from the parent context, so subcommands of a group with the setting enabled show no ellipsis."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_flag_multiple_unchanged"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_flag_multiple_unchanged"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3416,6 +3416,8 @@\n                     metavar += \"...\"\n \n                 rv += f\" {metavar}\"\n+            elif self.is_flag and self.multiple and ctx.show_multiple_ellipsis:\n+                rv += \"...\"\n \n             return rv\n \n",
+    "requirement": "R7",
+    "score": 0.9655,
+    "summary": "Appends the ellipsis to flag options with multiple=True too (e.g. \"--flag...\"), instead of leaving metavar-less options unchanged."
+  }
+]

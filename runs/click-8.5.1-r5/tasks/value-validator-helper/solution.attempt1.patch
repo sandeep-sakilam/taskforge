@@ -1,0 +1,117 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..2b9c6cf 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,11 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {func}`value_validator`, which builds a parameter callback that checks
++  each value with a predicate and raises {exc}`BadParameter` with a given
++  message when the check fails.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..7b57e35 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -49,6 +49,10 @@ classes and functions.
+ .. autofunction:: help_option
+ ```
+ 
++```{eval-rst}
++.. autofunction:: value_validator
++```
++
+ ```{eval-rst}
+ .. autofunction:: pass_context
+ ```
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..a519983 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -26,6 +26,7 @@ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
++from .decorators import value_validator as value_validator
+ from .decorators import version_option as version_option
+ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..16100c0 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -11,6 +11,7 @@ from .core import Context
+ from .core import Group
+ from .core import Option
+ from .core import Parameter
++from .exceptions import BadParameter
+ from .globals import get_current_context
+ from .utils import echo
+ 
+@@ -598,6 +599,61 @@ def custom_version_option(
+     return option(*param_decls, **kwargs)
+ 
+ 
++def value_validator(
++    check: t.Callable[[t.Any], bool], message: str
++) -> t.Callable[[Context, Parameter, t.Any], t.Any]:
++    """Create a parameter callback that validates values with a predicate.
++
++    The returned function can be passed as ``callback`` to :func:`option`
++    or :func:`argument`. It calls ``check`` with the converted value, and
++    raises :exc:`BadParameter` with ``message`` if the result is falsy.
++    Otherwise the value is returned unchanged.
++
++    .. code-block:: python
++
++        @click.command()
++        @click.option(
++            "--n",
++            type=int,
++            callback=click.value_validator(lambda v: v % 2 == 0, "must be even"),
++        )
++        def cli(n):
++            click.echo(n)
++
++    A ``None`` value is never checked. If the parameter has
++    ``multiple=True`` and/or ``nargs != 1``, ``check`` is called on each
++    individual item, in order, stopping at the first failure. Exceptions
++    raised by ``check`` itself are not caught.
++
++    :param check: Called with each value. Its result is judged by
++        truthiness.
++    :param message: The error message shown when ``check`` fails. It is
++        used verbatim, without formatting or translation.
++    :raises TypeError: If ``check`` is not callable.
++
++    .. versionadded:: 8.6
++    """
++    if not callable(check):
++        raise TypeError("'check' must be callable.")
++
++    def callback(ctx: Context, param: Parameter, value: t.Any) -> t.Any:
++        if value is None:
++            return None
++
++        values: t.Iterable[t.Any] = value if param.multiple else (value,)
++
++        for item in values:
++            items: t.Iterable[t.Any] = item if param.nargs != 1 else (item,)
++
++            for single in items:
++                if not check(single):
++                    raise BadParameter(message, ctx=ctx, param=param)
++
++        return value
++
++    return callback
++
++
+ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     """Pre-configured ``--help`` option which immediately prints the help page
+     and exits the program.

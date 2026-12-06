@@ -1,0 +1,15 @@
+{
+  "accepted": [
+    "isolated-filesystem-initial-files",
+    "lazy-choice-type",
+    "multiple-option-ellipsis",
+    "static-completer-helper",
+    "context-reconstruct-args",
+    "add-command-no-replace"
+  ],
+  "candidates": 16,
+  "count": 6,
+  "rejected": [
+    "value-validator-helper"
+  ]
+}

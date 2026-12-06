@@ -1,0 +1,54 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_r1_longest_name_and_ties"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_r1_longest_name_and_ties"
+        ],
+        "requirement": "R1",
+        "score": 0.975,
+        "summary": "Ties between equally long option names are broken by picking the last declared name instead of the first."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_r3_feature_switch_with_env_and_examples",
+          "tests/test_taskforge_feature.py::test_r4_default_map_treated_as_default",
+          "tests/test_taskforge_feature.py::test_r7_commandline_arguments_with_default_map_option"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_r3_feature_switch_with_env_and_examples",
+          "tests/test_taskforge_feature.py::test_r4_default_map_treated_as_default",
+          "tests/test_taskforge_feature.py::test_r7_commandline_arguments_with_default_map_option"
+        ],
+        "requirement": "R4",
+        "score": 0.925,
+        "summary": "Treats DEFAULT_MAP-sourced values as explicit, so they are always included instead of being left out unless include_defaults=True."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_r6_separator_before_first_argument_only_once"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_r6_separator_before_first_argument_only_once",
+          "tests/test_taskforge_feature.py::test_r8_roundtrip_many_types"
+        ],
+        "requirement": "R6",
+        "score": 0.95,
+        "summary": "The '--' separator is inserted only when the first argument token looks like an option, rather than when any argument token does, so later option-like arguments go unprotected."
+      }
+    ]
+  },
+  "detail": "R1: score 0.975, tagged failures 1; R4: score 0.925, tagged failures 3; R6: score 0.95, tagged failures 1",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

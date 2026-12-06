@@ -1,0 +1,478 @@
+{
+  "data": {
+    "generated": 24,
+    "killed": 24,
+    "mutants": [
+      {
+        "description": "True -> False",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct"
+        ],
+        "id": "778cf4fbf8",
+        "killed": true,
+        "line": 106,
+        "operator": "constant-change",
+        "original": "True",
+        "path": "src/click/shell_completion.py",
+        "replacement": "False"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_empty_values"
+        ],
+        "id": "ffc99befc9",
+        "killed": true,
+        "line": 140,
+        "operator": "negate-condition",
+        "original": "isinstance(values, str | bytes)",
+        "path": "src/click/shell_completion.py",
+        "replacement": "not (isinstance(values, str | bytes))"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_single_string_rejected"
+        ],
+        "id": "c8c8917cbf",
+        "killed": true,
+        "line": 141,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\n            \"static_completer() expects a mapping or an iterable of strings,\"\n            \" not a single string.\"\n        )",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "'static_completer() expects a m' -> 'XXstatic_com'",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_single_string_rejected"
+        ],
+        "id": "8f042984bf",
+        "killed": true,
+        "line": 142,
+        "operator": "constant-change",
+        "original": "\"static_completer() expects a mapping or an iterable of strings,\"\n            \" not a single string.\"",
+        "path": "src/click/shell_completion.py",
+        "replacement": "'XXstatic_completer() expects a mapping or an iterable of strings, not a single string.'"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_empty_values"
+        ],
+        "id": "18d1c027e3",
+        "killed": true,
+        "line": 148,
+        "operator": "negate-condition",
+        "original": "isinstance(values, cabc.Mapping)",
+        "path": "src/click/shell_completion.py",
+        "replacement": "not (isinstance(values, cabc.Mapping))"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_empty_values",
+          "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion",
+          "tests/test_taskforge_feature.py::test_fish_end_to_end",
+          "tests/test_taskforge_feature.py::test_mapping_empty_incomplete_returns_all_in_order",
+          "tests/test_taskforge_feature.py::test_mapping_full_value_and_help_edge_cases",
+          "tests/test_taskforge_feature.py::test_mapping_prefix_with_help",
+          "tests/test_taskforge_feature.py::test_non_string_help_rejected",
+          "tests/test_taskforge_feature.py::test_non_string_values_rejected"
+        ],
+        "id": "c18eb11535",
+        "killed": true,
+        "line": 149,
+        "operator": "delete-statement",
+        "original": "pairs = values.items()",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_empty_values",
+          "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion",
+          "tests/test_taskforge_feature.py::test_generator_consumed_once"
+        ],
+        "id": "8db6a56a31",
+        "killed": true,
+        "line": 151,
+        "operator": "delete-statement",
+        "original": "pairs = ((value, None) for value in values)",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_empty_values"
+        ],
+        "id": "7b74f69845",
+        "killed": true,
+        "line": 153,
+        "operator": "delete-statement",
+        "original": "entries: dict[str, str | None] = {}",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion"
+        ],
+        "id": "2c58ded302",
+        "killed": true,
+        "line": 156,
+        "operator": "negate-condition",
+        "original": "not isinstance(value, str)",
+        "path": "src/click/shell_completion.py",
+        "replacement": "not (not isinstance(value, str))"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion",
+          "tests/test_taskforge_feature.py::test_non_string_values_rejected"
+        ],
+        "id": "c1f6734c78",
+        "killed": true,
+        "line": 157,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\n                \"static_completer() values must be strings,\"\n                f\" got {type(value).__name__}.\"\n            )",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion"
+        ],
+        "id": "794533b984",
+        "killed": true,
+        "line": 162,
+        "operator": "boolop-swap",
+        "original": "help is not None and not isinstance(help, str)",
+        "path": "src/click/shell_completion.py",
+        "replacement": "help is not None or not isinstance(help, str)"
+      },
+      {
+        "description": "IsNot -> Is",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion"
+        ],
+        "id": "17ab32b87c",
+        "killed": true,
+        "line": 162,
+        "operator": "compare-flip",
+        "original": "help is not None",
+        "path": "src/click/shell_completion.py",
+        "replacement": "help is None"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion"
+        ],
+        "id": "baf8654dd9",
+        "killed": true,
+        "line": 162,
+        "operator": "negate-condition",
+        "original": "help is not None and not isinstance(help, str)",
+        "path": "src/click/shell_completion.py",
+        "replacement": "not (help is not None and (not isinstance(help, str)))"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion",
+          "tests/test_taskforge_feature.py::test_non_string_help_rejected"
+        ],
+        "id": "ff8028d782",
+        "killed": true,
+        "line": 163,
+        "operator": "drop-raise",
+        "original": "raise TypeError(\n                \"static_completer() help text must be a string or None,\"\n                f\" got {type(help).__name__}.\"\n            )",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "NotIn -> In",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_fish_end_to_end"
+        ],
+        "id": "b3168f93df",
+        "killed": true,
+        "line": 168,
+        "operator": "compare-flip",
+        "original": "value not in entries",
+        "path": "src/click/shell_completion.py",
+        "replacement": "value in entries"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_fish_end_to_end"
+        ],
+        "id": "adbbfcdde3",
+        "killed": true,
+        "line": 168,
+        "operator": "negate-condition",
+        "original": "value not in entries",
+        "path": "src/click/shell_completion.py",
+        "replacement": "not (value not in entries)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_fish_end_to_end"
+        ],
+        "id": "42329a39e4",
+        "killed": true,
+        "line": 169,
+        "operator": "delete-statement",
+        "original": "entries[value] = help",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct"
+        ],
+        "id": "733f13c79f",
+        "killed": true,
+        "line": 171,
+        "operator": "negate-condition",
+        "original": "case_sensitive",
+        "path": "src/click/shell_completion.py",
+        "replacement": "not (case_sensitive)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_empty_values",
+          "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion",
+          "tests/test_taskforge_feature.py::test_fish_end_to_end"
+        ],
+        "id": "e51a5375c6",
+        "killed": true,
+        "line": 172,
+        "operator": "delete-statement",
+        "original": "items = [(value, value, help) for value, help in entries.items()]",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_empty_values"
+        ],
+        "id": "c05983cc96",
+        "killed": true,
+        "line": 174,
+        "operator": "delete-statement",
+        "original": "items = [(value.casefold(), value, help) for value, help in entries.items()]",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct"
+        ],
+        "id": "737216c4d2",
+        "killed": true,
+        "line": 179,
+        "operator": "negate-condition",
+        "original": "not case_sensitive",
+        "path": "src/click/shell_completion.py",
+        "replacement": "not (not case_sensitive)"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+        ],
+        "id": "d67a1e7df0",
+        "killed": true,
+        "line": 180,
+        "operator": "delete-statement",
+        "original": "incomplete = incomplete.casefold()",
+        "path": "src/click/shell_completion.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_empty_values"
+        ],
+        "id": "bad2a91afa",
+        "killed": true,
+        "line": 182,
+        "operator": "return-none",
+        "original": "return [\n            CompletionItem(value, help=help)\n            for key, value, help in items\n            if key.startswith(incomplete)\n        ]",
+        "path": "src/click/shell_completion.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_argument_with_static_completer",
+          "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling",
+          "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help",
+          "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_case_variants_are_distinct",
+          "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+          "tests/test_taskforge_feature.py::test_deduplicate_keeps_first",
+          "tests/test_taskforge_feature.py::test_empty_string_value",
+          "tests/test_taskforge_feature.py::test_empty_values"
+        ],
+        "id": "4182e9604c",
+        "killed": true,
+        "line": 188,
+        "operator": "return-none",
+        "original": "return complete",
+        "path": "src/click/shell_completion.py",
+        "replacement": "return None"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 24
+  },
+  "detail": "mutation score 1.00 (24/24 killed, 24 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

@@ -1,0 +1,58 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_help_spec_and_record_unchanged_when_not_true",
+          "tests/test_taskforge_feature.py::test_setting_false_unchanged"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_help_spec_and_record_unchanged_when_not_true",
+          "tests/test_taskforge_feature.py::test_setting_false_unchanged"
+        ],
+        "requirement": "R2",
+        "score": 0.8966,
+        "summary": "Treats an explicit False the same as unset by checking `is not None`-style logic wrongly: the ellipsis is added whenever the setting is not None, so an explicit False wrongly shows the ellipsis."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_group_setting_inherited_by_subcommand_help",
+          "tests/test_taskforge_feature.py::test_middle_group_opt_in_only_affects_descendants"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_child_explicit_false_beats_parent_true",
+          "tests/test_taskforge_feature.py::test_context_attribute_inheritance",
+          "tests/test_taskforge_feature.py::test_group_setting_inherited_by_subcommand_help",
+          "tests/test_taskforge_feature.py::test_middle_group_opt_in_only_affects_descendants"
+        ],
+        "requirement": "R3",
+        "score": 0.8621,
+        "summary": "The setting is not inherited from the parent context, so subcommands of a group with the setting enabled show no ellipsis."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_flag_multiple_unchanged"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_flag_multiple_unchanged"
+        ],
+        "requirement": "R7",
+        "score": 0.9655,
+        "summary": "Appends the ellipsis to flag options with multiple=True too (e.g. \"--flag...\"), instead of leaving metavar-less options unchanged."
+      }
+    ]
+  },
+  "detail": "R2: score 0.8966, tagged failures 2; R3: score 0.8621, tagged failures 4; R7: score 0.9655, tagged failures 1",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}
