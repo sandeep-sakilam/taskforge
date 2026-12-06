@@ -1,6 +1,6 @@
 # Progress
 
-Current: F22 (next)
+Current: all features done (F01-F22)
 
 ## Functionality backlog
 
@@ -27,10 +27,10 @@ Submission build (F01–F17, merge by 6 Dec 2026, 6:00 PM IST):
 Finale (F18–F22):
 
 - [x] F18 Difficulty calibration (`feat/f18-calibration`)
-- [x] F19 Scale run (`feat/f19-scale-run`): second click run (3 tasks, budget-capped; 20+ not met), `taskforge stats`, `STATS.md`
+- [x] F19 Scale run (`feat/f19-scale-run`): second click run (3 tasks, budget-capped at the time; 20+ reached in F21-F22), `taskforge stats`, `STATS.md`
 - [x] F20 jsoncpp profile (`feat/f20-jsoncpp-profile`): C++ layer, ctest adapter, 2 jsoncpp tasks
 - [x] F21 Issue-grounded ideation (`feat/f21-issue-grounding`): issue snapshot, grounded prompt and schema, `taskforge issues`, third click run (6 tasks, 3 grounded)
-- [ ] F22 Finale polish (`feat/f22-finale`)
+- [x] F22 Finale polish (`feat/f22-finale`): fourth click run (7 tasks; 21 click, 25 in all), docs, timings and final budget
 
 ## Blocked
 

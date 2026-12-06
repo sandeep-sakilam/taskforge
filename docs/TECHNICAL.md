@@ -462,8 +462,8 @@ Submitted run `click-8.5.1-r3` (from `runs/click-8.5.1-r3/manifest.json`):
 | Cost per accepted task | $1.50 to $2.84 for the calls tagged to each task ($2.12 on average); $2.21 including ideation and selection |
 | Wall time, whole run (5 accepted tasks) | 49 minutes |
 | Time per task (spec to accepted, including the gauntlet) | 2 to 14 minutes |
-| `make reproduce` on a fresh clone (no keys) | about 1 minute for 3 runs, 10 tasks and 30 calibration attempts |
-| `make validate` on a fresh clone | about 13 minutes for all 10 tasks (image builds plus 20 Harbor trials) |
+| `make reproduce` (no keys) | about 1.5 minutes for 6 runs, 25 tasks and 75 calibration attempts |
+| `make validate` | about 22 minutes for all 25 tasks (image builds plus 50 Harbor trials) |
 
 Difficulty calibration (F18), 21 attempts on the 7 tasks: $2.52 of model calls ($1.46 click,
 $1.06 zod), about $0.12 per attempt. The 9 attempts on the second click run's 3 tasks cost
@@ -499,8 +499,9 @@ features). The budget stop means a run can't exceed `TASKFORGE_BUDGET_USD`.
 
 - **Model non-determinism.**
   - Live runs can differ; byte-identical output is promised only in replay mode.
-  - Live yield across runs is measured in the scale run (F19): two click runs, both 100%
-    accepted, $1.95 and $2.21 per accepted task. Two runs is a small sample.
+  - Live yield across runs is measured on four click runs: 21 of 23 attempted tasks
+    accepted, $1.95 to $2.21 per accepted task (`STATS.md`). Four runs on one repository
+    is still a small sample.
 - **Mutation testing is a proxy.** Some surviving mutants are equivalent to the original. The
   threshold is 0.8, and survivors are listed in `G8.json`.
 - **Upstream absence is checked against one upstream commit** (recorded). A feature merged
