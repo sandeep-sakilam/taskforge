@@ -26,6 +26,7 @@ from pydantic import BaseModel, Field
 from taskforge.capability_map import load_capability_map, render_excerpt
 from taskforge.context import RunContext
 from taskforge.hashing import read_json, write_json
+from taskforge.issues import load_issues, prompt_issues
 from taskforge.profile import Profile
 from taskforge.prompts import render_prompt
 from taskforge.repo import ensure_clone, fetch_branch_head, git, ls_files, show_file
@@ -63,6 +64,19 @@ class Candidate(BaseModel):
 
 class CandidateList(BaseModel):
     candidates: list[Candidate]
+
+
+class GroundedCandidate(Candidate):
+    inspired_by: int | None = Field(
+        description="Number of the open upstream issue this candidate is based on, or null."
+    )
+
+
+class GroundedCandidateList(BaseModel):
+    """The output schema when the run has an issue snapshot (runs without one keep the
+    original schema, so their recorded calls replay unchanged)."""
+
+    candidates: list[GroundedCandidate]
 
 
 class DuplicateVerdict(BaseModel):
@@ -108,6 +122,7 @@ def static_filter(
     base_sources: dict[str, str],
     upstream_sources: dict[str, str],
     prior: list[dict[str, Any]] | None = None,
+    issue_numbers: set[int] | None = None,
 ) -> tuple[list[Candidate], list[dict[str, Any]]]:
     """Return (kept, dropped-with-reasons). `prior` lists candidates of earlier runs on the
     same profile (see `prior_candidates`): reusing one of their ids or public names drops."""
@@ -154,6 +169,9 @@ def static_filter(
         reused = sorted(set(c.new_public_names) & prior_names)
         if reused:
             reasons.append(f"public names already proposed in an earlier run: {reused}")
+        cited = getattr(c, "inspired_by", None)
+        if cited is not None and issue_numbers is not None and cited not in issue_numbers:
+            reasons.append(f"cites issue #{cited}, which is not a request in the snapshot")
         if reasons:
             dropped.append({"id": c.id, "title": c.title, "stage": "filter", "reasons": reasons})
             continue
@@ -327,9 +345,12 @@ def run_ideation(ctx: RunContext, count: int = 16, k: int = 5) -> dict[str, Any]
         git(repo, "fetch", "-q", "origin", upstream)
     cmap = load_capability_map(ctx.run_dir)
     prior = load_prior(ctx.run_dir)
+    snapshot = load_issues(ctx.run_dir)
+    requests = prompt_issues(snapshot)
     prompt = render_prompt(
         "ideation",
         prior=prior,
+        issues=requests,
         count=count,
         repo_url=profile.repo_url,
         base_ref=profile.base_ref,
@@ -346,10 +367,18 @@ def run_ideation(ctx: RunContext, count: int = 16, k: int = 5) -> dict[str, Any]
         capability_map=render_excerpt(cmap, include_methods=True, max_chars=45_000),
     )
     system = render_prompt("ideation_system", repo_url=profile.repo_url)
-    generated = ctx.models.structured(
-        "ideation", system, prompt, CandidateList, tags={"stage": "ideation"}, max_tokens=64000
-    )
-    cands = generated.candidates
+    tags = {"stage": "ideation"}
+    cands: list[Candidate]
+    if requests:
+        grounded = ctx.models.structured(
+            "ideation", system, prompt, GroundedCandidateList, tags=tags, max_tokens=64000
+        )
+        cands = list(grounded.candidates)
+    else:
+        plain = ctx.models.structured(
+            "ideation", system, prompt, CandidateList, tags=tags, max_tokens=64000
+        )
+        cands = list(plain.candidates)
     write_json(out_dir / "candidates.json", [c.model_dump() for c in cands])
     if len(cands) < MIN_CANDIDATES:
         raise RuntimeError(f"ideation produced {len(cands)} candidates, need {MIN_CANDIDATES}")
@@ -362,6 +391,7 @@ def run_ideation(ctx: RunContext, count: int = 16, k: int = 5) -> dict[str, Any]
         _sources(repo, profile.base_commit, profile),
         _sources(repo, upstream, profile),
         prior,
+        {int(i["number"]) for i in requests} if requests else None,
     )
     fps = {c.id: fingerprint(c, profile, cmap["tests"]["source_to_tests"]) for c in kept}
     by_id = {c.id: c for c in kept}

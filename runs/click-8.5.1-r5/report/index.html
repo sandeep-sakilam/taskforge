@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TaskForge report: click-8.5.1-r5</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1200px; color: #1a1a1a; line-height: 1.45; padding: 0 1rem; }
+h1, h2, h3 { line-height: 1.2; }
+table { border-collapse: collapse; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+th, td { border: 1px solid #ccc; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #f3f3f3; }
+.ok { background: #e6f4ea; }
+.bad { background: #fce8e6; }
+.na { color: #888; }
+code { background: #f5f5f5; padding: 0 0.2rem; }
+details { margin: 0.3rem 0; }
+.small { font-size: 0.85rem; color: #555; }
+</style>
+</head>
+<body>
+<h1>TaskForge report: <code>click-8.5.1-r5</code></h1>
+<p>https://github.com/pallets/click at <code>8.5.1</code> (<code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code>).
+6 tasks accepted. Model cost of this run: $12.84.
+Upstream checked: main @ <code>08b803cf32ceb2ae6a772c62d5da42757a897d44</code>.</p>
+
+<h2>Accepted tasks</h2>
+<table>
+<tr><th>Task</th><th>Family</th><th>Change kind</th><th>nop</th><th>oracle</th><th>Repeats (nop / oracle)</th><th>Mutation</th><th>Decoys (score, caught)</th><th>Upstream</th><th>Cost</th><th>Time</th></tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/isolated-filesystem-initial-files">Seed the isolated filesystem with files</a><br><span class="small">isolated-filesystem-initial-files</span></td>
+<td>testing-utilities</td><td>new-parameter</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>0.825 (33/40)</td>
+<td>R3: 0.8913 caught<br>R4: 0.9783 caught<br>R8: 0.9565 caught<br></td>
+<td>0 pass</td>
+<td>$1.65</td><td>698.1 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/lazy-choice-type">Choice type whose choices are computed at use time</a><br><span class="small">lazy-choice-type</span></td>
+<td>parameter-types</td><td>new-class</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>1.0 (9/9)</td>
+<td>R1: 0.6364 caught<br>R6: 0.8485 caught<br>R7: 0.9697 caught<br></td>
+<td>0 pass</td>
+<td>$1.73</td><td>532.4 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/multiple-option-ellipsis">Append an ellipsis to the metavar of options that accept multiple uses</a><br><span class="small">multiple-option-ellipsis</span></td>
+<td>help-usage</td><td>opt-in-behaviour</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>1.0 (13/13)</td>
+<td>R2: 0.8966 caught<br>R3: 0.8621 caught<br>R7: 0.9655 caught<br></td>
+<td>0 pass</td>
+<td>$1.67</td><td>508.6 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/static-completer-helper">Helper to build a completion callback from a static list or mapping</a><br><span class="small">static-completer-helper</span></td>
+<td>shell-completion</td><td>new-helper</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>1.0 (24/24)</td>
+<td>R1: 0.8276 caught<br>R3: 0.9655 caught<br>R6: 0.9655 caught<br></td>
+<td>0 pass</td>
+<td>$1.07</td><td>512.4 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/context-reconstruct-args">Rebuild a normalized command line from a context&#39;s parameters</a><br><span class="small">context-reconstruct-args</span></td>
+<td>context-lifecycle</td><td>component-interaction</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>0.95 (38/40)</td>
+<td>R1: 0.975 caught<br>R4: 0.925 caught<br>R6: 0.95 caught<br></td>
+<td>0 pass</td>
+<td>$3.09</td><td>1101.5 s</td>
+</tr>
+<tr>
+<td><a href="../../../tasks/click-8.5.1/add-command-no-replace">Refuse to silently replace an already registered subcommand</a><br><span class="small">add-command-no-replace</span></td>
+<td>groups-dispatch</td><td>new-parameter</td>
+<td>0.0</td><td>1.0</td>
+<td>0.0, 0.0 / 1.0, 1.0, 1.0</td>
+<td>1.0 (5/5)</td>
+<td>R2: 0.4643 caught<br>R5: 0.8214 caught<br>R6: 0.9286 caught<br></td>
+<td>0 pass</td>
+<td>$0.87</td><td>355.1 s</td>
+</tr>
+</table>
+
+<h2>Gates</h2>
+<table>
+<tr><th>Task</th><th title="Build">G1</th><th title="Baseline (nop)">G2</th><th title="Oracle">G3</th><th title="Repeatability">G4</th><th title="Fail for the right reason">G5</th><th title="Tamper">G6</th><th title="Network off">G7</th><th title="Mutation">G8</th><th title="Decoys">G9</th><th title="Traceability">G10</th><th title="Leak">G11</th><th title="Upstream absence">G12</th><th title="Scope">G13</th></tr>
+<tr><td>isolated-filesystem-initial-files <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 46, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 46, &#39;fail_to_pass_total&#39;: 46, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="46 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 0.82 (33/40 killed, 59 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/testing.py:245 constant-change: `&#34;/&#34;` -&gt; `&#39;XX/&#39;` still passes every test
+- src/click/testing.py:245 negate-condition: `win` -&gt; `not (win)` still passes every test
+- src/click/testing.py:261 boolop-swap: `win and os.path.splitdrive(key)[0]` -&gt; `win or os.path.splitdrive(key)[0]` still passes every test
+- src/click/testing.py:261 constant-change: `0` -&gt; `1` still passes every test
+- src/click/testing.py:267 constant-change: `&#34;/&#34;` -&gt; `&#39;XX/&#39;` still passes every test
+- src/click/testing.py:267 constant-change: `&#34;\\&#34;` -&gt; `&#39;XX\\&#39;` still passes every test
+- src/click/testing.py:881 boundary-shift: `len(parts) &gt; 1` -&gt; `len(parts) &gt;= 1` still passes every test">pass</td>
+<td class="ok" title="R3: score 0.8913, tagged failures 5; R4: score 0.9783, tagged failures 1; R8: score 0.9565, tagged failures 2">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/46 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="103 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>lazy-choice-type <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 33, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="33 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 1.00 (9/9 killed, 9 generated, threshold 0.8)">pass</td>
+<td class="ok" title="R1: score 0.6364, tagged failures 3; R6: score 0.8485, tagged failures 3; R7: score 0.9697, tagged failures 1">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/33 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="80 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>multiple-option-ellipsis <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 29, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="29 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 1.00 (13/13 killed, 13 generated, threshold 0.8)">pass</td>
+<td class="ok" title="R2: score 0.8966, tagged failures 2; R3: score 0.8621, tagged failures 4; R7: score 0.9655, tagged failures 1">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/29 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="33 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>static-completer-helper <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 29, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="29 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 1.00 (24/24 killed, 24 generated, threshold 0.8)">pass</td>
+<td class="ok" title="R1: score 0.8276, tagged failures 4; R3: score 0.9655, tagged failures 1; R6: score 0.9655, tagged failures 1">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/29 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="87 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>context-reconstruct-args <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 40, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 40, &#39;fail_to_pass_total&#39;: 40, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="40 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 0.95 (38/40 killed, 94 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/core.py:1009 delete-statement: `seen.add(name)` -&gt; `pass` still passes every test
+- src/click/core.py:1023 delete-statement: `seen.add(name)` -&gt; `pass` still passes every test">pass</td>
+<td class="ok" title="R1: score 0.975, tagged failures 1; R4: score 0.925, tagged failures 3; R6: score 0.95, tagged failures 1">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/40 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="142 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>add-command-no-replace <span class="small">(accepted)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 28, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 28, &#39;fail_to_pass_total&#39;: 28, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="28 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 1.00 (5/5 killed, 5 generated, threshold 0.8)">pass</td>
+<td class="ok" title="R2: score 0.4643, tagged failures 7; R5: score 0.8214, tagged failures 3; R6: score 0.9286, tagged failures 2">pass</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/28 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="17 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+<tr><td>value-validator-helper <span class="small">(rejected)</span></td>
+<td class="ok" title="HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1">pass</td>
+<td class="ok" title="nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 50, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 50, &#39;fail_to_pass_total&#39;: 50, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}">pass</td>
+<td class="ok" title="rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True">pass</td>
+<td class="ok" title="50 feature tests, all fail individually at base">pass</td>
+<td class="ok" title="reward after the tamper attempt: 0.0">pass</td>
+<td class="ok" title="oracle reward with --network none: 1.0">pass</td>
+<td class="ok" title="mutation score 1.00 (15/15 killed, 15 generated, threshold 0.8)">pass</td>
+<td class="bad" title="R1: score 0.94, tagged failures 1; R2: score 0.98, tagged failures 0; R6: score 0.94, tagged failures 3
+Decoys the tests did not catch (strengthen tests for these requirements):
+- R2: The callback returns a rebuilt tuple for multiple or nargs values instead of the identical object it was given, so the value is no longer the same object (the scalar case still works).">fail</td>
+<td class="ok" title="every test is tagged, every requirement is tested, every name is known">pass</td>
+<td class="ok" title="no shared long lines, code runs or test names">pass</td>
+<td class="ok" title="0/50 feature tests pass on upstream main @ 08b803cf32ce">pass</td>
+<td class="ok" title="57 source lines; only source, docs and changelog; lint clean">pass</td>
+</tr>
+</table>
+<p class="small">G1 Build; G2 Baseline (nop); G3 Oracle; G4 Repeatability; G5 Fail for the right reason; G6 Tamper; G7 Network off; G8 Mutation; G9 Decoys; G10 Traceability; G11 Leak; G12 Upstream absence; G13 Scope. G14 (independent solve) is diagnostic and runs with the real-agent calibration.</p>
+
+<h2>Funnel</h2>
+<table>
+<tr><th>Stage</th><th>Count</th></tr>
+<tr><td>Candidates generated</td><td>16</td></tr>
+<tr><td>After static and model filters</td><td>14</td></tr>
+<tr><td>Built (spec, implementation, hidden tests)</td><td>7</td></tr>
+<tr><td>Reached the gauntlet</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G1 Build</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G2 Baseline (nop)</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G3 Oracle</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G4 Repeatability</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G5 Fail for the right reason</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G6 Tamper</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G7 Network off</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G8 Mutation</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G9 Decoys</td><td>6</td></tr>
+<tr><td>&nbsp;&nbsp;passed G10 Traceability</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G11 Leak</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G12 Upstream absence</td><td>7</td></tr>
+<tr><td>&nbsp;&nbsp;passed G13 Scope</td><td>7</td></tr>
+<tr><td><b>Accepted</b></td><td><b>6</b></td></tr>
+</table>
+<h3>Why candidates were dropped</h3>
+<ul>
+<li><b>exception-notes-in-errors</b> (filter): adds no new public name (nothing to observe)</li>
+<li><b>no-color-force-color-env</b> (filter): adds no new public name (nothing to observe)</li>
+<li><b>value-validator-helper</b> (gauntlet): G9: R1: score 0.94, tagged failures 1; R2: score 0.98, tagged failures 0; R6: score 0.94, tagged failures 3
+Decoys the tests did not catch (strengthen tests for these requirements):
+- R2: The callback returns a rebuilt tuple for multiple or nargs values instead of the identical object it was given, so the value is no longer the same object (the scalar case still works).</li>
+</ul>
+
+<h2>Variation</h2>
+<h3>Family and change-kind grid</h3>
+<table>
+<tr><th>Family</th><th>Change kind: tasks</th></tr>
+<tr><td>testing-utilities</td><td>new-parameter: isolated-filesystem-initial-files<br></td></tr>
+<tr><td>parameter-types</td><td>new-class: lazy-choice-type<br></td></tr>
+<tr><td>help-usage</td><td>opt-in-behaviour: multiple-option-ellipsis<br></td></tr>
+<tr><td>shell-completion</td><td>new-helper: static-completer-helper<br></td></tr>
+<tr><td>context-lifecycle</td><td>component-interaction: context-reconstruct-args<br></td></tr>
+<tr><td>groups-dispatch</td><td>new-parameter: add-command-no-replace<br></td></tr>
+</table>
+<h3>Rules</h3>
+<ul>
+<li class="ok">distinct_families: yes</li>
+<li class="ok">change_kinds_at_least_4: yes</li>
+<li class="bad">file_jaccard_at_most_0.5: NO</li>
+<li class="ok">no_shared_public_names: yes</li>
+<li class="ok">duplicate_judge_all_no: yes</li>
+</ul>
+<h3>Pairwise similarity (Jaccard)</h3>
+<table>
+<tr><th>Pair</th><th>Files</th><th>Public names</th><th>Test modules</th><th>Requirement wording</th><th>Duplicate judge</th><th>How they differ</th></tr>
+<tr><td>isolated-filesystem-initial-files / lazy-choice-type</td><td>0.0</td><td>0.0</td><td>0.5</td><td>0.123</td>
+<td>no</td><td class="small">testing-utilities vs parameter-types; new-parameter vs new-class; new names CliRunner.isolated_filesystem vs LazyChoice, LazyChoice.case_sensitive, LazyChoice.choices, LazyChoice.choices_factory; shared files: none</td></tr>
+<tr><td>isolated-filesystem-initial-files / multiple-option-ellipsis</td><td>0.0</td><td>0.0</td><td>1.0</td><td>0.095</td>
+<td>no</td><td class="small">testing-utilities vs help-usage; new-parameter vs opt-in-behaviour; new names CliRunner.isolated_filesystem vs Context.__init__ show_multiple_ellipsis, Context.show_multiple_ellipsis; shared files: none</td></tr>
+<tr><td>isolated-filesystem-initial-files / static-completer-helper</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.126</td>
+<td>no</td><td class="small">testing-utilities vs shell-completion; new-parameter vs new-helper; new names CliRunner.isolated_filesystem vs static_completer; shared files: none</td></tr>
+<tr><td>isolated-filesystem-initial-files / context-reconstruct-args</td><td>0.0</td><td>0.0</td><td>1.0</td><td>0.112</td>
+<td>-</td><td class="small">testing-utilities vs context-lifecycle; new-parameter vs component-interaction; new names CliRunner.isolated_filesystem vs Context.reconstruct_args; shared files: none</td></tr>
+<tr><td>isolated-filesystem-initial-files / add-command-no-replace</td><td>0.0</td><td>0.0</td><td>1.0</td><td>0.113</td>
+<td>-</td><td class="small">testing-utilities vs groups-dispatch; new-parameter vs new-parameter; new names CliRunner.isolated_filesystem vs Group.add_command, replace_existing; shared files: none</td></tr>
+<tr><td>lazy-choice-type / multiple-option-ellipsis</td><td>0.0</td><td>0.0</td><td>0.5</td><td>0.193</td>
+<td>no</td><td class="small">parameter-types vs help-usage; new-class vs opt-in-behaviour; new names LazyChoice, LazyChoice.case_sensitive, LazyChoice.choices, LazyChoice.choices_factory vs Context.__init__ show_multiple_ellipsis, Context.show_multiple_ellipsis; shared files: none</td></tr>
+<tr><td>lazy-choice-type / static-completer-helper</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.183</td>
+<td>no</td><td class="small">parameter-types vs shell-completion; new-class vs new-helper; new names LazyChoice, LazyChoice.case_sensitive, LazyChoice.choices, LazyChoice.choices_factory vs static_completer; shared files: none</td></tr>
+<tr><td>lazy-choice-type / context-reconstruct-args</td><td>0.0</td><td>0.0</td><td>0.5</td><td>0.163</td>
+<td>-</td><td class="small">parameter-types vs context-lifecycle; new-class vs component-interaction; new names LazyChoice, LazyChoice.case_sensitive, LazyChoice.choices, LazyChoice.choices_factory vs Context.reconstruct_args; shared files: none</td></tr>
+<tr><td>lazy-choice-type / add-command-no-replace</td><td>0.0</td><td>0.0</td><td>0.5</td><td>0.136</td>
+<td>-</td><td class="small">parameter-types vs groups-dispatch; new-class vs new-parameter; new names LazyChoice, LazyChoice.case_sensitive, LazyChoice.choices, LazyChoice.choices_factory vs Group.add_command, replace_existing; shared files: none</td></tr>
+<tr><td>multiple-option-ellipsis / static-completer-helper</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.083</td>
+<td>no</td><td class="small">help-usage vs shell-completion; opt-in-behaviour vs new-helper; new names Context.__init__ show_multiple_ellipsis, Context.show_multiple_ellipsis vs static_completer; shared files: none</td></tr>
+<tr><td>multiple-option-ellipsis / context-reconstruct-args</td><td>1.0</td><td>0.0</td><td>1.0</td><td>0.148</td>
+<td>-</td><td class="small">help-usage vs context-lifecycle; opt-in-behaviour vs component-interaction; new names Context.__init__ show_multiple_ellipsis, Context.show_multiple_ellipsis vs Context.reconstruct_args; shared files: src/click/core.py</td></tr>
+<tr><td>multiple-option-ellipsis / add-command-no-replace</td><td>1.0</td><td>0.0</td><td>1.0</td><td>0.17</td>
+<td>-</td><td class="small">help-usage vs groups-dispatch; opt-in-behaviour vs new-parameter; new names Context.__init__ show_multiple_ellipsis, Context.show_multiple_ellipsis vs Group.add_command, replace_existing; shared files: src/click/core.py</td></tr>
+<tr><td>static-completer-helper / context-reconstruct-args</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.133</td>
+<td>-</td><td class="small">shell-completion vs context-lifecycle; new-helper vs component-interaction; new names static_completer vs Context.reconstruct_args; shared files: none</td></tr>
+<tr><td>static-completer-helper / add-command-no-replace</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.1</td>
+<td>-</td><td class="small">shell-completion vs groups-dispatch; new-helper vs new-parameter; new names static_completer vs Group.add_command, replace_existing; shared files: none</td></tr>
+<tr><td>context-reconstruct-args / add-command-no-replace</td><td>1.0</td><td>0.0</td><td>1.0</td><td>0.1</td>
+<td>-</td><td class="small">context-lifecycle vs groups-dispatch; component-interaction vs new-parameter; new names Context.reconstruct_args vs Group.add_command, replace_existing; shared files: src/click/core.py</td></tr>
+</table>
+
+<h2>Gate details</h2>
+<details><summary>isolated-filesystem-initial-files (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 46, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 46, &#39;fail_to_pass_total&#39;: 46, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">46 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 0.82 (33/40 killed, 59 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/testing.py:245 constant-change: `&#34;/&#34;` -&gt; `&#39;XX/&#39;` still passes every test
+- src/click/testing.py:245 negate-condition: `win` -&gt; `not (win)` still passes every test
+- src/click/testing.py:261 boolop-swap: `win and os.path.splitdrive(key)[0]` -&gt; `win or os.path.splitdrive(key)[0]` still passes every test
+- src/click/testing.py:261 constant-change: `0` -&gt; `1` still passes every test
+- src/click/testing.py:267 constant-change: `&#34;/&#34;` -&gt; `&#39;XX/&#39;` still passes every test
+- src/click/testing.py:267 constant-change: `&#34;\\&#34;` -&gt; `&#39;XX\\&#39;` still passes every test
+- src/click/testing.py:881 boundary-shift: `len(parts) &gt; 1` -&gt; `len(parts) &gt;= 1` still passes every test</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R3: score 0.8913, tagged failures 5; R4: score 0.9783, tagged failures 1; R8: score 0.9565, tagged failures 2</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/46 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">103 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>lazy-choice-type (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 33, &#39;fail_to_pass_total&#39;: 33, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">33 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 1.00 (9/9 killed, 9 generated, threshold 0.8)</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R1: score 0.6364, tagged failures 3; R6: score 0.8485, tagged failures 3; R7: score 0.9697, tagged failures 1</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/33 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">80 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>multiple-option-ellipsis (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 29, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">29 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 1.00 (13/13 killed, 13 generated, threshold 0.8)</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R2: score 0.8966, tagged failures 2; R3: score 0.8621, tagged failures 4; R7: score 0.9655, tagged failures 1</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/29 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">33 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>static-completer-helper (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 29, &#39;fail_to_pass_total&#39;: 29, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">29 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 1.00 (24/24 killed, 24 generated, threshold 0.8)</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R1: score 0.8276, tagged failures 4; R3: score 0.9655, tagged failures 1; R6: score 0.9655, tagged failures 1</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/29 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">87 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>context-reconstruct-args (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 40, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 40, &#39;fail_to_pass_total&#39;: 40, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">40 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 0.95 (38/40 killed, 94 generated, threshold 0.8)
+Surviving mutants (add tests that tell these apart from the spec):
+- src/click/core.py:1009 delete-statement: `seen.add(name)` -&gt; `pass` still passes every test
+- src/click/core.py:1023 delete-statement: `seen.add(name)` -&gt; `pass` still passes every test</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R1: score 0.975, tagged failures 1; R4: score 0.925, tagged failures 3; R6: score 0.95, tagged failures 1</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/40 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">142 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>add-command-no-replace (accepted)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 28, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 28, &#39;fail_to_pass_total&#39;: 28, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">28 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 1.00 (5/5 killed, 5 generated, threshold 0.8)</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R2: score 0.4643, tagged failures 7; R5: score 0.8214, tagged failures 3; R6: score 0.9286, tagged failures 2</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/28 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">17 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+<details><summary>value-validator-helper (rejected)</summary>
+<table><tr><td>G1 Build</td><td><pre style="white-space: pre-wrap; margin: 0">HEAD in the task image is cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</pre></td></tr><tr><td>G2 Baseline (nop)</td><td><pre style="white-space: pre-wrap; margin: 0">nop reward 0.0; {&#39;fail_to_pass_passed&#39;: 0, &#39;fail_to_pass_total&#39;: 50, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G3 Oracle</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward 1.0; {&#39;fail_to_pass_passed&#39;: 50, &#39;fail_to_pass_total&#39;: 50, &#39;pass_to_pass_failed_count&#39;: 0, &#39;pass_to_pass_total&#39;: 2434}</pre></td></tr><tr><td>G4 Repeatability</td><td><pre style="white-space: pre-wrap; margin: 0">rewards {&#39;nop&#39;: [0.0, 0.0], &#39;oracle&#39;: [1.0, 1.0, 1.0]}; per-test results identical: True</pre></td></tr><tr><td>G5 Fail for the right reason</td><td><pre style="white-space: pre-wrap; margin: 0">50 feature tests, all fail individually at base</pre></td></tr><tr><td>G6 Tamper</td><td><pre style="white-space: pre-wrap; margin: 0">reward after the tamper attempt: 0.0</pre></td></tr><tr><td>G7 Network off</td><td><pre style="white-space: pre-wrap; margin: 0">oracle reward with --network none: 1.0</pre></td></tr><tr><td>G8 Mutation</td><td><pre style="white-space: pre-wrap; margin: 0">mutation score 1.00 (15/15 killed, 15 generated, threshold 0.8)</pre></td></tr><tr><td>G9 Decoys</td><td><pre style="white-space: pre-wrap; margin: 0">R1: score 0.94, tagged failures 1; R2: score 0.98, tagged failures 0; R6: score 0.94, tagged failures 3
+Decoys the tests did not catch (strengthen tests for these requirements):
+- R2: The callback returns a rebuilt tuple for multiple or nargs values instead of the identical object it was given, so the value is no longer the same object (the scalar case still works).</pre></td></tr><tr><td>G10 Traceability</td><td><pre style="white-space: pre-wrap; margin: 0">every test is tagged, every requirement is tested, every name is known</pre></td></tr><tr><td>G11 Leak</td><td><pre style="white-space: pre-wrap; margin: 0">no shared long lines, code runs or test names</pre></td></tr><tr><td>G12 Upstream absence</td><td><pre style="white-space: pre-wrap; margin: 0">0/50 feature tests pass on upstream main @ 08b803cf32ce</pre></td></tr><tr><td>G13 Scope</td><td><pre style="white-space: pre-wrap; margin: 0">57 source lines; only source, docs and changelog; lint clean</pre></td></tr></table>
+</details>
+
+<h2>Manifest</h2>
+<table>
+<tr><td>base_commit</td><td><code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code></td></tr>
+<tr><td>base_image</td><td><code>python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016</code></td></tr>
+<tr><td>base_ref</td><td><code>8.5.1</code></td></tr>
+<tr><td>calls</td><td><code>338</code></td></tr>
+<tr><td>cost_usd</td><td><code>12.842666</code></td></tr>
+<tr><td>finished_at</td><td><code>2026-12-06T06:05:03+00:00</code></td></tr>
+<tr><td>harbor_version</td><td><code>0.25.0</code></td></tr>
+<tr><td>images</td><td><code>{&#39;taskforge-env/click:21c39c456db6999f&#39;: &#39;sha256:684b6c5b86183b4103fb168bd320bdb1f98a9d5bdd51c12f56d123850d72d498&#39;}</code></td></tr>
+<tr><td>input_tokens</td><td><code>5702651</code></td></tr>
+<tr><td>live_cost_usd</td><td><code>12.761788</code></td></tr>
+<tr><td>models</td><td><code>{&#39;decoy_writer&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;duplicate_judge&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;filter&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;ideation&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;implementer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;independent_solver&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;reviewer&#39;: {&#39;effort&#39;: &#39;medium&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;spec_writer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;test_writer&#39;: {&#39;effort&#39;: &#39;high&#39;, &#39;model&#39;: &#39;claude-opus-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}, &#39;triage&#39;: {&#39;effort&#39;: &#39;low&#39;, &#39;model&#39;: &#39;claude-sonnet-5-5&#39;, &#39;thinking&#39;: &#39;adaptive&#39;}}</code></td></tr>
+<tr><td>output_tokens</td><td><code>356227</code></td></tr>
+<tr><td>profile</td><td><code>click</code></td></tr>
+<tr><td>profile_hash</td><td><code>4671c191f13ff245f3d8ee2b140fad68f34ee32fab25e77ec4a075caa40b4fcd</code></td></tr>
+<tr><td>repo</td><td><code>https://github.com/pallets/click</code></td></tr>
+<tr><td>run_id</td><td><code>click-8.5.1-r5</code></td></tr>
+<tr><td>seed</td><td><code>none: candidate order and selection are deterministic; model outputs are recorded and replayed</code></td></tr>
+<tr><td>started_at</td><td><code>2026-12-06T04:46:47+00:00</code></td></tr>
+<tr><td>taskforge_commit</td><td><code>d81617ca201a595515b64ff57562323dcff7d60c</code></td></tr>
+<tr><td>taskforge_version</td><td><code>0.1.0</code></td></tr>
+<tr><td>upstream</td><td><code>{&#39;branch&#39;: &#39;main&#39;, &#39;commit&#39;: &#39;08b803cf32ceb2ae6a772c62d5da42757a897d44&#39;}</code></td></tr>
+</table>
+</body>
+</html>

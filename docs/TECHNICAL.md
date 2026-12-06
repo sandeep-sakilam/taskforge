@@ -242,6 +242,35 @@ both change `core.py`; `result-prompts-shown` and `result-reraise-exception` bot
 `testing.py`). They add different behaviour, but the cross-run pairs were not put to the
 duplicate judge (see Known limits).
 
+**Issue-grounded ideation (F21).** Ideation can be given a snapshot of the upstream
+repository's open issues (`taskforge run --issues FILE` or `--fetch-issues`; `taskforge
+issues` writes one). The snapshot is recorded in the run (`runs/<run>/issues.json`), so replay
+needs no network. Only feature requests are shown: issues typed Bug or Task, labelled bug or
+docs, or titled as a report of broken behaviour or a chore are left out (44 of click's 74
+open issues remain). The prompt shows at most 60 titles with their labels, fenced and marked
+as third-party data, and asks that most candidates turn one request into a concrete,
+self-contained feature, citing it in `inspired_by`. A citation outside the snapshot's
+requests drops the candidate. Grounding changes where ideas come from, nothing else: every
+candidate goes through the same filters and every task through G12, which proves the feature
+is absent upstream even if the request is in flight. Without a snapshot the prompt and output
+schema are unchanged, so earlier runs replay byte for byte.
+
+Third click run `click-8.5.1-r5` (grounded and `--avoid-prior`: the prompt listed r3's and
+r4's 32 candidates). 7 of its 16 candidates cite an issue; 3 of the 6 accepted tasks do:
+
+| Task | Family | Change kind | Inspired by |
+| --- | --- | --- | --- |
+| Seed the isolated filesystem with files | testing-utilities | new-parameter | own idea |
+| Choice type computed at use time | parameter-types | new-class | #928 dynamic choice options |
+| Ellipsis in the metavar of `multiple=True` options | help-usage | opt-in-behaviour | #3652 |
+| Completion callback from a static list or mapping | shell-completion | new-helper | own idea |
+| Rebuild a normalized command line from a context | context-lifecycle | component-interaction | #1279 |
+| Refuse to replace a registered subcommand | groups-dispatch | new-parameter | own idea |
+
+Two grounded candidates were dropped by the filter because they add no public name (#2740
+exception notes, #3022 `NO_COLOR`/`FORCE_COLOR`: real requests, but nothing a hidden test
+can reach by a new name).
+
 ## 5. The validation gauntlet
 
 Every gate writes `evidence/G<n>.json` (pass or fail, a detail line and its data) and its logs
@@ -311,6 +340,17 @@ as `selection_size` in the ideation record), and the run asked for 2 tasks. Two 
 attempts exposed C++ plumbing bugs (the hidden test file not built during reconciliation,
 compile checks without the patch's headers); they were fixed in the pipeline and the first
 attempt's run was discarded (see `DECISIONS.md`).
+
+Results of the grounded click run (F21, details in `EVIDENCE_CLICK_R5.md`):
+
+- 6 tasks, all nop 0.0 and oracle 1.0, repeats identical;
+- mutation scores 0.825 to 1.0;
+- all 18 decoys caught, scoring 0.46 to 0.98;
+- 0 feature tests passing upstream.
+
+Three tasks were accepted in round 1; three were sent back once (G13 twice, G10 once). One
+task (`value-validator-helper`) was rejected: after its repair round a decoy that returns a
+rebuilt tuple instead of the same object still passed the tests (G9).
 
 ## 6. Reused components
 
@@ -411,6 +451,7 @@ started with `--avoid-prior`) compared with the first, from `taskforge stats`
 | click-8.5.1-r4 | 14 of 16 | 3 | 3 | 1 | $5.84 | $1.95 | 67 min | 1.0 |
 | zod-v4.5.4-r1 | 13 of 16 | 3 | 2 | 1 | $13.37 | $6.69 | 83 min | 1.0 |
 | jsoncpp-1.9.8-r2 | 16 of 16 | 2 | 2 | 1 | $8.60 | $4.30 | 45 min | 1.0 |
+| click-8.5.1-r5 (F21, grounded) | 14 of 16 | 7 | 6 | 3 | $12.84 | $2.14 | 78 min | 1.0 |
 
 The two click runs agree: the same filter yield (14 of 16, both dropping 2 candidates that add
 no public name), every attempted task accepted, and about $2 per accepted task. Repairs differ
@@ -434,8 +475,9 @@ means a run can't exceed `TASKFORGE_BUDGET_USD`.
 - **Upstream absence is checked against one upstream commit** (recorded). A feature merged
   later, or sitting in an open pull request, is not covered.
 - **The shipped tasks are mostly easy for a mid-tier solver.**
-  - The independent solver (Claude Sonnet 5.5, medium effort) solved 29 of 30 attempts.
-  - Nine tasks are easy (3/3). `nushell-completion` is medium (2/3); its failed attempt was triaged as an agent error.
+  - The independent solver (Claude Sonnet 5.5, medium effort) solved 53 of 54 attempts on
+    the 18 shipped tasks.
+  - Seventeen tasks are easy (3/3). `nushell-completion` is medium (2/3); its failed attempt was triaged as an agent error.
   - No failure was triaged as a spec gap, so the instructions are complete enough to solve.
   - Producing harder tasks (larger multi-file changes, families chosen for low solve rates) is future work that the calibration now makes measurable.
 - **Calibration uses TaskForge's own solver, not third-party agents.** Every model call must go through the model layer and its budget. Third-party Harbor agents can be run on any task with the reviewer's own keys (see the README).
@@ -446,8 +488,12 @@ means a run can't exceed `TASKFORGE_BUDGET_USD`.
   (`TASKFORGE_EXTRA_CA_FILE`, copied into the build context only for the build and never
   committed).
 
-- **Scale.** 12 tasks ship (8 click, 2 zod, 2 jsoncpp), not the 20+ click tasks of the scale-run
-  goal; the budget decided it (see section 9 and `DECISIONS.md`).
+- **Scale.** 18 tasks ship (14 click, 2 zod, 2 jsoncpp); the number of click tasks is set
+  by budget, at about $2.10 of model calls per accepted click task (see section 9).
+- **Issue grounding uses titles only.** The ideation prompt sees request titles and labels,
+  not the discussion, so a task implements one reading of a request, not necessarily the
+  one maintainers would choose. The committed click snapshot was read from the public issue
+  list (the build environment blocks api.github.com); `taskforge issues` uses the API.
 - **Variation is enforced within a run, not across runs.** A later run avoids earlier runs'
   ids and public names, but not their files or families, and the duplicate judge compares
   pairs within one run only.

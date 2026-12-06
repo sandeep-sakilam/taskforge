@@ -1,0 +1,101 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..cd6835d 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {func}`value_validator`, which builds a parameter callback that validates
++  each value with a predicate and raises {exc}`BadParameter` on failure.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..3d63550 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -37,6 +37,10 @@ classes and functions.
+ .. autofunction:: confirmation_option
+ ```
+ 
++```{eval-rst}
++.. autofunction:: value_validator
++```
++
+ ```{eval-rst}
+ .. autofunction:: version_option
+ ```
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..a519983 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -26,6 +26,7 @@ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
++from .decorators import value_validator as value_validator
+ from .decorators import version_option as version_option
+ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..1397e96 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -11,6 +11,7 @@ from .core import Context
+ from .core import Group
+ from .core import Option
+ from .core import Parameter
++from .exceptions import BadParameter
+ from .globals import get_current_context
+ from .utils import echo
+ 
+@@ -418,6 +419,46 @@ def password_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     return option(*param_decls, **kwargs)
+ 
+ 
++def value_validator(
++    check: t.Callable[[t.Any], bool], message: str
++) -> t.Callable[[Context, Parameter, t.Any], t.Any]:
++    """Return a parameter callback that validates each converted value with
++    ``check``, raising :exc:`BadParameter` with ``message`` when it returns
++    a falsy result. ``None`` is never checked. For ``multiple`` and
++    ``nargs != 1`` parameters, each individual item is checked.
++
++    :param check: Called with each value; truthy means valid.
++    :param message: Error message, used verbatim.
++
++    .. versionadded:: 8.6
++    """
++    if not callable(check):
++        raise TypeError("'check' must be callable.")
++
++    def callback(ctx: Context, param: Parameter, value: t.Any) -> t.Any:
++        if value is None:
++            return None
++
++        items: t.Iterable[t.Any]
++        if param.multiple:
++            groups = list(value)
++        else:
++            groups = [value]
++
++        if param.nargs != 1:
++            items = (item for group in groups for item in group)
++        else:
++            items = groups
++
++        for item in items:
++            if not check(item):
++                raise BadParameter(message, ctx=ctx, param=param)
++
++        return value
++
++    return callback
++
++
+ def version_option(
+     version: str | None = None,
+     *param_decls: str,

@@ -309,21 +309,49 @@ def gate_network_off(ctx: RunContext, task_dir: Path) -> GateResult:
     )
 
 
+HARBOR_GATES = ("G2", "G3", "G4")
+
+
+def save_harbor_record(path: Path, results: list[GateResult]) -> None:
+    """Keep a task's latest Harbor results (G2-G4) in the committed run record, so replay
+    can read them for a task that was rejected and therefore never published."""
+    write_json(path, {r.gate: r.to_json() for r in results if r.gate in HARBOR_GATES})
+
+
+def _load_harbor_record(path: Path | None, gate: str) -> GateResult | None:
+    if path is None or not path.is_file():
+        return None
+    d = read_json(path).get(gate)
+    if d is None:
+        return None
+    return GateResult(d["gate"], d["passed"], d["detail"], d.get("data", {}), d["required"])
+
+
 def run_core_gates(
-    ctx: RunContext, task_dir: Path, *, harbor: bool = True, jobs_root: Path | None = None
+    ctx: RunContext,
+    task_dir: Path,
+    *,
+    harbor: bool = True,
+    jobs_root: Path | None = None,
+    harbor_record: Path | None = None,
 ) -> list[GateResult]:
     """Run G1-G7 and record each in evidence/. With harbor=False, G2-G4 are read from
-    evidence (replay); a missing record counts as failed."""
+    evidence (replay), or from `harbor_record` for a task that was never published; a
+    missing record counts as failed. With harbor=True the results are also written to
+    `harbor_record` when given."""
     results = [gate_build(ctx)]
     if harbor:
         jobs = jobs_root or ctx.settings.root / "jobs" / "gauntlet" / ctx.run_id
-        results += harbor_gates(task_dir, jobs, ctx.settings.extra_ca_file)
+        ran = harbor_gates(task_dir, jobs, ctx.settings.extra_ca_file)
+        if harbor_record is not None:
+            save_harbor_record(harbor_record, ran)
+        results += ran
     else:
         source = task_dir
         if ctx.recorded_evidence is not None:
             source = ctx.recorded_evidence / task_dir.name
-        for gate in ("G2", "G3", "G4"):
-            res = load_gate(source, gate)
+        for gate in HARBOR_GATES:
+            res = load_gate(source, gate) or _load_harbor_record(harbor_record, gate)
             results.append(res or GateResult(gate, False, "no recorded Harbor result"))
     results += [
         gate_fail_reason(ctx, task_dir),

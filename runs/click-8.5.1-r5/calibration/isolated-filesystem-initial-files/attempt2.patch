@@ -1,0 +1,123 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..9b2c777 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- {meth}`CliRunner.isolated_filesystem` accepts `initial_files`, a mapping of
++  relative paths to `str` or `bytes` contents that are created in the directory.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..e5ae0b9 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -739,7 +739,9 @@ class CliRunner:
+ 
+     @contextlib.contextmanager
+     def isolated_filesystem(
+-        self, temp_dir: str | os.PathLike[str] | None = None
++        self,
++        temp_dir: str | os.PathLike[str] | None = None,
++        initial_files: cabc.Mapping[str, str | bytes] | None = None,
+     ) -> cabc.Generator[str]:
+         """A context manager that creates a temporary directory and
+         changes the current working directory to it. This isolates tests
+@@ -759,6 +761,10 @@ class CliRunner:
+         :param temp_dir: Create the temporary directory under this
+             directory. If given, the created directory is not removed
+             when exiting.
++        :param initial_files: Map relative paths to file contents. Each
++            file is created in the directory, with missing parent
++            directories, before the body runs. ``str`` contents are
++            encoded with :attr:`charset`, ``bytes`` are written as-is.
+ 
+         .. deprecated:: 8.5.0
+             Will be removed in Click 9.0. Use
+@@ -767,6 +773,9 @@ class CliRunner:
+ 
+         .. versionchanged:: 8.0
+             Added the ``temp_dir`` parameter.
++
++        .. versionchanged:: 8.6
++            Added the ``initial_files`` parameter.
+         """
+         import warnings
+ 
+@@ -778,11 +787,71 @@ class CliRunner:
+             stacklevel=3,
+         )
+ 
++        planned: list[tuple[tuple[str, ...], bytes]] = []
++
++        if initial_files:
++            seen: list[tuple[str, tuple[str, ...]]] = []
++            seps = {"/"}
++            if os.name == "nt":
++                seps.add("\\")
++
++            for key, value in initial_files.items():
++                if not isinstance(key, str):
++                    raise TypeError(
++                        f"initial_files keys must be str, not {type(key).__name__!r}."
++                    )
++
++                if not isinstance(value, (str, bytes)):
++                    raise TypeError(
++                        "initial_files values must be str or bytes, not"
++                        f" {type(value).__name__!r}."
++                    )
++
++                absolute = key[:1] in seps
++                if not absolute and os.name == "nt":
++                    absolute = bool(os.path.splitdrive(key)[0])
++
++                if absolute:
++                    raise ValueError(
++                        f"initial_files path {key!r} is absolute; paths must be"
++                        " relative to the isolated directory."
++                    )
++
++                norm = os.path.normpath(key) if key else "."
++                parts = tuple(p for p in norm.replace("\\", "/").split("/"))
++                if os.name != "nt":
++                    parts = tuple(norm.split("/"))
++
++                if parts and parts[0] == "..":
++                    raise ValueError(
++                        f"initial_files path {key!r} escapes the isolated directory."
++                    )
++
++                if not key or key[-1] in seps or parts == (".",):
++                    raise ValueError(f"initial_files path {key!r} does not name a file.")
++
++                for other_key, other in seen:
++                    n = min(len(parts), len(other))
++                    if parts[:n] == other[:n]:
++                        raise ValueError(
++                            f"initial_files paths {other_key!r} and {key!r} conflict."
++                        )
++
++                seen.append((key, parts))
++                data = value.encode(self.charset) if isinstance(value, str) else value
++                planned.append((parts, data))
++
+         cwd = os.getcwd()
+         dt = tempfile.mkdtemp(dir=temp_dir)
+         os.chdir(dt)
+ 
+         try:
++            for parts, data in planned:
++                path = os.path.join(dt, *parts)
++                os.makedirs(os.path.dirname(path), exist_ok=True)
++                with open(path, "wb") as f:
++                    f.write(data)
++
+             yield dt
+         finally:
+             os.chdir(cwd)

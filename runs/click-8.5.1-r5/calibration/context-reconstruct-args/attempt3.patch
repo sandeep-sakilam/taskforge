@@ -1,0 +1,139 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..f5d1db6 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {meth}`Context.reconstruct_args`, which rebuilds a normalized command line
++  from the context's parsed parameters. {issue}`1279`
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..4420079 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -956,6 +956,119 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def reconstruct_args(self, include_defaults: bool = False) -> list[str]:
++        """Build a normalized command line from this context's parsed
++        parameters. Parsing the result again with the same command gives
++        the same parameter values.
++
++        Options come first in declaration order, spelled with their
++        longest name, followed by arguments. Values whose source is
++        ``DEFAULT`` or ``DEFAULT_MAP`` (or unknown) are left out unless
++        ``include_defaults`` is true.
++
++        :param include_defaults: Also include default-sourced values.
++
++        .. versionadded:: 8.6
++        """
++        include_defaults = bool(include_defaults)
++        explicit_sources = (
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++            ParameterSource.PROMPT,
++        )
++
++        def render(v: t.Any, is_flag: bool = False) -> str:
++            if isinstance(v, bool) and not is_flag:
++                return "true" if v else "false"
++            return str(v)
++
++        def flat(v: t.Any) -> list[str]:
++            if isinstance(v, (tuple, list)):
++                out: list[str] = []
++                for item in v:
++                    out.extend(flat(item))
++                return out
++            return [render(v)]
++
++        def longest(names: t.Iterable[str]) -> str | None:
++            best: str | None = None
++            for n in names:
++                if best is None or len(n) > len(best):
++                    best = n
++            return best
++
++        opt_tokens: list[str] = []
++        arg_items: list[tuple[bool, list[str]]] = []
++        done_names: set[str] = set()
++
++        for param in self.command.params:
++            name = param.name
++            if name is None or name not in self.params:
++                continue
++            value = self.params[name]
++            if value is None:
++                continue
++            source = self.get_parameter_source(name)
++            explicit = source in explicit_sources
++
++            if isinstance(param, Argument):
++                if param.nargs != 1 or isinstance(value, (tuple, list)):
++                    toks = flat(value)
++                else:
++                    toks = [render(value)]
++                arg_items.append((explicit, toks))
++                continue
++
++            if not isinstance(param, Option):
++                continue
++            if not explicit and not include_defaults:
++                continue
++
++            if param.count:
++                n = longest(param.opts)
++                if n is not None and isinstance(value, int):
++                    opt_tokens.extend([n] * max(value, 0))
++                continue
++
++            if param.is_flag:
++                if name in done_names:
++                    continue
++                spelling: str | None = None
++                if value == param.flag_activation_value:
++                    spelling = longest(param.opts)
++                elif param.is_bool_flag and param.secondary_opts:
++                    spelling = longest(param.secondary_opts)
++                if spelling is not None:
++                    opt_tokens.append(spelling)
++                    done_names.add(name)
++                continue
++
++            n = longest(param.opts)
++            if n is None:
++                continue
++            if param.multiple:
++                for item in value:
++                    opt_tokens.append(n)
++                    opt_tokens.extend(flat(item))
++            else:
++                opt_tokens.append(n)
++                opt_tokens.extend(flat(value))
++
++        arg_tokens: list[str] = []
++        for i, (explicit, toks) in enumerate(arg_items):
++            if (
++                include_defaults
++                or explicit
++                or any(e for e, _ in arg_items[i + 1 :])
++            ):
++                arg_tokens.extend(toks)
++
++        result = opt_tokens
++        if any(x.startswith("-") and len(x) > 1 for x in arg_tokens):
++            result.append("--")
++        result.extend(arg_tokens)
++        return result
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in

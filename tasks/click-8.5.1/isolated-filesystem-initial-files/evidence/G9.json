@@ -1,0 +1,59 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_absolute_checked_before_escape",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_absolute_rejected_without_temp_dir",
+          "tests/test_taskforge_feature.py::test_check_order_key_value_absolute"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_absolute_checked_before_escape",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected",
+          "tests/test_taskforge_feature.py::test_absolute_path_rejected_after_valid_entry",
+          "tests/test_taskforge_feature.py::test_absolute_rejected_without_temp_dir",
+          "tests/test_taskforge_feature.py::test_check_order_key_value_absolute"
+        ],
+        "requirement": "R3",
+        "score": 0.8913,
+        "summary": "Validation still happens before the directory is created, but the absolute-path message drops the trailing 'paths must be relative' wording, so the exact R3 message is wrong."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_collapsed_escape_rejected"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_collapsed_escape_rejected"
+        ],
+        "requirement": "R4",
+        "score": 0.9783,
+        "summary": "The decoy only rejects keys that literally start with '..' and does not detect escapes reached after collapsing, so 'a/../../x.txt' is accepted and silently clamped instead of raising."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_seeded_files_removed_without_temp_dir",
+          "tests/test_taskforge_feature.py::test_unencodable_str_propagates_and_cleans_up"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_seeded_files_removed_without_temp_dir",
+          "tests/test_taskforge_feature.py::test_unencodable_str_propagates_and_cleans_up"
+        ],
+        "requirement": "R8",
+        "score": 0.9565,
+        "summary": "When initial_files are seeded, the temporary directory is not removed on exit even if temp_dir is None, so seeded files leak, while unseeded calls still clean up."
+      }
+    ]
+  },
+  "detail": "R3: score 0.8913, tagged failures 5; R4: score 0.9783, tagged failures 1; R8: score 0.9565, tagged failures 2",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

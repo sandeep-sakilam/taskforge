@@ -1,0 +1,170 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..3aa59fc 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,12 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {meth}`Context.reconstruct_args`, which rebuilds a normalized command
++  line from the context's parsed parameter values and their sources. Values
++  taken from defaults are left out unless `include_defaults=True`.
++  {issue}`1279`
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..86ebd61 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -956,6 +956,148 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def reconstruct_args(self, include_defaults: bool = False) -> list[str]:
++        """Build a normalized command line from this context's parsed
++        parameter values. Parsing the returned list again with the same
++        command gives the same parameter values for common types.
++
++        Options come first, in declaration order, each spelled with its
++        longest option name and followed by its value as a separate
++        token. Flags use their on or off spelling, ``multiple`` options
++        are repeated once per value, and ``count`` options are repeated
++        once per count. Arguments follow the options, in declaration
++        order. If an argument value looks like an option, a ``--``
++        separator is inserted before the first argument.
++
++        Only this context's own parameters are reconstructed. Parent
++        contexts, subcommand names, :attr:`protected_args` and extra
++        :attr:`args` are not included. The result is not shell quoted,
++        use :func:`shlex.join` to get a single string.
++
++        :param include_defaults: Include values whose source is
++            :attr:`~ParameterSource.DEFAULT` or
++            :attr:`~ParameterSource.DEFAULT_MAP`, or which have no
++            recorded source. They are left out by default.
++
++        .. versionadded:: 8.6
++        """
++        default_sources = (ParameterSource.DEFAULT, ParameterSource.DEFAULT_MAP)
++        option_tokens: list[str] = []
++        # (tokens, is_default) for each argument, in declaration order.
++        argument_entries: list[tuple[list[str], bool]] = []
++        seen: set[str] = set()
++
++        for param in self.command.params:
++            name = param.name
++
++            if name is None or name in seen or name not in self.params:
++                continue
++
++            value = self.params[name]
++
++            if value is None:
++                continue
++
++            source = self.get_parameter_source(name)
++            is_default = source is None or source in default_sources
++
++            if isinstance(param, Argument):
++                tokens = _render_param_values(param, value)
++                argument_entries.append((tokens, is_default))
++
++                if tokens:
++                    seen.add(name)
++
++                continue
++
++            if is_default and not include_defaults:
++                continue
++
++            if not isinstance(param, Option):
++                continue
++
++            tokens = _render_option(param, value)
++
++            if tokens:
++                option_tokens.extend(tokens)
++                seen.add(name)
++
++        # An argument taken from a default is only left out if every
++        # later argument is left out too, so positions stay aligned.
++        argument_tokens: list[str] = []
++        keep_later = False
++
++        for tokens, is_default in reversed(argument_entries):
++            if tokens and (include_defaults or not is_default or keep_later):
++                argument_tokens[:0] = tokens
++                keep_later = True
++
++        rv = option_tokens
++
++        if any(len(token) > 1 and token[0] == "-" for token in argument_tokens):
++            rv.append("--")
++
++        rv.extend(argument_tokens)
++        return rv
++
++
++def _render_value(value: t.Any) -> str:
++    """Render a single converted value as a command line token."""
++    if isinstance(value, bool):
++        return "true" if value else "false"
++
++    return str(value)
++
++
++def _render_param_values(param: Parameter, value: t.Any) -> list[str]:
++    """Render the value of a non-flag parameter as a list of value
++    tokens, without the option name. Used for arguments, where
++    ``nargs`` other than 1 gives a tuple of values.
++    """
++    if param.nargs != 1 or param.multiple:
++        return [_render_value(item) for item in value if item is not None]
++
++    return [_render_value(value)]
++
++
++def _render_option(option: Option, value: t.Any) -> list[str]:
++    """Render the value of an option as command line tokens, including
++    the option name. Returns an empty list if the value cannot be
++    represented.
++    """
++    if option.is_flag and not option.count:
++        if value == option.flag_activation_value:
++            if option.opts:
++                return [max(option.opts, key=len)]
++        elif option.is_bool_flag and option.secondary_opts:
++            return [max(option.secondary_opts, key=len)]
++
++        return []
++
++    if not option.opts:
++        return []
++
++    opt_name = max(option.opts, key=len)
++
++    if option.count:
++        return [opt_name] * int(value)
++
++    values = value if option.multiple else (value,)
++    rv: list[str] = []
++
++    for item in values:
++        if item is None:
++            continue
++
++        rv.append(opt_name)
++
++        if option.nargs != 1:
++            rv.extend(_render_value(part) for part in item)
++        else:
++            rv.append(_render_value(item))
++
++    return rv
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in

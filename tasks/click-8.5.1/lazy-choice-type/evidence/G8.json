@@ -1,0 +1,174 @@
+{
+  "data": {
+    "generated": 9,
+    "killed": 9,
+    "mutants": [
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_duplicates_return_first_matching_original",
+          "tests/test_taskforge_feature.py::test_public_api_and_subclassing"
+        ],
+        "id": "7d06f754cc",
+        "killed": true,
+        "line": 393,
+        "operator": "return-none",
+        "original": "return self.choices",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_shell_complete",
+          "tests/test_taskforge_feature.py::test_shell_complete_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_shell_complete_empty_incomplete",
+          "tests/test_taskforge_feature.py::test_shell_complete_prefix"
+        ],
+        "id": "d9637c6dd7",
+        "killed": true,
+        "line": 516,
+        "operator": "delete-statement",
+        "original": "str_choices = [\n            self.normalize_choice(choice, ctx) for choice in self._get_choices(ctx)\n        ]",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "True -> False",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_sensitive_default_rejects_other_case",
+          "tests/test_taskforge_feature.py::test_public_api_and_subclassing",
+          "tests/test_taskforge_feature.py::test_shell_complete_case_sensitive_default",
+          "tests/test_taskforge_feature.py::test_to_info_dict"
+        ],
+        "id": "3f79ea02aa",
+        "killed": true,
+        "line": 567,
+        "operator": "constant-change",
+        "original": "True",
+        "path": "src/click/types.py",
+        "replacement": "False"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_conversion_returns_original",
+          "tests/test_taskforge_feature.py::test_case_insensitive_shell_complete",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default_rejects_other_case",
+          "tests/test_taskforge_feature.py::test_choices_property_outside_and_inside_context",
+          "tests/test_taskforge_feature.py::test_choices_property_read_only",
+          "tests/test_taskforge_feature.py::test_choices_reevaluated_on_every_invocation",
+          "tests/test_taskforge_feature.py::test_convert_without_context",
+          "tests/test_taskforge_feature.py::test_convert_without_context_invalid",
+          "tests/test_taskforge_feature.py::test_default_converted_at_runtime",
+          "tests/test_taskforge_feature.py::test_duplicates_return_first_matching_original"
+        ],
+        "id": "a9fcf28fce",
+        "killed": true,
+        "line": 569,
+        "operator": "delete-statement",
+        "original": "self.choices_factory = choices_factory",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "statement deleted",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_conversion_returns_original",
+          "tests/test_taskforge_feature.py::test_case_insensitive_shell_complete",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default_rejects_other_case",
+          "tests/test_taskforge_feature.py::test_choices_reevaluated_on_every_invocation",
+          "tests/test_taskforge_feature.py::test_convert_without_context",
+          "tests/test_taskforge_feature.py::test_convert_without_context_invalid",
+          "tests/test_taskforge_feature.py::test_default_converted_at_runtime",
+          "tests/test_taskforge_feature.py::test_duplicates_return_first_matching_original",
+          "tests/test_taskforge_feature.py::test_empty_factory_result_rejects_everything",
+          "tests/test_taskforge_feature.py::test_factory_exception_propagates"
+        ],
+        "id": "c5faf16cea",
+        "killed": true,
+        "line": 570,
+        "operator": "delete-statement",
+        "original": "self.case_sensitive = case_sensitive",
+        "path": "src/click/types.py",
+        "replacement": "pass"
+      },
+      {
+        "description": "True -> False",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_choices_property_outside_and_inside_context",
+          "tests/test_taskforge_feature.py::test_choices_property_read_only",
+          "tests/test_taskforge_feature.py::test_generator_factory_works_repeatedly",
+          "tests/test_taskforge_feature.py::test_to_info_dict"
+        ],
+        "id": "b07679de13",
+        "killed": true,
+        "line": 580,
+        "operator": "constant-change",
+        "original": "True",
+        "path": "src/click/types.py",
+        "replacement": "False"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_choices_property_outside_and_inside_context",
+          "tests/test_taskforge_feature.py::test_choices_property_read_only",
+          "tests/test_taskforge_feature.py::test_generator_factory_works_repeatedly",
+          "tests/test_taskforge_feature.py::test_prompt_reprompts_on_invalid_value",
+          "tests/test_taskforge_feature.py::test_prompt_shows_lazy_choices",
+          "tests/test_taskforge_feature.py::test_to_info_dict"
+        ],
+        "id": "4942768f72",
+        "killed": true,
+        "line": 580,
+        "operator": "return-none",
+        "original": "return tuple(self.choices_factory(get_current_context(silent=True)))",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_case_insensitive_conversion_returns_original",
+          "tests/test_taskforge_feature.py::test_case_insensitive_shell_complete",
+          "tests/test_taskforge_feature.py::test_case_sensitive_default_rejects_other_case",
+          "tests/test_taskforge_feature.py::test_choices_reevaluated_on_every_invocation",
+          "tests/test_taskforge_feature.py::test_convert_without_context",
+          "tests/test_taskforge_feature.py::test_convert_without_context_invalid",
+          "tests/test_taskforge_feature.py::test_default_converted_at_runtime",
+          "tests/test_taskforge_feature.py::test_duplicates_return_first_matching_original",
+          "tests/test_taskforge_feature.py::test_empty_factory_result_rejects_everything",
+          "tests/test_taskforge_feature.py::test_factory_exception_propagates"
+        ],
+        "id": "117b133d40",
+        "killed": true,
+        "line": 583,
+        "operator": "return-none",
+        "original": "return tuple(self.choices_factory(ctx))",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      },
+      {
+        "description": "returns None",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_repr_does_not_call_factory"
+        ],
+        "id": "1e2247c805",
+        "killed": true,
+        "line": 586,
+        "operator": "return-none",
+        "original": "return f\"LazyChoice({self.choices_factory!r})\"",
+        "path": "src/click/types.py",
+        "replacement": "return None"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 9
+  },
+  "detail": "mutation score 1.00 (9/9 killed, 9 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

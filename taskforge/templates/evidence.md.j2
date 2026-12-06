@@ -53,6 +53,18 @@ Dropped candidates:
 - `{{ r.id }}` (gauntlet): {{ r.reason }}
 {% endfor %}
 
+{% if grounding is defined and grounding %}
+## Issue grounding
+
+Ideation was given {{ grounding.requests }} open feature requests (of {{ grounding.open_issues }} open issues) from a snapshot of the upstream issue tracker ({{ grounding.source }}, {{ grounding.fetched_at }}). Upstream absence was still checked for every task (G12).
+
+| Task | Inspired by |
+| --- | --- |
+{% for r in accepted %}
+| {{ r.id }} | {% if r.id in grounding.cited %}[#{{ grounding.cited[r.id].number }}]({{ grounding.cited[r.id].url }}) {{ grounding.cited[r.id].title }}{% else %}none (own idea){% endif %} |
+{% endfor %}
+
+{% endif %}
 ## Failure cases and what was done
 
 {% for r in rows if r.history | length > 1 or r.state == "rejected" %}

@@ -24,6 +24,9 @@ class RunContext:
     # Replay only: folder holding committed task folders whose evidence/ has the recorded
     # Harbor gate results (G2-G4), read instead of running Harbor.
     recorded_evidence: Path | None = None
+    # Replay only: the committed run folder, whose tasks/<id>/harbor.json holds the Harbor
+    # results of tasks that were never published (rejected ones).
+    recorded_run: Path | None = None
 
     @classmethod
     def create(

@@ -1,0 +1,206 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..b6ed80f 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,13 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {class}`LazyChoice`, a {class}`Choice` type that calls a factory with
++  the current context to compute its choices only when they are needed, such
++  as for conversion, help, error messages, prompts and shell completion.
++  {issue}`928`
++
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..827c762 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -244,6 +244,11 @@ classes and functions.
+    :members:
+ ```
+ 
++```{eval-rst}
++.. autoclass:: LazyChoice
++   :members: choices_factory, choices
++```
++
+ ```{eval-rst}
+ .. autoclass:: IntRange
+ ```
+diff --git a/docs/parameter-types.md b/docs/parameter-types.md
+index 470eb07..4ea3330 100644
+--- a/docs/parameter-types.md
++++ b/docs/parameter-types.md
+@@ -76,6 +76,30 @@ regardless of `case_sensitive`.
+ strings) to enable type-checked consumers.
+ ```
+ 
++(lazy-choice-opts)=
++
++### Lazy Choice
++
++If the valid choices are only known once the command runs, for example profiles read from a config file into
++`ctx.obj`, use {class}`LazyChoice`. Instead of a list it takes a factory, which Click calls with the current
++{class}`Context` (or `None` when there is none) each time it needs the choices: to convert a value, to render help or an
++error message, to show a prompt, or to complete in the shell. The factory is never called when the type is created or
++when the command is decorated, and its result is not cached. Everything else behaves like {class}`Choice` with string
++choices.
++
++```python
++def profiles(ctx):
++    return ctx.obj["profiles"]
++
++@click.command()
++@click.option("--profile", type=click.LazyChoice(profiles))
++def cli(profile):
++    click.echo(f"profile={profile}")
++```
++
++```{versionadded} 8.6
++```
++
+ (ranges)=
+ 
+ ### Int and Float Ranges
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..b2a88b5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import LazyChoice as LazyChoice
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..cd8c459 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -385,6 +385,13 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+             **super().to_info_dict(),
+         }
+ 
++    def _get_choices(self, ctx: Context | None) -> tuple[_ValueT_co, ...]:
++        """Return the choices to use for the given context. The default
++        returns :attr:`choices`. :class:`LazyChoice` overrides this to
++        compute the choices from its factory.
++        """
++        return self.choices
++
+     def _normalized_mapping(
+         self, ctx: Context | None = None
+     ) -> cabc.Mapping[_ValueT_co, str]:
+@@ -400,7 +407,7 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+                 choice=choice,
+                 ctx=ctx,
+             )
+-            for choice in self.choices
++            for choice in self._get_choices(ctx)
+         }
+ 
+     def normalize_choice(self, choice: object, ctx: Context | None) -> str:
+@@ -426,7 +433,8 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
+         if param.param_type_name == "option" and not param.show_choices:  # type: ignore[attr-defined]
+             choice_metavars = [
+-                convert_type(type(choice)).name.upper() for choice in self.choices
++                convert_type(type(choice)).name.upper()
++                for choice in self._get_choices(ctx)
+             ]
+             choices_str = "|".join([*dict.fromkeys(choice_metavars)])
+         else:
+@@ -486,7 +494,7 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+-            len(self.choices),
++            len(self._get_choices(ctx)),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
+     def __repr__(self) -> str:
+@@ -505,7 +513,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         """
+         from click.shell_completion import CompletionItem
+ 
+-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]
++        str_choices = [
++            self.normalize_choice(choice, ctx) for choice in self._get_choices(ctx)
++        ]
+         if self.case_sensitive:
+             matched = (c for c in str_choices if c.startswith(incomplete))
+         else:
+@@ -515,6 +525,67 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return [CompletionItem(c) for c in matched]
+ 
+ 
++class LazyChoice(Choice[str]):
++    """A :class:`Choice` type whose choices are computed when they are
++    needed rather than when the type is created.
++
++    ``choices_factory`` is called with the current :class:`~click.Context`,
++    or ``None`` if there is none, each time the choices are needed: to
++    convert a value, to render help or error messages, to complete in the
++    shell, or to show a prompt. It is never called when the type is
++    created or when a command is decorated. The result is not cached, so
++    the factory may be called more than once while processing a command.
++    It may return any iterable of strings, including a generator.
++
++    All matching, normalization, case insensitivity, error messages,
++    metavar and completion behavior of :class:`Choice` is applied to
++    whatever the factory returns at that moment.
++
++    .. code-block:: python
++
++        def profiles(ctx):
++            return ctx.obj["profiles"]
++
++        @click.command()
++        @click.option("--profile", type=click.LazyChoice(profiles))
++        def cli(profile):
++            ...
++
++    :param choices_factory: Called with the current context or ``None``,
++        returns the available choices.
++    :param case_sensitive: Set to false to make choices case
++        insensitive. Defaults to true.
++
++    .. versionadded:: 8.6
++    """
++
++    choices_factory: t.Callable[[Context | None], cabc.Iterable[str]]
++
++    def __init__(
++        self,
++        choices_factory: t.Callable[[Context | None], cabc.Iterable[str]],
++        case_sensitive: bool = True,
++    ) -> None:
++        self.choices_factory = choices_factory
++        self.case_sensitive = case_sensitive
++
++    @property
++    def choices(self) -> tuple[str, ...]:  # type: ignore[override]
++        """The choices returned by calling :attr:`choices_factory` with the
++        current context, or ``None`` if there is no active context. The
++        factory is called on each access.
++        """
++        from .globals import get_current_context
++
++        return tuple(self.choices_factory(get_current_context(silent=True)))
++
++    def _get_choices(self, ctx: Context | None) -> tuple[str, ...]:
++        return tuple(self.choices_factory(ctx))
++
++    def __repr__(self) -> str:
++        return f"LazyChoice({self.choices_factory!r})"
++
++
+ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 

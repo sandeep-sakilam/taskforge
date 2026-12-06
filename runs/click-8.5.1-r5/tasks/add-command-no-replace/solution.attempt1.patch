@@ -1,0 +1,76 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..3d0a6fb 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,12 @@
++## Version 8.6.0
++
++Unreleased
++
++- {meth}`Group.add_command` accepts a `replace_existing` parameter. Passing
++  `replace_existing=False` raises a `ValueError` instead of silently replacing a
++  command already registered under the same name. The default behavior is
++  unchanged.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/commands-and-groups.md b/docs/commands-and-groups.md
+index 1ce9360..b2d64d1 100644
+--- a/docs/commands-and-groups.md
++++ b/docs/commands-and-groups.md
+@@ -262,6 +262,20 @@ invoked identically.
+     invoke(cli, args=['dropdb'])
+ ```
+ 
++By default, adding a command under a name that is already registered replaces
++the existing command. This can hide mistakes, for example when commands from
++several plugins are registered on one group and two of them use the same name.
++Pass `replace_existing=False` to {meth}`Group.add_command` to raise a
++{exc}`ValueError` instead. The group then keeps the command that was registered
++first.
++
++```python
++cli.add_command(dropdb, replace_existing=False)
++# dropdb is already registered, this raises
++# ValueError: A command named 'dropdb' is already registered.
++cli.add_command(other_dropdb, "dropdb", replace_existing=False)
++```
++
+ ## Context Object
+ The {class}`Context` object is how commands and groups communicate.
+ 
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f515b7e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1800,13 +1800,28 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    def add_command(
++        self, cmd: Command, name: str | None = None, replace_existing: bool = True
++    ) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
++
++        :param cmd: The command to register.
++        :param name: The name to register the command under. Defaults to
++            the command's name.
++        :param replace_existing: If a command is already registered under
++            the same name, replace it. If ``False``, raise a
++            :exc:`ValueError` instead and leave the registered commands
++            unchanged.
++
++        .. versionchanged:: 8.6
++            Added the ``replace_existing`` parameter.
+         """
+         name = name or cmd.name
+         if name is None:
+             raise TypeError("Command has no name.")
++        if not replace_existing and name in self.commands:
++            raise ValueError(f"A command named {name!r} is already registered.")
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
+ 

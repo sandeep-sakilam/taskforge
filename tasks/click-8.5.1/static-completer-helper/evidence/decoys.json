@@ -1,0 +1,51 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+      "tests/test_taskforge_feature.py::test_mapping_empty_incomplete_returns_all_in_order",
+      "tests/test_taskforge_feature.py::test_mapping_full_value_and_help_edge_cases",
+      "tests/test_taskforge_feature.py::test_mapping_prefix_with_help"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected",
+      "tests/test_taskforge_feature.py::test_mapping_empty_incomplete_returns_all_in_order",
+      "tests/test_taskforge_feature.py::test_mapping_full_value_and_help_edge_cases",
+      "tests/test_taskforge_feature.py::test_mapping_prefix_with_help",
+      "tests/test_taskforge_feature.py::test_option_get_completions"
+    ],
+    "patch": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -137,6 +137,8 @@\n \n     .. versionadded:: 8.6\n     \"\"\"\n+    values_src = values\n+\n     if isinstance(values, str | bytes):\n         raise TypeError(\n             \"static_completer() expects a mapping or an iterable of strings,\"\n@@ -180,7 +182,7 @@\n             incomplete = incomplete.casefold()\n \n         return [\n-            CompletionItem(value, help=help)\n+            CompletionItem(value, help=help if help is not None else (\"\" if isinstance(values_src, cabc.Mapping) else None))\n             for key, value, help in items\n             if key.startswith(incomplete)\n         ]\n",
+    "requirement": "R1",
+    "score": 0.8276,
+    "summary": "Mapping help text is dropped for entries whose help is None being replaced by empty string, so items for 'us-west' carry help '' instead of None."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold"
+    ],
+    "patch": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -171,13 +171,13 @@\n     if case_sensitive:\n         items = [(value, value, help) for value, help in entries.items()]\n     else:\n-        items = [(value.casefold(), value, help) for value, help in entries.items()]\n+        items = [(value.lower(), value, help) for value, help in entries.items()]\n \n     def complete(\n         ctx: Context, param: Parameter, incomplete: str\n     ) -> list[CompletionItem[str]]:\n         if not case_sensitive:\n-            incomplete = incomplete.casefold()\n+            incomplete = incomplete.lower()\n \n         return [\n             CompletionItem(value, help=help)\n",
+    "requirement": "R3",
+    "score": 0.9655,
+    "summary": "Case-insensitive matching uses str.lower() instead of str.casefold(), so 'Straße' no longer matches 'STRASS'."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_case_variants_are_distinct"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_case_variants_are_distinct"
+    ],
+    "patch": "--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -171,7 +171,17 @@\n     if case_sensitive:\n         items = [(value, value, help) for value, help in entries.items()]\n     else:\n-        items = [(value.casefold(), value, help) for value, help in entries.items()]\n+        seen: set[str] = set()\n+        items = []\n+\n+        for value, help in entries.items():\n+            folded = value.casefold()\n+\n+            if folded in seen:\n+                continue\n+\n+            seen.add(folded)\n+            items.append((folded, value, help))\n \n     def complete(\n         ctx: Context, param: Parameter, incomplete: str\n",
+    "requirement": "R6",
+    "score": 0.9655,
+    "summary": "Deduplicates case-insensitively when case_sensitive=False, so values differing only in case (e.g. 'Alpha' and 'ALPHA') are collapsed instead of both being kept."
+  }
+]

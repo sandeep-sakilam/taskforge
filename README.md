@@ -13,7 +13,7 @@ You need Python 3.12, `make`, git and Docker (Linux, or Docker Desktop). No API 
 ```bash
 git clone https://github.com/sandeep-sakilam/taskforge.git
 cd taskforge
-make reproduce   # regenerate the 12 tasks in tasks/ from the recorded runs and compare byte for byte (no keys, no Docker)
+make reproduce   # regenerate the 18 tasks in tasks/ from the recorded runs and compare byte for byte (no keys, no Docker)
 make validate    # the organisers' harbor nop and oracle commands on every task (Docker)
 ```
 
@@ -32,13 +32,13 @@ and `pip` otherwise.
 
 | What | Where |
 | --- | --- |
-| The 5 click task packages | [`tasks/click-8.5.1/`](tasks/click-8.5.1/) |
+| The 14 click task packages | [`tasks/click-8.5.1/`](tasks/click-8.5.1/) |
 | The 2 zod task packages (TypeScript, the reusability proof) | [`tasks/zod-v4.5.4/`](tasks/zod-v4.5.4/) |
 | The 2 jsoncpp task packages (C++, CMake and ctest) | [`tasks/jsoncpp-1.9.8/`](tasks/jsoncpp-1.9.8/) |
 | Evidence per task (one JSON per gate, Harbor logs, decoys) | `tasks/<repo>-<tag>/<task>/evidence/` |
-| Evidence summary: rewards, repeats, mutation, decoys, upstream, funnel, variation | [`EVIDENCE.md`](EVIDENCE.md) (click), [`EVIDENCE_CLICK_R4.md`](EVIDENCE_CLICK_R4.md) (second click run), [`EVIDENCE_ZOD.md`](EVIDENCE_ZOD.md) (zod), [`EVIDENCE_JSONCPP.md`](EVIDENCE_JSONCPP.md) (jsoncpp) |
+| Evidence summary: rewards, repeats, mutation, decoys, upstream, funnel, variation | [`EVIDENCE.md`](EVIDENCE.md) (click), [`EVIDENCE_CLICK_R4.md`](EVIDENCE_CLICK_R4.md) (second click run), [`EVIDENCE_CLICK_R5.md`](EVIDENCE_CLICK_R5.md) (issue-grounded click run), [`EVIDENCE_ZOD.md`](EVIDENCE_ZOD.md) (zod), [`EVIDENCE_JSONCPP.md`](EVIDENCE_JSONCPP.md) (jsoncpp) |
 | Yield and cost across runs | [`STATS.md`](STATS.md) |
-| HTML reports of the submitted runs (open in a browser) | [`runs/click-8.5.1-r3/report/index.html`](runs/click-8.5.1-r3/report/index.html), [`runs/zod-v4.5.4-r1/report/index.html`](runs/zod-v4.5.4-r1/report/index.html), [`runs/jsoncpp-1.9.8-r2/report/index.html`](runs/jsoncpp-1.9.8-r2/report/index.html) |
+| HTML reports of the submitted runs (open in a browser) | [`runs/click-8.5.1-r3/report/index.html`](runs/click-8.5.1-r3/report/index.html), [`runs/zod-v4.5.4-r1/report/index.html`](runs/zod-v4.5.4-r1/report/index.html), [`runs/jsoncpp-1.9.8-r2/report/index.html`](runs/jsoncpp-1.9.8-r2/report/index.html), [`runs/click-8.5.1-r5/report/index.html`](runs/click-8.5.1-r5/report/index.html) |
 | Run manifest: commits, images, models, cost, tokens | [`runs/click-8.5.1-r3/manifest.json`](runs/click-8.5.1-r3/manifest.json) |
 | Technical explanation, including every declared tool and model | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) |
 | Design specification | [`SPEC.md`](SPEC.md) |
@@ -85,6 +85,11 @@ you give it) and exits non-zero on any failure. `SKIP_VALIDATE=1` skips the Dock
      in `runs/my-run/prior.json`).
    - `taskforge stats` (or `taskforge stats --out STATS.md`) compares yield and cost across
      the committed runs.
+   - `--issues issues/click-open-issues-2026-12-06.json` (or `--fetch-issues`) grounds
+     ideation in the upstream project's open feature requests; each candidate may cite the
+     issue it implements (`inspired_by`), shown in the evidence file. `taskforge issues
+     --profile profiles/click.yaml --out FILE` takes a fresh snapshot from the GitHub API
+     (`GITHUB_TOKEN` optional).
 
 3. Calibrate difficulty (G14).
    - Each task gets 3 independent solver attempts. The solver sees only `instruction.md`, and Harbor grades each attempt with the task's own verifier.

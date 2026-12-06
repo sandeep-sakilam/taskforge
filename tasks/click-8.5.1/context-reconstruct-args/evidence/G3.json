@@ -1,0 +1,62 @@
+{
+  "data": {
+    "counts": {
+      "fail_to_pass_passed": 40,
+      "fail_to_pass_total": 40,
+      "pass_to_pass_failed_count": 0,
+      "pass_to_pass_total": 2434
+    },
+    "exception": null,
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_edge_context_subclass_inherits": "passed",
+        "tests/test_taskforge_feature.py::test_edge_group_and_subcommand_contexts": "passed",
+        "tests/test_taskforge_feature.py::test_edge_hidden_option_included": "passed",
+        "tests/test_taskforge_feature.py::test_edge_new_list_and_no_mutation": "passed",
+        "tests/test_taskforge_feature.py::test_edge_no_source_from_context_invoke": "passed",
+        "tests/test_taskforge_feature.py::test_edge_unknown_params_and_extra_args_ignored": "passed",
+        "tests/test_taskforge_feature.py::test_edge_unparsed_context_and_no_params": "passed",
+        "tests/test_taskforge_feature.py::test_r1_commandline_value_equal_to_default_is_included": "passed",
+        "tests/test_taskforge_feature.py::test_r1_declaration_order_not_command_line_order": "passed",
+        "tests/test_taskforge_feature.py::test_r1_inside_callback_via_runner": "passed",
+        "tests/test_taskforge_feature.py::test_r1_longest_name_and_ties": "passed",
+        "tests/test_taskforge_feature.py::test_r1_spec_example_normalized": "passed",
+        "tests/test_taskforge_feature.py::test_r2_all_defaults_returns_empty": "passed",
+        "tests/test_taskforge_feature.py::test_r2_defaults_only_invocation": "passed",
+        "tests/test_taskforge_feature.py::test_r2_include_defaults_positional_and_truthiness": "passed",
+        "tests/test_taskforge_feature.py::test_r2_include_defaults_r1_invocation": "passed",
+        "tests/test_taskforge_feature.py::test_r3_bool_flag_on_and_off_spellings": "passed",
+        "tests/test_taskforge_feature.py::test_r3_env_false_flag_without_secondary_emits_nothing": "passed",
+        "tests/test_taskforge_feature.py::test_r3_feature_switch": "passed",
+        "tests/test_taskforge_feature.py::test_r3_feature_switch_with_env_and_examples": "passed",
+        "tests/test_taskforge_feature.py::test_r3_missing_spelling_emits_nothing": "passed",
+        "tests/test_taskforge_feature.py::test_r3_non_bool_flag_value": "passed",
+        "tests/test_taskforge_feature.py::test_r4_default_map_treated_as_default": "passed",
+        "tests/test_taskforge_feature.py::test_r4_environment_included": "passed",
+        "tests/test_taskforge_feature.py::test_r4_prompt_included": "passed",
+        "tests/test_taskforge_feature.py::test_r5_nargs_tuple_and_tuple_type": "passed",
+        "tests/test_taskforge_feature.py::test_r5_none_and_unexposed_values_skipped": "passed",
+        "tests/test_taskforge_feature.py::test_r5_spec_example_bool_and_nargs_multiple": "passed",
+        "tests/test_taskforge_feature.py::test_r5_str_of_values": "passed",
+        "tests/test_taskforge_feature.py::test_r6_roundtrip_dashy_argument": "passed",
+        "tests/test_taskforge_feature.py::test_r6_separator_before_dashy_argument": "passed",
+        "tests/test_taskforge_feature.py::test_r6_separator_before_first_argument_only_once": "passed",
+        "tests/test_taskforge_feature.py::test_r6_single_dash_and_option_values": "passed",
+        "tests/test_taskforge_feature.py::test_r7_commandline_arguments_with_default_map_option": "passed",
+        "tests/test_taskforge_feature.py::test_r7_default_argument_kept_for_alignment": "passed",
+        "tests/test_taskforge_feature.py::test_r7_none_argument_skipped": "passed",
+        "tests/test_taskforge_feature.py::test_r7_trailing_defaults_dropped": "passed",
+        "tests/test_taskforge_feature.py::test_r8_roundtrip_defaults_only": "passed",
+        "tests/test_taskforge_feature.py::test_r8_roundtrip_many_types": "passed",
+        "tests/test_taskforge_feature.py::test_r8_roundtrip_r1_invocation": "passed"
+      },
+      "pass_to_pass_failed": []
+    },
+    "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r5/context-reconstruct-args/oracle-1",
+    "reward": 1.0
+  },
+  "detail": "oracle reward 1.0; {'fail_to_pass_passed': 40, 'fail_to_pass_total': 40, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+  "gate": "G3",
+  "passed": true,
+  "required": true
+}

@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from taskforge.hashing import read_json
+from taskforge.issues import ISSUES_FILE
 from taskforge.package import assemble_inputs, write_task
 from taskforge.profile import load_profile
 from taskforge.repo import ensure_clone
@@ -123,12 +124,16 @@ def replay_run(
         # So is the list of earlier runs' candidates the ideation prompt was given.
         if (committed / "prior.json").is_file():
             shutil.copyfile(committed / "prior.json", run_dir / "prior.json")
+        # So is the issue snapshot a grounded ideation prompt was given (F21).
+        if (committed / ISSUES_FILE).is_file():
+            shutil.copyfile(committed / ISSUES_FILE, run_dir / ISSUES_FILE)
         # So is its difficulty calibration (G14), which packaging reads.
         if (committed / "calibration.json").is_file():
             shutil.copyfile(committed / "calibration.json", run_dir / "calibration.json")
         settings = load_settings(root=scratch, backend="replay")
         ctx = RunContext.create(profile_path, run_id, settings, "replay")
         ctx.recorded_evidence = task_dirs[0].parent
+        ctx.recorded_run = committed
         try:
             summary = run_pipeline(
                 ctx,

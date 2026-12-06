@@ -1,0 +1,119 @@
+{
+  "data": {
+    "generated": 5,
+    "killed": 5,
+    "mutants": [
+      {
+        "description": "True -> False",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_decorators_still_replace_but_strict_detects",
+          "tests/test_taskforge_feature.py::test_default_replacement_dispatches_to_later_command",
+          "tests/test_taskforge_feature.py::test_default_replaces_and_explicit_true_replaces",
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_explicit_name_raises"
+        ],
+        "id": "ca503073bd",
+        "killed": true,
+        "line": 1804,
+        "operator": "constant-change",
+        "original": "True",
+        "path": "src/click/core.py",
+        "replacement": "False"
+      },
+      {
+        "description": "And -> Or",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_duplicate_group_replace_true_runtime_error",
+          "tests/test_taskforge_feature.py::test_chain_new_group_strict_runtime_error",
+          "tests/test_taskforge_feature.py::test_collision_is_exact_key_lookup",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_not_considered",
+          "tests/test_taskforge_feature.py::test_decorators_still_replace_but_strict_detects",
+          "tests/test_taskforge_feature.py::test_default_replacement_dispatches_to_later_command",
+          "tests/test_taskforge_feature.py::test_default_replaces_and_explicit_true_replaces",
+          "tests/test_taskforge_feature.py::test_explicit_name_default_replaces",
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_explicit_name_raises",
+          "tests/test_taskforge_feature.py::test_spec_example_explicit_name"
+        ],
+        "id": "0a689a5cf9",
+        "killed": true,
+        "line": 1823,
+        "operator": "boolop-swap",
+        "original": "not replace_existing and name in self.commands",
+        "path": "src/click/core.py",
+        "replacement": "not replace_existing or name in self.commands"
+      },
+      {
+        "description": "In -> NotIn",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_duplicate_group_strict_value_error_first",
+          "tests/test_taskforge_feature.py::test_chain_new_group_strict_runtime_error",
+          "tests/test_taskforge_feature.py::test_collision_is_exact_key_lookup",
+          "tests/test_taskforge_feature.py::test_collision_uses_cmd_name_when_no_explicit_name",
+          "tests/test_taskforge_feature.py::test_collision_uses_explicit_name",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_not_considered",
+          "tests/test_taskforge_feature.py::test_decorators_still_replace_but_strict_detects",
+          "tests/test_taskforge_feature.py::test_default_replacement_dispatches_to_later_command",
+          "tests/test_taskforge_feature.py::test_hidden_and_deprecated_count_as_collisions",
+          "tests/test_taskforge_feature.py::test_init_commands_not_checked_but_strict_add_is"
+        ],
+        "id": "6c61c24714",
+        "killed": true,
+        "line": 1823,
+        "operator": "compare-flip",
+        "original": "name in self.commands",
+        "path": "src/click/core.py",
+        "replacement": "name not in self.commands"
+      },
+      {
+        "description": "condition negated",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_duplicate_group_replace_true_runtime_error",
+          "tests/test_taskforge_feature.py::test_chain_duplicate_group_strict_value_error_first",
+          "tests/test_taskforge_feature.py::test_chain_new_group_strict_runtime_error",
+          "tests/test_taskforge_feature.py::test_collision_is_exact_key_lookup",
+          "tests/test_taskforge_feature.py::test_collision_uses_cmd_name_when_no_explicit_name",
+          "tests/test_taskforge_feature.py::test_collision_uses_explicit_name",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_not_considered",
+          "tests/test_taskforge_feature.py::test_decorators_still_replace_but_strict_detects",
+          "tests/test_taskforge_feature.py::test_default_replacement_dispatches_to_later_command",
+          "tests/test_taskforge_feature.py::test_default_replaces_and_explicit_true_replaces"
+        ],
+        "id": "ebbaa78c85",
+        "killed": true,
+        "line": 1823,
+        "operator": "negate-condition",
+        "original": "not replace_existing and name in self.commands",
+        "path": "src/click/core.py",
+        "replacement": "not (not replace_existing and name in self.commands)"
+      },
+      {
+        "description": "raise removed",
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_duplicate_group_strict_value_error_first",
+          "tests/test_taskforge_feature.py::test_collision_uses_cmd_name_when_no_explicit_name",
+          "tests/test_taskforge_feature.py::test_collision_uses_explicit_name",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_not_considered",
+          "tests/test_taskforge_feature.py::test_decorators_still_replace_but_strict_detects",
+          "tests/test_taskforge_feature.py::test_default_replacement_dispatches_to_later_command",
+          "tests/test_taskforge_feature.py::test_hidden_and_deprecated_count_as_collisions",
+          "tests/test_taskforge_feature.py::test_init_commands_not_checked_but_strict_add_is",
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_explicit_name_raises",
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_raises"
+        ],
+        "id": "5c54f34e77",
+        "killed": true,
+        "line": 1824,
+        "operator": "drop-raise",
+        "original": "raise ValueError(f\"A command named {name!r} is already registered.\")",
+        "path": "src/click/core.py",
+        "replacement": "pass"
+      }
+    ],
+    "score": 1.0,
+    "threshold": 0.8,
+    "total": 5
+  },
+  "detail": "mutation score 1.00 (5/5 killed, 5 generated, threshold 0.8)",
+  "gate": "G8",
+  "passed": true,
+  "required": true
+}

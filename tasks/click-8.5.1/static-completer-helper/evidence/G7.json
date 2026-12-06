@@ -1,0 +1,42 @@
+{
+  "data": {
+    "grading": {
+      "fail_to_pass": {
+        "tests/test_taskforge_feature.py::test_argument_with_static_completer": "passed",
+        "tests/test_taskforge_feature.py::test_case_insensitive_keeps_spelling": "passed",
+        "tests/test_taskforge_feature.py::test_case_insensitive_mapping_keeps_help": "passed",
+        "tests/test_taskforge_feature.py::test_case_insensitive_uses_casefold": "passed",
+        "tests/test_taskforge_feature.py::test_case_sensitive_default": "passed",
+        "tests/test_taskforge_feature.py::test_case_variants_are_distinct": "passed",
+        "tests/test_taskforge_feature.py::test_ctx_and_param_not_inspected": "passed",
+        "tests/test_taskforge_feature.py::test_deduplicate_keeps_first": "passed",
+        "tests/test_taskforge_feature.py::test_docstring_versionadded_and_not_top_level": "passed",
+        "tests/test_taskforge_feature.py::test_empty_string_value": "passed",
+        "tests/test_taskforge_feature.py::test_empty_values": "passed",
+        "tests/test_taskforge_feature.py::test_errors_raised_at_creation_not_completion": "passed",
+        "tests/test_taskforge_feature.py::test_fish_end_to_end": "passed",
+        "tests/test_taskforge_feature.py::test_generator_consumed_once": "passed",
+        "tests/test_taskforge_feature.py::test_list_prefix_matching": "passed",
+        "tests/test_taskforge_feature.py::test_mapping_empty_incomplete_returns_all_in_order": "passed",
+        "tests/test_taskforge_feature.py::test_mapping_full_value_and_help_edge_cases": "passed",
+        "tests/test_taskforge_feature.py::test_mapping_prefix_with_help": "passed",
+        "tests/test_taskforge_feature.py::test_non_string_help_rejected": "passed",
+        "tests/test_taskforge_feature.py::test_non_string_values_rejected": "passed",
+        "tests/test_taskforge_feature.py::test_option_accepts_any_value": "passed",
+        "tests/test_taskforge_feature.py::test_option_get_completions": "passed",
+        "tests/test_taskforge_feature.py::test_parameter_type_unchanged": "passed",
+        "tests/test_taskforge_feature.py::test_single_string_rejected": "passed",
+        "tests/test_taskforge_feature.py::test_tuple_and_set_like_iterables": "passed",
+        "tests/test_taskforge_feature.py::test_values_copied_at_call_time": "passed",
+        "tests/test_taskforge_feature.py::test_values_with_special_characters_unchanged": "passed",
+        "tests/test_taskforge_feature.py::test_zsh_end_to_end": "passed",
+        "tests/test_taskforge_feature.py::test_zsh_end_to_end_all_values": "passed"
+      },
+      "pass_to_pass_failed": []
+    }
+  },
+  "detail": "oracle reward with --network none: 1.0",
+  "gate": "G7",
+  "passed": true,
+  "required": true
+}

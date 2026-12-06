@@ -1,0 +1,77 @@
+{
+  "data": {
+    "decoys": [
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_decorators_still_replace_but_strict_detects",
+          "tests/test_taskforge_feature.py::test_spec_example_strict_registration",
+          "tests/test_taskforge_feature.py::test_strict_duplicate_after_strict_first_registration",
+          "tests/test_taskforge_feature.py::test_strict_duplicate_raises_value_error_message",
+          "tests/test_taskforge_feature.py::test_strict_message_uses_repr_of_name",
+          "tests/test_taskforge_feature.py::test_strict_positional_third_argument",
+          "tests/test_taskforge_feature.py::test_value_error_not_handled_as_click_error_in_invoke"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_chain_duplicate_group_strict_value_error_first",
+          "tests/test_taskforge_feature.py::test_collision_uses_cmd_name_when_no_explicit_name",
+          "tests/test_taskforge_feature.py::test_collision_uses_explicit_name",
+          "tests/test_taskforge_feature.py::test_command_collection_sources_not_considered",
+          "tests/test_taskforge_feature.py::test_decorators_still_replace_but_strict_detects",
+          "tests/test_taskforge_feature.py::test_hidden_and_deprecated_count_as_collisions",
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_explicit_name_raises",
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_raises",
+          "tests/test_taskforge_feature.py::test_spec_example_explicit_name",
+          "tests/test_taskforge_feature.py::test_spec_example_strict_registration",
+          "tests/test_taskforge_feature.py::test_strict_duplicate_after_strict_first_registration",
+          "tests/test_taskforge_feature.py::test_strict_duplicate_raises_value_error_message",
+          "tests/test_taskforge_feature.py::test_strict_message_uses_repr_of_name",
+          "tests/test_taskforge_feature.py::test_strict_positional_third_argument",
+          "tests/test_taskforge_feature.py::test_value_error_not_handled_as_click_error_in_invoke"
+        ],
+        "requirement": "R2",
+        "score": 0.4643,
+        "summary": "The ValueError message omits repr() quoting of the name, so str(exc) is \"A command named sync is already registered.\" instead of the quoted form."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_collision_uses_explicit_name",
+          "tests/test_taskforge_feature.py::test_spec_example_explicit_name",
+          "tests/test_taskforge_feature.py::test_strict_message_uses_repr_of_name"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_collision_uses_explicit_name",
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_explicit_name_raises",
+          "tests/test_taskforge_feature.py::test_spec_example_explicit_name",
+          "tests/test_taskforge_feature.py::test_strict_explicit_new_name_even_if_cmd_name_registered",
+          "tests/test_taskforge_feature.py::test_strict_message_uses_repr_of_name"
+        ],
+        "requirement": "R5",
+        "score": 0.8214,
+        "summary": "The collision check uses cmd.name instead of the effective registration name, so an explicit name that collides is missed, and a cmd.name collision under an explicit name is wrongly flagged."
+      },
+      {
+        "applied": true,
+        "caught": true,
+        "failing_tagged": [
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_explicit_name_raises",
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_raises"
+        ],
+        "failing_tests": [
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_explicit_name_raises",
+          "tests/test_taskforge_feature.py::test_same_object_reregistration_raises"
+        ],
+        "requirement": "R6",
+        "score": 0.9286,
+        "summary": "The decoy skips the duplicate error when the very same command object is re-registered under its existing name, instead of raising ValueError."
+      }
+    ]
+  },
+  "detail": "R2: score 0.4643, tagged failures 7; R5: score 0.8214, tagged failures 3; R6: score 0.9286, tagged failures 2",
+  "gate": "G9",
+  "passed": true,
+  "required": true
+}

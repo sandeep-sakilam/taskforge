@@ -1,0 +1,43 @@
+{
+  "base_runs": [
+    {
+      "tests/test_taskforge_feature.py::test_argument_failure_uses_metavar_hint": "failed",
+      "tests/test_taskforge_feature.py::test_argument_nargs_minus_one": "failed",
+      "tests/test_taskforge_feature.py::test_bad_parameter_in_check_keeps_custom_message": "failed",
+      "tests/test_taskforge_feature.py::test_boolean_flag_value_is_checked": "failed",
+      "tests/test_taskforge_feature.py::test_callable_objects_accepted": "failed",
+      "tests/test_taskforge_feature.py::test_callback_returns_identical_object": "failed",
+      "tests/test_taskforge_feature.py::test_check_receives_converted_value": "failed",
+      "tests/test_taskforge_feature.py::test_composite_type_items_checked": "failed",
+      "tests/test_taskforge_feature.py::test_default_is_validated": "failed",
+      "tests/test_taskforge_feature.py::test_direct_call_passing_returns_value": "failed",
+      "tests/test_taskforge_feature.py::test_direct_call_raises_bad_parameter": "failed",
+      "tests/test_taskforge_feature.py::test_direct_call_with_argument_param": "failed",
+      "tests/test_taskforge_feature.py::test_direct_call_with_none": "failed",
+      "tests/test_taskforge_feature.py::test_empty_message": "failed",
+      "tests/test_taskforge_feature.py::test_exception_in_check_propagates": "failed",
+      "tests/test_taskforge_feature.py::test_failing_value_exact_error_output": "failed",
+      "tests/test_taskforge_feature.py::test_failing_value_multiple_names_joined_hint": "failed",
+      "tests/test_taskforge_feature.py::test_failing_value_with_equals_syntax": "failed",
+      "tests/test_taskforge_feature.py::test_message_used_verbatim": "failed",
+      "tests/test_taskforge_feature.py::test_multiple_all_valid": "failed",
+      "tests/test_taskforge_feature.py::test_multiple_direct_call_returns_same_tuple": "failed",
+      "tests/test_taskforge_feature.py::test_multiple_empty_not_checked": "failed",
+      "tests/test_taskforge_feature.py::test_multiple_one_invalid": "failed",
+      "tests/test_taskforge_feature.py::test_nargs_multiple_check_receives_scalars": "failed",
+      "tests/test_taskforge_feature.py::test_nargs_multiple_inner_items_checked": "failed",
+      "tests/test_taskforge_feature.py::test_nargs_two_option_without_multiple": "failed",
+      "tests/test_taskforge_feature.py::test_non_callable_check_other_values": "failed",
+      "tests/test_taskforge_feature.py::test_non_callable_check_raises_type_error": "failed",
+      "tests/test_taskforge_feature.py::test_none_not_checked_when_option_missing": "failed",
+      "tests/test_taskforge_feature.py::test_none_with_even_check_command": "failed",
+      "tests/test_taskforge_feature.py::test_passing_value_is_forwarded": "failed",
+      "tests/test_taskforge_feature.py::test_passing_value_with_truthy_non_bool_result": "failed",
+      "tests/test_taskforge_feature.py::test_resilient_parsing_swallows_error": "failed",
+      "tests/test_taskforge_feature.py::test_stops_at_first_failure": "failed",
+      "tests/test_taskforge_feature.py::test_truthiness_failures": "failed",
+      "tests/test_taskforge_feature.py::test_truthiness_passes": "failed",
+      "tests/test_taskforge_feature.py::test_value_validator_importable_from_decorators": "failed"
+    }
+  ]
+}

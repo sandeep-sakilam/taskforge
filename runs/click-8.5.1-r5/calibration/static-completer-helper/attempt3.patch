@@ -1,0 +1,70 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..69a51c0 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -794,3 +794,65 @@ def _resolve_incomplete(
+     # There were no unparsed arguments, the command may be a group that
+     # will provide command name completions.
+     return ctx.command, incomplete
++
++
++def static_completer(
++    values: cabc.Mapping[str, str | None] | cabc.Iterable[str],
++    case_sensitive: bool = True,
++) -> t.Callable[[Context, Parameter, str], list[CompletionItem[str]]]:
++    """Build a completion callback from a static list of values or a
++    mapping from value to help text. The values are not restricted.
++
++    :param values: Values, or a mapping of value to help text.
++    :param case_sensitive: Whether prefix matching is case-sensitive.
++
++    .. versionadded:: 8.6
++    """
++    if isinstance(values, (str, bytes)):
++        raise TypeError(
++            "static_completer() expects a mapping or an iterable of strings,"
++            " not a single string."
++        )
++
++    pairs: dict[str, str | None] = {}
++
++    if isinstance(values, cabc.Mapping):
++        entries = list(values.items())
++    else:
++        entries = [(v, None) for v in values]
++
++    for value, help_text in entries:
++        if not isinstance(value, str):
++            raise TypeError(
++                f"static_completer() values must be strings, got"
++                f" {type(value).__name__}."
++            )
++
++        if help_text is not None and not isinstance(help_text, str):
++            raise TypeError(
++                f"static_completer() help text must be a string or None, got"
++                f" {type(help_text).__name__}."
++            )
++
++        pairs.setdefault(value, help_text)
++
++    stored = tuple(pairs.items())
++
++    def complete(
++        ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem[str]]:
++        if case_sensitive:
++            return [
++                CompletionItem(v, help=h)
++                for v, h in stored
++                if v.startswith(incomplete)
++            ]
++
++        prefix = incomplete.casefold()
++        return [
++            CompletionItem(v, help=h)
++            for v, h in stored
++            if v.casefold().startswith(prefix)
++        ]
++
++    return complete

@@ -1,0 +1,79 @@
+{
+  "data": {
+    "coverage": {
+      "R1": [
+        "test_backslash_handling",
+        "test_deeply_nested_file_creates_every_parent",
+        "test_dot_and_double_slash_are_normalised",
+        "test_initial_files_is_second_positional_parameter",
+        "test_mapping_proxy_accepted_and_not_modified",
+        "test_nested_file_created_with_parents",
+        "test_seeded_files_readable_by_command",
+        "test_str_newlines_not_translated"
+      ],
+      "R2": [
+        "test_charset_latin1_and_bytes_and_empty",
+        "test_charset_utf16_exact_encoding",
+        "test_default_charset_is_utf8",
+        "test_seeded_files_readable_by_command",
+        "test_str_newlines_not_translated",
+        "test_unencodable_str_propagates_and_cleans_up"
+      ],
+      "R3": [
+        "test_absolute_checked_before_escape",
+        "test_absolute_path_rejected",
+        "test_absolute_path_rejected_after_valid_entry",
+        "test_absolute_rejected_without_temp_dir",
+        "test_check_order_key_value_absolute"
+      ],
+      "R4": [
+        "test_absolute_checked_before_escape",
+        "test_collapsed_escape_rejected",
+        "test_collapsed_inside_path_accepted",
+        "test_deprecation_warning_emitted_before_error",
+        "test_dotdot_rejected",
+        "test_escape_checked_before_not_a_file",
+        "test_escaping_path_rejected"
+      ],
+      "R5": [
+        "test_empty_key_rejected",
+        "test_escape_checked_before_not_a_file",
+        "test_key_collapsing_to_directory_rejected",
+        "test_not_a_file_checked_before_conflict",
+        "test_trailing_separator_rejected"
+      ],
+      "R6": [
+        "test_grandparent_conflict",
+        "test_name_prefixes_do_not_conflict",
+        "test_normalised_duplicate_conflict",
+        "test_not_a_file_checked_before_conflict",
+        "test_parent_conflict_rejected",
+        "test_parent_conflict_reversed_order",
+        "test_same_file_conflict"
+      ],
+      "R7": [
+        "test_bad_value_rejected",
+        "test_bytes_key_rejected",
+        "test_check_order_key_value_absolute",
+        "test_non_str_key_rejected",
+        "test_none_and_bytearray_values_rejected"
+      ],
+      "R8": [
+        "test_deprecation_warning_emitted_before_error",
+        "test_deprecation_warning_still_emitted_with_initial_files",
+        "test_empty_mapping_with_temp_dir_kept",
+        "test_initial_files_is_second_positional_parameter",
+        "test_mapping_proxy_accepted_and_not_modified",
+        "test_none_or_empty_creates_nothing",
+        "test_seeded_files_kept_with_temp_dir",
+        "test_seeded_files_removed_without_temp_dir",
+        "test_unencodable_str_propagates_and_cleans_up"
+      ]
+    },
+    "problems": []
+  },
+  "detail": "every test is tagged, every requirement is tested, every name is known",
+  "gate": "G10",
+  "passed": true,
+  "required": true
+}

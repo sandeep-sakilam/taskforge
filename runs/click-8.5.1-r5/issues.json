@@ -1,0 +1,747 @@
+{
+  "fetched_at": "2026-12-06T00:00:00Z",
+  "issues": [
+    {
+      "body": "",
+      "labels": [],
+      "number": 3915,
+      "title": "PowerShell completion mangles Windows paths: arguments are split with POSIX rules",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3915"
+    },
+    {
+      "body": "",
+      "labels": [],
+      "number": 3914,
+      "title": "`show_envvar=True` Drops Environment Variable from Error Messages When Using `auto_envvar_prefix`",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3914"
+    },
+    {
+      "body": "",
+      "labels": [
+        "typing"
+      ],
+      "number": 3847,
+      "title": "More private utilities that need to be marked and public api deprecated",
+      "type": "Bug",
+      "url": "https://github.com/pallets/click/issues/3847"
+    },
+    {
+      "body": "",
+      "labels": [],
+      "number": 3840,
+      "title": "`click.edit` on Windows throws WinError 14001 or 87",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3840"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs",
+        "typing"
+      ],
+      "number": 3696,
+      "title": "Increasing utilities quality and documentation",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3696"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 3652,
+      "title": "Automatically append ellipsis (`...`) to metavars when `multiple=True` in options",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3652"
+    },
+    {
+      "body": "",
+      "labels": [
+        "typing"
+      ],
+      "number": 3406,
+      "title": "Migrate sentinels to use Python 3.15's PEP 661 `sentinel` built-in with typing_extensions backport",
+      "type": "Feature",
+      "url": "https://github.com/pallets/click/issues/3406"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 3156,
+      "title": "Remove deprecated code for 9.0",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3156"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 3154,
+      "title": "Click 9.0",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3154"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 3097,
+      "title": "WIP: Help page customization low level api",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3097"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 3094,
+      "title": "Document help page generation for maintainers",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3094"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 3089,
+      "title": "Help (--help) page customization high level design",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3089"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs"
+      ],
+      "number": 3081,
+      "title": "Add Screenshot workflow",
+      "type": "Feature",
+      "url": "https://github.com/pallets/click/issues/3081"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs"
+      ],
+      "number": 3077,
+      "title": "Add glossary of terms to click reference docs",
+      "type": "Feature",
+      "url": "https://github.com/pallets/click/issues/3077"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs"
+      ],
+      "number": 3076,
+      "title": "Introduction to the command line tutorial",
+      "type": "Feature",
+      "url": "https://github.com/pallets/click/issues/3076"
+    },
+    {
+      "body": "",
+      "labels": [
+        "tests",
+        "typing"
+      ],
+      "number": 3036,
+      "title": "Add support for `set` and `frozenset` (and `dict`?) as native Click types",
+      "type": "Bug",
+      "url": "https://github.com/pallets/click/issues/3036"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 3022,
+      "title": "Support `FORCE_COLOR` and `NO_COLOR` environment variables",
+      "type": "Feature",
+      "url": "https://github.com/pallets/click/issues/3022"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 3016,
+      "title": "Improve text wrapping",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3016"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 3010,
+      "title": "Impossible to get single newlines in help text",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/3010"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2992,
+      "title": "Add output of get_usage() to get_info_dict()",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2992"
+    },
+    {
+      "body": "",
+      "labels": [
+        "shell completion",
+        "tests"
+      ],
+      "number": 2917,
+      "title": "Add e2e completion testing",
+      "type": "Task",
+      "url": "https://github.com/pallets/click/issues/2917"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 2882,
+      "title": "Add help string formatters that don't use escaped characters.",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2882"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 2881,
+      "title": "Allow epilog without indentation.",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2881"
+    },
+    {
+      "body": "",
+      "labels": [
+        "prompt"
+      ],
+      "number": 2875,
+      "title": "Method used to build prompts under the hood does not allow for full format customization",
+      "type": "Feature",
+      "url": "https://github.com/pallets/click/issues/2875"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2853,
+      "title": "The call stack is displayed when an exception is returned when an invalid parameter is displayed during command line association.",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2853"
+    },
+    {
+      "body": "",
+      "labels": [
+        "shell completion"
+      ],
+      "number": 2847,
+      "title": "Long option completion with = broken",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2847"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs",
+        "parsing"
+      ],
+      "number": 2835,
+      "title": "Document existing parser fully",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2835"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs",
+        "parsing"
+      ],
+      "number": 2834,
+      "title": "Meta Issue for Future Parser Changes",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2834"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2824,
+      "title": "Opinion: Arguments should not be required for Variadics",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2824"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs"
+      ],
+      "number": 2823,
+      "title": "Meta Issue for Project Opinions",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2823"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs"
+      ],
+      "number": 2801,
+      "title": "Invoking a command does not fail on missing arguments",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2801"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2786,
+      "title": "Multi-value options override the value returned from `callback` when not all specified",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2786"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2783,
+      "title": "Allow attaching dynamic parameters to contexts",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2783"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 2778,
+      "title": "Indicate multiple use options in help",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2778"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2771,
+      "title": "Allow `nargs=-1` in options with a non-whitespace separator",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2771"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2768,
+      "title": "Unexposed option name is `None` when the parameter name is not a python identifier",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2768"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2753,
+      "title": "get_parameter_source does not work with invoke or forward",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2753"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2740,
+      "title": "Display exception notes when raising `ClickException`",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2740"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2706,
+      "title": "Better i18n with gettext: use class-based API",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2706"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 2683,
+      "title": "feature: allow substituting command_path in command help and epilog text",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2683"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 2679,
+      "title": "Allow Hiding of Range Values for IntRange Option in --help",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2679"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2676,
+      "title": "Support for Automatically Parsing Negative Number Arguments",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2676"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2645,
+      "title": "Eager open/close of a LazyFile for error handling can make fifo reading fail",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2645"
+    },
+    {
+      "body": "",
+      "labels": [
+        "shell completion"
+      ],
+      "number": 2614,
+      "title": "Click evaluates default callbacks during tab-completion",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2614"
+    },
+    {
+      "body": "",
+      "labels": [
+        "typing"
+      ],
+      "number": 2493,
+      "title": "Make `click.Context` generic for `obj`",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2493"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2429,
+      "title": "for argument type File, `lazy` does not work on Windows",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2429"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2402,
+      "title": "resolve_command fails if cmd is None",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2402"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2361,
+      "title": "[Feature] for embedding Click with custom stdout/stderr instances",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2361"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2360,
+      "title": "[Feature] embedding Click inside asyncio-based apps",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2360"
+    },
+    {
+      "body": "",
+      "labels": [
+        "shell completion"
+      ],
+      "number": 2303,
+      "title": "Context different in `click.pass_context` and `shell_complete`",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2303"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs"
+      ],
+      "number": 2299,
+      "title": "missing documentation: testing of shell completion",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2299"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2205,
+      "title": "rewrite the parser",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2205"
+    },
+    {
+      "body": "",
+      "labels": [
+        "shell completion",
+        "typing"
+      ],
+      "number": 2184,
+      "title": "Click option completion callback doesn't have access to context.params for parsed values of already typed arguments.",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2184"
+    },
+    {
+      "body": "",
+      "labels": [
+        "docs"
+      ],
+      "number": 2154,
+      "title": "xdg-open zombie process remains by default in WSL2 after click.launch()",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2154"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 2033,
+      "title": "[Feature] Basic `async` support",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/2033"
+    },
+    {
+      "body": "",
+      "labels": [
+        "test runner"
+      ],
+      "number": 1997,
+      "title": "Testing output is dependent on terminal width",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/1997"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 1574,
+      "title": "Context.params isn't setup in the MultiCommand.list_commands method",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/1574"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 1428,
+      "title": "allow checking for path non-existance",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/1428"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 1378,
+      "title": "Feature to only update atomic file when changed",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/1378"
+    },
+    {
+      "body": "",
+      "labels": [
+        "prompt"
+      ],
+      "number": 1370,
+      "title": "click.confirm fails when piping input",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/1370"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 1322,
+      "title": "Subcommands prefixed with a forward slash are seemingly ignored",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/1322"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 1279,
+      "title": "provide access to a normalized list of args that will result in the same params",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/1279"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 1269,
+      "title": "Chained command with argument and option results in \"No such command\"",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/1269"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 944,
+      "title": "[Feature] Color support for Exceptions",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/944"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 928,
+      "title": "dynamic choice options",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/928"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 742,
+      "title": "Allow for prohibiting the no-blank way of specifying short option with option argument",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/742"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 730,
+      "title": "[Feature] Allow client to specify declaration order for parameter-handling precedence",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/730"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 680,
+      "title": "Subcommand path from a top/root context",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/680"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 590,
+      "title": "Click Processing Pipeline Rewrite",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/590"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 561,
+      "title": "[Feature] Add Custom Formatter System",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/561"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 531,
+      "title": "customizable augment_usage_errors",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/531"
+    },
+    {
+      "body": "",
+      "labels": [
+        "parsing"
+      ],
+      "number": 473,
+      "title": "The leftover arguments are empty in Click 6.0 Context",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/473"
+    },
+    {
+      "body": "",
+      "labels": [
+        "help output"
+      ],
+      "number": 373,
+      "title": "Equivalent of argparse's add_argument_group, help sections",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/373"
+    },
+    {
+      "body": "",
+      "labels": [
+        "prompt"
+      ],
+      "number": 304,
+      "title": "Should prompts work when the input file is stdin?",
+      "type": null,
+      "url": "https://github.com/pallets/click/issues/304"
+    }
+  ],
+  "repo_url": "https://github.com/pallets/click",
+  "source": "https://github.com/pallets/click/issues?q=is:issue+is:open (all 74 open issues, pages 1-3; titles, labels and issue types read from the public issue list because the build environment's network policy blocks api.github.com)"
+}

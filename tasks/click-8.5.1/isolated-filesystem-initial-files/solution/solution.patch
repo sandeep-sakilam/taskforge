@@ -1,0 +1,192 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..d8d90fc 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,14 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the `initial_files` parameter to {meth}`CliRunner.isolated_filesystem`.
++  It maps relative paths to `str` or `bytes` contents, which are written in
++  the temporary directory before the block runs, creating missing parent
++  directories. `str` contents are encoded with the runner's `charset`.
++  Absolute, escaping and conflicting paths are rejected before anything is
++  created.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/testing.md b/docs/testing.md
+index f4ee0cb..50dcbcb 100644
+--- a/docs/testing.md
++++ b/docs/testing.md
+@@ -189,6 +189,22 @@ bugs and races.
+ Click 9.0. Use a temporary directory with absolute paths, as shown above.
+ ```
+ 
++Existing tests that still use {meth}`CliRunner.isolated_filesystem` can seed
++the temporary directory with `initial_files`, a mapping of relative paths to
++`str` or `bytes` contents. Missing parent directories are created, `str`
++contents are encoded with the runner's `charset` without newline translation,
++and absolute or escaping paths raise {exc}`ValueError` before anything is
++created.
++
++```python
++with runner.isolated_filesystem(initial_files={"cfg/app.toml": "name = 'demo'\n"}):
++    result = runner.invoke(cli, ["cfg/app.toml"])
++```
++
++```{versionchanged} 8.6
++Added the `initial_files` parameter.
++```
++
+ ## Input Streams
+ 
+ The test wrapper can provide input data for the input stream (stdin). This is
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..19300fe 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -228,6 +228,77 @@ def make_input_stream(
+     return io.BytesIO(input)
+ 
+ 
++def _validate_initial_files(
++    initial_files: cabc.Mapping[str, str | bytes] | None,
++) -> list[tuple[tuple[str, ...], str | bytes]]:
++    """Check the ``initial_files`` argument of
++    :meth:`CliRunner.isolated_filesystem` and return a list of normalized
++    path components and contents, in the mapping's iteration order.
++
++    Nothing is written to disk. The first invalid entry raises
++    :exc:`TypeError` or :exc:`ValueError`.
++    """
++    if not initial_files:
++        return []
++
++    win = sys.platform == "win32"
++    seps = "/\\" if win else "/"
++    checked: list[tuple[str, tuple[str, ...], str | bytes]] = []
++
++    for key, value in initial_files.items():
++        if not isinstance(key, str):
++            raise TypeError(
++                f"initial_files keys must be str, not {type(key).__name__!r}."
++            )
++
++        if not isinstance(value, str | bytes):
++            raise TypeError(
++                "initial_files values must be str or bytes, not"
++                f" {type(value).__name__!r}."
++            )
++
++        # On Windows, os.path is ntpath and also detects drives like "C:".
++        if key.startswith(tuple(seps)) or (win and os.path.splitdrive(key)[0]):
++            raise ValueError(
++                f"initial_files path {key!r} is absolute; paths must be relative"
++                " to the isolated directory."
++            )
++
++        normalized = key.replace("\\", "/") if win else key
++        parts: list[str] = []
++
++        for part in normalized.split("/"):
++            if part in ("", "."):
++                continue
++
++            if part == "..":
++                if not parts:
++                    raise ValueError(
++                        f"initial_files path {key!r} escapes the isolated directory."
++                    )
++
++                parts.pop()
++            else:
++                parts.append(part)
++
++        if not parts or normalized.endswith("/"):
++            raise ValueError(f"initial_files path {key!r} does not name a file.")
++
++        path = tuple(parts)
++
++        for other_key, other_path, _ in checked:
++            n = min(len(path), len(other_path))
++
++            if path[:n] == other_path[:n]:
++                raise ValueError(
++                    f"initial_files paths {other_key!r} and {key!r} conflict."
++                )
++
++        checked.append((key, path, value))
++
++    return [(path, value) for _, path, value in checked]
++
++
+ class Result:
+     """Holds the captured result of an invoked CLI script.
+ 
+@@ -739,7 +810,9 @@ class CliRunner:
+ 
+     @contextlib.contextmanager
+     def isolated_filesystem(
+-        self, temp_dir: str | os.PathLike[str] | None = None
++        self,
++        temp_dir: str | os.PathLike[str] | None = None,
++        initial_files: cabc.Mapping[str, str | bytes] | None = None,
+     ) -> cabc.Generator[str]:
+         """A context manager that creates a temporary directory and
+         changes the current working directory to it. This isolates tests
+@@ -759,12 +832,25 @@ class CliRunner:
+         :param temp_dir: Create the temporary directory under this
+             directory. If given, the created directory is not removed
+             when exiting.
++        :param initial_files: A mapping of relative file paths to contents
++            to create in the temporary directory before the block runs.
++            Paths use ``/`` as the separator (``\\`` is also accepted on
++            Windows), and missing parent directories are created. ``str``
++            contents are encoded with :attr:`charset` and written without
++            newline translation, ``bytes`` contents are written as-is. The
++            whole mapping is validated before the directory is created:
++            absolute paths, paths escaping the directory, paths not naming
++            a file and conflicting paths raise :exc:`ValueError`, and keys
++            or values of the wrong type raise :exc:`TypeError`.
+ 
+         .. deprecated:: 8.5.0
+             Will be removed in Click 9.0. Use
+             :class:`tempfile.TemporaryDirectory` or pytest's
+             ``tmp_path`` fixture with absolute paths instead.
+ 
++        .. versionchanged:: 8.6
++            Added the ``initial_files`` parameter.
++
+         .. versionchanged:: 8.0
+             Added the ``temp_dir`` parameter.
+         """
+@@ -778,11 +864,26 @@ class CliRunner:
+             stacklevel=3,
+         )
+ 
++        files = _validate_initial_files(initial_files)
+         cwd = os.getcwd()
+         dt = tempfile.mkdtemp(dir=temp_dir)
+         os.chdir(dt)
+ 
+         try:
++            for parts, value in files:
++                path = os.path.join(dt, *parts)
++
++                if isinstance(value, str):
++                    data = value.encode(self.charset)
++                else:
++                    data = value
++
++                if len(parts) > 1:
++                    os.makedirs(os.path.dirname(path), exist_ok=True)
++
++                with open(path, "wb") as f:
++                    f.write(data)
++
+             yield dt
+         finally:
+             os.chdir(cwd)

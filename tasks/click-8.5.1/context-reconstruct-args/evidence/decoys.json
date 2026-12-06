@@ -1,0 +1,49 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_r1_longest_name_and_ties"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_r1_longest_name_and_ties"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1068,16 +1068,16 @@\n     if option.is_flag and not option.count:\n         if value == option.flag_activation_value:\n             if option.opts:\n-                return [max(option.opts, key=len)]\n+                return [max(reversed(option.opts), key=len)]\n         elif option.is_bool_flag and option.secondary_opts:\n-            return [max(option.secondary_opts, key=len)]\n+            return [max(reversed(option.secondary_opts), key=len)]\n \n         return []\n \n     if not option.opts:\n         return []\n \n-    opt_name = max(option.opts, key=len)\n+    opt_name = max(reversed(option.opts), key=len)\n \n     if option.count:\n         return [opt_name] * int(value)\n",
+    "requirement": "R1",
+    "score": 0.975,
+    "summary": "Ties between equally long option names are broken by picking the last declared name instead of the first."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_r3_feature_switch_with_env_and_examples",
+      "tests/test_taskforge_feature.py::test_r4_default_map_treated_as_default",
+      "tests/test_taskforge_feature.py::test_r7_commandline_arguments_with_default_map_option"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_r3_feature_switch_with_env_and_examples",
+      "tests/test_taskforge_feature.py::test_r4_default_map_treated_as_default",
+      "tests/test_taskforge_feature.py::test_r7_commandline_arguments_with_default_map_option"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -981,7 +981,7 @@\n \n         .. versionadded:: 8.6\n         \"\"\"\n-        default_sources = (ParameterSource.DEFAULT, ParameterSource.DEFAULT_MAP)\n+        default_sources = (ParameterSource.DEFAULT,)\n         option_tokens: list[str] = []\n         # (tokens, is_default) for each argument, in declaration order.\n         argument_entries: list[tuple[list[str], bool]] = []\n",
+    "requirement": "R4",
+    "score": 0.925,
+    "summary": "Treats DEFAULT_MAP-sourced values as explicit, so they are always included instead of being left out unless include_defaults=True."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_r6_separator_before_first_argument_only_once"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_r6_separator_before_first_argument_only_once",
+      "tests/test_taskforge_feature.py::test_r8_roundtrip_many_types"
+    ],
+    "patch": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1034,7 +1034,11 @@\n \n         rv = option_tokens\n \n-        if any(len(token) > 1 and token[0] == \"-\" for token in argument_tokens):\n+        if (\n+            argument_tokens\n+            and len(argument_tokens[0]) > 1\n+            and argument_tokens[0][0] == \"-\"\n+        ):\n             rv.append(\"--\")\n \n         rv.extend(argument_tokens)\n",
+    "requirement": "R6",
+    "score": 0.95,
+    "summary": "The '--' separator is inserted only when the first argument token looks like an option, rather than when any argument token does, so later option-like arguments go unprotected."
+  }
+]

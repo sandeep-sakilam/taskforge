@@ -1,0 +1,63 @@
+[
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_default_not_validated_at_decoration_time",
+      "tests/test_taskforge_feature.py::test_factory_not_called_at_construction_decoration_or_absent_option",
+      "tests/test_taskforge_feature.py::test_factory_not_called_when_option_absent_with_profiles"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_choices_property_outside_and_inside_context",
+      "tests/test_taskforge_feature.py::test_convert_without_context",
+      "tests/test_taskforge_feature.py::test_default_converted_at_runtime",
+      "tests/test_taskforge_feature.py::test_default_not_validated_at_decoration_time",
+      "tests/test_taskforge_feature.py::test_factory_not_called_at_construction_decoration_or_absent_option",
+      "tests/test_taskforge_feature.py::test_factory_not_called_when_option_absent_with_profiles",
+      "tests/test_taskforge_feature.py::test_get_metavar_and_missing_message_use_given_ctx",
+      "tests/test_taskforge_feature.py::test_prompt_shows_lazy_choices",
+      "tests/test_taskforge_feature.py::test_repr_does_not_call_factory",
+      "tests/test_taskforge_feature.py::test_required_option_missing_message",
+      "tests/test_taskforge_feature.py::test_shell_complete_prefix",
+      "tests/test_taskforge_feature.py::test_valid_conversion_from_ctx_obj"
+    ],
+    "patch": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -568,6 +568,10 @@\n     ) -> None:\n         self.choices_factory = choices_factory\n         self.case_sensitive = case_sensitive\n+        try:\n+            tuple(choices_factory(None))\n+        except Exception:\n+            pass\n \n     @property\n     def choices(self) -> tuple[str, ...]:  # type: ignore[override]\n",
+    "requirement": "R1",
+    "score": 0.6364,
+    "summary": "The decoy calls the factory with None once at construction to sanity-check it, swallowing any exception, so the call count is no longer 0 after constructing or decorating."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_case_insensitive_conversion_returns_original",
+      "tests/test_taskforge_feature.py::test_case_insensitive_shell_complete",
+      "tests/test_taskforge_feature.py::test_duplicates_return_first_matching_original"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_case_insensitive_conversion_returns_original",
+      "tests/test_taskforge_feature.py::test_case_insensitive_shell_complete",
+      "tests/test_taskforge_feature.py::test_duplicates_return_first_matching_original",
+      "tests/test_taskforge_feature.py::test_public_api_and_subclassing",
+      "tests/test_taskforge_feature.py::test_to_info_dict"
+    ],
+    "patch": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -567,7 +567,7 @@\n         case_sensitive: bool = True,\n     ) -> None:\n         self.choices_factory = choices_factory\n-        self.case_sensitive = case_sensitive\n+        self.case_sensitive = True\n \n     @property\n     def choices(self) -> tuple[str, ...]:  # type: ignore[override]\n",
+    "requirement": "R6",
+    "score": 0.8485,
+    "summary": "LazyChoice ignores the case_sensitive argument and always stores True, so case-insensitive matching ('PROD' -> 'prod', completion with 'P') never works."
+  },
+  {
+    "applied": true,
+    "caught": true,
+    "failing_tagged": [
+      "tests/test_taskforge_feature.py::test_to_info_dict"
+    ],
+    "failing_tests": [
+      "tests/test_taskforge_feature.py::test_to_info_dict"
+    ],
+    "patch": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -581,6 +581,11 @@\n \n     def _get_choices(self, ctx: Context | None) -> tuple[str, ...]:\n         return tuple(self.choices_factory(ctx))\n+\n+    def to_info_dict(self) -> t.Any:\n+        info = dict(super().to_info_dict())\n+        info[\"choices\"] = list(info[\"choices\"])\n+        return info\n \n     def __repr__(self) -> str:\n         return f\"LazyChoice({self.choices_factory!r})\"\n",
+    "requirement": "R7",
+    "score": 0.9697,
+    "summary": "LazyChoice.to_info_dict() returns the choices as a list instead of the tuple that .choices returns, which breaks R7."
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "data": {
+    "findings": []
+  },
+  "detail": "no shared long lines, code runs or test names",
+  "gate": "G11",
+  "passed": true,
+  "required": true
+}
