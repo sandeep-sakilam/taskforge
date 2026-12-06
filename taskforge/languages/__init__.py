@@ -22,6 +22,10 @@ def language_for(profile: Profile) -> Language:
         from taskforge.languages.typescript import TypeScriptLanguage
 
         return TypeScriptLanguage()
+    if profile.language == "cpp":
+        from taskforge.languages.cpp import CppLanguage
+
+        return CppLanguage()
     raise ValueError(f"no language support for {profile.language!r}")
 
 

@@ -871,11 +871,18 @@ def used_chains(tests: str, package: str) -> list[list[str]]:
 
 
 def token_mutations(
-    source: str, lines: set[int], operators: list[str]
+    source: str,
+    lines: set[int],
+    operators: list[str],
+    *,
+    toks: list[Tok] | None = None,
+    null_return: str = "return undefined;",
 ) -> list[tuple[int, str, str, int, int, str]]:
-    """(line, operator, description, start, end, replacement) for tokens on `lines`."""
+    """(line, operator, description, start, end, replacement) for tokens on `lines`.
+    `toks` are the code tokens (TypeScript's by default; the C++ layer passes its own) and
+    `null_return` the statement a `return-none` mutant returns."""
     ops = set(operators)
-    toks = code_tokens(source)
+    toks = code_tokens(source) if toks is None else toks
     out: list[tuple[int, str, str, int, int, str]] = []
     flip = {
         "===": "!==",
@@ -976,10 +983,10 @@ def token_mutations(
                     (
                         t.line,
                         "return-none",
-                        "returns undefined",
+                        "returns undefined" if "undefined" in null_return else "returns a default",
                         t.start,
                         toks[end].end,
-                        "return undefined;",
+                        null_return,
                     )
                 )
     if "delete-statement" in ops:

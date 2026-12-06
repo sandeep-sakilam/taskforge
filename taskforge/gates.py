@@ -155,6 +155,8 @@ HARBOR_LOGS = (
     "grading.json",
     "pytest.log",
     "vitest.log",
+    "ctest.log",
+    "configure.log",
     "test-stdout.txt",
     "restore.log",
 )

@@ -116,6 +116,12 @@ class TestWriterState:
         lines = [f"{o:8s} {t}" for t, o in sorted(run.results.items())]
         load_error = self.ctx.language.collection_error(run.log)
         collected = "collection error!" if load_error else "collected cleanly"
+        if load_error and not self.ctx.language.tests_load_at_base:
+            collected = (
+                "the test file does not compile at the base commit, which is expected when it "
+                "uses names the feature adds: check that every compiler error below is about "
+                "a new name from the instruction, not a mistake in the tests"
+            )
         passed = [t for t, o in run.results.items() if o == "passed"]
         warn = f"\nWARNING: {len(passed)} tests pass without the feature." if passed else ""
         return (
@@ -251,6 +257,25 @@ def render_test_sh(profile: Profile) -> str:
             feature_test_file=test.feature_test_file,
             suffix=profile.feature_suffix,
             vitest_config=VitestAdapter(profile).config_files()["vitest.config.mjs"].rstrip("\n"),
+            timeout_sec=test.timeout_sec,
+            targets=" ".join(targets),
+        )
+    if test.adapter == "ctest":
+        from taskforge.adapters.ctest_adapter import CtestAdapter
+
+        assert test.ctest is not None
+        files = CtestAdapter(profile).config_files()
+        return render_template(
+            "test_ctest.sh.j2",
+            trim=True,
+            base_commit=profile.base_commit,
+            workdir=profile.environment.workdir,
+            restore_paths=test.restore_paths,
+            feature_test_file=test.feature_test_file,
+            suffix=profile.feature_suffix,
+            config_files=[(k, v.rstrip("\n")) for k, v in sorted(files.items())],
+            configure_command=test.ctest.configure_command,
+            runner=CtestAdapter.RUNNER_NAME,
             timeout_sec=test.timeout_sec,
             targets=" ".join(targets),
         )

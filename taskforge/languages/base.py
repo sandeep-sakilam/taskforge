@@ -23,6 +23,9 @@ class Language(ABC):
     fence: str = ""
     source_suffixes: tuple[str, ...] = ()
     test_template: str = ""
+    # Whether a hidden test file is expected to load before the feature exists. A compiled
+    # language cannot build a test file that uses names the feature adds.
+    tests_load_at_base: bool = True
 
     def is_source_file(self, path: str) -> bool:
         return path.endswith(self.source_suffixes)
