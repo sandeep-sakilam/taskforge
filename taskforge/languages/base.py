@@ -101,6 +101,27 @@ class Language(ABC):
     ) -> dict[str, str | None]:
         """Per file: None if it still compiles, else the error."""
 
+    def compile_errors_with(
+        self, ctx: RunContext, files: dict[str, str], label: str, patched: dict[str, str]
+    ) -> dict[str, str | None]:
+        """`compile_errors` with the reference patch's version of every changed file
+        (`patched`) in place too. Only languages whose files are checked together (C++
+        headers) need it; the default ignores `patched`."""
+        return self.compile_errors(ctx, files, label)
+
+    def mutants_with(
+        self,
+        ctx: RunContext,
+        path: str,
+        source: str,
+        lines: set[int],
+        operators: list[str],
+        patched: dict[str, str],
+    ) -> list[Mutant]:
+        """`generate_mutants` with the reference patch's version of every changed file
+        (`patched`) in place for the compile check. The default ignores `patched`."""
+        return self.generate_mutants(ctx, path, source, lines, operators)
+
     @abstractmethod
     def lint_findings(self, ctx: RunContext, root: Path, paths: list[str], label: str) -> list[str]:
         """The repository's own lint findings for `paths` in the tree at `root` (raises

@@ -241,8 +241,8 @@ def run_mutation(
     sources = patched_sources(ctx, patch, sorted(lines), f"{task_id}-mutation")
     every: list[Mutant] = []
     for path in sorted(lines):
-        every += ctx.language.generate_mutants(
-            ctx, path, sources[path], lines[path], profile.mutation.operators
+        every += ctx.language.mutants_with(
+            ctx, path, sources[path], lines[path], profile.mutation.operators, sources
         )
     chosen = select_mutants(every, profile.mutation.max_mutants)
     feature = profile.test.feature_test_file

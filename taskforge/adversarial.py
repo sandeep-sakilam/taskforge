@@ -146,8 +146,8 @@ def run_decoys(ctx: RunContext, task_dir: Path, task_id: str, n: int = 3) -> Gat
             changed, error = apply_edits(
                 sources,
                 decoy.edits,
-                lambda fs, rid=rid, attempt=attempt: language.compile_errors(  # type: ignore[misc]
-                    ctx, fs, f"decoy:{task_id}:{rid}:{attempt}"
+                lambda fs, rid=rid, attempt=attempt: language.compile_errors_with(  # type: ignore[misc]
+                    ctx, fs, f"decoy:{task_id}:{rid}:{attempt}", sources
                 ),
             )
             if error is None:

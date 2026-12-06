@@ -816,6 +816,17 @@ class CppLanguage(Language):
     def generate_mutants(
         self, ctx: RunContext, path: str, source: str, lines: set[int], operators: list[str]
     ) -> list[Mutant]:
+        return self.mutants_with(ctx, path, source, lines, operators, {})
+
+    def mutants_with(
+        self,
+        ctx: RunContext,
+        path: str,
+        source: str,
+        lines: set[int],
+        operators: list[str],
+        patched: dict[str, str],
+    ) -> list[Mutant]:
         from taskforge.mutation import Mutant
 
         try:
@@ -839,9 +850,18 @@ class CppLanguage(Language):
             return []
         suffix = Path(path).suffix or ".cpp"
         errors = self.compile_errors(
-            ctx, {f"{m.id}{suffix}": m.source for m in mutants}, f"mutants:{path}", origin=path
+            ctx,
+            {f"{m.id}{suffix}": m.source for m in mutants},
+            f"mutants:{path}",
+            origin=path,
+            patched=patched,
         )
         return [m for m in mutants if errors.get(f"{m.id}{suffix}") is None]
+
+    def compile_errors_with(
+        self, ctx: RunContext, files: dict[str, str], label: str, patched: dict[str, str]
+    ) -> dict[str, str | None]:
+        return self.compile_errors(ctx, files, label, patched=patched)
 
     def compile_errors(
         self,
@@ -849,6 +869,7 @@ class CppLanguage(Language):
         files: dict[str, str],
         label: str,
         origin: str | None = None,
+        patched: dict[str, str] | None = None,
     ) -> dict[str, str | None]:
         """A syntax-and-type check (`-fsyntax-only`) with the repository's include paths,
         inside the task image.
@@ -856,7 +877,9 @@ class CppLanguage(Language):
         Without `origin`, `files` maps repository paths to new contents (a decoy's edited
         files): all are put in place together, each is checked, and the tree is restored.
         With `origin`, every file is an alternative version of that one repository file (a
-        mutant), checked in its place one at a time."""
+        mutant), checked in its place one at a time. `patched` (the reference patch's
+        version of every changed file) is put in place first, so an edit to a source file
+        sees the patch's new declarations in the headers."""
         from taskforge.execution import ExecRequest
 
         workdir = ctx.profile.environment.workdir
@@ -875,9 +898,14 @@ class CppLanguage(Language):
 
         lines = ["set -u", f"cd {workdir}", ": > /tf/out/status.txt", "mkdir -p /tmp/tforig"]
         targets = [origin] if origin else names
+        extra = sorted(p for p in (patched or {}) if p not in targets)
+        for j, p in enumerate(extra):
+            inputs[f"p{j}"] = (patched or {})[p]
+        targets = targets + extra
         for k, path in enumerate(targets):
             lines.append(f"mkdir -p \"$(dirname '{path}')\"")
             lines.append(f"[ -f '{path}' ] && cp -p '{path}' /tmp/tforig/{k}")
+        lines += [f"cp /tf/in/p{j} '{p}'" for j, p in enumerate(extra)]
         if origin:
             for i in range(len(names)):
                 lines.append(f"cp /tf/in/f{i} '{origin}'")

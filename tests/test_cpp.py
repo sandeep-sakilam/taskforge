@@ -261,3 +261,30 @@ def test_fail_to_pass_comes_from_the_test_file_when_it_cannot_compile_at_base(
         "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_countsKeys",
     ]
     assert inputs.pass_to_pass == ["src/m.cpp::A/b"]
+
+
+def test_compile_checks_put_the_reference_patch_in_place() -> None:
+    from types import SimpleNamespace
+
+    seen: list[object] = []
+
+    class Exec:
+        def run(self, req: object) -> object:
+            seen.append(req)
+            return SimpleNamespace(outputs={"status.txt": "0\t0\t\n1\t1\terror: x\n"})
+
+    ctx = SimpleNamespace(profile=PROFILE, executor=Exec(), env_image="img")
+    patched = {"include/json/value.h": "H", "src/lib_json/json_value.cpp": "C"}
+    out = CPP.compile_errors_with(
+        ctx,  # type: ignore[arg-type]
+        {"src/lib_json/json_value.cpp": "C2"},
+        "decoy",
+        patched,
+    )
+    assert out == {"src/lib_json/json_value.cpp": None}
+    req = seen[-1]
+    script = req.script  # type: ignore[attr-defined]
+    assert req.files == {"f0": "C2", "p0": "H"}  # type: ignore[attr-defined]
+    assert "cp /tf/in/p0 'include/json/value.h'" in script
+    assert script.index("cp /tf/in/p0") < script.index("-fsyntax-only")
+    assert "cp -p /tmp/tforig/1 'include/json/value.h'" in script
