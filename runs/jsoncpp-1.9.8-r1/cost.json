@@ -1,10 +1,12 @@
 {
   "budget_usd": 49.6,
   "by_role": {
-    "ideation": 0.345276
+    "duplicate_judge": 0.009866,
+    "ideation": 0.690552,
+    "spec_writer": 0.165156
   },
-  "cached_calls": 0,
-  "calls": 1,
+  "cached_calls": 1,
+  "calls": 11,
   "entries": [
     {
       "cache_creation_input_tokens": 7412,
@@ -16,10 +18,126 @@
       "output_tokens": 15410,
       "role": "ideation",
       "tag_stage": "ideation"
+    },
+    {
+      "cache_creation_input_tokens": 7412,
+      "cache_read_input_tokens": 0,
+      "cached": true,
+      "cost_usd": 0.345276,
+      "input_tokens": 4,
+      "model": "claude-opus-5-5",
+      "output_tokens": 15410,
+      "role": "ideation",
+      "tag_stage": "ideation"
+    },
+    {
+      "cache_creation_input_tokens": 841,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.00341,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 130,
+      "role": "duplicate_judge",
+      "tag_stage": "selection"
+    },
+    {
+      "cache_creation_input_tokens": 702,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.003083,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 132,
+      "role": "duplicate_judge",
+      "tag_stage": "selection"
+    },
+    {
+      "cache_creation_input_tokens": 866,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.003373,
+      "input_tokens": 4,
+      "model": "claude-sonnet-5-5",
+      "output_tokens": 120,
+      "role": "duplicate_judge",
+      "tag_stage": "selection"
+    },
+    {
+      "cache_creation_input_tokens": 6022,
+      "cache_read_input_tokens": 0,
+      "cached": false,
+      "cost_usd": 0.032766,
+      "input_tokens": 4,
+      "model": "claude-opus-5-5",
+      "output_tokens": 132,
+      "role": "spec_writer",
+      "tag_stage": "spec",
+      "tag_task": "merge-patch"
+    },
+    {
+      "cache_creation_input_tokens": 663,
+      "cache_read_input_tokens": 6022,
+      "cached": false,
+      "cost_usd": 0.006507,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 99,
+      "role": "spec_writer",
+      "tag_stage": "spec",
+      "tag_task": "merge-patch"
+    },
+    {
+      "cache_creation_input_tokens": 6542,
+      "cache_read_input_tokens": 6685,
+      "cached": false,
+      "cost_usd": 0.037755,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 185,
+      "role": "spec_writer",
+      "tag_stage": "spec",
+      "tag_task": "merge-patch"
+    },
+    {
+      "cache_creation_input_tokens": 575,
+      "cache_read_input_tokens": 13227,
+      "cached": false,
+      "cost_usd": 0.009748,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 211,
+      "role": "spec_writer",
+      "tag_stage": "spec",
+      "tag_task": "merge-patch"
+    },
+    {
+      "cache_creation_input_tokens": 2466,
+      "cache_read_input_tokens": 13802,
+      "cached": false,
+      "cost_usd": 0.039578,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 1224,
+      "role": "spec_writer",
+      "tag_stage": "spec",
+      "tag_task": "merge-patch"
+    },
+    {
+      "cache_creation_input_tokens": 1804,
+      "cache_read_input_tokens": 16268,
+      "cached": false,
+      "cost_usd": 0.038802,
+      "input_tokens": 2,
+      "model": "claude-opus-5-5",
+      "output_tokens": 1326,
+      "role": "spec_writer",
+      "tag_stage": "spec",
+      "tag_task": "merge-patch"
     }
   ],
-  "input_tokens": 7416,
-  "live_usd": 0.345276,
-  "output_tokens": 15410,
-  "recorded_usd": 0.345276
+  "input_tokens": 91343,
+  "live_usd": 0.520298,
+  "output_tokens": 34379,
+  "recorded_usd": 0.865574
 }
