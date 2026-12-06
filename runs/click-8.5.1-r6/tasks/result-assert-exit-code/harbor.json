@@ -1,0 +1,299 @@
+{
+  "G2": {
+    "data": {
+      "counts": {
+        "fail_to_pass_passed": 0,
+        "fail_to_pass_total": 23,
+        "pass_to_pass_failed_count": 0,
+        "pass_to_pass_total": 2434
+      },
+      "exception": null,
+      "grading": {
+        "fail_to_pass": {
+          "tests/test_taskforge_feature.py::test_chaining_from_invoke": "failed",
+          "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes": "failed",
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause": "failed",
+          "tests/test_taskforge_feature.py::test_ctx_exit_no_cause": "failed",
+          "tests/test_taskforge_feature.py::test_custom_exception_chained": "failed",
+          "tests/test_taskforge_feature.py::test_empty_output_message": "failed",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected": "failed",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause": "failed",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument": "failed",
+          "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes": "failed",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes": "failed",
+          "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self": "failed",
+          "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero": "failed",
+          "tests/test_taskforge_feature.py::test_mismatch_message_exact": "failed",
+          "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value": "failed",
+          "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi": "failed",
+          "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr": "failed",
+          "tests/test_taskforge_feature.py::test_output_order_stderr_first": "failed",
+          "tests/test_taskforge_feature.py::test_result_unchanged_after_calls": "failed",
+          "tests/test_taskforge_feature.py::test_success_returns_self_default": "failed",
+          "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword": "failed",
+          "tests/test_taskforge_feature.py::test_success_with_wrong_expected_no_cause": "failed",
+          "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause": "failed"
+        },
+        "pass_to_pass_failed": []
+      },
+      "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/result-assert-exit-code/nop-1",
+      "reward": 0.0
+    },
+    "detail": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 23, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+    "gate": "G2",
+    "passed": true,
+    "required": true
+  },
+  "G3": {
+    "data": {
+      "counts": {
+        "fail_to_pass_passed": 23,
+        "fail_to_pass_total": 23,
+        "pass_to_pass_failed_count": 0,
+        "pass_to_pass_total": 2434
+      },
+      "exception": null,
+      "grading": {
+        "fail_to_pass": {
+          "tests/test_taskforge_feature.py::test_chaining_from_invoke": "passed",
+          "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes": "passed",
+          "tests/test_taskforge_feature.py::test_click_exception_no_cause": "passed",
+          "tests/test_taskforge_feature.py::test_ctx_exit_no_cause": "passed",
+          "tests/test_taskforge_feature.py::test_custom_exception_chained": "passed",
+          "tests/test_taskforge_feature.py::test_empty_output_message": "passed",
+          "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected": "passed",
+          "tests/test_taskforge_feature.py::test_exception_chained_as_cause": "passed",
+          "tests/test_taskforge_feature.py::test_exception_chained_default_argument": "passed",
+          "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes": "passed",
+          "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes": "passed",
+          "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self": "passed",
+          "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero": "passed",
+          "tests/test_taskforge_feature.py::test_mismatch_message_exact": "passed",
+          "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value": "passed",
+          "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi": "passed",
+          "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr": "passed",
+          "tests/test_taskforge_feature.py::test_output_order_stderr_first": "passed",
+          "tests/test_taskforge_feature.py::test_result_unchanged_after_calls": "passed",
+          "tests/test_taskforge_feature.py::test_success_returns_self_default": "passed",
+          "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword": "passed",
+          "tests/test_taskforge_feature.py::test_success_with_wrong_expected_no_cause": "passed",
+          "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause": "passed"
+        },
+        "pass_to_pass_failed": []
+      },
+      "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/result-assert-exit-code/oracle-1",
+      "reward": 1.0
+    },
+    "detail": "oracle reward 1.0; {'fail_to_pass_passed': 23, 'fail_to_pass_total': 23, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+    "gate": "G3",
+    "passed": true,
+    "required": true
+  },
+  "G4": {
+    "data": {
+      "nop": [
+        {
+          "counts": {
+            "fail_to_pass_passed": 0,
+            "fail_to_pass_total": 23,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_chaining_from_invoke": "failed",
+              "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes": "failed",
+              "tests/test_taskforge_feature.py::test_click_exception_no_cause": "failed",
+              "tests/test_taskforge_feature.py::test_ctx_exit_no_cause": "failed",
+              "tests/test_taskforge_feature.py::test_custom_exception_chained": "failed",
+              "tests/test_taskforge_feature.py::test_empty_output_message": "failed",
+              "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected": "failed",
+              "tests/test_taskforge_feature.py::test_exception_chained_as_cause": "failed",
+              "tests/test_taskforge_feature.py::test_exception_chained_default_argument": "failed",
+              "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes": "failed",
+              "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes": "failed",
+              "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self": "failed",
+              "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero": "failed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_exact": "failed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value": "failed",
+              "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi": "failed",
+              "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr": "failed",
+              "tests/test_taskforge_feature.py::test_output_order_stderr_first": "failed",
+              "tests/test_taskforge_feature.py::test_result_unchanged_after_calls": "failed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_default": "failed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword": "failed",
+              "tests/test_taskforge_feature.py::test_success_with_wrong_expected_no_cause": "failed",
+              "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause": "failed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/result-assert-exit-code/nop-1",
+          "reward": 0.0
+        },
+        {
+          "counts": {
+            "fail_to_pass_passed": 0,
+            "fail_to_pass_total": 23,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_chaining_from_invoke": "failed",
+              "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes": "failed",
+              "tests/test_taskforge_feature.py::test_click_exception_no_cause": "failed",
+              "tests/test_taskforge_feature.py::test_ctx_exit_no_cause": "failed",
+              "tests/test_taskforge_feature.py::test_custom_exception_chained": "failed",
+              "tests/test_taskforge_feature.py::test_empty_output_message": "failed",
+              "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected": "failed",
+              "tests/test_taskforge_feature.py::test_exception_chained_as_cause": "failed",
+              "tests/test_taskforge_feature.py::test_exception_chained_default_argument": "failed",
+              "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes": "failed",
+              "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes": "failed",
+              "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self": "failed",
+              "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero": "failed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_exact": "failed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value": "failed",
+              "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi": "failed",
+              "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr": "failed",
+              "tests/test_taskforge_feature.py::test_output_order_stderr_first": "failed",
+              "tests/test_taskforge_feature.py::test_result_unchanged_after_calls": "failed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_default": "failed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword": "failed",
+              "tests/test_taskforge_feature.py::test_success_with_wrong_expected_no_cause": "failed",
+              "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause": "failed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/result-assert-exit-code/nop-2",
+          "reward": 0.0
+        }
+      ],
+      "oracle": [
+        {
+          "counts": {
+            "fail_to_pass_passed": 23,
+            "fail_to_pass_total": 23,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_chaining_from_invoke": "passed",
+              "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes": "passed",
+              "tests/test_taskforge_feature.py::test_click_exception_no_cause": "passed",
+              "tests/test_taskforge_feature.py::test_ctx_exit_no_cause": "passed",
+              "tests/test_taskforge_feature.py::test_custom_exception_chained": "passed",
+              "tests/test_taskforge_feature.py::test_empty_output_message": "passed",
+              "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected": "passed",
+              "tests/test_taskforge_feature.py::test_exception_chained_as_cause": "passed",
+              "tests/test_taskforge_feature.py::test_exception_chained_default_argument": "passed",
+              "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes": "passed",
+              "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes": "passed",
+              "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self": "passed",
+              "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero": "passed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_exact": "passed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value": "passed",
+              "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi": "passed",
+              "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr": "passed",
+              "tests/test_taskforge_feature.py::test_output_order_stderr_first": "passed",
+              "tests/test_taskforge_feature.py::test_result_unchanged_after_calls": "passed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_default": "passed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword": "passed",
+              "tests/test_taskforge_feature.py::test_success_with_wrong_expected_no_cause": "passed",
+              "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause": "passed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/result-assert-exit-code/oracle-1",
+          "reward": 1.0
+        },
+        {
+          "counts": {
+            "fail_to_pass_passed": 23,
+            "fail_to_pass_total": 23,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_chaining_from_invoke": "passed",
+              "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes": "passed",
+              "tests/test_taskforge_feature.py::test_click_exception_no_cause": "passed",
+              "tests/test_taskforge_feature.py::test_ctx_exit_no_cause": "passed",
+              "tests/test_taskforge_feature.py::test_custom_exception_chained": "passed",
+              "tests/test_taskforge_feature.py::test_empty_output_message": "passed",
+              "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected": "passed",
+              "tests/test_taskforge_feature.py::test_exception_chained_as_cause": "passed",
+              "tests/test_taskforge_feature.py::test_exception_chained_default_argument": "passed",
+              "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes": "passed",
+              "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes": "passed",
+              "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self": "passed",
+              "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero": "passed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_exact": "passed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value": "passed",
+              "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi": "passed",
+              "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr": "passed",
+              "tests/test_taskforge_feature.py::test_output_order_stderr_first": "passed",
+              "tests/test_taskforge_feature.py::test_result_unchanged_after_calls": "passed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_default": "passed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword": "passed",
+              "tests/test_taskforge_feature.py::test_success_with_wrong_expected_no_cause": "passed",
+              "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause": "passed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/result-assert-exit-code/oracle-2",
+          "reward": 1.0
+        },
+        {
+          "counts": {
+            "fail_to_pass_passed": 23,
+            "fail_to_pass_total": 23,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_chaining_from_invoke": "passed",
+              "tests/test_taskforge_feature.py::test_click_exception_matching_code_passes": "passed",
+              "tests/test_taskforge_feature.py::test_click_exception_no_cause": "passed",
+              "tests/test_taskforge_feature.py::test_ctx_exit_no_cause": "passed",
+              "tests/test_taskforge_feature.py::test_custom_exception_chained": "passed",
+              "tests/test_taskforge_feature.py::test_empty_output_message": "passed",
+              "tests/test_taskforge_feature.py::test_empty_output_message_explicit_expected": "passed",
+              "tests/test_taskforge_feature.py::test_exception_chained_as_cause": "passed",
+              "tests/test_taskforge_feature.py::test_exception_chained_default_argument": "passed",
+              "tests/test_taskforge_feature.py::test_exception_with_matching_code_passes": "passed",
+              "tests/test_taskforge_feature.py::test_manual_result_exception_with_zero_code_passes": "passed",
+              "tests/test_taskforge_feature.py::test_matching_nonzero_code_returns_self": "passed",
+              "tests/test_taskforge_feature.py::test_mismatch_default_expected_is_zero": "passed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_exact": "passed",
+              "tests/test_taskforge_feature.py::test_mismatch_message_uses_expected_value": "passed",
+              "tests/test_taskforge_feature.py::test_output_inserted_verbatim_with_ansi": "passed",
+              "tests/test_taskforge_feature.py::test_output_mixes_stdout_and_stderr": "passed",
+              "tests/test_taskforge_feature.py::test_output_order_stderr_first": "passed",
+              "tests/test_taskforge_feature.py::test_result_unchanged_after_calls": "passed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_default": "passed",
+              "tests/test_taskforge_feature.py::test_success_returns_self_positional_and_keyword": "passed",
+              "tests/test_taskforge_feature.py::test_success_with_wrong_expected_no_cause": "passed",
+              "tests/test_taskforge_feature.py::test_sys_exit_string_no_cause": "passed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/result-assert-exit-code/oracle-3",
+          "reward": 1.0
+        }
+      ]
+    },
+    "detail": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+    "gate": "G4",
+    "passed": true,
+    "required": true
+  }
+}

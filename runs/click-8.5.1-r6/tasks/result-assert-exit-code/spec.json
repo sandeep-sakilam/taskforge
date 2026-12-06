@@ -1,0 +1,97 @@
+{
+  "change_kind": "new-helper",
+  "compatibility": [
+    "Existing code that checks `result.exit_code == 0` directly works as before. The new method is opt-in.",
+    "All existing `Result` attributes and properties (`runner`, `stdout_bytes`, `stderr_bytes`, `output_bytes`, `return_value`, `exit_code`, `exception`, `exc_info`, `output`, `stdout`, `stderr`) keep their current values and behaviour.",
+    "`Result.__init__` keeps its current signature.",
+    "`CliRunner.invoke` keeps setting `exit_code` and `exception` as today: SystemExit(None or 0) gives exit_code 0 and exception None; other exceptions give exit_code 1 when catch_exceptions is true.",
+    "CHANGES.md gets an `Unreleased` 8.6.0 bullet using {meth}`Result.assert_exit_code`; the docs list the method under `click.testing.Result`."
+  ],
+  "edge_cases": [
+    "Empty output: the message ends with `\"Output:\\n\"` and nothing follows it (R7).",
+    "Missing argument: `expected` defaults to 0, so `r.assert_exit_code()` behaves exactly like `r.assert_exit_code(0)`.",
+    "Conflicting signals (an exception was recorded but the exit code matches): the call passes and returns `self` (R6). Only `exit_code` decides the result.",
+    "`SystemExit` with a non-integer code such as `sys.exit(\"fatal\")`: the existing runner behaviour sets `exit_code` to 1 and writes `fatal\\n` to stdout. So `r.assert_exit_code()` raises with message `\"Expected exit code 0, got 1.\\nOutput:\\nfatal\\n\"` and `__cause__` None.",
+    "Invalid `expected` values: there is no type check and no extra exception. `expected` is compared to `exit_code` with `==` and inserted into the message with `str.format`. Behaviour for non-int values is otherwise unspecified and will not be tested.",
+    "Output that contains replacement characters or ANSI codes is inserted exactly as `Result.output` returns it. It is not stripped, truncated or indented.",
+    "The method never changes the Result: `exit_code`, `output`, `exception` and the other attributes are the same after the call, whether it passes or fails.",
+    "With `catch_exceptions=False`, `invoke` itself re-raises the exception and no Result exists. This is existing behaviour and is not changed."
+  ],
+  "examples": [
+    {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    click.echo(\"hi\")\n\nresult = CliRunner().invoke(cli).assert_exit_code()\nprint(repr(result.output))",
+      "description": "On a successful run the method returns the Result, so it can be chained.",
+      "expected_output": "'hi\\n'",
+      "language": "python"
+    },
+    {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.pass_context\ndef cli(ctx):\n    click.echo(\"hello\")\n    ctx.exit(3)\n\nresult = CliRunner().invoke(cli)\ntry:\n    result.assert_exit_code(0)\nexcept AssertionError as e:\n    print(str(e))\n    print(e.__cause__)",
+      "description": "On a mismatch the message contains the expected code, the actual code and the captured output.",
+      "expected_output": "Expected exit code 0, got 3.\nOutput:\nhello\n\nNone",
+      "language": "python"
+    },
+    {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    click.echo(\"partial\")\n    raise ValueError(\"bad\")\n\nresult = CliRunner().invoke(cli)\ntry:\n    result.assert_exit_code()\nexcept AssertionError as e:\n    print(repr(str(e)))\n    print(repr(e.__cause__))\n    print(e.__cause__ is result.exception)",
+      "description": "An exception the runner swallowed is chained as __cause__.",
+      "expected_output": "'Expected exit code 0, got 1.\\nOutput:\\npartial\\n'\nValueError('bad')\nTrue",
+      "language": "python"
+    },
+    {
+      "code": "import click\nfrom click.testing import CliRunner\n\n@click.command()\ndef cli():\n    raise click.ClickException(\"boom\")\n\nresult = CliRunner().invoke(cli)\ntry:\n    result.assert_exit_code()\nexcept AssertionError as e:\n    print(repr(str(e)))\n    print(e.__cause__)",
+      "description": "A ClickException exits through SystemExit, so nothing is chained.",
+      "expected_output": "'Expected exit code 0, got 1.\\nOutput:\\nError: boom\\n'\nNone",
+      "language": "python"
+    }
+  ],
+  "family": "testing-utilities",
+  "id": "result-assert-exit-code",
+  "motivation": "Most Click test suites write `result = runner.invoke(cli); assert result.exit_code == 0`. When this fails, pytest shows only `assert 1 == 0`. The author then has to rerun the test with print statements to see the CLI's output or the traceback of the exception the runner swallowed. A built-in helper puts the captured output in the failure message and chains the original exception, so its traceback shows up in the test report. It also replaces the small wrapper that many projects copy into their own test helpers.",
+  "out_of_scope": [
+    "No other assertion helpers (e.g. on output content, stderr or the exception type) are added.",
+    "`Result.output`, `Result.stdout`, `Result.stderr` and `Result.__repr__` do not change, and no new constructor parameters are added.",
+    "`CliRunner.invoke` and its exit-code or exception capture logic do not change.",
+    "The failure message is not truncated, colourised or reformatted, and it does not include the exception's repr or traceback text. The traceback is reachable only through `__cause__`.",
+    "Nothing is added to the top-level `click` namespace. The method is reached through `click.testing.Result`."
+  ],
+  "public_api": [
+    {
+      "description": "Check that `self.exit_code == expected`. On a match, return `self` (the same object, unchanged). On a mismatch, raise `AssertionError` with the message `\"Expected exit code {expected}, got {exit_code}.\\nOutput:\\n{output}\"`, where `{output}` is `self.output` exactly as the property returns it. If `self.exception` is not None and is not a `SystemExit` instance, the AssertionError is raised with `self.exception` as its `__cause__`; otherwise `__cause__` is None. Docstring uses `:param expected:` and `.. versionadded:: 8.6`.",
+      "importable_from": "click.testing",
+      "kind": "method",
+      "name": "Result.assert_exit_code",
+      "signature": "def assert_exit_code(self, expected: int = 0) -> Result"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "For a command whose body is `click.echo(\"hi\")`, `r = CliRunner().invoke(cli)` followed by `r.assert_exit_code()` raises nothing and returns `r` itself (`r.assert_exit_code() is r` is True). The same holds for `r.assert_exit_code(0)` and for the keyword form `r.assert_exit_code(expected=0)`."
+    },
+    {
+      "id": "R2",
+      "text": "For a command whose body is `click.echo(\"hello\")` followed by `ctx.exit(3)` (with `@click.pass_context`), `r.assert_exit_code(0)` raises `AssertionError` and `str(err)` is exactly `\"Expected exit code 0, got 3.\\nOutput:\\nhello\\n\"`. In the same case, `r.assert_exit_code(3)` returns `r`."
+    },
+    {
+      "id": "R3",
+      "text": "The `{output}` part of the message is `Result.output`, the mixed stdout and stderr stream in the order the text was written. For a command that runs `click.echo(\"out\")`, then `click.echo(\"err\", err=True)`, then `ctx.exit(1)`, `r.assert_exit_code()` raises `AssertionError` with message exactly `\"Expected exit code 0, got 1.\\nOutput:\\nout\\nerr\\n\"`."
+    },
+    {
+      "id": "R4",
+      "text": "If the invocation caught a non-SystemExit exception, that exception is the AssertionError's `__cause__`. For a command that runs `click.echo(\"partial\")` and then `raise ValueError(\"bad\")`, invoked with the default `catch_exceptions=True`, `r.assert_exit_code(0)` raises `AssertionError` with message exactly `\"Expected exit code 0, got 1.\\nOutput:\\npartial\\n\"`, and its `__cause__` is the very object `r.exception` (an instance of `ValueError` with `str()` equal to `\"bad\"`)."
+    },
+    {
+      "id": "R5",
+      "text": "If the exit came from a `SystemExit`, or no exception was recorded, `__cause__` is None. For a command that raises `click.ClickException(\"boom\")`, `r.exit_code` is 1, `r.exception` is a `SystemExit`, and `r.assert_exit_code(0)` raises `AssertionError` with message exactly `\"Expected exit code 0, got 1.\\nOutput:\\nError: boom\\n\"` and `__cause__` None. For a successful command, `r.assert_exit_code(5)` raises `AssertionError` with `__cause__` None."
+    },
+    {
+      "id": "R6",
+      "text": "Only the exit code decides pass or fail; a recorded exception does not. For the `raise ValueError(\"bad\")` command in R4, `r.assert_exit_code(1)` raises nothing and returns `r`."
+    },
+    {
+      "id": "R7",
+      "text": "When the command printed nothing, the message still ends with the `Output:` line. For a command whose body is only `ctx.exit(2)`, `r.assert_exit_code()` raises `AssertionError` with message exactly `\"Expected exit code 0, got 2.\\nOutput:\\n\"`."
+    }
+  ],
+  "summary": "Add a `Result.assert_exit_code(expected=0)` method to `click.testing.Result`. If `result.exit_code == expected`, it returns the same `Result` object so calls can be chained. Otherwise it raises `AssertionError` with the message `Expected exit code {expected}, got {exit_code}.\\nOutput:\\n{output}`, where `{output}` is `result.output`. If the invocation caught an exception that is not a `SystemExit`, that exception is set as the `AssertionError`'s `__cause__`.",
+  "title": "Result.assert_exit_code with a diagnostic failure message"
+}

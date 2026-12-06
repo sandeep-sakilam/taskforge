@@ -1,0 +1,97 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..b606846 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,12 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {meth}`Result.assert_exit_code` to check a test invocation's exit code.
++  On a mismatch, the `AssertionError` message shows the expected and actual
++  exit codes and the captured output, and an exception caught by the runner is
++  chained as its cause. On a match, the result is returned for chaining.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/testing.md b/docs/testing.md
+index f4ee0cb..e33f71e 100644
+--- a/docs/testing.md
++++ b/docs/testing.md
+@@ -53,6 +53,32 @@ def test_hello_world():
+   assert result.output == 'Hello Peter!\n'
+ ```
+ 
++## Checking the Exit Code
++
++A failing `assert result.exit_code == 0` only reports `assert 1 == 0`.
++{meth}`Result.assert_exit_code` makes the failure easier to diagnose: its
++`AssertionError` message includes the expected and actual exit codes and the
++captured {attr}`Result.output`. If the runner caught an exception other than
++`SystemExit`, that exception is chained as the error's `__cause__`, so its
++traceback appears in the test report. On success the result is returned, so
++the call can be chained.
++
++```{code-block} python
++:caption: test_hello.py
++
++from click.testing import CliRunner
++from hello import hello
++
++def test_hello_world():
++  runner = CliRunner()
++  result = runner.invoke(hello, ['Peter']).assert_exit_code()
++  assert result.output == 'Hello Peter!\n'
++
++def test_hello_missing_name():
++  runner = CliRunner()
++  runner.invoke(hello).assert_exit_code(2)
++```
++
+ ## Subcommands
+ 
+ A subcommand name must be specified in the `args` parameter
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..aab390b 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,38 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def assert_exit_code(self, expected: int = 0) -> Result:
++        """Assert that the invocation exited with the expected exit code.
++
++        On failure, raise an :exc:`AssertionError` whose message contains the
++        expected and actual exit codes and the captured :attr:`output`. If the
++        runner caught an exception other than :exc:`SystemExit`, it is chained
++        as the error's ``__cause__`` so its traceback is shown in test reports.
++
++        .. code-block:: python
++
++            result = runner.invoke(cli).assert_exit_code()
++
++        :param expected: The expected exit code.
++        :return: This result, so calls can be chained.
++
++        .. versionadded:: 8.6
++        """
++        if self.exit_code == expected:
++            return self
++
++        message = "Expected exit code {expected}, got {exit_code}.\nOutput:\n{output}"
++        error = AssertionError(
++            message.format(
++                expected=expected, exit_code=self.exit_code, output=self.output
++            )
++        )
++
++        if self.exception is not None and not isinstance(self.exception, SystemExit):
++            raise error from self.exception
++
++        raise error
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

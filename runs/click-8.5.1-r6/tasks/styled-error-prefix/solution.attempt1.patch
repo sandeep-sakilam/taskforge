@@ -1,0 +1,210 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..70a2f1a 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,13 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add the `error_prefix_style` setting to {class}`Context`, which can also be
++  passed through `context_settings`. It is a mapping of {func}`style` keyword
++  arguments used to style the `Error:` label printed by {meth}`UsageError.show`
++  when color is enabled. Child contexts inherit it. Default output is unchanged.
++  {issue}`944`
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/exceptions.md b/docs/exceptions.md
+index 6e86826..110772c 100644
+--- a/docs/exceptions.md
++++ b/docs/exceptions.md
+@@ -109,6 +109,32 @@ The following common subclasses exist:
+ - {exc}`FileError` this is an error that is raised by the
+   {class}`FileType` if Click encounters issues opening the file.
+ 
++## Styling the Error Label
++
++```{versionadded} 8.6
++```
++
++The ``Error:`` label that {meth}`UsageError.show` prints before the message
++can be styled with the ``error_prefix_style`` context setting. Its value is a
++mapping of {func}`style` keyword arguments: ``fg``, ``bg``, ``bold``, ``dim``,
++``underline``, ``overline``, ``italic``, ``blink``, ``reverse`` and
++``strikethrough``. Child contexts inherit it, so setting it on the top-level
++group applies to every subcommand.
++
++```python
++@click.group(context_settings={"error_prefix_style": {"fg": "red", "bold": True}})
++def cli():
++    pass
++```
++
++Only the label is styled; the usage line, the help hint and the message are
++not. The ANSI codes are only written when color is enabled (see
++{attr}`Context.color`), otherwise the output is the same as without the
++setting. A subcommand can pass its own mapping to override the parent's value,
++or an empty mapping to disable the styling. Invalid keys or values raise an
++error when the context is created. Errors shown by
++{meth}`ClickException.show` are not affected.
++
+ (help-page-exit-codes)=
+ 
+ ## Help Pages and Exit Codes
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..c3f5a62 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -121,6 +121,45 @@ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     return ""
+ 
+ 
++_ERROR_PREFIX_STYLE_KEYS = frozenset(
++    (
++        "fg",
++        "bg",
++        "bold",
++        "dim",
++        "underline",
++        "overline",
++        "italic",
++        "blink",
++        "reverse",
++        "strikethrough",
++    )
++)
++
++
++def _validate_error_prefix_style(value: t.Any) -> None:
++    """Check that ``value`` is a mapping of valid :func:`style` keyword
++    arguments. Raise :exc:`TypeError` for a non-mapping value or unknown
++    keys, and let :func:`style` raise :exc:`ValueError` for invalid colors.
++    """
++    if not isinstance(value, cabc.Mapping):
++        raise TypeError(
++            "'error_prefix_style' must be a mapping of 'click.style()' keyword"
++            f" arguments, not {type(value).__name__!r}."
++        )
++
++    unknown = [key for key in value if key not in _ERROR_PREFIX_STYLE_KEYS]
++
++    if unknown:
++        allowed = ", ".join(sorted(_ERROR_PREFIX_STYLE_KEYS))
++        raise TypeError(
++            f"Invalid 'error_prefix_style' key(s): {', '.join(map(repr, unknown))}."
++            f" Allowed keys are: {allowed}."
++        )
++
++    style("", **value)
++
++
+ def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+     return list(zip(*repeat(iter(iterable), batch_size), strict=False))
+ 
+@@ -280,6 +319,16 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param error_prefix_style: A mapping of :func:`style` keyword arguments
++        used to style the ``Error:`` label when a :exc:`UsageError` is
++        shown. Allowed keys are ``fg``, ``bg``, ``bold``, ``dim``,
++        ``underline``, ``overline``, ``italic``, ``blink``, ``reverse``, and
++        ``strikethrough``. The styling is only visible if color is enabled.
++        If this value is not set, it defaults to the value from the parent
++        context. An empty mapping disables styling.
++
++    .. versionchanged:: 8.6
++        Added the ``error_prefix_style`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +385,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    error_prefix_style: cabc.Mapping[str, t.Any] | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +410,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        error_prefix_style: cabc.Mapping[str, t.Any] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +558,18 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if error_prefix_style is None:
++            if parent is not None:
++                error_prefix_style = parent.error_prefix_style
++        else:
++            _validate_error_prefix_style(error_prefix_style)
++
++        #: A mapping of :func:`style` keyword arguments used to style the
++        #: ``Error:`` label when a :exc:`UsageError` is shown.
++        #:
++        #: .. versionadded:: 8.6
++        self.error_prefix_style = error_prefix_style
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..478506f 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -32,6 +32,24 @@ def _format_possibilities(possibilities: list[str]) -> str:
+     ).format(possibility=possibility_str, possibilities=possibility_str)
+ 
+ 
++def _style_error_label(
++    template: str, error_line: str, styles: cabc.Mapping[str, t.Any]
++) -> str:
++    """Wrap the label before the ``{message}`` placeholder of the error
++    ``template`` in ANSI codes, leaving the rest of ``error_line``
++    untouched. The whitespace following the label is not styled.
++    """
++    from .termui import style
++
++    prefix = template.partition("{message}")[0]
++    label = prefix.rstrip()
++
++    if not label or not error_line.startswith(prefix):
++        return error_line
++
++    return f"{style(label, **styles)}{error_line[len(label) :]}"
++
++
+ class ClickException(Exception):
+     """An exception that Click can handle and show to the user."""
+ 
+@@ -101,14 +119,18 @@ class UsageError(ClickException):
+                 option=max(help_names, key=len),
+             )
+             hint = f"{hint}\n"
++        template = _("Error: {message}")
++        error_line = template.format(message=self.format_message())
+         if self.ctx is not None:
+             color = self.ctx.color
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+-        echo(
+-            _("Error: {message}").format(message=self.format_message()),
+-            file=file,
+-            color=color,
+-        )
++            error_prefix_style = self.ctx.error_prefix_style
++
++            if error_prefix_style:
++                error_line = _style_error_label(
++                    template, error_line, error_prefix_style
++                )
++        echo(error_line, file=file, color=color)
+ 
+ 
+ class BadParameter(UsageError):
