@@ -15,6 +15,7 @@ from taskforge.environment import render_template
 from taskforge.gates import load_gate
 from taskforge.hashing import read_json, write_json
 from taskforge.ideation import load_selection
+from taskforge.issues import grounding, load_issues
 from taskforge.models.client import DEFAULT_ROLES
 from taskforge.package import task_slug, tasks_root
 from taskforge.variation import measured_fingerprint, variation_report
@@ -259,6 +260,7 @@ def build_report(
         "gate_names": GATE_NAMES,
         "total_cost": round(sum(r["cost_usd"] for r in rows), 2),
         "calibration": calibration_summary(ctx.run_dir),
+        "grounding": grounding(selection.get("cards", {}), load_issues(ctx.run_dir)),
     }
     out = ctx.run_dir / "report"
     out.mkdir(parents=True, exist_ok=True)

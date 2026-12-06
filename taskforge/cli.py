@@ -189,6 +189,30 @@ def write_tests_cmd(
         click.echo(f"{task_id}: {len(requirement_tags(content))} tests")
 
 
+@cli.command("issues")
+@PROFILE_OPT
+@click.option(
+    "--out",
+    type=click.Path(dir_okay=False, path_type=Path),
+    required=True,
+    help="Write the snapshot (JSON) here.",
+)
+@click.option("--limit", default=200, show_default=True, help="Most open issues to keep.")
+def issues_cmd(profile_path: Path, out: Path, limit: int) -> None:
+    """Snapshot the open issues of the profile's upstream repository (GitHub API, no key
+    needed; GITHUB_TOKEN raises the rate limit), for `taskforge run --issues`."""
+    from taskforge.hashing import write_json
+    from taskforge.issues import fetch_issues, prompt_issues
+    from taskforge.profile import load_profile
+
+    snapshot = fetch_issues(load_profile(profile_path).repo_url, limit=limit)
+    write_json(out, snapshot.model_dump())
+    click.echo(
+        f"wrote {out}: {len(snapshot.issues)} open issues, "
+        f"{len(prompt_issues(snapshot))} feature requests"
+    )
+
+
 @cli.command("run")
 @PROFILE_OPT
 @RUN_ID_OPT
@@ -203,6 +227,18 @@ def write_tests_cmd(
     is_flag=True,
     help="Tell ideation about earlier runs' candidates on this base and filter them out.",
 )
+@click.option(
+    "--issues",
+    "issues_file",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Ground ideation in this snapshot of open upstream issues (see `taskforge issues`).",
+)
+@click.option(
+    "--fetch-issues",
+    is_flag=True,
+    help="Fetch the open upstream issues now (GitHub API) and ground ideation in them.",
+)
 def run_cmd(
     profile_path: Path,
     run_id: str,
@@ -213,6 +249,8 @@ def run_cmd(
     no_harbor: bool,
     publish: bool,
     avoid_prior: bool,
+    issues_file: Path | None,
+    fetch_issues: bool,
 ) -> None:
     """Run the whole pipeline: intake to validated task packages."""
     from taskforge.context import RunContext
@@ -224,6 +262,25 @@ def run_cmd(
     if avoid_prior:
         prior = record_prior(ctx)
         click.echo(f"avoiding {len(prior)} candidates of earlier runs", err=True)
+    if issues_file is not None or fetch_issues:
+        from taskforge.issues import (
+            fetch_issues as fetch,
+        )
+        from taskforge.issues import (
+            load_snapshot_file,
+            prompt_issues,
+            record_issues,
+        )
+
+        snapshot = record_issues(
+            ctx.run_dir,
+            load_snapshot_file(issues_file) if issues_file else fetch(ctx.profile.repo_url),
+        )
+        click.echo(
+            f"grounding ideation in {len(prompt_issues(snapshot))} open feature requests "
+            f"({snapshot.source}, {snapshot.fetched_at})",
+            err=True,
+        )
     summary = run_pipeline(
         ctx,
         count,
