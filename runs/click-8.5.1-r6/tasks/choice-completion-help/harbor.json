@@ -1,0 +1,355 @@
+{
+  "G2": {
+    "data": {
+      "counts": {
+        "fail_to_pass_passed": 0,
+        "fail_to_pass_total": 31,
+        "pass_to_pass_failed_count": 0,
+        "pass_to_pass_total": 2434
+      },
+      "exception": null,
+      "grading": {
+        "fail_to_pass": {
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help": "failed",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute": "failed",
+          "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged": "failed",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output": "failed",
+          "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help": "failed",
+          "tests/test_taskforge_feature.py::test_empty_string_description_is_none": "failed",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name": "failed",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys": "failed",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name": "failed",
+          "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match": "failed",
+          "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help": "failed",
+          "tests/test_taskforge_feature.py::test_full_fish_complete": "failed",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix": "failed",
+          "tests/test_taskforge_feature.py::test_full_powershell_complete": "failed",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete": "failed",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape": "failed",
+          "tests/test_taskforge_feature.py::test_key_neither_original_nor_normalized_does_not_match": "failed",
+          "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key": "failed",
+          "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func": "failed",
+          "tests/test_taskforge_feature.py::test_no_choice_help_completion_output_unchanged": "failed",
+          "tests/test_taskforge_feature.py::test_non_string_choices": "failed",
+          "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help": "failed",
+          "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized": "failed",
+          "tests/test_taskforge_feature.py::test_positional_third_parameter_and_existing_signature": "failed",
+          "tests/test_taskforge_feature.py::test_shell_complete_filtered_out_choices_with_help": "failed",
+          "tests/test_taskforge_feature.py::test_shell_complete_items_have_help": "failed",
+          "tests/test_taskforge_feature.py::test_shell_complete_prefix_filter": "failed",
+          "tests/test_taskforge_feature.py::test_shell_complete_with_real_context_example": "failed",
+          "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help": "failed",
+          "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help": "failed",
+          "tests/test_taskforge_feature.py::test_unknown_keys_ignored_without_warning": "failed"
+        },
+        "pass_to_pass_failed": []
+      },
+      "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/choice-completion-help/nop-1",
+      "reward": 0.0
+    },
+    "detail": "nop reward 0.0; {'fail_to_pass_passed': 0, 'fail_to_pass_total': 31, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+    "gate": "G2",
+    "passed": true,
+    "required": true
+  },
+  "G3": {
+    "data": {
+      "counts": {
+        "fail_to_pass_passed": 31,
+        "fail_to_pass_total": 31,
+        "pass_to_pass_failed_count": 0,
+        "pass_to_pass_total": 2434
+      },
+      "exception": null,
+      "grading": {
+        "fail_to_pass": {
+          "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help": "passed",
+          "tests/test_taskforge_feature.py::test_choice_help_attribute": "passed",
+          "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged": "passed",
+          "tests/test_taskforge_feature.py::test_empty_description_shell_output": "passed",
+          "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help": "passed",
+          "tests/test_taskforge_feature.py::test_empty_string_description_is_none": "passed",
+          "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name": "passed",
+          "tests/test_taskforge_feature.py::test_enum_member_and_name_keys": "passed",
+          "tests/test_taskforge_feature.py::test_enum_member_wins_over_name": "passed",
+          "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match": "passed",
+          "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help": "passed",
+          "tests/test_taskforge_feature.py::test_full_fish_complete": "passed",
+          "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix": "passed",
+          "tests/test_taskforge_feature.py::test_full_powershell_complete": "passed",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete": "passed",
+          "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape": "passed",
+          "tests/test_taskforge_feature.py::test_key_neither_original_nor_normalized_does_not_match": "passed",
+          "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key": "passed",
+          "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func": "passed",
+          "tests/test_taskforge_feature.py::test_no_choice_help_completion_output_unchanged": "passed",
+          "tests/test_taskforge_feature.py::test_non_string_choices": "passed",
+          "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help": "passed",
+          "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized": "passed",
+          "tests/test_taskforge_feature.py::test_positional_third_parameter_and_existing_signature": "passed",
+          "tests/test_taskforge_feature.py::test_shell_complete_filtered_out_choices_with_help": "passed",
+          "tests/test_taskforge_feature.py::test_shell_complete_items_have_help": "passed",
+          "tests/test_taskforge_feature.py::test_shell_complete_prefix_filter": "passed",
+          "tests/test_taskforge_feature.py::test_shell_complete_with_real_context_example": "passed",
+          "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help": "passed",
+          "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help": "passed",
+          "tests/test_taskforge_feature.py::test_unknown_keys_ignored_without_warning": "passed"
+        },
+        "pass_to_pass_failed": []
+      },
+      "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/choice-completion-help/oracle-1",
+      "reward": 1.0
+    },
+    "detail": "oracle reward 1.0; {'fail_to_pass_passed': 31, 'fail_to_pass_total': 31, 'pass_to_pass_failed_count': 0, 'pass_to_pass_total': 2434}",
+    "gate": "G3",
+    "passed": true,
+    "required": true
+  },
+  "G4": {
+    "data": {
+      "nop": [
+        {
+          "counts": {
+            "fail_to_pass_passed": 0,
+            "fail_to_pass_total": 31,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help": "failed",
+              "tests/test_taskforge_feature.py::test_choice_help_attribute": "failed",
+              "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged": "failed",
+              "tests/test_taskforge_feature.py::test_empty_description_shell_output": "failed",
+              "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help": "failed",
+              "tests/test_taskforge_feature.py::test_empty_string_description_is_none": "failed",
+              "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name": "failed",
+              "tests/test_taskforge_feature.py::test_enum_member_and_name_keys": "failed",
+              "tests/test_taskforge_feature.py::test_enum_member_wins_over_name": "failed",
+              "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match": "failed",
+              "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help": "failed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete": "failed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix": "failed",
+              "tests/test_taskforge_feature.py::test_full_powershell_complete": "failed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete": "failed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape": "failed",
+              "tests/test_taskforge_feature.py::test_key_neither_original_nor_normalized_does_not_match": "failed",
+              "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key": "failed",
+              "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func": "failed",
+              "tests/test_taskforge_feature.py::test_no_choice_help_completion_output_unchanged": "failed",
+              "tests/test_taskforge_feature.py::test_non_string_choices": "failed",
+              "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help": "failed",
+              "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized": "failed",
+              "tests/test_taskforge_feature.py::test_positional_third_parameter_and_existing_signature": "failed",
+              "tests/test_taskforge_feature.py::test_shell_complete_filtered_out_choices_with_help": "failed",
+              "tests/test_taskforge_feature.py::test_shell_complete_items_have_help": "failed",
+              "tests/test_taskforge_feature.py::test_shell_complete_prefix_filter": "failed",
+              "tests/test_taskforge_feature.py::test_shell_complete_with_real_context_example": "failed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help": "failed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help": "failed",
+              "tests/test_taskforge_feature.py::test_unknown_keys_ignored_without_warning": "failed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/choice-completion-help/nop-1",
+          "reward": 0.0
+        },
+        {
+          "counts": {
+            "fail_to_pass_passed": 0,
+            "fail_to_pass_total": 31,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help": "failed",
+              "tests/test_taskforge_feature.py::test_choice_help_attribute": "failed",
+              "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged": "failed",
+              "tests/test_taskforge_feature.py::test_empty_description_shell_output": "failed",
+              "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help": "failed",
+              "tests/test_taskforge_feature.py::test_empty_string_description_is_none": "failed",
+              "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name": "failed",
+              "tests/test_taskforge_feature.py::test_enum_member_and_name_keys": "failed",
+              "tests/test_taskforge_feature.py::test_enum_member_wins_over_name": "failed",
+              "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match": "failed",
+              "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help": "failed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete": "failed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix": "failed",
+              "tests/test_taskforge_feature.py::test_full_powershell_complete": "failed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete": "failed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape": "failed",
+              "tests/test_taskforge_feature.py::test_key_neither_original_nor_normalized_does_not_match": "failed",
+              "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key": "failed",
+              "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func": "failed",
+              "tests/test_taskforge_feature.py::test_no_choice_help_completion_output_unchanged": "failed",
+              "tests/test_taskforge_feature.py::test_non_string_choices": "failed",
+              "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help": "failed",
+              "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized": "failed",
+              "tests/test_taskforge_feature.py::test_positional_third_parameter_and_existing_signature": "failed",
+              "tests/test_taskforge_feature.py::test_shell_complete_filtered_out_choices_with_help": "failed",
+              "tests/test_taskforge_feature.py::test_shell_complete_items_have_help": "failed",
+              "tests/test_taskforge_feature.py::test_shell_complete_prefix_filter": "failed",
+              "tests/test_taskforge_feature.py::test_shell_complete_with_real_context_example": "failed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help": "failed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help": "failed",
+              "tests/test_taskforge_feature.py::test_unknown_keys_ignored_without_warning": "failed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/choice-completion-help/nop-2",
+          "reward": 0.0
+        }
+      ],
+      "oracle": [
+        {
+          "counts": {
+            "fail_to_pass_passed": 31,
+            "fail_to_pass_total": 31,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help": "passed",
+              "tests/test_taskforge_feature.py::test_choice_help_attribute": "passed",
+              "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged": "passed",
+              "tests/test_taskforge_feature.py::test_empty_description_shell_output": "passed",
+              "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help": "passed",
+              "tests/test_taskforge_feature.py::test_empty_string_description_is_none": "passed",
+              "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name": "passed",
+              "tests/test_taskforge_feature.py::test_enum_member_and_name_keys": "passed",
+              "tests/test_taskforge_feature.py::test_enum_member_wins_over_name": "passed",
+              "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match": "passed",
+              "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help": "passed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete": "passed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix": "passed",
+              "tests/test_taskforge_feature.py::test_full_powershell_complete": "passed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete": "passed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape": "passed",
+              "tests/test_taskforge_feature.py::test_key_neither_original_nor_normalized_does_not_match": "passed",
+              "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key": "passed",
+              "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func": "passed",
+              "tests/test_taskforge_feature.py::test_no_choice_help_completion_output_unchanged": "passed",
+              "tests/test_taskforge_feature.py::test_non_string_choices": "passed",
+              "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help": "passed",
+              "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized": "passed",
+              "tests/test_taskforge_feature.py::test_positional_third_parameter_and_existing_signature": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_filtered_out_choices_with_help": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_items_have_help": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_prefix_filter": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_with_real_context_example": "passed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help": "passed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help": "passed",
+              "tests/test_taskforge_feature.py::test_unknown_keys_ignored_without_warning": "passed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/choice-completion-help/oracle-1",
+          "reward": 1.0
+        },
+        {
+          "counts": {
+            "fail_to_pass_passed": 31,
+            "fail_to_pass_total": 31,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help": "passed",
+              "tests/test_taskforge_feature.py::test_choice_help_attribute": "passed",
+              "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged": "passed",
+              "tests/test_taskforge_feature.py::test_empty_description_shell_output": "passed",
+              "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help": "passed",
+              "tests/test_taskforge_feature.py::test_empty_string_description_is_none": "passed",
+              "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name": "passed",
+              "tests/test_taskforge_feature.py::test_enum_member_and_name_keys": "passed",
+              "tests/test_taskforge_feature.py::test_enum_member_wins_over_name": "passed",
+              "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match": "passed",
+              "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help": "passed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete": "passed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix": "passed",
+              "tests/test_taskforge_feature.py::test_full_powershell_complete": "passed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete": "passed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape": "passed",
+              "tests/test_taskforge_feature.py::test_key_neither_original_nor_normalized_does_not_match": "passed",
+              "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key": "passed",
+              "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func": "passed",
+              "tests/test_taskforge_feature.py::test_no_choice_help_completion_output_unchanged": "passed",
+              "tests/test_taskforge_feature.py::test_non_string_choices": "passed",
+              "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help": "passed",
+              "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized": "passed",
+              "tests/test_taskforge_feature.py::test_positional_third_parameter_and_existing_signature": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_filtered_out_choices_with_help": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_items_have_help": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_prefix_filter": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_with_real_context_example": "passed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help": "passed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help": "passed",
+              "tests/test_taskforge_feature.py::test_unknown_keys_ignored_without_warning": "passed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/choice-completion-help/oracle-2",
+          "reward": 1.0
+        },
+        {
+          "counts": {
+            "fail_to_pass_passed": 31,
+            "fail_to_pass_total": 31,
+            "pass_to_pass_failed_count": 0,
+            "pass_to_pass_total": 2434
+          },
+          "exception": null,
+          "grading": {
+            "fail_to_pass": {
+              "tests/test_taskforge_feature.py::test_case_insensitive_prefix_with_help": "passed",
+              "tests/test_taskforge_feature.py::test_choice_help_attribute": "passed",
+              "tests/test_taskforge_feature.py::test_conversion_errors_and_help_unchanged": "passed",
+              "tests/test_taskforge_feature.py::test_empty_description_shell_output": "passed",
+              "tests/test_taskforge_feature.py::test_empty_mapping_gives_no_help": "passed",
+              "tests/test_taskforge_feature.py::test_empty_string_description_is_none": "passed",
+              "tests/test_taskforge_feature.py::test_enum_case_insensitive_normalized_name": "passed",
+              "tests/test_taskforge_feature.py::test_enum_member_and_name_keys": "passed",
+              "tests/test_taskforge_feature.py::test_enum_member_wins_over_name": "passed",
+              "tests/test_taskforge_feature.py::test_enum_value_key_does_not_match": "passed",
+              "tests/test_taskforge_feature.py::test_full_bash_complete_ignores_help": "passed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete": "passed",
+              "tests/test_taskforge_feature.py::test_full_fish_complete_with_prefix": "passed",
+              "tests/test_taskforge_feature.py::test_full_powershell_complete": "passed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete": "passed",
+              "tests/test_taskforge_feature.py::test_full_zsh_complete_prefix_and_colon_escape": "passed",
+              "tests/test_taskforge_feature.py::test_key_neither_original_nor_normalized_does_not_match": "passed",
+              "tests/test_taskforge_feature.py::test_lookup_by_original_and_normalized_key": "passed",
+              "tests/test_taskforge_feature.py::test_lookup_uses_token_normalize_func": "passed",
+              "tests/test_taskforge_feature.py::test_no_choice_help_completion_output_unchanged": "passed",
+              "tests/test_taskforge_feature.py::test_non_string_choices": "passed",
+              "tests/test_taskforge_feature.py::test_option_info_dict_includes_choice_help": "passed",
+              "tests/test_taskforge_feature.py::test_original_value_wins_over_normalized": "passed",
+              "tests/test_taskforge_feature.py::test_positional_third_parameter_and_existing_signature": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_filtered_out_choices_with_help": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_items_have_help": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_prefix_filter": "passed",
+              "tests/test_taskforge_feature.py::test_shell_complete_with_real_context_example": "passed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_with_choice_help": "passed",
+              "tests/test_taskforge_feature.py::test_to_info_dict_without_and_empty_choice_help": "passed",
+              "tests/test_taskforge_feature.py::test_unknown_keys_ignored_without_warning": "passed"
+            },
+            "pass_to_pass_failed": []
+          },
+          "job": "/home/user/taskforge/jobs/gauntlet/click-8.5.1-r6/choice-completion-help/oracle-3",
+          "reward": 1.0
+        }
+      ]
+    },
+    "detail": "rewards {'nop': [0.0, 0.0], 'oracle': [1.0, 1.0, 1.0]}; per-test results identical: True",
+    "gate": "G4",
+    "passed": true,
+    "required": true
+  }
+}
