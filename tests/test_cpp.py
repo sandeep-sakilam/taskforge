@@ -223,3 +223,41 @@ def test_reconcile_shows_the_whole_test_file_when_it_did_not_load() -> None:
     one = failing_source(TESTS, ["src/x.cpp::FeatureTest/R1_countsKeys"], CPP)
     assert "countDeep" in one
     assert "strictKeys" not in one
+
+
+def test_base_compile_problems_accept_only_errors_about_new_names() -> None:
+    known = {"Json", "Value", "asString", "size"}
+    log = (
+        "src/t.cpp:9:5: error: 'class Json::Value' has no member named 'applyMergePatch'\n"
+        "src/t.cpp:12:9: error: 'MergeMode' is not a member of 'Json'\n"
+    )
+    assert CPP.base_compile_problems(log, known) == []
+    wrong = "src/t.cpp:3:1: error: 'class Json::Value' has no member named 'asString'\n"
+    assert CPP.base_compile_problems(wrong, known) != []
+    assert CPP.base_compile_problems("all good", known) == ["no compiler error in the log"]
+    syntax = "src/t.cpp:4:2: error: expected ';' before '}' token\n"
+    assert CPP.base_compile_problems(syntax, known) != []
+
+
+def test_fail_to_pass_comes_from_the_test_file_when_it_cannot_compile_at_base(
+    tmp_path: Path,
+) -> None:
+    from taskforge.hashing import write_json
+    from taskforge.package import assemble_inputs
+
+    run = tmp_path / "run"
+    folder = run / "tasks" / "t1"
+    folder.mkdir(parents=True)
+    from tests.test_spec import make_spec
+
+    write_json(folder / "spec.json", make_spec(id="t1").model_dump())
+    (folder / "solution.attempt1.patch").write_text("diff\n")
+    (folder / "test_feature.attempt1.cpp").write_text(TESTS)
+    write_json(folder / "testwriter.attempt1.json", {"base_runs": [{}]})
+    write_json(run / "intake" / "baseline.json", {"regression": ["src/m.cpp::A/b"]})
+    inputs = assemble_inputs(run, PROFILE, "t1")
+    assert inputs.fail_to_pass == [
+        "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_R2_rejectsBad",
+        "src/test_lib_json/taskforge_feature.cpp::FeatureTest/R1_countsKeys",
+    ]
+    assert inputs.pass_to_pass == ["src/m.cpp::A/b"]

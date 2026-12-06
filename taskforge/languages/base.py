@@ -60,6 +60,12 @@ class Language(ABC):
         """Public names the tests use that neither exist at base nor appear in the
         instruction (G10)."""
 
+    def base_compile_problems(self, log: str, known: set[str]) -> list[str]:
+        """For a language whose tests do not load at base: the compiler errors in `log` that
+        are not about a name missing at base (empty when the file fails only because the
+        feature's new names do not exist yet)."""
+        return []
+
     @abstractmethod
     def collection_error(self, log: str) -> bool:
         """Whether a test run's log shows a file that failed to load."""

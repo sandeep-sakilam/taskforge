@@ -698,6 +698,27 @@ class CppLanguage(Language):
                     unknown.add(f"{tok.text}{name}")
         return sorted(unknown)
 
+    def base_compile_problems(self, log: str, known: set[str]) -> list[str]:
+        """GCC errors of the feature test file that name no identifier missing at base
+        (`'X' is not a member of 'Json'`, `'class Json::Value' has no member named 'y'`,
+        `'z' was not declared in this scope` all name the missing identifier)."""
+        problems: list[str] = []
+        errors = [ln for ln in log.splitlines() if ": error: " in ln]
+        if not errors:
+            return ["no compiler error in the log"]
+        for line in errors:
+            message = line.split(": error: ", 1)[1]
+            quoted = re.findall("[\u2018'`]([^\u2019'`]+)[\u2019'`]", message)
+            names = {
+                part
+                for q in quoted
+                for part in re.findall(r"[A-Za-z_]\w*", q.split("(")[0])
+                if part not in KEYWORDS
+            }
+            if not names or names <= known:
+                problems.append(message[:200])
+        return problems
+
     def collection_error(self, log: str) -> bool:
         return bool(re.search(r"TASKFORGE: (test file failed to compile|no tests were found)", log))
 

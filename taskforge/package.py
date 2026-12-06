@@ -71,10 +71,22 @@ def assemble_inputs(run_dir: Path, profile: Profile, task_id: str) -> TaskInputs
         raise ValueError(f"{task_id}: the test writer recorded no run at base")
     at_base = runs[-1]
     feature = feature_test_ids(at_base, profile.test.feature_test_file)
+    if not feature:
+        from taskforge.languages import language_for
+
+        language = language_for(profile)
+        if not language.tests_load_at_base:
+            # The test file could not compile at base, so the run listed none of its tests:
+            # every test in the file is a feature test, failing at base.
+            source = test_path.read_text(encoding="utf-8")
+            feature = sorted(
+                f"{profile.test.feature_test_file}::{key}"
+                for key in language.requirement_tags(source)
+            )
     # A feature test that already passes at base checks kept behaviour: it guards against
     # regressions (pass-to-pass) and must not count towards the fail-to-pass set.
-    f2p = [t for t in feature if at_base[t] != "passed"]
-    kept = [t for t in feature if at_base[t] == "passed"]
+    f2p = [t for t in feature if at_base.get(t) != "passed"]
+    kept = [t for t in feature if at_base.get(t) == "passed"]
     baseline = load_baseline(run_dir)
     from taskforge.calibration import load_calibration
 
