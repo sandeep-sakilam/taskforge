@@ -213,3 +213,13 @@ def test_run_targets_add_the_feature_file_only_when_no_suite_path_holds_it() -> 
     for name in ("click", "zod"):
         other = load_profile(ROOT / "profiles" / f"{name}.yaml")
         assert other.run_targets == list(other.test.suite_paths)
+
+
+def test_reconcile_shows_the_whole_test_file_when_it_did_not_load() -> None:
+    from taskforge.reconcile import failing_source
+
+    whole = failing_source(TESTS, ["src/x.cpp::<collection>"], CPP)
+    assert whole == TESTS
+    one = failing_source(TESTS, ["src/x.cpp::FeatureTest/R1_countsKeys"], CPP)
+    assert "countDeep" in one
+    assert "strictKeys" not in one

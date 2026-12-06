@@ -39,7 +39,10 @@ class Reconciled:
 
 
 def failing_source(tests: str, test_ids: list[str], language: Language | None = None) -> str:
-    """Source of the named tests (plus nothing else)."""
+    """Source of the named tests (plus nothing else); the whole file when it did not load
+    (a `<collection>` failure: the log then shows why, e.g. a compiler error)."""
+    if any(t.endswith("::<collection>") for t in test_ids):
+        return tests
     if language is None:
         from taskforge.languages.python import PythonLanguage
 
